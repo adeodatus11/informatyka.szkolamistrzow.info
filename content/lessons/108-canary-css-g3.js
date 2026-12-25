@@ -1,449 +1,249 @@
-export const SOLUTION_CSS="body { font-family: Arial, sans-serif; font-size:18px; line-height:1.6; background-color:#f3f6f8; color:#182f38; margin:0; padding:20px; }\nheader, main, footer { max-width:1100px; margin:0 auto; }\nmain { width:auto; }\nnav ul { display:flex; flex-wrap:wrap; gap:16px; list-style:none; padding:0; }\na { color:#17477a; }\na:focus-visible { outline:3px solid #17477a; outline-offset:3px; }\n.wyspy { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:24px; }\narticle { background-color:#ffffff; padding:20px; border-radius:12px; }\nfigure { margin:0; }\nsvg { width:100%; max-width:100%; height:auto; }\nfigcaption { font-size:14px; color:#344b56; }\nh1 { font-size:36px; line-height:1.2; }\nh2 { color:#17477a; }\n";
 import {normalizeLessonReferences} from '../lesson-references.js';
-const referencedLesson = {
- "id": "108",
- "grade": 3,
- "order": 32,
- "title": "Nowy wygląd strony internetowej o Wyspach Kanaryjskich",
- "subtitle": "Zachowasz gotową treść o Wyspach Kanaryjskich i zmienisz ją w czytelną stronę samym CSS.",
- "topic": "Oddzielam treść od wyglądu strony. Poprawiam typografię, kontrast i odstępy. Układam karty w grid lub flex i testuję wąskie okno.",
- "icon": "globe",
- "tags": [
-  "HTML",
-  "CSS",
-  "strona do pokazania"
- ],
- "duration": 45,
- "curriculum": "I.1, II.2, II.3.f, IV.1 — plan, kod, test i poprawa strony; publikacja tylko omawiana, bez konta i hostingu.",
- "format": {
-  "name": "Plan → kod → test → poprawa",
-  "student": "Pracujesz sam w edytorze na platformie. Wybierasz zmianę dla odbiorcy, sprawdzasz kryteria i pobierasz gotowy plik.",
-  "teacher": "Krótki przykład rozwiązany z głośnym uzasadnieniem. Zbierz odpowiedź wszystkich przed kolejnym krokiem: większość poprawnych — samodzielnie; przy podziale uzasadnienia; większość błędnych — pokaż drugi przykład. Po jednej uwadze według kryterium uczeń ma czas na poprawę i ponowną kontrolę. Przed układem uczeń wybiera grid albo flex. W połowie dostaje warunek390px i sprawdza, czy trzeba zmienić strategię; na końcu nazywa konkretną zmianę.",
-  "grouping": "Samodzielnie. Możesz pokazać sąsiadowi podgląd i zapytać, gdzie szukałby informacji. Osoba bez pary sprawdza te same kryteria samodzielnie.",
-  "methods": [
-   {
-    "name": "Przypominanie i powroty",
-    "url": "https://metodyka.covepolska.pl/metoda-przypominanie-i-powroty.html"
-   },
-   {
-    "name": "Modelowanie",
-    "url": "https://metodyka.covepolska.pl/metoda-modelowanie.html"
-   },
-   {
-    "name": "Ocenianie kształtujące i poprawa",
-    "url": "https://metodyka.covepolska.pl/metoda-ocenianie-ksztaltujace.html"
-   },
-   {
-    "name": "Metapoznanie",
-    "url": "https://metodyka.covepolska.pl/metoda-metapoznanie.html"
-   }
-  ]
- },
- "objectives": [
-  "Oddzielam treść od wyglądu strony.",
-  "Poprawiam typografię, kontrast i odstępy.",
-  "Układam karty w grid lub flex i testuję wąskie okno."
- ],
- "materials": [
-  "Komputer z przeglądarką i htmlLab na platformie; bez konta, instalacji i hostingu."
- ],
- "teacherGuide": {
-  "preparation": "Otwórz podgląd i sprawdź zapis pliku HTML. W tej lekcji nie publikujemy nic w sieci. Ocena kryteriów w htmlLab jest pomocą; obejrzyj rzeczywisty podgląd i odczyt klawiaturą. Fakty geograficzne sprawdzono 26.10.2026 na https://www.spain.info/en/region/canary-islands/. Tekst i wszystkie SVG są autorskie, nie kopiowane z portalu. Podpisy wskazują ilustracyjny charakter.",
-  "summary": "Uczeń planuje zmianę, edytuje kod, sprawdza kryteria, poprawia oraz pobiera samodzielny plik HTML. Publikowanie jest etapem omawianym; nie deklaruj wykonanego wdrożenia."
- },
- "sections": [
-  {
-   "id": "start",
-   "label": "Start",
-   "title": "Treść jest gotowa, wygląd przeszkadza",
-   "intro": "Mały tekst, blade kolory i szeroka strona utrudniają czytanie. Poprawisz to bez zmiany HTML.",
-   "reading": {
-    "title": "Wyjaśnienie: Treść jest gotowa, wygląd przeszkadza",
-    "paragraphs": [
-     "Z lekcji 91 pamiętasz:HTML porządkuje treść, a CSS zmienia wygląd.",
-     "Odbiorca chce przeczytać trzy krótkie opisy wysp i łatwo przejść między sekcjami."
+
+/** Przykładowe rozwiązanie: sprawdza je tests/sims-g3-html.test.mjs i automatyczny uczeń. */
+export const SOLUTION_CSS = `body { font-family: Arial, sans-serif; font-size:18px; line-height:1.6; background-color:#f3f6f8; color:#182f38; margin:0; padding:20px; }
+header, main, footer { max-width:1100px; margin:0 auto; }
+main { width:auto; }
+nav ul { display:flex; flex-wrap:wrap; gap:16px; list-style:none; padding:0; }
+a { color:#17477a; }
+a:focus-visible { outline:3px solid #17477a; outline-offset:3px; }
+.wyspy { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:24px; }
+article { background-color:#ffffff; padding:20px; border-radius:12px; }
+figure { margin:0; }
+svg { width:100%; max-width:100%; height:auto; }
+figcaption { font-size:14px; color:#344b56; }
+h1 { font-size:36px; line-height:1.2; }
+h2 { color:#17477a; }
+`;
+
+const picture = (label, mountain) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Rysunek: ${label}"><rect width="640" height="360" fill="#cae4ef"></rect><circle cx="500" cy="80" r="38" fill="#e9a63b"></circle><rect y="240" width="640" height="120" fill="#206583"></rect><path d="M0 270 L210 80 L400 270 Z" fill="${mountain}"></path><path d="M200 360 Q360 220 640 270 L640 360 Z" fill="#dabd83"></path></svg>`;
+
+/** Gotowa strona. Uczeń czyta ją w zakładce index.html, ale jej nie zmienia. */
+const HTML = `<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wyspy Kanaryjskie: trzy wyspy, trzy krajobrazy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<p>Miniatlas</p>
+<h1>Wyspy Kanaryjskie</h1>
+<p>Hiszpański archipelag na Atlantyku. Poznaj trzy wyspy i ich krajobrazy.</p>
+<nav aria-label="Wyspy"><ul><li><a href="#teneryfa">Teneryfa</a></li><li><a href="#lanzarote">Lanzarote</a></li><li><a href="#grancanaria">Gran Canaria</a></li></ul></nav>
+</header>
+<main class="wyspy">
+<article id="teneryfa">
+<figure>
+${picture('szczyt nad oceanem', '#6d7565')}
+<figcaption>Szczyt nad oceanem. Rysunek, nie zdjęcie miejsca.</figcaption>
+</figure>
+<h2>Teneryfa</h2>
+<p>Na środku wyspy wznosi się wulkan Teide, najwyższy szczyt Hiszpanii.</p>
+<ul><li>Okolice wulkanu to park narodowy Teide.</li><li>Dobra wyspa dla osób, które lubią góry.</li></ul>
+</article>
+<article id="lanzarote">
+<figure>
+${picture('brunatny wulkan nad oceanem', '#7b4f39')}
+<figcaption>Brunatny wulkan. Rysunek, nie zdjęcie miejsca.</figcaption>
+</figure>
+<h2>Lanzarote</h2>
+<p>Wyspa słynie z pól zastygłej lawy.</p>
+<ul><li>Najwięcej wulkanów zobaczysz w parku narodowym Timanfaya.</li><li>Dobra wyspa dla osób ciekawych wulkanów.</li></ul>
+</article>
+<article id="grancanaria">
+<figure>
+${picture('piaszczyste wybrzeże', '#6d7565')}
+<figcaption>Piaszczyste wybrzeże. Rysunek, nie zdjęcie miejsca.</figcaption>
+</figure>
+<h2>Gran Canaria</h2>
+<p>Na południu wyspy leżą wydmy Maspalomas, które są pod ochroną.</p>
+<ul><li>Z wydm widać ocean.</li><li>Dobra wyspa dla osób, które wolą plażę.</li></ul>
+</article>
+</main>
+<footer>
+<p>Tekst i rysunki: materiały platformy, 2026. Fakty: portal turystyczny Hiszpanii, spain.info.</p>
+<p><a href="#">Na górę strony</a></p>
+</footer>
+</body>
+</html>`;
+
+export const START_CSS = `body {
+  font-family: "Times New Roman", serif;
+  font-size:10px;
+  background-color:#fff477;
+  color:#c8c8c8;
+  margin:0;
+}
+main { width:1200px; }
+.wyspy { display:block; }
+article { margin:0; padding:0; }
+svg { width:640px; }
+a { color:#b5b5b5; }
+`;
+
+const CARDS = ['article', '.wyspy article', 'main article'];
+const readability = [
+  {id: 'font', type: 'css', label: 'Tekst ma co najmniej 16 px', sel: 'body', props: 'font-size', test: 'minPx', value: 16,
+    hint: ['W regule `body` jest teraz `font-size:10px`. Zamień ją np. na `font-size: 18px;`.']},
+  {id: 'line', type: 'css', label: 'Interlinia wynosi co najmniej 1.4', sel: 'body', props: 'line-height', test: 'minPx', value: 1.4, unit: '',
+    hint: ['Interlinia to odstęp między wierszami. W regule `body` dopisz nową deklarację, np. `line-height: 1.6;`. Liczbę dziesiętną zapisz z kropką.']},
+  {id: 'contrast', type: 'contrast', label: 'Kontrast tekstu do tła wynosi co najmniej 4,5:1', sel: 'body', min: 4.5, needBg: true,
+    hint: ['W regule `body` przyciemnij `color` i rozjaśnij `background-color`. Bezpieczna para na start: `#182f38` na `#f3f6f8`.']}
+];
+const layout = [
+  {id: 'grid', type: 'css', label: 'Karty są w układzie grid lub flex', sel: ['.wyspy', 'main', 'main.wyspy'], props: 'display', test: 'equals', value: ['grid', 'flex'],
+    hint: ['Kontener kart to `.wyspy`. Zamień w nim `display:block` na `display: grid;` albo `display: flex;` i dopisz resztę wzoru z wyjaśnienia.']},
+  {id: 'gap', type: 'css', label: 'Odstęp między kartami ma co najmniej 16 px', sel: ['.wyspy', 'main', 'main.wyspy'], props: 'gap', test: 'minPx', value: 16,
+    hint: ['Karty rozsuwa właściwość kontenera, nie karty. Dopisz w `.wyspy`: `gap: 24px;`.']},
+  {id: 'padding', type: 'css', label: 'Odstęp wewnątrz karty ma co najmniej 16 px', sel: CARDS, props: 'padding', test: 'minPx', value: 16,
+    hint: ['Tekst dotyka krawędzi karty, bo w regule `article` jest `padding:0`. Wpisz tam np. `padding: 20px;`.']},
+  {id: 'image', type: 'css', label: 'Ilustracje mieszczą się w karcie', sel: ['svg', 'figure svg', 'article svg', '.wyspy svg'], props: ['max-width', 'width'], anyProp: true, test: 'equals', value: '100%',
+    hint: ['Reguła `svg` ma stałą szerokość 640px, a karta jest węższa. Zamień ją na `width: 100%;` i dopisz `height: auto;`, żeby zachować proporcje.']},
+  {id: 'width', type: 'css', label: 'Strona nie ma sztywnej szerokości 1200 px', sel: ['main', '.wyspy', 'main.wyspy'], props: 'width', missingOk: true, pattern: '^(auto|\\d+(\\.\\d+)?%)$',
+    hint: ['Szukaj jej w regule `main`. Usuń `width:1200px` albo zamień na `width: auto;`.']}
+];
+const lab = {site: 'wyspy-kanaryjskie', html: HTML, css: START_CSS, cssTab: true, lockHtml: true, startTab: 'css'};
+
+const lesson = {
+  id: '108', grade: 3, order: 32,
+  title: 'Nowy wygląd strony internetowej o Wyspach Kanaryjskich',
+  subtitle: 'Dostajesz gotową stronę o trzech wyspach i fatalny arkusz stylów. Samym CSS zrobisz z niej coś, co chce się czytać.',
+  topic: 'Oddzielam treść od wyglądu strony. Poprawiam typografię, kontrast i odstępy. Układam karty w grid lub flex i testuję wąskie okno.',
+  icon: 'globe',
+  tags: ['HTML', 'CSS', 'strona do pokazania'],
+  duration: 45,
+  curriculum: 'I.1, II.2, II.3.f, IV.1 — plan, kod, test i poprawa strony; publikacja tylko omawiana, bez konta i hostingu.',
+  format: {
+    name: 'Plan → kod → test → poprawa',
+    student: 'Pracujesz sam w edytorze na platformie. Poprawiasz arkusz stylów, sprawdzasz kryteria i wąskie okno, na końcu pobierasz gotowy plik.',
+    teacher: 'Pokaż jedną regułę na tablicy i powiedz głośno, dlaczego wybierasz taki selektor. Zbierz odpowiedzi wszystkich przed kolejnym krokiem: gdy większość ma rację, klasa pracuje sama; gdy zdania są podzielone, poproś o uzasadnienia; gdy większość się myli, pokaż drugi przykład. W połowie pracy nad układem dodaj warunek: okno ma 390 px szerokości.',
+    grouping: 'Samodzielnie. Możesz pokazać sąsiadowi podgląd i zapytać, co przeszkadza mu w czytaniu. Pracujesz bez sąsiada? Sprawdź to samo w wąskim oknie.',
+    methods: [
+      {name: 'Przypominanie i powroty', url: 'https://metodyka.covepolska.pl/metoda-przypominanie-i-powroty.html'},
+      {name: 'Modelowanie', url: 'https://metodyka.covepolska.pl/metoda-modelowanie.html'},
+      {name: 'Ocenianie kształtujące i poprawa', url: 'https://metodyka.covepolska.pl/metoda-ocenianie-ksztaltujace.html'},
+      {name: 'Metapoznanie', url: 'https://metodyka.covepolska.pl/metoda-metapoznanie.html'}
     ]
-   },
-   "activities": [
-    {
-     "type": "choice",
-     "id": "g3-108-r1",
-     "question": "Z lekcji 91: gdzie zmienisz kolor i odstępy wszystkich kart?",
-     "options": [
-      "W każdym akapicie osobno",
-      "W arkuszu CSS",
-      "W tytule pliku"
-     ],
-     "correct": [
-      1
-     ],
-     "explanation": "Jedna reguła CSS zmienia wszystkie elementy wybrane selektorem.",
-     "hint": "Jedna reguła CSS zmienia wszystkie elementy wybrane selektorem."
-    },
-    {
-     "type": "choice",
-     "id": "g3-108-r2",
-     "question": "Co sprawdzasz przed publikacją?",
-     "options": [
-      "Tylko własny duży ekran",
-      "Wyłącznie nazwę pliku",
-      "Treść, linki, czytelność i różne szerokości"
-     ],
-     "correct": [
-      2
-     ],
-     "explanation": "Podgląd jednej szerokości może ukryć problemy z układem.",
-     "hint": "Podgląd jednej szerokości może ukryć problemy z układem."
-    }
-   ],
-   "duration": 4,
-   "grouping": "solo",
-   "teacherNotes": "Przypomnienie bez notatek. Po korekcie poproś każdego o wskazanie jednej przeszkody w gotowej stronie.",
-   "askStudents": "Po czym poznasz, że zmiana pomaga odbiorcy strony?",
-   "expectedAnswers": "Odbiorca chce przeczytać trzy krótkie opisy wysp i łatwo przejść między sekcjami.",
-   "commonMistakes": "Uczeń ocenia tylko wygląd dużego podglądu. Poproś o kontrolę czytelności, nagłówków i wąskiego okna.",
-   "optionalExtension": "Dodaj jeden własny szczegół i sprawdź, czy nadal spełniasz kryteria.",
-   "skipIfShortOnTime": false
   },
-  {
-   "id": "model",
-   "label": "Selektory",
-   "title": "Jedna reguła, wiele kart",
-   "intro": "Przeczytaj gotowy HTML w zakładce tylko do odczytu. Nazwy klas pomogą Ci wybrać elementy.",
-   "reading": {
-    "title": "Wyjaśnienie: Jedna reguła, wiele kart",
-    "paragraphs": [
-     "body obejmuje stronę, article pojedynczą kartę, .wyspy kontener kart, svg ilustracje. Kropka oznacza klasę: .wyspy wybiera class=\"wyspy\".",
-     "Reguła article { padding:20px; } daje przestrzeń wewnątrz każdej karty. gap w kontenerze ustawia odstęp pomiędzy kartami. To różne rzeczy."
-    ]
-   },
-   "activities": [
-    {
-     "type": "choice",
-     "id": "g3-108-select",
-     "question": "Chcesz odstęp wewnątrz każdej karty. Co ustawisz?",
-     "options": [
-      "article { padding:20px; }",
-      ".wyspy { color:red; }",
-      "h1 { width:1200px; }"
-     ],
-     "correct": [
-      0
-     ],
-     "explanation": "padding oddziela treść od krawędzi elementu. gap dotyczy odstępów pomiędzy elementami układu.",
-     "hint": "padding oddziela treść od krawędzi elementu. gap dotyczy odstępów pomiędzy elementami układu."
-    }
-   ],
-   "duration": 7,
-   "grouping": "solo",
-   "teacherNotes": "Modeluj tylko jedną regułę na tablicy: wybrany element, właściwość i skutek. Zbierz przewidywania wszystkich, nie pokazuj gotowego całego motywu.",
-   "askStudents": "Po czym poznasz, że zmiana pomaga odbiorcy strony?",
-   "expectedAnswers": "Reguła article { padding:20px; } daje przestrzeń wewnątrz każdej karty. gap w kontenerze ustawia odstęp pomiędzy kartami. To różne rzeczy.",
-   "commonMistakes": "Uczeń ocenia tylko wygląd dużego podglądu. Poproś o kontrolę czytelności, nagłówków i wąskiego okna.",
-   "optionalExtension": "Dodaj jeden własny szczegół i sprawdź, czy nadal spełniasz kryteria.",
-   "skipIfShortOnTime": false
+  objectives: ['Oddzielam treść od wyglądu strony.', 'Poprawiam typografię, kontrast i odstępy.', 'Układam karty w grid lub flex i testuję wąskie okno.'],
+  materials: ['Komputer z przeglądarką. Edytor stron jest na platformie, bez konta, instalacji i hostingu.'],
+  teacherGuide: {
+    preparation: 'Przejdź wcześniej etapy „Czytelność” i „Układ kart” i pobierz plik HTML, żeby sprawdzić, czy przeglądarka w pracowni pozwala na pobieranie. Edytor sprawdza zapis reguł, a nie wygląd: układ kart obejrzyj u uczniów w podglądzie. Nic nie trafia do sieci. Fakty o wyspach pochodzą z portalu spain.info, rysunki i teksty są własne.',
+    summary: 'Uczeń poprawia czytelność i układ gotowej strony samym CSS, sprawdza ją w wąskim oknie i pobiera jako jeden plik HTML. Strona nie jest publikowana.'
   },
-  {
-   "id": "type",
-   "label": "Czytelność",
-   "title": "Najpierw tekst i kontrast",
-   "intro": "Popraw tekst przed układaniem kart. Dodaj reguły w style.css.",
-   "reading": {
-    "title": "Wyjaśnienie: Najpierw tekst i kontrast",
-    "paragraphs": [
-     "Zacznij od body:font-size18px, line-height1.6, ciemny tekst i jasne tło. Sprawdź liczony kontrast.",
-     "HTML jest zablokowany: treści i podpisy ilustracji pozostają. Zmieniasz tylko arkusz."
-    ]
-   },
-   "activities": [
-    {
-     "type": "htmlLab",
-     "id": "g3-108-type",
-     "stateKey": "g3-108-site",
-     "mode": "fix",
-     "points": 3,
-     "title": "Wyspy: czytelny tekst",
-     "site": "wyspy-kanaryjskie",
-     "product": "Typografia miniatlasu",
-     "prompt": "W style.css popraw trzy kryteria. Dobierz własne kolory o kontraście co najmniej4,5:1. Treść HTML jest gotowa i zablokowana.",
-     "html": "<!DOCTYPE html>\n<html lang=\"pl\">\n<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Wyspy Kanaryjskie — trzy spojrzenia</title><link rel=\"stylesheet\" href=\"style.css\"></head>\n<body>\n<header><p>Miniatlas klasy 3</p><h1>Wyspy Kanaryjskie</h1><p>Trzy pomysły na poznanie archipelagu na Atlantyku. Materiał do ćwiczenia CSS, nie oferta podróży.</p><nav aria-label=\"Sekcje\"><ul><li><a href=\"#teneryfa\">Teneryfa</a></li><li><a href=\"#lanzarote\">Lanzarote</a></li><li><a href=\"#grancanaria\">Gran Canaria</a></li></ul></nav></header>\n<main class=\"wyspy\">\n<article id=\"teneryfa\"><figure><svg xmlns=\"http://www.w 3.org/2000/svg\" viewBox=\"0 0 640 360\" role=\"img\" aria-label=\"Autorska ilustracja krajobrazu: góra\"><rect width=\"640\" height=\"360\" fill=\"#cae4ef\"></rect><circle cx=\"500\" cy=\"80\" r=\"38\" fill=\"#e9a63b\"></circle><rect y=\"240\" width=\"640\" height=\"120\" fill=\"#206583\"></rect><path d=\"M0 270 L210 80 L400 270 Z\" fill=\"#6d7565\"></path><path d=\"M200 360 Q360 220 640 270 L640 360 Z\" fill=\"#dabd83\"></path></svg><figcaption>Góra i ocean — autorska ilustracja SVG do ćwiczenia, nie fotografia miejsca.</figcaption></figure><h2>Teneryfa</h2><p>Na tej wyspie znajduje się park narodowy Teide. W naszym miniatlasie zaczynamy od krajobrazu górskiego.</p><ul><li>Przeczytaj podpis ilustracji.</li><li>Porównaj wygląd tej karty z kolejną.</li></ul></article>\n<article id=\"lanzarote\"><figure><svg xmlns=\"http://www.w 3.org/2000/svg\" viewBox=\"0 0 640 360\" role=\"img\" aria-label=\"Autorska ilustracja krajobrazu: wulkan\"><rect width=\"640\" height=\"360\" fill=\"#cae4ef\"></rect><circle cx=\"500\" cy=\"80\" r=\"38\" fill=\"#e9a63b\"></circle><rect y=\"240\" width=\"640\" height=\"120\" fill=\"#206583\"></rect><path d=\"M0 270 L210 80 L400 270 Z\" fill=\"#7b4f39\"></path><path d=\"M200 360 Q360 220 640 270 L640 360 Z\" fill=\"#dabd83\"></path></svg><figcaption>Krajobraz wulkaniczny — autorska ilustracja SVG do ćwiczenia.</figcaption></figure><h2>Lanzarote</h2><p>Park narodowy Timanfaya pokazuje wulkaniczny charakter wyspy. W tej karcie ważna jest czytelna relacja obrazu i tekstu.</p><ul><li>Zwróć uwagę na odstępy.</li><li>Sprawdź kontrast nagłówka.</li></ul></article>\n<article id=\"grancanaria\"><figure><svg xmlns=\"http://www.w 3.org/2000/svg\" viewBox=\"0 0 640 360\" role=\"img\" aria-label=\"Autorska ilustracja krajobrazu: wybrzeże\"><rect width=\"640\" height=\"360\" fill=\"#cae4ef\"></rect><circle cx=\"500\" cy=\"80\" r=\"38\" fill=\"#e9a63b\"></circle><rect y=\"240\" width=\"640\" height=\"120\" fill=\"#206583\"></rect><path d=\"M0 270 L210 80 L400 270 Z\" fill=\"#6d7565\"></path><path d=\"M200 360 Q360 220 640 270 L640 360 Z\" fill=\"#dabd83\"></path></svg><figcaption>Wybrzeże — autorska ilustracja SVG do ćwiczenia, bez odwzorowania konkretnej plaży.</figcaption></figure><h2>Gran Canaria</h2><p>Wyspa należy do archipelagu Wysp Kanaryjskich. Ta karta domyka prosty przegląd trzech wysp.</p><ul><li>Sprawdź układ na małym ekranie.</li><li>Wróć linkiem na górę.</li></ul></article>\n</main><footer><p>Tekst i ilustracje: autorskie materiały platformy, 2026. Fakty geograficzne: oficjalny portal turystyczny Hiszpanii, spain.info/en/region/canary-islands/ (sprawdzono 26.10.2026).</p><p><a href=\"#\">Na górę strony</a></p></footer>\n</body></html>",
-     "css": "body { font-family: \"Times New Roman\", serif; font-size:10px; background-color:#fff477; color:#c8c8c8; margin:0; }\nmain { width:1200px; }\n.wyspy { display:block; }\narticle { margin:0; padding:0; }\nsvg { width:640px; }\na { color:#b5b5b5; }\n",
-     "cssTab": true,
-     "lockHtml": true,
-     "startTab": "css",
-     "checks": [
-      {
-       "id": "font",
-       "type": "css",
-       "label": "Tekst ma co najmniej16px",
-       "hint": [
-        "body { font-size:18px; }"
-       ],
-       "sel": "body",
-       "props": "font-size",
-       "test": "minPx",
-       "value": 16
-      },
-      {
-       "id": "line",
-       "type": "css",
-       "label": "Czytelna interlinia",
-       "hint": [
-        "body { line-height:1.6; }"
-       ],
-       "sel": "body",
-       "props": "line-height",
-       "test": "minPx",
-       "value": 1.4
-      },
-      {
-       "id": "contrast",
-       "type": "contrast",
-       "label": "Kontrast treści co najmniej4,5:1",
-       "hint": [
-        "W body ustaw color:#182f38 i background-color:#f3f6f8."
-       ],
-       "sel": "body",
-       "min": 4.5,
-       "needBg": true
-      }
-     ]
-    }
-   ],
-   "duration": 10,
-   "grouping": "solo",
-   "teacherNotes": "Daj informację o jednym kryterium i siedem minut na zmianę. Przy braku kontrastu pokaż jedną parę kolorów. Uczeń poprawia własny arkusz i sprawdza wynik.",
-   "askStudents": "Po czym poznasz, że zmiana pomaga odbiorcy strony?",
-   "expectedAnswers": "HTML jest zablokowany: treści i podpisy ilustracji pozostają. Zmieniasz tylko arkusz.",
-   "commonMistakes": "Uczeń ocenia tylko wygląd dużego podglądu. Poproś o kontrolę czytelności, nagłówków i wąskiego okna.",
-   "optionalExtension": "Dodaj jeden własny szczegół i sprawdź, czy nadal spełniasz kryteria.",
-   "skipIfShortOnTime": false
-  },
-  {
-   "id": "layout",
-   "label": "Układ kart",
-   "title": "Daj treści miejsce",
-   "intro": "Zachowaj swoje kolory. Ustaw układ kart, odstępy i ilustracje mieszczące się w karcie.",
-   "reading": {
-    "title": "Wyjaśnienie: Daj treści miejsce",
-    "paragraphs": [
-     "Wariant grid: .wyspy { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:24px; }. auto-fit dobiera liczbę kolumn do miejsca.",
-     "Wariant flex: .wyspy { display:flex; flex-wrap:wrap; gap:24px; }, article { flex:1 1 240px; }. Zmień main width na auto. Ilustracjom svg daj width i max-width100%, height:auto."
-    ]
-   },
-   "activities": [
-    {
-     "type": "htmlLab",
-     "id": "g3-108-layout",
-     "stateKey": "g3-108-site",
-     "mode": "tasks",
-     "points": 8,
-     "title": "Wyspy: własny układ CSS",
-     "site": "wyspy-kanaryjskie",
-     "product": "Miniatlas Wysp Kanaryjskich",
-     "prompt": "Zmieniasz wyłącznie CSS. Zrób grid albo flex, zachowaj czytelność. Oprócz automatycznych kryteriów sprawdź ręcznie wąskie okno: karty mają przejść do jednego rzędu pionowego, bez przewijania poziomego.",
-     "html": "<!DOCTYPE html>\n<html lang=\"pl\">\n<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Wyspy Kanaryjskie — trzy spojrzenia</title><link rel=\"stylesheet\" href=\"style.css\"></head>\n<body>\n<header><p>Miniatlas klasy 3</p><h1>Wyspy Kanaryjskie</h1><p>Trzy pomysły na poznanie archipelagu na Atlantyku. Materiał do ćwiczenia CSS, nie oferta podróży.</p><nav aria-label=\"Sekcje\"><ul><li><a href=\"#teneryfa\">Teneryfa</a></li><li><a href=\"#lanzarote\">Lanzarote</a></li><li><a href=\"#grancanaria\">Gran Canaria</a></li></ul></nav></header>\n<main class=\"wyspy\">\n<article id=\"teneryfa\"><figure><svg xmlns=\"http://www.w 3.org/2000/svg\" viewBox=\"0 0 640 360\" role=\"img\" aria-label=\"Autorska ilustracja krajobrazu: góra\"><rect width=\"640\" height=\"360\" fill=\"#cae4ef\"></rect><circle cx=\"500\" cy=\"80\" r=\"38\" fill=\"#e9a63b\"></circle><rect y=\"240\" width=\"640\" height=\"120\" fill=\"#206583\"></rect><path d=\"M0 270 L210 80 L400 270 Z\" fill=\"#6d7565\"></path><path d=\"M200 360 Q360 220 640 270 L640 360 Z\" fill=\"#dabd83\"></path></svg><figcaption>Góra i ocean — autorska ilustracja SVG do ćwiczenia, nie fotografia miejsca.</figcaption></figure><h2>Teneryfa</h2><p>Na tej wyspie znajduje się park narodowy Teide. W naszym miniatlasie zaczynamy od krajobrazu górskiego.</p><ul><li>Przeczytaj podpis ilustracji.</li><li>Porównaj wygląd tej karty z kolejną.</li></ul></article>\n<article id=\"lanzarote\"><figure><svg xmlns=\"http://www.w 3.org/2000/svg\" viewBox=\"0 0 640 360\" role=\"img\" aria-label=\"Autorska ilustracja krajobrazu: wulkan\"><rect width=\"640\" height=\"360\" fill=\"#cae4ef\"></rect><circle cx=\"500\" cy=\"80\" r=\"38\" fill=\"#e9a63b\"></circle><rect y=\"240\" width=\"640\" height=\"120\" fill=\"#206583\"></rect><path d=\"M0 270 L210 80 L400 270 Z\" fill=\"#7b4f39\"></path><path d=\"M200 360 Q360 220 640 270 L640 360 Z\" fill=\"#dabd83\"></path></svg><figcaption>Krajobraz wulkaniczny — autorska ilustracja SVG do ćwiczenia.</figcaption></figure><h2>Lanzarote</h2><p>Park narodowy Timanfaya pokazuje wulkaniczny charakter wyspy. W tej karcie ważna jest czytelna relacja obrazu i tekstu.</p><ul><li>Zwróć uwagę na odstępy.</li><li>Sprawdź kontrast nagłówka.</li></ul></article>\n<article id=\"grancanaria\"><figure><svg xmlns=\"http://www.w 3.org/2000/svg\" viewBox=\"0 0 640 360\" role=\"img\" aria-label=\"Autorska ilustracja krajobrazu: wybrzeże\"><rect width=\"640\" height=\"360\" fill=\"#cae4ef\"></rect><circle cx=\"500\" cy=\"80\" r=\"38\" fill=\"#e9a63b\"></circle><rect y=\"240\" width=\"640\" height=\"120\" fill=\"#206583\"></rect><path d=\"M0 270 L210 80 L400 270 Z\" fill=\"#6d7565\"></path><path d=\"M200 360 Q360 220 640 270 L640 360 Z\" fill=\"#dabd83\"></path></svg><figcaption>Wybrzeże — autorska ilustracja SVG do ćwiczenia, bez odwzorowania konkretnej plaży.</figcaption></figure><h2>Gran Canaria</h2><p>Wyspa należy do archipelagu Wysp Kanaryjskich. Ta karta domyka prosty przegląd trzech wysp.</p><ul><li>Sprawdź układ na małym ekranie.</li><li>Wróć linkiem na górę.</li></ul></article>\n</main><footer><p>Tekst i ilustracje: autorskie materiały platformy, 2026. Fakty geograficzne: oficjalny portal turystyczny Hiszpanii, spain.info/en/region/canary-islands/ (sprawdzono 26.10.2026).</p><p><a href=\"#\">Na górę strony</a></p></footer>\n</body></html>",
-     "css": "body { font-family: \"Times New Roman\", serif; font-size:10px; background-color:#fff477; color:#c8c8c8; margin:0; }\nmain { width:1200px; }\n.wyspy { display:block; }\narticle { margin:0; padding:0; }\nsvg { width:640px; }\na { color:#b5b5b5; }\n",
-     "cssTab": true,
-     "lockHtml": true,
-     "startTab": "css",
-     "checks": [
-      {
-       "id": "font",
-       "type": "css",
-       "label": "Tekst ma co najmniej16px",
-       "hint": [
-        "body { font-size:18px; }"
-       ],
-       "sel": "body",
-       "props": "font-size",
-       "test": "minPx",
-       "value": 16
-      },
-      {
-       "id": "line",
-       "type": "css",
-       "label": "Czytelna interlinia",
-       "hint": [
-        "body { line-height:1.6; }"
-       ],
-       "sel": "body",
-       "props": "line-height",
-       "test": "minPx",
-       "value": 1.4
-      },
-      {
-       "id": "contrast",
-       "type": "contrast",
-       "label": "Kontrast treści co najmniej4,5:1",
-       "hint": [
-        "W body ustaw color:#182f38 i background-color:#f3f6f8."
-       ],
-       "sel": "body",
-       "min": 4.5,
-       "needBg": true
-      },
-      {
-       "id": "grid",
-       "type": "css",
-       "label": "Karty w układzie grid lub flex",
-       "hint": [
-        "Ustaw .wyspy { display:grid; }. Dla grid dopisz kolumny auto-fit, a dla flex zawijanie."
-       ],
-       "sel": ".wyspy",
-       "props": "display",
-       "test": "equals",
-       "value": [
-        "grid",
-        "flex"
-       ]
-      },
-      {
-       "id": "gap",
-       "type": "css",
-       "label": "Odstęp między kartami co najmniej16px",
-       "hint": [
-        "Dopisz gap:24px w .wyspy."
-       ],
-       "sel": ".wyspy",
-       "props": "gap",
-       "test": "minPx",
-       "value": 16
-      },
-      {
-       "id": "padding",
-       "type": "css",
-       "label": "Wewnętrzny odstęp kart co najmniej16px",
-       "hint": [
-        "article { padding:20px; }"
-       ],
-       "sel": "article",
-       "props": "padding",
-       "test": "minPx",
-       "value": 16
-      },
-      {
-       "id": "image",
-       "type": "css",
-       "label": "Ilustracje nie przekraczają szerokości karty",
-       "hint": [
-        "svg { max-width:100%; width:100%; height:auto; }"
-       ],
-       "sel": "svg",
-       "props": "max-width",
-       "test": "equals",
-       "value": "100%"
-      },
-      {
-       "id": "width",
-       "type": "css",
-       "label": "Usuń sztywną szerokość1200px",
-       "hint": [
-        "Zmień main { width:1200px; } na width:auto. Podgląd wąskiego okna sprawdź ręcznie."
-       ],
-       "sel": "main",
-       "props": "width",
-       "test": "equals",
-       "value": [
-        "auto",
-        "100%"
-       ]
-      }
-     ]
-    }
-   ],
-   "duration": 16,
-   "grouping": "solo",
-   "teacherNotes": "Samodzielny transfer z typografii do układu. Po ośmiu minutach wprowadź nową informację: odbiorca ma okno390px. Uczeń kontroluje plan i poprawia sztywną szerokość oraz zawijanie. Automat nie ocenia całej responsywności.",
-   "askStudents": "Po czym poznasz, że zmiana pomaga odbiorcy strony?",
-   "expectedAnswers": "Wariant flex: .wyspy { display:flex; flex-wrap:wrap; gap:24px; }, article { flex:1 1 240px; }. Zmień main width na auto. Ilustracjom svg daj width i max-width100%, height:auto.",
-   "commonMistakes": "Uczeń ocenia tylko wygląd dużego podglądu. Poproś o kontrolę czytelności, nagłówków i wąskiego okna.",
-   "optionalExtension": "Dodaj jeden własny szczegół i sprawdź, czy nadal spełniasz kryteria.",
-   "skipIfShortOnTime": false
-  },
-  {
-   "id": "test",
-   "label": "Podgląd i zapis",
-   "title": "Sprawdź odbiorcę, nie tylko punkty",
-   "intro": "Pokaż podgląd, zmniejsz okno i pobierz plik HTML.",
-   "reading": {
-    "title": "Wyjaśnienie: Sprawdź odbiorcę, nie tylko punkty",
-    "paragraphs": [
-     "Sprawdź linki nawigacji klawiszemTab. Zobacz, czy podpisy ilustracji są czytelne i czy karty zawijają się przy wąskim oknie.",
-     "Automat sprawdza zapis reguł i wybrane kolory. Rzeczywisty układ oraz kontrast linków i podpisów obejrzyj osobno. Zapis pliku nie publikuje strony."
-    ]
-   },
-   "activities": [
-    {
-     "type": "htmlLab",
-     "id": "g3-108-show",
-     "mode": "show",
-     "from": "g3-108-site",
-     "fromMode": "tasks",
-     "title": "Miniatlas po zmianie CSS",
-     "prompt": "Pokaż nauczycielowi duże i wąskie okno. Pobierz HTML z osadzonym CSS i autorskimi ilustracjami SVG. Otwórz plik lokalnie."
-    }
-   ],
-   "duration": 4,
-   "grouping": "solo",
-   "teacherNotes": "Obejrzyj rzeczywisty układ kart w wąskim podglądzie i plik po pobraniu. Nie nazywaj kompletu punktów automatycznym audytemWCAG ani potwierdzeniem publikacji.",
-   "askStudents": "Po czym poznasz, że zmiana pomaga odbiorcy strony?",
-   "expectedAnswers": "Automat sprawdza zapis reguł i wybrane kolory. Rzeczywisty układ oraz kontrast linków i podpisów obejrzyj osobno. Zapis pliku nie publikuje strony.",
-   "commonMistakes": "Uczeń ocenia tylko wygląd dużego podglądu. Poproś o kontrolę czytelności, nagłówków i wąskiego okna.",
-   "optionalExtension": "Dodaj jeden własny szczegół i sprawdź, czy nadal spełniasz kryteria.",
-   "skipIfShortOnTime": false
-  },
-  {
-   "id": "result",
-   "label": "Wynik",
-   "title": "Twój wynik",
-   "intro": "Pokaż stronę, pobrany plik i jedną poprawkę.",
-   "reading": {
-    "title": "Wyjaśnienie: Twój wynik",
-    "paragraphs": [
-     "Punkty opisują kryteria sprawdzone na platformie. Obejrzyj także stronę w podglądzie.",
-     "Pobranie pliku zachowuje pracę. Nie oznacza publikacji w internecie."
-    ]
-   },
-   "activities": [
-    {
-     "type": "resultCard",
-     "id": "result",
-     "title": "Strona po testach",
-     "sources": [
-      "g3-108-select",
-      "g3-108-type",
-      "g3-108-layout"
-     ],
-     "badges": [
-      {
-       "min": 0,
-       "name": "Pierwszy szkic",
-       "text": "Popraw jedno kryterium i sprawdź ponownie."
-      },
-      {
-       "min": 0.5,
-       "name": "Czytelniej",
-       "text": "Odbiorca łatwiej odnajduje informacje."
-      },
-      {
-       "min": 0.85,
-       "name": "Gotowe do pokazania",
-       "text": "Masz sprawdzoną stronę i zapisany wynik."
-      }
-     ]
-    }
-   ],
-   "duration": 4,
-   "grouping": "solo",
-   "teacherNotes": "Poproś o konkretny przykład zmiany dla odbiorcy. Zapisz pytanie o różnicę między HTML i CSS do powrotu na następnej lekcji i za tydzień.",
-   "askStudents": "Po czym poznasz, że zmiana pomaga odbiorcy strony?",
-   "expectedAnswers": "Pobranie pliku zachowuje pracę. Nie oznacza publikacji w internecie.",
-   "commonMistakes": "Uczeń ocenia tylko wygląd dużego podglądu. Poproś o kontrolę czytelności, nagłówków i wąskiego okna.",
-   "optionalExtension": "Dodaj jeden własny szczegół i sprawdź, czy nadal spełniasz kryteria.",
-   "skipIfShortOnTime": false
-  }
- ],
- "exitTicket": "Co poprawiłeś po teście i jak sprawdziłeś, że odbiorca łatwiej skorzysta ze strony?"
+  sections: [
+    {id: 'start', label: 'Start', title: 'Treść jest gotowa, wygląd przeszkadza', duration: 4, grouping: 'solo',
+      intro: 'Pismo ma 10 pikseli, szary tekst ginie na żółtym tle, a strona nie mieści się w oknie. Zanim ją naprawisz, dwa pytania z poprzedniej lekcji.',
+      reading: {title: 'Dla kogo poprawiasz tę stronę', paragraphs: [
+        'Stronę otworzy ktoś, kto planuje wyjazd i czyta ją na telefonie, często w słońcu. Chce szybko porównać trzy wyspy i przejść z menu do tej, która go zainteresuje.',
+        'Opisy i rysunki zostają takie, jakie są. Każda Twoja zmiana ma ułatwić temu komuś czytanie, a nie tylko ładniej wyglądać.'
+      ]},
+      activities: [
+        {type: 'choice', id: 'g3-108-r1', question: 'Z lekcji 91: na stronie są trzy karty <article>. Chcesz zmienić tło wszystkich trzech. Co robisz?',
+          options: ['Dopisuję kolor w każdym <article> osobno', 'Piszę jedną regułę dla article w style.css', 'Zmieniam <title> w nagłówku pliku HTML'], correct: [1],
+          explanation: 'Selektor article obejmuje wszystkie karty, więc wystarczy jedna reguła. Gdy ktoś dopisze czwartą kartę, dostanie ona ten sam wygląd.',
+          hint: 'Kart może być trzy albo trzydzieści. Gdzie wystarczy wpisać kolor tylko raz?'},
+        {type: 'choice', id: 'g3-108-r2', question: 'Strona wygląda dobrze na Twoim monitorze. Co sprawdzisz przed publikacją?',
+          options: ['Nic więcej, skoro u mnie działa', 'Nazwę pliku i datę jego zapisania', 'Linki i wygląd w wąskim oknie'], correct: [2],
+          explanation: 'Duży monitor ukrywa elementy szersze niż ekran telefonu, a zepsutego linku nie widać, dopóki ktoś go nie kliknie.',
+          hint: 'Ktoś otworzy tę stronę na telefonie i wybierze wyspę z menu. Co u niego może pójść inaczej niż u Ciebie?'}
+      ],
+      teacherNotes: 'Uczniowie odpowiadają bez notatek. Potem pokaż na projektorze stronę z etapu „Czytelność” przed poprawkami. Każdy wybiera jedną rzecz, która najbardziej przeszkadza mu w czytaniu, i zapamiętuje ją: wróci do niej w ostatnim etapie.',
+      askStudents: 'Co na tej stronie przeszkadza Ci najbardziej: wielkość pisma, kolory czy szerokość?',
+      expectedAnswers: 'Każda z trzech odpowiedzi jest dobra, jeśli uczeń powie, komu to przeszkadza, np. „na telefonie muszę przesuwać stronę w bok”.',
+      commonMistakes: 'Uczeń chce poprawiać kolor w każdej karcie osobno, bo tak robi się w Wordzie. Przypomnij, że selektor article wybiera wszystkie karty naraz.',
+      optionalExtension: 'Szybszy uczeń szuka strony ze zbyt bladym tekstem i mówi, jaki element jest nieczytelny.', skipIfShortOnTime: false},
+
+    {id: 'model', label: 'Selektory', title: 'Jedna reguła, wiele kart', duration: 7, grouping: 'solo',
+      intro: 'Zanim napiszesz CSS, sprawdź, z czego zbudowana jest strona i jak wskazać każdą część. Cały kod HTML zobaczysz w następnym etapie, w zakładce index.html.',
+      reading: {title: 'Jak wskazać kartę, kontener i rysunek', paragraphs: [
+        'Trzy karty article stoją w jednym kontenerze, czyli elemencie, który je trzyma: <main class="wyspy">. Selektor body dotyczy całej strony, article każdej karty, a svg każdego rysunku. Kropka oznacza klasę, więc .wyspy wybiera kontener.',
+        'Odstępy są dwa. padding działa do środka: odsuwa zawartość elementu od jego krawędzi. gap działa między elementami: rozsuwa to, co leży w kontenerze.'
+      ]},
+      activities: [
+        {type: 'choice', id: 'g3-108-select', question: 'Tekst na każdej karcie dotyka jej krawędzi. Która reguła to naprawi?',
+          options: ['article { padding: 20px; }', '.wyspy { gap: 20px; }', 'article { font-size: 20px; }'], correct: [0],
+          explanation: 'padding dodaje miejsce między krawędzią karty a tekstem. gap w .wyspy rozsunąłby karty, ale tekst nadal dotykałby krawędzi.',
+          hint: 'Miejsca brakuje w środku karty, a nie między kartami. Która właściwość działa do środka i jaki selektor wskazuje kartę?'}
+      ],
+      teacherNotes: 'Zapisz na tablicy jedną regułę, np. h2 { color: navy; }. Podpisz jej części: selektor, właściwość, wartość. Zapytaj, co zmieni się na stronie, i dopiero potem pokaż podgląd. Nie pokazuj całego gotowego arkusza.',
+      askStudents: 'Czym różni się padding karty od gap w kontenerze?',
+      expectedAnswers: 'padding to miejsce w środku karty, między krawędzią a tekstem. gap to miejsce między kartami i ustawia się go w .wyspy.',
+      commonMistakes: 'Uczeń pisze wyspy bez kropki i reguła nic nie zmienia. Pokaż w HTML class="wyspy" i przypomnij, że klasę wybiera się kropką.',
+      optionalExtension: 'Uczeń zapisuje na kartce selektor, który zmieni tylko linki w menu, a nie link w stopce (nav a).', skipIfShortOnTime: false},
+
+    {id: 'type', label: 'Czytelność', title: 'Najpierw tekst i kontrast', duration: 10, grouping: 'solo',
+      intro: 'Zanim ułożysz karty, spraw, żeby dało się je przeczytać. Pracujesz w zakładce style.css.',
+      reading: {title: 'Pismo, interlinia i kontrast', paragraphs: [
+        'Reguła body ustawia wygląd całej strony, bo nagłówki, akapity i listy dziedziczą po niej kolor. Wielkość pisma to font-size, a interlinia, czyli odstęp między wierszami, to line-height. Wartość 1.6 oznacza 1,6 wielkości pisma.',
+        'Kontrast to różnica jasności między tekstem a tłem. Zwykły tekst potrzebuje co najmniej 4,5:1. Szary #c8c8c8 na żółtym #fff477 ma tylko 1,5:1, dlatego ginie.'
+      ]},
+      activities: [
+        {type: 'htmlLab', id: 'g3-108-type', stateKey: 'g3-108-site', mode: 'fix', points: 3, title: 'Wyspy: czytelny tekst', product: 'Typografia miniatlasu', ...lab,
+          prompt: 'W zakładce `style.css` popraw regułę `body`: większe pismo, luźniejsze wiersze i dwa kolory, które dobrze widać obok siebie. Kolory wybierasz sam. Kodu HTML nie da się tu zmienić, możesz go tylko czytać.',
+          checks: readability}
+      ],
+      teacherNotes: 'Daj siedem minut na trzy kryteria i zwracaj uwagę na jedno naraz. Uczniowi, który nie trafia z kontrastem, podaj jedną parę kolorów i poproś, żeby dobrał drugą samodzielnie.',
+      askStudents: 'Dlaczego szary tekst na żółtym tle jest nieczytelny, chociaż to dwa różne kolory?',
+      expectedAnswers: 'Oba kolory są jasne. Liczy się różnica jasności, a nie to, że kolory są inne.',
+      commonMistakes: 'Uczeń gubi średnik między deklaracjami i kolejna przestaje działać. Skieruj go do walidatora pod edytorem: pokaże numer linii.',
+      optionalExtension: 'Uczeń dobiera drugą parę kolorów, ciemne tło i jasny tekst, i porównuje kontrast obu wersji.', skipIfShortOnTime: false},
+
+    {id: 'layout', label: 'Układ kart', title: 'Daj treści miejsce', duration: 16, grouping: 'solo',
+      intro: 'Twoje kolory z poprzedniego etapu zostały. Teraz ustaw karty obok siebie, rozsuń je i dopasuj rysunki.',
+      reading: {title: 'Grid albo flex: wybierz jedną drogę', paragraphs: [
+        'Grid: .wyspy { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }. Przeglądarka mieści w rzędzie tyle kart, ile się da, ale żadna nie będzie węższa niż 240px.',
+        'Flex: .wyspy { display: flex; flex-wrap: wrap; gap: 24px; } oraz article { flex: 1 1 240px; }. Karty stoją w rzędzie, a te, które się nie mieszczą, przechodzą niżej.',
+        'Każdy układ psują dwie stare reguły: main { width:1200px; } jest szersze niż telefon, a svg { width:640px; } wystaje z karty.'
+      ]},
+      activities: [
+        {type: 'htmlLab', id: 'g3-108-layout', stateKey: 'g3-108-site', mode: 'tasks', points: 8, title: 'Wyspy: własny układ CSS', product: 'Miniatlas Wysp Kanaryjskich', ...lab,
+          prompt: 'Wybierz grid albo flex i spełnij kryteria z listy pod podglądem. Pierwsze trzy masz już z etapu „Czytelność”.\n\nAutomat czyta kod, a nie obraz, więc układ sprawdź sam. W małym podglądzie obok, wąskim jak telefon, karty mają stać jedna pod drugą i nic nie może wystawać w bok. Na pełnym ekranie karty mają stać obok siebie.',
+          checks: [...readability, ...layout]}
+      ],
+      teacherNotes: 'Uczeń sam wybiera grid albo flex. Po ośmiu minutach dodaj warunek: odbiorca ma okno o szerokości 390 px. Uczniowie zwężają okno przeglądarki i sprawdzają, co wystaje. Automat widzi tylko zapis reguł, więc układ obejrzyj na ekranie.',
+      askStudents: 'Co stanie się z trzecią kartą, gdy okno będzie za wąskie na trzy?',
+      expectedAnswers: 'Przejdzie do następnego rzędu. W układzie grid odpowiada za to auto-fit, a w układzie flex deklaracja flex-wrap: wrap.',
+      commonMistakes: 'Uczeń wpisuje display: flex bez flex-wrap i karty ściskają się w jednym rzędzie. Poproś, żeby zwęził okno i dopisał zawijanie.',
+      optionalExtension: 'Uczeń zapisuje drugi wariant (flex zamiast grid albo odwrotnie) i mówi, który łatwiej było ustawić.', skipIfShortOnTime: false},
+
+    {id: 'test', label: 'Podgląd i zapis', title: 'Sprawdź odbiorcę, nie tylko punkty', duration: 4, grouping: 'solo',
+      intro: 'Kryteria są zielone? Teraz sprawdź stronę tak, jak zrobi to jej czytelnik.',
+      reading: {title: 'Trzy próby, których automat nie zrobi', paragraphs: [
+        'Klawiatura: kliknij w podgląd i naciskaj klawisz Tab. Widzisz, który link jest zaznaczony? Enter ma przenieść Cię do wybranej wyspy.',
+        'Wąskie okno: karty stoją jedna pod drugą i nic nie wystaje w bok. Drobny tekst: podpisy pod rysunkami i linki da się przeczytać bez pochylania się do ekranu.'
+      ]},
+      activities: [
+        {type: 'htmlLab', id: 'g3-108-show', mode: 'show', from: 'g3-108-site', fromMode: 'tasks', title: 'Miniatlas po zmianie CSS',
+          prompt: 'Pokaż nauczycielowi stronę na pełnym ekranie i w wąskim oknie. Potem kliknij „Pobierz plik .html” i otwórz plik z folderu Pobrane. HTML, style i rysunki są w jednym pliku.'}
+      ],
+      teacherNotes: 'Obejrzyj układ w wąskim oknie i pobrany plik. Komplet punktów nie oznacza jeszcze, że strona jest w pełni dostępna: linki i podpisy uczeń musi ocenić sam.',
+      askStudents: 'Która z trzech prób pokazała Ci coś, czego nie było na liście kryteriów?',
+      expectedAnswers: 'Najczęściej kolor linków albo drobne podpisy pod rysunkami, bo automat sprawdza kontrast tylko dla body.',
+      commonMistakes: 'Uczeń zostawia blade linki (#b5b5b5), bo wszystkie kryteria są zielone. Poproś, żeby odczytał menu z odległości metra.',
+      optionalExtension: 'Uczeń dopisuje regułę a:focus-visible z wyraźną ramką i sprawdza ją klawiszem Tab.', skipIfShortOnTime: false},
+
+    {id: 'result', label: 'Wynik', title: 'Twój wynik', duration: 4, grouping: 'solo',
+      intro: 'Pokaż kartę wyniku i powiedz, która jedna zmiana najbardziej pomogła czytelnikowi.',
+      reading: {title: 'Gdzie jest teraz Twoja strona', paragraphs: [
+        'Pobrany plik leży tylko na Twoim komputerze. Żeby otworzył go ktoś inny, trzeba by umieścić go na serwerze pod własnym adresem. Dziś tego nie robimy.'
+      ]},
+      activities: [
+        {type: 'resultCard', id: 'result', title: 'Strona po testach', sources: ['g3-108-select', 'g3-108-type', 'g3-108-layout'], badges: [
+          {min: 0, name: 'Pierwszy szkic', text: 'Wróć do etapu „Czytelność” i popraw jedno kryterium. Od razu zobaczysz różnicę w podglądzie.'},
+          {min: 0.5, name: 'Czytelniej', text: 'Stronę da się już wygodnie czytać. Sprawdź jeszcze listę w etapie „Układ kart”.'},
+          {min: 0.85, name: 'Gotowe do pokazania', text: 'Ta sama treść, zupełnie inna strona. Tak pracują osoby, które zawodowo piszą style.'}
+        ]}
+      ],
+      teacherNotes: 'Wróć do przeszkody, którą uczeń wskazał na starcie, i zapytaj, czy zniknęła. Na następnej lekcji zapytaj, czym różni się zadanie HTML od zadania CSS.',
+      askStudents: 'Co zostało na stronie bez zmian, a co zmieniło się całkowicie?',
+      expectedAnswers: 'Bez zmian został HTML: teksty, rysunki i linki. Zmienił się wygląd, czyli kolory, wielkość pisma, odstępy i układ kart.',
+      commonMistakes: 'Uczeń myśli, że pobranie pliku to publikacja. Zapytaj, jaki adres wpisałby kolega, żeby otworzyć tę stronę.',
+      optionalExtension: 'Uczeń wymyśla nazwę domeny dla miniatlasu i mówi, dlaczego łatwo ją zapamiętać.', skipIfShortOnTime: false}
+  ],
+  exitTicket: 'Jaką jedną rzecz zmieniłeś w CSS i komu to ułatwiło czytanie strony?'
 };
-export default normalizeLessonReferences(referencedLesson);
+export default normalizeLessonReferences(lesson);

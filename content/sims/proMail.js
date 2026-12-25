@@ -11,15 +11,15 @@ export const offer={
 
 // ---------- Tryb 'spot': znajdź błędy w e-mailu (przykład do analizy) ----------
 export const badMail=[
- {id:'from',area:'Od',text:'kr0l_imprez_2009@poczta-przyklad.pl',bad:true,why:'Adres nadawcy wygląda niepoważnie. Do szkoły i pracodawcy pisz z adresu z imieniem i nazwiskiem.'},
+ {id:'from',area:'Od',text:'kr0l_imprez_2009@poczta-przyklad.pl',bad:true,hint:'Spójrz na pole „Od”. Czy z takim adresem firma potraktuje kandydata poważnie?',why:'Adres nadawcy wygląda niepoważnie. Do szkoły i pracodawcy pisz z adresu z imieniem i nazwiskiem.'},
  {id:'to',area:'Do',text:'rekrutacja@bitserwis-przyklad.pl',bad:false,why:'Adres odbiorcy jest dokładnie taki jak w ogłoszeniu. Tu nie ma błędu.'},
- {id:'subject',area:'Temat',text:'(brak tematu)',bad:true,why:'Bez tematu wiadomość ginie wśród innych albo trafia do spamu. Temat mówi, czego dotyczy e-mail.'},
- {id:'hello',area:'Treść',text:'siema',bad:true,why:'„Siema” pasuje do kolegi, nie do pracodawcy. Zacznij od „Dzień dobry” albo „Szanowna Pani”.'},
+ {id:'subject',area:'Temat',text:'(brak tematu)',bad:true,hint:'Pani Zielińska najpierw widzi listę tematów w skrzynce. Co zobaczy przy tej wiadomości?',why:'Bez tematu wiadomość ginie wśród innych albo trafia do spamu. Temat mówi, czego dotyczy e-mail.'},
+ {id:'hello',area:'Treść',text:'siema',bad:true,hint:'Jak witasz dorosłą osobę, której nie znasz? Sprawdź pierwsze słowo treści.',why:'„Siema” pasuje do kolegi, nie do pracodawcy. Zacznij od „Dzień dobry” albo „Szanowna Pani”.'},
  {id:'who',area:'Treść',text:'Jestem uczniem 1 klasy technikum informatycznego w Zielonkowie.',bad:false,why:'To dobre zdanie: mówi, kim jesteś. Zostaw je.'},
- {id:'shout',area:'Treść',text:'SZUKAM PRAKTYK NA MAJ!!! odpiszcie szybko',bad:true,why:'Wielkie litery w sieci oznaczają krzyk, a „odpiszcie szybko” brzmi jak żądanie. Napisz spokojnie i poproś o odpowiedź.'},
+ {id:'shout',area:'Treść',text:'SZUKAM PRAKTYK NA MAJ!!! odpiszcie szybko',bad:true,hint:'Jedno zdanie w treści brzmi, jakby ktoś krzyczał i poganiał.',why:'Wielkie litery w sieci oznaczają krzyk, a „odpiszcie szybko” brzmi jak żądanie. Napisz spokojnie i poproś o odpowiedź.'},
  {id:'skills',area:'Treść',text:'Znam podstawy Worda i lubię naprawiać komputery.',bad:false,why:'Konkret o umiejętnościach to plus. Tu wszystko gra.'},
- {id:'sign',area:'Podpis',text:'nara 😎',bad:true,why:'Brak podpisu z imieniem i nazwiskiem, a „nara” i emotka nie pasują do oficjalnej wiadomości.'},
- {id:'file',area:'Załącznik',text:'IMG_2041.jpg (zdjęcie CV telefonem, 6 MB)',bad:true,why:'Zdjęcie kartki jest nieczytelne i ciężkie. Wyślij CV jako PDF z imieniem i nazwiskiem w nazwie pliku.'}
+ {id:'sign',area:'Podpis',text:'nara 😎',bad:true,hint:'Spójrz na sam koniec. Skąd firma ma wiedzieć, jak nazywa się autor?',why:'Brak podpisu z imieniem i nazwiskiem, a „nara” i emotka nie pasują do oficjalnej wiadomości.'},
+ {id:'file',area:'Załącznik',text:'IMG_2041.jpg (zdjęcie CV telefonem, 6 MB)',bad:true,hint:'W jakiej postaci wysłano CV? Sprawdź nazwę i wielkość pliku.',why:'Zdjęcie kartki jest nieczytelne i ciężkie. Wyślij CV jako PDF z imieniem i nazwiskiem w nazwie pliku.'}
 ];
 export const badCount=badMail.filter(f=>f.bad).length;
 
@@ -36,6 +36,8 @@ export function checkSpot(state={}){
  const missing=badMail.filter(f=>f.bad&&!marked.includes(f.id)).length;
  return {...state,checks,found,last:{wrong,missing},dirty:false};
 }
+/** Wskazówka do pierwszego nieznalezionego błędu (bez zdradzania reszty). */
+export const spotHint=(state={})=>badMail.find(f=>f.bad&&!(state.marked||[]).includes(f.id))?.hint||'';
 export function spotSolved(state={}){return !!state.last&&state.last.wrong.length===0&&state.last.missing===0;}
 export function spotResult(state={}){
  const found=state.found||{};
@@ -107,7 +109,7 @@ export function evaluateMail(m={}){
  const body=norm(m.body);
  const who=/(uczeń|uczniem|uczennic|uczę się|ucze sie|klas[ayie]|kl\.|technikum|szkoł)/i.test(body);
  const what=/praktyk/i.test(body);
- const when=/(maj|czerw|lip|sierp|wrze|termin|tygodni|miesiąc|\b\d{1,2}[.\-/]\d{1,2}\b|20\d\d)/i.test(body);
+ const when=/(maj|czerw|lip|sierp|wrze|wakacj|feri|termin|tygodni|miesiąc|\b\d{1,2}[.\-/]\d{1,2}\b|20\d\d)/i.test(body);
  const missing=[!who&&'kim jesteś (klasa, szkoła)',!what&&'że prosisz o praktyki',!when&&'w jakim terminie (np. maj–czerwiec 2027)'].filter(Boolean);
  if(placeholder.test(body))r.body={ok:false,msg:'W treści zostały nawiasy kwadratowe ze szkieletu. Zastąp je własnymi zdaniami.'};
  else if(missing.length)r.body={ok:false,msg:`Brakuje informacji: ${missing.join(', ')}.`};
@@ -119,11 +121,11 @@ export function evaluateMail(m={}){
  else if(slang.test(all))r.tone={ok:false,msg:`Zamień słowo „${all.match(slang)[0].toLowerCase()}” na zwykłe, uprzejme słowa.`};
  else if(shouting(body))r.tone={ok:false,msg:'Wielkie litery albo „!!” w sieci oznaczają krzyk. Napisz normalnie.'};
  else if(/(odpiszcie|odpisz)\s+(szybko|natychmiast)|asap/i.test(all))r.tone={ok:false,msg:'„Odpiszcie szybko” brzmi jak żądanie. Napisz: „Będę wdzięczny za odpowiedź”.'};
- else if(!/(dziękuj|proszę|prosze|uprzejmie|będę wdzięczn|bede wdzieczn|chciał(a|bym)|chciałbym|chciałabym)/i.test(body))r.tone={ok:false,msg:'Dodaj uprzejmą formę: „proszę”, „chciałbym/chciałabym” albo „dziękuję”.'};
+ else if(!/(dziękuj|proszę|prosze|prosił|prośb|uprzejmie|będę wdzięczn|bede wdzieczn|chciał(a|bym)|chciałbym|chciałabym)/i.test(body))r.tone={ok:false,msg:'Dodaj uprzejmą formę: „proszę”, „chciałbym/chciałabym” albo „dziękuję”.'};
  else r.tone={ok:true,msg:'Ton jest uprzejmy i rzeczowy.'};
 
  const closeIdx=ls.findIndex(l=>closingRe.test(l));
- const after=closeIdx>=0?ls.slice(closeIdx).join(' ').replace(closingRe,'').replace(/^[\s,.]+/,''):'';
+ const after=closeIdx>=0?ls.slice(closeIdx).join(' ').replace(closingRe,'').replace(/^[\s,.]+/,'').replace(/^serdecznie[\s,.]+/i,''):'';
  if(closeIdx<0||closeIdx<ls.length-4)r.signature={ok:false,msg:'Na końcu dodaj zwrot grzecznościowy, np. „Z poważaniem” lub „Pozdrawiam”, a pod nim imię i nazwisko.'};
  else if(placeholder.test(after)||!nameRe.test(after))r.signature={ok:false,msg:'Pod zwrotem grzecznościowym wpisz imię i nazwisko wielkimi literami na początku (np. Jan Kowalski). Możesz użyć wymyślonego.'};
  else r.signature={ok:true,msg:'Podpis jest kompletny.'};
@@ -160,7 +162,7 @@ export const chat=[
 export const firstMove=[
  {text:'Dopisuję na grupie „no serio, Bartek jak zawsze”, żeby wiedział, że wszyscy są źli.',ok:false,why:'To dokładanie się do publicznego ośmieszania. Bartek się zablokuje, a slajdów dalej nie będzie.'},
  {text:'Nic nie robię i wyciszam grupę. Sami się dogadają.',ok:false,why:'Bierność nie rozwiąże problemu, a jutro cała grupa odda niepełną prezentację.'},
- {text:'Piszę do Bartka prywatnie, spokojnie, z konkretną prośbą i terminem. Na grupie tylko: „Ogarniamy slajdy 5–8, dam znać”.',ok:true}
+ {text:'Piszę do Bartka prywatnie i proszę o slajdy na konkretną godzinę.',ok:true}
 ];
 export function chooseMove(state={},i){if(state.move?.ok)return state;return {...state,move:{choice:i,tries:(state.move?.tries||0)+1,ok:!!firstMove[i]?.ok}};}
 

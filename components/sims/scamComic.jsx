@@ -22,7 +22,7 @@ function Domains({value={},onChange}){
     <p className="sc-from"><Icon name="mail" size={18}/> Skąd: {d.from}</p>
     <p className="sc-url" aria-label={`Adres ${n+1}`}><span className="sc-lock" aria-hidden="true"/>{d.url}</p>
     <div className="sc-vbtns" role="group" aria-label={`Decyzja dla adresu ${n+1}`}>{S.domainVerdicts.map(v=><button key={v.id} className={`sc-v sc-v-${v.id} ${st?.choice===v.id?'picked':''}`} aria-pressed={st?.choice===v.id} disabled={st?.ok&&st.choice!==v.id} onClick={()=>save(S.judgeDomain(judged,d.id,v.id))}><b>{v.label}</b><small>{v.short}</small></button>)}</div>
-    {st&&<div className={`sc-feedback ${st.ok?'ok':'retry'}`} role="status"><Icon name={st.ok?'check':'warning'} size={20}/><p>{st.ok?`${st.tries===1?'+1 pkt':'+0,5 pkt'}. ${d.why}`:'Jeszcze raz. Znajdź pierwszy „/” po „https://” i przeczytaj, co stoi tuż przed nim. Czy to adres, który znasz, czy tylko podobny?'}</p></div>}
+    {st&&<div className={`sc-feedback ${st.ok?'ok':'retry'}`} role="status"><Icon name={st.ok?'check':'warning'} size={20}/><p>{st.ok?`${st.tries===1?'+1 pkt':'+0,5 pkt'}. ${d.why}`:`Jeszcze raz. ${d.hint}`}</p></div>}
     {chk&&<div className={`sc-list ${chk.blocked?'blocked':'open'}`}><Icon name={chk.blocked?'shield':'globe'} size={22}/><p><b>{chk.blocked?'Lista Ostrzeżeń: zablokowano':'Lista Ostrzeżeń: brak wpisu'}</b><br/>{chk.text}</p></div>}
    </li>;})}</ol>
   {res.done&&<p className="sc-done" role="status"><Icon name="trophy" size={22}/>Wszystkie adresy ocenione. Zapamiętaj adres nr 5: brak na liście nie znaczy, że strona jest bezpieczna.</p>}

@@ -8,7 +8,7 @@ const FX_LABEL={profit:'Wynik',clients:'Klienci',security:'Bezpieczeństwo',team
 const fxText=(k,v)=>k==='profit'?`${FX_LABEL[k]} ${signed(v)} zł/mies.`:k==='cash'?`${FX_LABEL[k]} ${signed(v)} zł`:k==='staff'?`${FX_LABEL[k]} ${signed(v)}`:`${FX_LABEL[k]} ${signed(v)}`;
 function Chips({list,label}){if(!list||!list.length)return null;return <ul className="ff-chips" aria-label={label}>{list.map(([k,v],i)=><li key={k+i} className={v>0?'is-up':'is-down'}><span aria-hidden="true">{v>0?'▲':'▼'}</span>{fxText(k,v)}</li>)}</ul>;}
 const fxList=fx=>Object.entries(fx||{}).filter(([,v])=>v);
-const modes=[['solo','Samodzielnie'],['pair','W parze'],['trio','W trójce']];
+const modes=[['solo','Samodzielnie'],['pair','W parze']];
 
 function Lenses({hints,title='Spójrz oczami…'}){
  return <div className="ff-lenses"><b>{title}</b><ul>{LENSES.map(l=><li key={l.id}><span className={`ff-lens ff-lens-${l.id}`}>{l.short}</span>{hints[l.id]}</li>)}</ul></div>;
@@ -136,7 +136,7 @@ function Setup({v,save,onStart,practice,exclude}){
  return <div className="ff-phase">
   {!practice&&<><h4>Kto gra?</h4>
   <div className="ff-modes" role="group" aria-label="Kto gra">{modes.map(([k,l])=><button type="button" key={k} aria-pressed={mode===k} onClick={()=>save({...v,mode:k})}>{l}</button>)}</div>
-  <p className="small muted">{mode==='solo'?'Grasz sam i podejmujesz wszystkie decyzje (to domyślny tryb). Przy każdej karcie i zdarzeniu możesz spojrzeć na sprawę oczami właściciela, informatyka oraz klientów i pracowników.':'Gracie na jednym komputerze. Przed każdą decyzją każdy mówi, co widzi „oczami” właściciela, informatyka albo klientów i pracowników — decyzję podejmujecie razem.'}</p></>}
+  <p className="small muted">{mode==='solo'?'Grasz sam i podejmujesz wszystkie decyzje (to domyślny tryb). Przy każdej karcie i zdarzeniu możesz spojrzeć na sprawę oczami właściciela, informatyka oraz klientów i pracowników.':'Gracie na jednym komputerze. Przed każdą decyzją jedno z Was patrzy oczami właściciela, drugie oczami informatyka, klientów i pracowników. Decyzję podejmujecie razem, a co rok się zamieniacie.'}</p></>}
   <h4>{practice?'Druga gra: wybierz inną branżę (bez punktów)':'Wybierz firmę'}</h4>
   <ul className="ff-industries">{industryIds.map(id=>{const d=industries[id];return <li key={id}><button type="button" onClick={()=>onStart(id)} className={exclude===id?'is-played':''}>
    <span className="ff-ind-head"><Icon name={d.icon} size={26}/><b>{d.name}</b></span>
