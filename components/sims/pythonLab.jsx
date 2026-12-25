@@ -231,7 +231,7 @@ function ParsonsMode({data, v, save}) {
     if (busy || done) return;
     const review = parsonsReview(data, program);
     if (!program.length) { setMsg({ok: false, text: 'Program jest pusty. Klikaj linie z górnej ramki, żeby dodać je do programu.'}); return; }
-    if (review.missing > 0) { setMsg({ok: false, text: review.distractors ? 'W programie jest linia-pułapka, a w ramce „Rozsypane linie” została linia, której brakuje. Porównaj je i zamień (✕ usuwa linię z programu).' : `Brakuje jeszcze ${review.missing} ${review.missing === 1 ? 'linii' : 'linii'} — przenieś je z ramki „Rozsypane linie”.${data.distractors?.length ? ' Uwaga: jedna linia w ramce to pułapka i nie jest potrzebna.' : ''}`}); return; }
+    if (review.missing > 0) { setMsg({ok: false, text: review.distractors ? 'W programie jest linia-pułapka, a w ramce „Rozsypane linie” została linia, której brakuje. Porównaj je i zamień (✕ usuwa linię z programu).' : `Brakuje jeszcze ${review.missing} ${review.missing === 1 ? 'linii' : 'linii'} — przenieś je z ramki „Rozsypane linie”.${({1: ' Uwaga: jedna linia w ramce to pułapka i nie jest potrzebna.', 2: ' Uwaga: dwie linie w ramce to pułapki i nie są potrzebne.'})[data.distractors?.length] || ''}`}); return; }
     setBusy(true);
     const code = parsonsCode(data, program);
     const r = await runPython({code, stdin: data.stdin || [], tests: data.tests || []}, {timeoutMs: data.timeoutMs});
