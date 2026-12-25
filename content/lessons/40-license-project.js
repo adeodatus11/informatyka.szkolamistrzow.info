@@ -75,7 +75,7 @@ const referencedLesson = {
     {type:'licenseLab',id:'lic-creator',mode:'creator',points:6,label:'Kreator licencji: 4 zlecenia, stopka TASL i karta licencyjna'},
     {type:'wordSteps',id:'lic-word',title:'Dla chętnych: karta licencyjna w Wordzie',steps:[
      {title:'Wklej kartę',instruction:'W kreatorze kliknij „Kopiuj kartę”. Otwórz pusty dokument w Wordzie i wklej tekst (Ctrl+V). Zapisz jako 40-karta-licencyjna.docx.',check:'W dokumencie jest nazwa projektu, licencja, lista „wolno / nie wolno / warunek” i uzasadnienie.',help:'Jeśli przycisk nie kopiuje (zablokowany schowek), zaznacz tekst karty myszką i użyj Ctrl+C.'},
-     {title:'Nadaj strukturę stylami',instruction:'Pierwszy wiersz oznacz stylem Tytuł. Wiersze „Licencja…” i „Dlaczego ta licencja…” wyróżnij stylem Nagłówek 1 lub pogrubieniem — jak w lekcjach Worda.',check:'Widok → Okienko nawigacji pokazuje nagłówki karty.',help:'Samo pogrubienie nie tworzy nagłówka w nawigacji — potrzebny jest styl.'},
+     {title:'Nadaj strukturę stylami',instruction:'Pierwszy wiersz oznacz stylem Tytuł. Wiersze „Licencja…” i „Dlaczego ta licencja…” oznacz stylem Nagłówek 1, jak w lekcjach Worda.',check:'Widok → Okienko nawigacji pokazuje nagłówki karty.',help:'Samo pogrubienie nie tworzy nagłówka w nawigacji — potrzebny jest styl.'},
      {title:'Stopka licencyjna',instruction:'Przenieś zdanie „Stopka do projektu: …” do stopki strony: Wstawianie → Stopka → Edytuj stopkę. Zapisz Ctrl+S.',check:'Stopka z autorami, rokiem i licencją widnieje na dole strony.',help:'Stopka strony to nie styl Nagłówek 1. Kliknij dwukrotnie dół strony, żeby wejść do stopki.'}
     ]}
    ]},

@@ -83,7 +83,7 @@ const lesson = {
         'Dlatego sprawdzisz ją tak jak program, w kilku sytuacjach: w szerokim i wąskim oknie, myszką i samą klawiaturą.'
       ]},
       activities: [
-        {type: 'choice', id: 'g3-91-r1', question: 'W projekcie robota przycisk STOP ma zatrzymać silniki. Po co sprawdzasz go także wtedy, gdy przed robotem stoi przeszkoda?',
+        {type: 'choice', id: 'g3-91-r1', question: 'Powtórka z lekcji o robocie: przycisk STOP ma zatrzymać silniki. Po co sprawdzasz go także wtedy, gdy przed robotem stoi przeszkoda?',
           options: ['Żeby zobaczyć, czy STOP wygrywa z omijaniem', 'Żeby robot szybciej omijał przeszkody', 'Nie trzeba, bo STOP działał na pustej drodze'], correct: [0],
           explanation: 'Dwa warunki naraz ujawniają błąd, którego nie widać w prostej próbie. Ze stroną jest tak samo: na dużym ekranie może działać, a na telefonie już nie.',
           hint: 'Program dostaje naraz dwa sygnały: „zatrzymaj się” i „omiń”. Skąd wiesz, którego posłucha?'}

@@ -35,6 +35,7 @@ const DICT = `<!DOCTYPE html>
   <title>Grafik treningów</title>
 </head>
 <body>
+  <h1>Klub sportowy</h1>
   <!-- Pisz tutaj to, co dyktuje partner -->
 
 </body>
@@ -54,6 +55,7 @@ export const CARD = `<!DOCTYPE html>
   <!-- 4. <h2>Umiem</h2> i lista <ul> z min. 3 punktami -->
   <!-- 5. <h2>Kiedy mam czas</h2> i tabela z nagłówkami <th> -->
   <!-- 6. Link <a href="…">, np. mailto:ola@example.com -->
+  <!-- 7. Na koniec: czy każdy znacznik jest zamknięty? Zajrzyj do Walidatora -->
 
 </body>
 </html>

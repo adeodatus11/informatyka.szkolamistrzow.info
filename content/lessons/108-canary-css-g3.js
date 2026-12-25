@@ -160,7 +160,7 @@ const lesson = {
     {id: 'model', label: 'Selektory', title: 'Jedna reguła, wiele kart', duration: 7, grouping: 'solo',
       intro: 'Zanim napiszesz CSS, sprawdź, z czego zbudowana jest strona i jak wskazać każdą część. Cały kod HTML zobaczysz w następnym etapie, w zakładce index.html.',
       reading: {title: 'Jak wskazać kartę, kontener i rysunek', paragraphs: [
-        'Trzy karty article stoją w jednym kontenerze: <main class="wyspy">. Selektor body dotyczy całej strony, article każdej karty, a svg każdego rysunku. Kropka oznacza klasę, więc .wyspy wybiera kontener.',
+        'Trzy karty article stoją w jednym kontenerze, czyli elemencie, który je trzyma: <main class="wyspy">. Selektor body dotyczy całej strony, article każdej karty, a svg każdego rysunku. Kropka oznacza klasę, więc .wyspy wybiera kontener.',
         'Odstępy są dwa. padding działa do środka: odsuwa zawartość elementu od jego krawędzi. gap działa między elementami: rozsuwa to, co leży w kontenerze.'
       ]},
       activities: [
@@ -201,7 +201,7 @@ const lesson = {
       ]},
       activities: [
         {type: 'htmlLab', id: 'g3-108-layout', stateKey: 'g3-108-site', mode: 'tasks', points: 8, title: 'Wyspy: własny układ CSS', product: 'Miniatlas Wysp Kanaryjskich', ...lab,
-          prompt: 'Wybierz grid albo flex i spełnij kryteria z listy pod podglądem. Pierwsze trzy masz już z etapu „Czytelność”.\n\nAutomat czyta kod, a nie obraz, więc układ sprawdź sam. Mały podgląd obok jest wąski jak telefon: karty stoją w nim jedna pod drugą i nic nie wystaje w bok. Na pełnym ekranie karty stoją obok siebie.',
+          prompt: 'Wybierz grid albo flex i spełnij kryteria z listy pod podglądem. Pierwsze trzy masz już z etapu „Czytelność”.\n\nAutomat czyta kod, a nie obraz, więc układ sprawdź sam. W małym podglądzie obok, wąskim jak telefon, karty mają stać jedna pod drugą i nic nie może wystawać w bok. Na pełnym ekranie karty mają stać obok siebie.',
           checks: [...readability, ...layout]}
       ],
       teacherNotes: 'Uczeń sam wybiera grid albo flex. Po ośmiu minutach dodaj warunek: odbiorca ma okno o szerokości 390 px. Uczniowie zwężają okno przeglądarki i sprawdzają, co wystaje. Automat widzi tylko zapis reguł, więc układ obejrzyj na ekranie.',

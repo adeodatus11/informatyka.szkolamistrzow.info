@@ -25,7 +25,7 @@ const referencedLesson = {
  objectives:[
   'Podaję przykłady szans i zagrożeń technologii w pięciu obszarach: praca, bezpieczeństwo, wykluczenie, zdrowie i dobrostan, prawo.',
   'Wybieram technologie dla małej firmy, ważąc koszt, zysk i ryzyko dla klientów i pracowników.',
-  'Wiem, co zrobić najpierw przy phishingu, ransomware, wycieku danych i błędzie chatbota AI — i komu to zgłosić.',
+  'Wiem, co zrobić najpierw przy phishingu (wyłudzaniu danych), ransomware, wycieku danych i błędzie chatbota AI — i komu to zgłosić.',
   'Oceniam własne decyzje po fakcie i mówię, co zrobiłbym inaczej.'
  ],
  materials:[

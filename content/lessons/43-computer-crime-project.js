@@ -19,7 +19,7 @@ const referencedLesson = {
   ]
  },
  objectives:[
-  'Rozpoznaję w rozmowie czerwone flagi oszustwa: przeniesienie rozmowy, presję czasu, link, prośbę o BLIK, CVV lub kod z SMS-a.',
+  'Rozpoznaję w rozmowie czerwone flagi oszustwa: przeniesienie rozmowy, presję czasu, link, prośbę o BLIK, CVV (3 cyfry z tyłu karty) lub kod z SMS-a.',
   'Dopasowuję przepisy kodeksu karnego (art. 190a § 2, 267, 268a, 269a, 269b, 286, 287) do konkretnych sytuacji.',
   'Oceniam adres strony i wiem, że brak na Liście Ostrzeżeń CERT Polska nie oznacza bezpiecznej strony.',
   'Wiem, co zrobić po oszustwie i w jakiej kolejności: bank, dowody, opiekun i policja, zgłoszenie.'
@@ -60,7 +60,7 @@ const referencedLesson = {
     ]}
    ]},
   {id:'domains',label:'Adresy',title:'Pięć adresów i Lista Ostrzeżeń',grouping:'solo',
-   intro:'W rozmowie z „Kasią” link wyglądał jak Okazjo. CERT Polska prowadzi Listę Ostrzeżeń: niebezpieczne domeny, które operatorzy internetu blokują, zanim zdążysz wpisać dane. Sprawdź, czy rozpoznasz pułapkę sam, i zobacz, czego lista nie złapie.',
+   intro:'Oszuści z czatu wysyłali linki, które udawały prawdziwe serwisy, np. portal ogłoszeń Okazjo. CERT Polska prowadzi Listę Ostrzeżeń: niebezpieczne domeny, które operatorzy internetu blokują, zanim zdążysz wpisać dane. Sprawdź, czy rozpoznasz pułapkę sam, i zobacz, czego lista nie złapie.',
    ...note(6,'Uczniowie pracują samodzielnie. Po zadaniu zatrzymaj się przy adresie nr 5 (okazjo-wyplata.com): wygląda groźnie, a mimo to strona się otwiera, bo domena jest nowa. To główny wniosek etapu: lista pomaga, ale nie myśli za Ciebie.','Dlaczego oszust ma ciągle nowe domeny?','Bo stare trafiają na Listę Ostrzeżeń i są blokowane. Nowa domena kosztuje mało, więc oszuści zakładają je codziennie.','Uczniowie oceniają adres po początku („zaczyna się od okazjo.pl, więc OK”). Wracaj do zasady: czytaj od końca do pierwszego „/”.','Szybsi: wróć do linku z rozmowy z „Kasią” (okazjo.pl-wyplata.online) i wskaż, który fragment jest prawdziwą domeną.'),
    activities:[
     {type:'scamComic',id:'domains',mode:'domains',points:5,label:'Pięć adresów i Lista Ostrzeżeń'},
