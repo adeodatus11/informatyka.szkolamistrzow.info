@@ -1,332 +1,12 @@
 // Klasa 1; tytuł wg rozkładu, praktyka w PhotoCraft. Bez edytora na platformie.
-import {note} from '../schema.js';
-const plan = [
- {
-  "id": "start",
-  "label": "Start",
-  "title": "Cel i własna kopia",
-  "intro": "Przygotujesz obraz produktu do internetu i małego wydruku: kadr, drobny retusz i kontrolowany eksport.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Cel i własna kopia",
-   "paragraphs": [
-    "Z lekcji 100 pamiętasz, że poprawki warto robić tak, aby zachować oryginał. Dziś pracujesz na samodzielnym pliku, bez konieczności posiadania poprzedniej pracy.",
-    "Plik startowy to autorska studyjna ilustracja fikcyjnego głośnika, nie fotografia prawdziwego produktu. Ćwiczysz operacje używane przy zdjęciach; nie przedstawiaj ilustracji jako dowodu realnego wyglądu sprzętu."
-   ]
-  },
-  "time": 4,
-  "notes": [
-   "Zadaj pytanie z poprzedniej lekcji bez notatek. Po odpowiedzi uczniowie czytają wyjaśnienie. Sprawdź, czy każdy ma własną kopię pliku; nie uruchamiaj instalacji w czasie zajęć.",
-   "Z lekcji 100: po co zachować oryginał i robić poprawki na kopii?",
-   "Kopia pozwala ocenić zakres zmiany i odzyskać szczegóły, których nie da się odtworzyć z mocno skompresowanego eksportu.",
-   "Uczeń zmienia oryginał albo myli podgląd pliku z edytorem. Poproś o pokazanie nazwy i folderu kopii.",
-   "Szybsi opisują, komu przyda się gotowy obraz.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "choice",
-    "id": "g101-recall",
-    "question": "Z lekcji 100: po co zachować oryginał i robić poprawki na kopii?",
-    "options": [
-     "Żeby porównać zmianę i móc wrócić do źródła",
-     "Żeby zawsze powiększyć obraz",
-     "Żeby usunąć informację o autorze"
-    ],
-    "correct": [
-     0
-    ],
-    "explanation": "Kopia pozwala ocenić zakres zmiany i odzyskać szczegóły, których nie da się odtworzyć z mocno skompresowanego eksportu.",
-    "hint": "Kopia pozwala ocenić zakres zmiany i odzyskać szczegóły, których nie da się odtworzyć z mocno skompresowanego eksportu."
-   },
-   {
-    "type": "download",
-    "id": "g101-file",
-    "file": "materials/grafika/101-produkt.png",
-    "label": "Pobierz obraz produktu (.png)",
-    "title": "Pobierz obraz produktu (.png)",
-    "description": "1500 × 1000 px; autorska ilustracja. Mała plamka na podłodze jest celowym elementem do retuszu; nie usuwaj elementów głośnika."
-   }
-  ]
- },
- {
-  "id": "model",
-  "label": "Zobacz decyzję",
-  "title": "Jedna decyzja na przykładzie",
-  "intro": "Nauczyciel pokazuje jedną zmianę na kopii. Potem podejmij własną decyzję.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Jedna decyzja na przykładzie",
-   "paragraphs": [
-    "Kadrowanie wybiera fragment obrazu. Zmiana rozmiaru przelicza liczbę pikseli. PPI opisuje gęstość wydruku: samo wpisanie większego PPI nie doda szczegółów.",
-    "PNG zachowuje bezstratnie obraz i przezroczystość. JPEG kompresuje stratnie i nie zapisuje przezroczystości. Wielkość pliku zależy od treści i ustawień — JPEG nie zawsze musi być mniejszy od PNG."
-   ]
-  },
-  "time": 7,
-  "notes": [
-   "Modelowanie: mów na głos, dlaczego wybierasz warstwę, narzędzie lub format. Po pokazie zakryj wzór. Zbierz odpowiedź wszystkich na pytanie: ponad 70% dobrze — praca własna; 30–70% — dwa uzasadnienia i ponowna próba; poniżej 30% — powtórz tylko trudny krok na innych danych.",
-   "Obraz ma 900 × 600 px. Zmieniasz tylko PPI, bez przeliczania pikseli. Co się stanie?",
-   "PPI wiąże piksele z rozmiarem na papierze. Nie odtwarza szczegółów, których nie ma w pliku.",
-   "Uczeń kopiuje ruchy myszki bez sprawdzenia, jaki obiekt lub warstwa są aktywne. Poproś o wskazanie celu zmiany.",
-   "Przed kolejnym kliknięciem przewidź widoczny efekt.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "choice",
-    "id": "g101-model",
-    "question": "Obraz ma 900 × 600 px. Zmieniasz tylko PPI, bez przeliczania pikseli. Co się stanie?",
-    "options": [
-     "Przybędzie szczegółów",
-     "Liczba pikseli zostanie ta sama, zmieni się planowany rozmiar wydruku",
-     "Powstanie grafika wektorowa"
-    ],
-    "correct": [
-     1
-    ],
-    "explanation": "PPI wiąże piksele z rozmiarem na papierze. Nie odtwarza szczegółów, których nie ma w pliku.",
-    "hint": "PPI wiąże piksele z rozmiarem na papierze. Nie odtwarza szczegółów, których nie ma w pliku."
-   }
-  ]
- },
- {
-  "id": "build",
-  "label": "Zrób wersję 1",
-  "title": "Praca w PhotoCraft — pierwsza wersja",
-  "intro": "Wykonaj kroki. Po każdym porównaj swój plik z opisem efektu.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Praca w PhotoCraft — pierwsza wersja",
-   "paragraphs": [
-    "Kadrowanie wybiera fragment obrazu. Zmiana rozmiaru przelicza liczbę pikseli. PPI opisuje gęstość wydruku: samo wpisanie większego PPI nie doda szczegółów.",
-    "Zapisuj kopię roboczą skrótem Ctrl+S. Jeżeli polecenie zachowuje się inaczej niż w opisie, skorzystaj z pomocy nauczyciela; to program w fazie alfa."
-   ]
-  },
-  "time": 14,
-  "notes": [
-   "Uczniowie wykonują własny plik. Sprawdź po trzech minutach pierwszy widoczny efekt. Pomagaj pytaniem o aktywny obiekt i sprawdzenie efektu. Nie przejmuj pracy ucznia. Wariant awaryjny i wersje są w przygotowaniu nauczyciela.",
-   "Co musi zostać edytowalne w pliku roboczym?",
-   "Warstwy, obiekty lub ścieżki objęte zadaniem. Eksport jest osobną kopią do oglądania.",
-   "Zapis samego eksportu zamiast pliku roboczego uniemożliwia późniejszą poprawę warstw lub obiektów.",
-   "Wykonaj drugą wersję kolorystyczną bez ruszania wersji pierwszej.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "wordSteps",
-    "id": "g101-build",
-    "title": "Wykonaj w PhotoCraft",
-    "steps": [
-     {
-      "title": "Zachowaj źródło i ustaw kadr",
-      "instruction": "Otwórz 101-produkt.png i zapisz lesson-101-nazwisko.pcraft. Zrób kopię warstwy, nazwij Oryginał i Korekta. Narzędziem kadrowania wybierz kadr w proporcji 3:2, zostawiając cały głośnik i mały margines.",
-      "check": "Źródło nadal jest zapisane osobno, a produkt nie dotyka krawędzi kadru.",
-      "help": "Nie powiększaj małego kadru do ogromnej liczby pikseli. Oryginał ma 1500 × 1000 px; po kadrowaniu zachowaj co najmniej 1200 × 800 px."
-     },
-     {
-      "title": "Drobny retusz, bez zmiany produktu",
-      "instruction": "Na warstwie Korekta usuń tylko małą okrągłą plamkę po lewej na podłodze narzędziem stempla klonującego. Wskaż czysty fragment podłogi jako źródło zgodnie z pokazem i podpowiedzią narzędzia.",
-      "check": "Znika plamka, ale nie zmieniają się kształt, kolor i wyposażenie głośnika.",
-      "help": "Mały pędzel i źródło blisko plamki ograniczają widoczną łatę. Jeżeli retusz zaczął zmieniać głośnik, cofnij go."
-     },
-     {
-      "title": "Umiarkowana korekta",
-      "instruction": "Dodaj prostą korektę jasności/kontrastu lub warstwę dopasowania. Porównuj z Oryginałem. Zapisz kopię roboczą.",
-      "check": "Widać fakturę obudowy i granicę produktu; jasne miejsca nie znikają w bieli.",
-      "help": "Jeśli cień stał się czarną plamą, zmniejsz kontrast. Nie wybieraj filtra tylko dlatego, że daje mocny efekt."
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "improve",
-  "label": "Popraw i przenieś",
-  "title": "Nowy przypadek i poprawiony eksport",
-  "intro": "Zmień jeden warunek zadania. Zastosuj tę samą zasadę i sprawdź wynik.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Nowy przypadek i poprawiony eksport",
-   "paragraphs": [
-    "Przygotuj wersję internetową 900 × 600 px oraz większą kopię do wydruku. Zmniejszaj wyłącznie eksport; nie nadpisuj edytowalnego źródła.",
-    "Wersja do małego wydruku: kadr 1200 × 800 px przy 300 PPI daje około 10,2 × 6,8 cm. To umowny cel ćwiczenia, nie wymaganie każdej drukarni. Porównaj oba eksporty na ekranie przy 100%."
-   ]
-  },
-  "time": 10,
-  "notes": [
-   "Zostaw co najmniej siedem minut na poprawę. Podaj każdemu jedną uwagę do jawnego kryterium, np. K2: brzeg albo K3: czytelność. Uczeń poprawia plik i porównuje eksporty. Chętne pary porównują dwa eksporty według kryterium; bez pary uczeń sprawdza sam, przełączając wersje. Nie wymuszaj ról.",
-   "Która zmiana poprawiła wynik i jak to sprawdziłeś?",
-   "Wersja do małego wydruku: kadr 1200 × 800 px przy 300 PPI daje około 10,2 × 6,8 cm. To umowny cel ćwiczenia, nie wymaganie każdej drukarni. Porównaj oba eksporty na ekranie przy 100%.",
-   "Uczeń zaczyna od nowa zamiast poprawić wskazany fragment. Wskaż jedno kryterium i daj czas na drugą próbę.",
-   "Dla chętnych: wyeksportuj dodatkowy rozmiar i porównaj czytelność.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "wordSteps",
-    "id": "g101-improve",
-    "title": "Popraw, wyeksportuj i otwórz wynik",
-    "steps": [
-     {
-      "title": "Dwa formaty do internetu",
-      "instruction": "Wyeksportuj kopie 900 × 600 px: lesson-101-www.png oraz lesson-101-www.jpg. Dla JPEG wybierz średnią lub wysoką jakość, potem obejrzyj krawędzie przy 100% i odczytaj wagę obu plików z ich właściwości.",
-      "check": "Oba pliki mają 900 × 600 px. Wybierasz mniejszy tylko wtedy, gdy nie psuje widocznych detali.",
-      "help": "Nie zakładaj z góry, że JPG będzie mniejszy; ilustracje o płaskich polach potrafią dobrze kompresować się w PNG."
-     },
-     {
-      "title": "Kopia do małego wydruku",
-      "instruction": "Z większej wersji roboczej wyeksportuj PNG 1200 × 800 px; nazwij lesson-101-druk.png. Dla planowania wydruku przyjmij 300 PPI. Obok zapisz notatkę: około 10,2 × 6,8 cm.",
-      "check": "Masz większy plik do wydruku i mniejszy do WWW. Nie powiększasz pliku 900 px, aby odzyskać 1200 px.",
-      "help": "Jeśli kadr ma mniej niż 1200 × 800 px, wróć do źródła i wybierz szerszy kadr. Samo zwiększenie PPI nie odzyska pikseli."
-     },
-     {
-      "title": "Popraw po oględzinach",
-      "instruction": "Porównaj wersję roboczą z eksportem i popraw jeden zauważony problem: obcięty brzeg, zbyt mocny kontrast albo artefakty JPEG. Zapisz ponownie.",
-      "check": "Potrafisz wskazać konkretną różnicę przed i po poprawce.",
-      "help": "Chcesz porównania w parze? Pokaż tylko dwa eksporty i poproś o wskazanie czytelniejszego detalu. Sam sprawdzisz to, przełączając obrazy."
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "review",
-  "label": "Obejrzyj plik",
-  "title": "Samoocena produktu i kontrola pojęć",
-  "intro": "Otwórz plik roboczy i eksport. W rubryce wybierz rzeczywisty stan, także 0 pkt.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Samoocena produktu i kontrola pojęć",
-   "paragraphs": [
-    "Rubryka to Twoja samoocena. Strona nie czyta obrazu, warstw ani pliku SVG. Nauczyciel ocenia produkt, otwierając go na Twoim komputerze.",
-    "Zaznaczenie wszystkich kryteriów nie jest automatyczną weryfikacją. Quiz poniżej sprawdza pojęcia, a nie wygląd pliku."
-   ]
-  },
-  "time": 6,
-  "notes": [
-   "Obejrzyj plik roboczy i eksport. Poproś o wskazanie konkretnej warstwy, punktu ścieżki lub rozmiaru w pikselach. Jeśli uczeń deklaruje komplet, ale nie umie pokazać efektu, wraca do kryterium. Nie oceniaj grafiki na podstawie punktów z quizu.",
-   "JPEG jest mniejszy, ale wokół krawędzi widać kwadraty i poświatę. Co zrobisz?",
-   "Liczą się czytelne detale i rozsądna waga. Samo przemianowanie rozszerzenia nie zmienia formatu.",
-   "Uczeń ocenia sam wygląd miniatury, nie otwiera pliku roboczego albo myli deklarację z weryfikacją.",
-   "Sprawdź, czy wynik wygląda równie czytelnie w mniejszym podglądzie.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "wordRubric",
-    "id": "g101-rubric",
-    "title": "Samoocena pliku — 0–8 pkt",
-    "filename": "lesson-101-nazwisko.pcraft oraz eksport PNG",
-    "criteria": [
-     {
-      "label": "Kadr i zachowany oryginał",
-      "points": 2,
-      "description": "0: oryginał nadpisany lub produkt ucięty; 1: kopia jest, ale kadr zostawia problem; 2: źródło zachowane, cały produkt w kadrze 3:2 z marginesem."
-     },
-     {
-      "label": "Retusz i umiarkowana korekta",
-      "points": 2,
-      "description": "0: brak poprawy albo zmieniony produkt; 1: jedna operacja poprawna; 2: usunięta tylko plamka, korekta zachowuje szczegóły."
-     },
-     {
-      "label": "Wersje WWW",
-      "points": 2,
-      "description": "0: brak eksportów; 1: jeden format lub zły rozmiar; 2: PNG i JPG 900 × 600 px, porównane wagi i krawędzie przy 100%."
-     },
-     {
-      "label": "Kopia do wydruku i poprawa",
-      "points": 2,
-      "description": "0: brak większego pliku; 1: plik jest, ale powiększony z małej kopii albo bez kontroli; 2: 1200 × 800 px z większego źródła, wyjaśnione PPI i wskazana poprawka."
-     }
-    ]
-   },
-   {
-    "type": "choice",
-    "id": "g101-export",
-    "question": "JPEG jest mniejszy, ale wokół krawędzi widać kwadraty i poświatę. Co zrobisz?",
-    "options": [
-     "Wyślesz go, bo waga jest jedynym kryterium",
-     "Zmienisz rozszerzenie na .png bez eksportu",
-     "Zwiększysz jakość albo wybierzesz PNG i ponownie obejrzysz wynik"
-    ],
-    "correct": [
-     2
-    ],
-    "explanation": "Liczą się czytelne detale i rozsądna waga. Samo przemianowanie rozszerzenia nie zmienia formatu.",
-    "hint": "Liczą się czytelne detale i rozsądna waga. Samo przemianowanie rozszerzenia nie zmienia formatu."
-   }
-  ]
- },
- {
-  "id": "result",
-  "label": "Twój wynik",
-  "title": "Pokaż produkt i nazwij poprawkę",
-  "intro": "Zapisz plik, pokaż nauczycielowi wynik i odpowiedz na pytanie na wyjście.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Pokaż produkt i nazwij poprawkę",
-   "paragraphs": [
-    "Wynik quizu dotyczy trzech pytań na platformie. Nie jest oceną Twojej grafiki.",
-    "Na komputerze pozostaje zapisany plik. Odpowiedzi i samoocena znikną po odświeżeniu; strona niczego nie wysyła."
-   ]
-  },
-  "time": 4,
-  "notes": [
-   "Zbierz krótkie wyjaśnienie decyzji i potwierdź produkt w programie. Najczęstszy błąd zapisz do pytania rozpoczynającego kolejną lekcję.",
-   "Dlaczego wybrany format nadaje się do Twojego obrazu? Podaj porównanie detalu i wagi pliku.",
-   "Uczeń wskazuje jedną konkretną zmianę i test, którym potwierdził poprawę.",
-   "Uczeń pokazuje tylko punkty quizu. Poproś o otwarcie eksportu i edytowalnej kopii.",
-   "Wróć do jednego pytania, które było najtrudniejsze na początku.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "resultCard",
-    "id": "g101-result",
-    "title": "Wynik pytań na platformie",
-    "hideGrade": true,
-    "sources": [
-     "g101-recall",
-     "g101-model",
-     "g101-export"
-    ],
-    "badges": [
-     {
-      "min": 0,
-      "name": "Pierwsza wersja",
-      "text": "Wróć do wyjaśnienia i popraw jeden wybór."
-     },
-     {
-      "min": 0.5,
-      "name": "Decyzje mają sens",
-      "text": "Pokaż teraz efekt w prawdziwym pliku."
-     },
-     {
-      "min": 0.85,
-      "name": "Gotowe do pokazania",
-      "text": "Rozumiesz pojęcia. Produkt obejrzy nauczyciel."
-     }
-    ]
-   },
-   {
-    "type": "text",
-    "id": "g101-exit",
-    "question": "Dlaczego wybrany format nadaje się do Twojego obrazu? Podaj porównanie detalu i wagi pliku.",
-    "minLength": 20,
-    "placeholder": "Zmieniłem…, ponieważ… Sprawdziłem…",
-    "explanation": "Nazwij narzędzie lub ustawienie i widoczny efekt. Pokaż odpowiedź oraz plik nauczycielowi; strona niczego nie wysyła."
-   }
-  ]
- }
-];
 import {normalizeLessonReferences} from '../lesson-references.js';
-const referencedLesson = {...{
+const referencedLesson = {
  "id": "101",
  "grade": 1,
  "order": 17,
  "workspace": "desktop-photocraft",
  "title": "Edycja zdjęć w programie GIMP",
- "subtitle": "PhotoCraft na komputerze: Przygotujesz obraz produktu do internetu i małego wydruku: kadr, drobny retusz i kontrolowany eksport.",
+ "subtitle": "W programie PhotoCraft przygotujesz obraz głośnika do sklepu internetowego i do małego wydruku. Usuniesz z niego plamkę i sprawdzisz, który format wygląda lepiej.",
  "topic": "Kadrowanie, retusz kopii, jasność/kontrast, piksele, PPI i PNG/JPEG",
  "icon": "palette",
  "tags": [
@@ -338,9 +18,9 @@ const referencedLesson = {...{
  "curriculum": "PP 2024, liceum/technikum, zakres podstawowy: II.2 — dobór aplikacji i pracy lokalnej; II.3.a — tworzenie i przekształcanie grafiki 2D oraz dobór formatu. Modele 3D nie są realizowane w tej lekcji.",
  "format": {
   "name": "Krótki pokaz, własny plik i poprawa według kryterium",
-  "student": "Pracujesz w zainstalowanym PhotoCraft; tytuł z GIMP/Inkscape pozostaje tytułem szkolnego rozkładu. Platforma daje instrukcję, pliki i pytania. Efektem jest własny plik roboczy oraz eksport, pokazane nauczycielowi.",
-  "teacher": "Powtórka bez notatek, pokaz jednej decyzji na innym przykładzie, pierwsza wersja ucznia i jedna uwaga do kryterium. Następnie uczeń ma wydzielony czas na poprawę i ponowne otwarcie eksportu. Reaguj na rozkład odpowiedzi, nie tylko na głos chętnych. Nie przedstawiaj quizu ani rubryki jako odczytu obrazu.",
-  "grouping": "Samodzielnie na własnej kopii. Porównanie eksportów w parze jest opcją; bez pary uczeń przełącza obie wersje sam.",
+  "student": "W temacie z rozkładu jest GIMP, ale pracujesz w programie PhotoCraft. Strona daje instrukcję, pliki i pytania. Obraz powstaje w programie i to jego pokazujesz nauczycielowi.",
+  "teacher": "Pokaż dwa eksporty tego samego obrazu obok siebie i zapytaj klasę, który by opublikowała. Uczniowie mają patrzeć na krawędzie, a nie na nazwę formatu.",
+  "grouping": "Samodzielnie, na własnej kopii obrazu. Porównanie dwóch eksportów na rzutniku zrób z całą klasą.",
   "methods": [
    {
     "name": "Przypominanie i powroty",
@@ -361,21 +41,326 @@ const referencedLesson = {...{
   ]
  },
  "objectives": [
-  "Kadruję i poprawiam obraz na kopii.",
-  "Rozróżniam rozmiar w pikselach, PPI i wagę pliku.",
-  "Porównuję eksport PNG i JPEG przed wyborem wersji."
+  "Kadruję obraz i usuwam z niego drobną skazę.",
+  "Odróżniam liczbę pikseli od PPI i od wagi pliku.",
+  "Porównuję PNG i JPEG na tym samym obrazie i wybieram lepszy."
  ],
  "materials": [
-  "PhotoCraft stacjonarny dla Windows, zainstalowany i sprawdzony przez administratora.",
-  "Pliki z etapu Start; wszystko lokalnie, bez konta i subskrypcji.",
-  "Folder ucznia na kopię roboczą lesson-101-nazwisko.pcraft i eksport."
+  "Komputer z programem PhotoCraft, sprawdzonym wcześniej przez administratora.",
+  "Obraz głośnika z etapu Start. Praca odbywa się na komputerze, bez konta.",
+  "Folder na projekt lesson-101-nazwisko.pcraft i trzy wyeksportowane obrazy."
  ],
  "teacherGuide": {
-  "preparation": "Weryfikacja źródeł 25.10.2026: PhotoCraft 0.16.0, early alpha. Szczegóły: docs/artcraft-desktop.md. Wersji nie sprawdzono na Windows 11 pracowni. Przed zajęciami administrator sprawdza otwieranie materiałów, zapis kopii i eksport na zwykłym koncie ucznia. PhotoCraft #9508 zgłasza crash 0.16.0 przy otwieraniu plików; jeśli próba nie przechodzi, wybierz sprawdzoną starszą wersję lub GIMP. DO WERYFIKACJI w pracowni: GIMP, jeśli zainstalowany. Pokaż odpowiednik narzędzia i zachowaj produkt/kryteria. Bez działającego edytora przełóż praktykę; quiz jej nie zastępuje. Sprawdź stempel i korektę na małym materiale. Obraz źródłowy jest ilustracją, nie udawanym zdjęciem. Nauczyciel może dodatkowo pokazać własną fotografię przedmiotu bez danych osobowych. Wartości rozmiaru wydruku policzono: 1200/300 × 2,54 = 10,16 cm; 800/300 × 2,54 ≈ 6,77 cm.",
-  "summary": "Produkt: lesson-101-nazwisko.pcraft oraz PNG. Kadrowanie, retusz kopii, jasność/kontrast, piksele, PPI i PNG/JPEG. Ocenę ustal po obejrzeniu pliku; rubryka 0–8 to samoocena, a karta z 3 pkt dotyczy wyłącznie pytań. Źródła obrazów: public/materials/grafika/README.md; wszystkie materiały są autorskie (CC0)."
+  "preparation": "Program PhotoCraft 0.16.0 jest we wczesnej wersji alfa i tej wersji nie sprawdzono na Windows 11 w pracowni. Przed lekcją na koncie ucznia otwórz pliki, zapisz projekt i wykonaj eksport. Zgłoszenie #9508 opisuje zamykanie się programu przy otwieraniu plików. Jeśli tak jest w pracowni, użyj sprawdzonej starszej wersji albo GIMP-a. DO WERYFIKACJI w pracowni: polskie nazwy poleceń z instrukcji i skróty klawiszowe. Sprawdź Pieczątkę i okno eksportu na małym obrazie. Plik ucznia jest rysunkiem, a nie fotografią. Możesz dodatkowo pokazać własne zdjęcie przedmiotu, bez danych osobowych. Obliczenia do wydruku: 1200 : 300 × 2,54 = 10,16 cm oraz 800 : 300 × 2,54 ≈ 6,77 cm. Jeśli żaden edytor nie działa, przełóż praktykę, bo same pytania jej nie zastąpią. Źródła sprawdzono 25.10.2026 (docs/artcraft-desktop.md).",
+  "summary": "Produkt ucznia: lesson-101-nazwisko.pcraft oraz trzy eksporty. Uczeń kadruje, usuwa plamkę i wybiera format po obejrzeniu krawędzi i wagi pliku. Pracę ocenia nauczyciel po otwarciu plików. Rubryka 0–8 pkt to samoocena, a karta z 3 pkt dotyczy tylko pytań na platformie. Obrazy do lekcji są autorskie, na licencji CC0."
  },
- "exitTicket": "Dlaczego wybrany format nadaje się do Twojego obrazu? Podaj porównanie detalu i wagi pliku."
-},
- sections:plan.map(({time,notes,...section})=>({...section,...note(time,...notes)}))
+ "exitTicket": "Który plik trafi na stronę: PNG czy JPG? Podaj wagę obu plików i jeden szczegół widoczny na krawędzi.",
+ "sections": [
+  {
+   "id": "start",
+   "label": "Start",
+   "title": "Pobierz obraz głośnika",
+   "intro": "W ogłoszeniu liczy się czysty kadr i obraz, który szybko się wczytuje. Dziś przygotujesz taki plik krok po kroku.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Poprawiamy obraz, nie produkt",
+    "paragraphs": [
+     "Na podłodze po lewej stronie głośnika jest mała plamka. Usuniesz ją, bo nie należy do produktu. Rysy albo brakującej części głośnika nie wolno ukryć, bo kupujący zostałby oszukany.",
+     "Zapisz plik w folderze na dzisiejszą pracę. To rysunek wymyślonego głośnika, ale kroki są takie same jak przy zdjęciu."
+    ]
+   },
+   "activities": [
+    {
+     "type": "choice",
+     "id": "g101-recall",
+     "question": "Z poprzedniej lekcji o maskach: klient chce odzyskać stare tło za paczką. Który plik na to pozwoli?",
+     "options": [
+      "Projekt .pcraft z maską warstwy",
+      "Obraz PNG z samą paczką",
+      "Obraz PNG z całym montażem"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "W projekcie stare tło jest tylko ukryte przez maskę. PNG zapisuje gotowy widok, bez warstw i bez ukrytych części.",
+     "hint": "W którym pliku są jeszcze piksele, których nie widać na ekranie?"
+    },
+    {
+     "type": "download",
+     "id": "g101-file",
+     "file": "materials/grafika/101-produkt.png",
+     "label": "Pobierz obraz produktu (.png)",
+     "title": "Pobierz obraz produktu (.png)",
+     "description": "Rysunek głośnika, 1500 × 1000 pikseli. Mała okrągła plamka po lewej stronie jest do usunięcia."
+    }
+   ],
+   "duration": 4,
+   "teacherNotes": "Zapytaj, kto sprzedawał coś w internecie i co poprawiał na zdjęciu. Rozdziel dwie sprawy: porządek w kadrze i ukrywanie wad. Potem uczniowie pobierają plik.",
+   "askStudents": "Co wolno usunąć ze zdjęcia sprzedawanego telefonu, a czego nie?",
+   "expectedAnswers": "Wolno usunąć okruch na stole. Nie wolno usunąć pęknięcia ekranu, bo to cecha produktu.",
+   "commonMistakes": "Uczeń uważa każdą poprawkę za oszustwo albo żadnej. Pytaj, czy kupujący dostanie to, co widzi.",
+   "optionalExtension": "Znajdź w ogłoszeniu zdjęcie, w którym tło odciąga uwagę od przedmiotu.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "model",
+   "label": "Zobacz decyzję",
+   "title": "Policz, jak duży będzie wydruk",
+   "intro": "Ten sam obraz może mieć na papierze różną wielkość. Zobacz, od czego to zależy, i rozwiąż jeden przypadek.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Piksele na ekranie, PPI na papierze",
+    "paragraphs": [
+     "Obraz składa się z pikseli, czyli kolorowych punktów. PPI mówi, ile pikseli drukarka ułoży na jednym calu papieru (cal to 2,54 cm). Obraz o szerokości 600 px przy 100 PPI zajmie 6 cali, bo 600 : 100 = 6.",
+     "Kadrowanie odcina brzegi obrazu, więc pikseli ubywa. Zmiana rozmiaru przelicza cały obraz na inną liczbę pikseli. Po powiększeniu małego obrazu program zgaduje brakujące punkty i obraz się rozmywa."
+    ]
+   },
+   "activities": [
+    {
+     "type": "choice",
+     "id": "g101-model",
+     "question": "Zdjęcie ma 900 × 600 px. Zmieniasz tylko PPI, ze 100 na 300, bez przeliczania pikseli. Jak zmieni się wydruk?",
+     "options": [
+      "Będzie większy, bo pikseli przybędzie",
+      "Będzie mniejszy, bo piksele leżą gęściej",
+      "Będzie tej samej wielkości, ale ostrzejszy"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Przy 100 PPI szerokość to 900 : 100 = 9 cali, a przy 300 PPI tylko 3 cale. Pikseli jest nadal 900, więc nowych szczegółów nie ma.",
+     "hint": "Podziel 900 przez 100, a potem przez 300. Porównaj oba wyniki w calach."
+    }
+   ],
+   "duration": 7,
+   "teacherNotes": "Narysuj na tablicy odcinek jednego cala i wstaw w niego 5 kropek, a w drugi 10. Zapytaj, gdzie 30 kropek zajmie więcej miejsca. Dopiero potem przejdź do pytania.",
+   "askStudents": "Obraz ma 600 px szerokości. Ile cali zajmie przy 200 PPI?",
+   "expectedAnswers": "3 cale, bo 600 : 200 = 3. To około 7,6 cm.",
+   "commonMistakes": "Uczeń myśli, że wyższe PPI poprawia każdy obraz. Pokaż, że liczba pikseli w pliku się nie zmieniła.",
+   "optionalExtension": "Oblicz szerokość wydruku zdjęcia o szerokości 3000 px przy 300 PPI.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "build",
+   "label": "Zrób wersję 1",
+   "title": "Wykadruj głośnik i usuń plamkę",
+   "intro": "Wykonaj trzy kroki. Skończysz, gdy głośnik będzie w całości widoczny, plamka zniknie, a szczegóły zostaną wyraźne.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Pieczątka kopiuje czysty fragment",
+    "paragraphs": [
+     "Pieczątka, zwana też stemplem, przenosi piksele z miejsca, które wskażesz, na miejsce, które zamalujesz. Plamkę zakryjesz więc kawałkiem czystej podłogi obok.",
+     "Pracuj na kopii warstwy. Gdy coś pójdzie źle, usuniesz kopię, a pierwszy obraz będzie nietknięty."
+    ]
+   },
+   "activities": [
+    {
+     "type": "wordSteps",
+     "id": "g101-build",
+     "title": "Przygotuj obraz w PhotoCraft",
+     "steps": [
+      {
+       "title": "Zrób kopię warstwy i ustaw kadr",
+       "instruction": "Otwórz 101-produkt.png i zapisz projekt jako lesson-101-nazwisko.pcraft. Wybierz Warstwa → Duplikuj warstwę (Duplicate Layer) i nazwij kopię Korekta. Naciśnij C (Kadrowanie, Crop), ustaw na górnym pasku proporcje 3 : 2, obejmij ramką cały głośnik z cieniem oraz plamkę po lewej i naciśnij Enter.",
+       "check": "Widać cały głośnik z wolnym miejscem dookoła. W oknie Obraz → Rozmiar obrazu (Image Size) szerokość wynosi co najmniej 1200 px.",
+       "help": "Szerokość jest mniejsza niż 1200 px? Naciśnij Ctrl+Z i ustaw większą ramkę. Nie wpisuj większej liczby w oknie rozmiaru, bo obraz się rozmyje."
+      },
+      {
+       "title": "Usuń plamkę Pieczątką",
+       "instruction": "Kliknij warstwę Korekta i naciśnij S (Pieczątka, Clone Stamp). Ustaw rozmiar trochę większy od plamki. Trzymając Alt, kliknij czystą podłogę tuż obok. Puść Alt i zamaluj plamkę.",
+       "check": "Plamki nie ma, a w jej miejscu nie widać krawędzi łaty. Głośnik wygląda tak samo jak wcześniej.",
+       "help": "Pojawia się komunikat o źródle albo nic się nie maluje? Najpierw kliknij z klawiszem Alt. Widać łatę? Cofnij i pobierz kolor bliżej plamki."
+      },
+      {
+       "title": "Popraw jasność i kontrast",
+       "instruction": "Wybierz Warstwa → Nowa warstwa korekcyjna → Jasność/kontrast (Brightness/Contrast). W panelu Właściwości przesuń suwaki o kilka lub kilkanaście punktów. Porównaj efekt, wyłączając i włączając oko przy tej warstwie. Zapisz projekt (Ctrl+S).",
+       "check": "Głośnik jest wyraźniejszy, ale nadal widać szczegóły w cieniu i w jasnych miejscach.",
+       "help": "Cień zmienił się w czarną plamę? Zmniejsz kontrast. Jasne miejsca są całkiem białe? Zmniejsz jasność."
+      }
+     ]
+    }
+   ],
+   "duration": 14,
+   "teacherNotes": "Na pokazie usuń inny element niż plamka z zadania. Zwróć uwagę na klawisz Alt, bo bez niego Pieczątka nie ma czego kopiować. Po dziesięciu minutach wszyscy powinni zaczynać korektę jasności.",
+   "askStudents": "Skąd pobierzesz czystą podłogę, żeby łata nie była widoczna?",
+   "expectedAnswers": "Z miejsca tuż obok plamki, bo ma prawie ten sam kolor i jasność.",
+   "commonMistakes": "Uczeń kadruje tak ciasno, że zostaje mniej niż 1200 px szerokości. Przypomnij o sprawdzeniu rozmiaru, zanim zacznie retusz.",
+   "optionalExtension": "Usuń plamkę drugi raz Punktowym pędzlem korygującym i porównaj efekt.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "improve",
+   "label": "Popraw i przenieś",
+   "title": "Zapisz wersje na stronę i do druku",
+   "intro": "Z jednego projektu powstaną trzy pliki. Porównasz ich wagę i wygląd, a potem poprawisz jedną rzecz.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Czym różnią się PNG i JPEG",
+    "paragraphs": [
+     "PNG zapisuje każdy piksel bez strat. JPEG (plik .jpg) zmniejsza wagę, upraszczając drobne szczegóły. Przy niskiej jakości wokół krawędzi pojawiają się kwadraciki i poświata.",
+     "Zdjęcia zwykle ważą mniej jako JPEG. Rysunki z gładkimi kolorami bywają lżejsze w PNG, dlatego trzeba sprawdzić oba pliki. Szerokość 1200 px przy 300 PPI da wydruk około 10,2 × 6,8 cm."
+    ]
+   },
+   "activities": [
+    {
+     "type": "wordSteps",
+     "id": "g101-improve",
+     "title": "Zapisz trzy pliki i porównaj je",
+     "steps": [
+      {
+       "title": "Zapisz PNG i JPG na stronę",
+       "instruction": "Wybierz Plik → Eksportuj → Eksportuj jako (Export As). W polu Szerokość (Width) wpisz 900, wybierz format PNG i zapisz lesson-101-www.png. Powtórz to dla formatu JPG z jakością około 80 i zapisz lesson-101-www.jpg. W folderze kliknij każdy plik prawym przyciskiem i odczytaj wagę we Właściwościach.",
+       "check": "Oba pliki mają około 900 × 600 px. Znasz ich wagę w kB i wiesz, który jest lżejszy.",
+       "help": "Wysokość jest całkiem inna niż 600? Kadr nie ma proporcji 3 : 2 albo wyłączono opcję Zachowaj proporcje (Constrain proportions)."
+      },
+      {
+       "title": "Zapisz większy plik do druku",
+       "instruction": "Jeszcze raz otwórz okno eksportu z projektu. Wybierz PNG, w polu Szerokość wpisz 1200 i zapisz lesson-101-druk.png. Zanotuj, ile centymetrów będzie miał wydruk przy 300 PPI.",
+       "check": "Plik ma około 1200 × 800 px i jest większy od wersji na stronę. W notatce jest około 10,2 × 6,8 cm.",
+       "help": "Eksportuj z projektu .pcraft, a nie z pliku 900 px. Obliczenie szerokości: 1200 : 300 = 4 cale, a 4 × 2,54 = 10,16 cm."
+      },
+      {
+       "title": "Obejrzyj pliki i popraw jedną rzecz",
+       "instruction": "Otwórz PNG i JPG ze strony i ustaw powiększenie 100%. Przełączaj się między nimi i patrz na krawędź głośnika. Wybierz jeden problem: ślad po plamce, za mocny kontrast albo kwadraciki w JPG. Popraw go i zapisz plik ponownie.",
+       "check": "Potrafisz pokazać miejsce, które wygląda teraz lepiej niż przed poprawką.",
+       "help": "Nie widzisz żadnego problemu? Ustaw 200% i sprawdź miejsce po plamce oraz dolną krawędź głośnika. Kwadraciki w JPG znikną po zwiększeniu jakości."
+      }
+     ]
+    }
+   ],
+   "duration": 10,
+   "teacherNotes": "Wyświetl jeden obraz w dwóch wersjach, w tym JPEG z bardzo niską jakością. Poproś o wskazanie miejsca, gdzie widać różnicę. Zapisz na tablicy kilka par wag z ekranów uczniów.",
+   "askStudents": "Który plik jest u Ciebie lżejszy? Czy widać różnicę na krawędzi głośnika?",
+   "expectedAnswers": "Uczeń podaje dwie wagi w kB i wskazuje krawędź. Wynik zależy od ustawionej jakości.",
+   "commonMistakes": "Uczeń powiększa mały plik ze strony, żeby zrobić wersję do druku. Poproś, by drugi eksport też zaczął od projektu.",
+   "optionalExtension": "Zapisz JPG z jakością 20 i znajdź miejsce, które najbardziej się popsuło.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "review",
+   "label": "Obejrzyj plik",
+   "title": "Sprawdź trzy pliki i oceń pracę",
+   "intro": "Otwórz projekt i wszystkie eksporty. W każdym wierszu rubryki wybierz opis zgodny z tym, co widzisz.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Trzy rzeczy, które łatwo sprawdzić",
+    "paragraphs": [
+     "Rozmiar w pikselach i wagę pokaże okno Właściwości pliku. Ślad po retuszu zobaczysz przy powiększeniu 200%.",
+     "Pokaż nauczycielowi warstwy w projekcie. Pod Korektą powinien być obraz z plamką, bez żadnych zmian."
+    ]
+   },
+   "activities": [
+    {
+     "type": "wordRubric",
+     "id": "g101-rubric",
+     "title": "Oceń swój obraz produktu (0–8 pkt)",
+     "filename": "lesson-101-nazwisko.pcraft oraz eksport PNG",
+     "criteria": [
+      {
+       "label": "Kadr i pierwszy obraz",
+       "points": 2,
+       "description": "0: głośnik jest ucięty albo nie ma kopii warstwy; 1: kopia jest, ale kadr jest za ciasny; 2: cały głośnik w kadrze 3 : 2, a warstwa z plamką została."
+      },
+      {
+       "label": "Retusz i jasność",
+       "points": 2,
+       "description": "0: plamka jest nadal widoczna; 1: plamki nie ma, ale widać łatę lub kontrast jest za mocny; 2: podłoga jest czysta, a szczegóły głośnika widoczne."
+      },
+      {
+       "label": "Pliki na stronę",
+       "points": 2,
+       "description": "0: brakuje eksportów; 1: jest jeden format albo zły rozmiar; 2: są PNG i JPG około 900 × 600 px, a ich wagi i krawędzie porównane."
+      },
+      {
+       "label": "Plik do druku i poprawka",
+       "points": 2,
+       "description": "0: brakuje większego pliku; 1: plik powstał z małej kopii; 2: ma około 1200 × 800 px z projektu, a jedna rzecz została poprawiona."
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "id": "g101-export",
+     "question": "JPG jest lekki, ale wokół krawędzi głośnika widać kwadraciki i poświatę. Co zrobisz?",
+     "options": [
+      "Opublikujesz go, bo szybciej się wczyta",
+      "Zmienisz końcówkę nazwy z .jpg na .png",
+      "Zapiszesz go z projektu z wyższą jakością"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Kwadraciki powstały przy zapisie JPG z niską jakością, więc trzeba zapisać plik od nowa z projektu. Zmiana końcówki nazwy nie zmienia zawartości pliku.",
+     "hint": "Pomyśl, w którym momencie pojawiły się kwadraciki i skąd wziąć obraz bez nich."
+    }
+   ],
+   "duration": 6,
+   "teacherNotes": "Poproś o wyłączenie oka przy warstwie Korekta. Jeśli plamka wraca, retusz powstał na kopii. Sprawdź też rozmiar pliku do druku, bo to miejsce częstych pomyłek.",
+   "askStudents": "Pokaż miejsce po plamce przy 200%. Czy widać granicę łaty?",
+   "expectedAnswers": "Uczeń powiększa podłogę i mówi, czy kolor łaty zgadza się z otoczeniem.",
+   "commonMistakes": "Uczeń ocenia format po samej nazwie. Poproś o dwie liczby i jedno miejsce na obrazie.",
+   "optionalExtension": "Przygotuj kadr kwadratowy tego samego głośnika i zapisz go jako osobny plik.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "result",
+   "label": "Twój wynik",
+   "title": "Uzasadnij wybór formatu",
+   "intro": "Otwórz wybrany plik na stronę, odbierz kartę z punktami i napisz, dlaczego to ten.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Dwie liczby i jeden szczegół",
+    "paragraphs": [
+     "Dobre uzasadnienie podaje wagi obu plików i mówi, co widać na krawędzi głośnika.",
+     "Zapisz wagi, zanim zamkniesz stronę, bo odpowiedzi znikną po odświeżeniu. Punkty na karcie pochodzą z trzech pytań."
+    ]
+   },
+   "activities": [
+    {
+     "type": "resultCard",
+     "id": "g101-result",
+     "title": "Pytania o piksele, wydruk i formaty",
+     "hideGrade": true,
+     "sources": [
+      "g101-recall",
+      "g101-model",
+      "g101-export"
+     ],
+     "badges": [
+      {
+       "min": 0,
+       "name": "Obraz już w obróbce",
+       "text": "Wróć do obliczenia z calami i spróbuj jeszcze raz."
+      },
+      {
+       "min": 0.5,
+       "name": "Piksele policzone",
+       "text": "Sprawdź teraz rozmiary swoich plików w folderze."
+      },
+      {
+       "min": 0.85,
+       "name": "Obraz gotowy do sklepu",
+       "text": "Umiesz dobrać rozmiar i format do miejsca publikacji."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "g101-exit",
+     "question": "Który plik trafi na stronę: PNG czy JPG? Podaj wagę obu plików i jeden szczegół widoczny na krawędzi.",
+     "minLength": 20,
+     "placeholder": "Wybieram…, bo PNG waży… kB, a JPG… kB. Na krawędzi widać…",
+     "explanation": "Dobra odpowiedź ma dwie liczby i konkretną obserwację. Sam wybór formatu bez porównania nie wystarczy."
+    }
+   ],
+   "duration": 4,
+   "teacherNotes": "Poproś trzy osoby o przeczytanie uzasadnienia. Jeśli wybrały różne formaty, zapytaj o ustawioną jakość JPG. Wyjaśnij, że oba wybory mogą być dobre.",
+   "askStudents": "Jaki format wybierzesz do zdjęcia z wakacji, a jaki do zrzutu ekranu z tekstem?",
+   "expectedAnswers": "Do zdjęcia zwykle JPG, bo waży mniej. Do zrzutu z tekstem PNG, bo litery zostają ostre.",
+   "commonMistakes": "Uczeń pisze tylko „PNG jest lepszy”. Dopytaj, do czego i o ile kilobajtów większy.",
+   "optionalExtension": "Sprawdź wagę jednego własnego zdjęcia z telefonu i policz szerokość jego wydruku przy 300 PPI.",
+   "skipIfShortOnTime": false
+  }
+ ]
 };
 export default normalizeLessonReferences(referencedLesson);
