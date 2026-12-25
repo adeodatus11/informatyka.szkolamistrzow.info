@@ -1,342 +1,12 @@
 // Klasa 1; tytuł wg rozkładu, praktyka w VectorCraft. Bez edytora na platformie.
-import {note} from '../schema.js';
-const plan = [
- {
-  "id": "start",
-  "label": "Start",
-  "title": "Cel i własna kopia",
-  "intro": "Zbudujesz prostą ikonę klubu i zobaczysz, dlaczego wektor pozostaje czytelny po powiększeniu.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Cel i własna kopia",
-   "paragraphs": [
-    "W projekcie o rozwoju IT (lekcja 42) oceniałeś przydatność narzędzia do konkretnego celu. Dziś wybierzesz sposób zapisu ikony, która ma działać w małym i dużym rozmiarze.",
-    "Wektor opisuje figury i ścieżki. Raster zapisuje siatkę pikseli. Sama końcówka .svg nie zmieni fotografii w zestaw edytowalnych krzywych."
-   ]
-  },
-  "time": 4,
-  "notes": [
-   "Zadaj pytanie z poprzedniej lekcji bez notatek. Po odpowiedzi uczniowie czytają wyjaśnienie. Sprawdź, czy każdy ma własną kopię pliku; nie uruchamiaj instalacji w czasie zajęć.",
-   "Z projektu o rozwoju IT: co jest lepszym uzasadnieniem wyboru narzędzia?",
-   "Wybierasz narzędzie dla odbiorcy i sprawdzasz efekt. Dziś cel to czytelna ikona w kilku rozmiarach.",
-   "Uczeń zmienia oryginał albo myli podgląd pliku z edytorem. Poproś o pokazanie nazwy i folderu kopii.",
-   "Szybsi opisują, komu przyda się gotowy obraz.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "choice",
-    "id": "g102-recall",
-    "question": "Z projektu o rozwoju IT: co jest lepszym uzasadnieniem wyboru narzędzia?",
-    "options": [
-     "Jest modne",
-     "Wszyscy go używają",
-     "Spełnia cel zadania i ma sprawdzony wynik"
-    ],
-    "correct": [
-     2
-    ],
-    "explanation": "Wybierasz narzędzie dla odbiorcy i sprawdzasz efekt. Dziś cel to czytelna ikona w kilku rozmiarach.",
-    "hint": "Wybierasz narzędzie dla odbiorcy i sprawdzasz efekt. Dziś cel to czytelna ikona w kilku rozmiarach."
-   },
-   {
-    "type": "download",
-    "id": "g102-file",
-    "file": "materials/grafika/102-figury.svg",
-    "label": "Pobierz starter ikony (.svg)",
-    "title": "Pobierz starter ikony (.svg)",
-    "description": "900 × 600; trzy figury na jasnym tle. Otwórz w VectorCraft i zapisz kopię .vectorcraft."
-   },
-   {
-    "type": "download",
-    "id": "g102-vector",
-    "file": "materials/grafika/102-ikona.svg",
-    "label": "Pobierz małą ikonę wektorową (.svg)",
-    "title": "Pobierz małą ikonę wektorową (.svg)",
-    "description": "Otwórz obok wersji PNG i porównaj po dużym powiększeniu."
-   },
-   {
-    "type": "download",
-    "id": "g102-raster",
-    "file": "materials/grafika/102-ikona.png",
-    "label": "Pobierz tę samą ikonę rastrową (.png)",
-    "title": "Pobierz tę samą ikonę rastrową (.png)",
-    "description": "64 × 64 px; przy mocnym powiększeniu zobaczysz granice pikseli."
-   }
-  ]
- },
- {
-  "id": "model",
-  "label": "Zobacz decyzję",
-  "title": "Jedna decyzja na przykładzie",
-  "intro": "Nauczyciel pokazuje jedną zmianę na kopii. Potem podejmij własną decyzję.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Jedna decyzja na przykładzie",
-   "paragraphs": [
-    "Prostokąt i koło mają opis kształtu. Możesz zmienić ich rozmiar, a program obliczy nowy rysunek. W rastrze powiększasz istniejące próbki — piksele.",
-    "Wypełnienie to środek figury, obrys to jej krawędź. Najprostsza ikona powinna działać bez małych szczegółów, których nie widać w miniaturze."
-   ]
-  },
-  "time": 7,
-  "notes": [
-   "Modelowanie: mów na głos, dlaczego wybierasz warstwę, narzędzie lub format. Po pokazie zakryj wzór. Zbierz odpowiedź wszystkich na pytanie: ponad 70% dobrze — praca własna; 30–70% — dwa uzasadnienia i ponowna próba; poniżej 30% — powtórz tylko trudny krok na innych danych.",
-   "Ikona ma być na małym przycisku i dużej tablicy. Który plik zachowa opisy figur?",
-   "Natywny dokument zachowuje edytowalność. SVG potrafi przechować wektorowe figury; sam zrzut ekranu jest rastrem.",
-   "Uczeń kopiuje ruchy myszki bez sprawdzenia, jaki obiekt lub warstwa są aktywne. Poproś o wskazanie celu zmiany.",
-   "Przed kolejnym kliknięciem przewidź widoczny efekt.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "choice",
-    "id": "g102-model",
-    "question": "Ikona ma być na małym przycisku i dużej tablicy. Który plik zachowa opisy figur?",
-    "options": [
-     "Natywny wektor i SVG",
-     "Dowolny PNG przemianowany na SVG",
-     "Zrzut ekranu 64 × 64"
-    ],
-    "correct": [
-     0
-    ],
-    "explanation": "Natywny dokument zachowuje edytowalność. SVG potrafi przechować wektorowe figury; sam zrzut ekranu jest rastrem.",
-    "hint": "Natywny dokument zachowuje edytowalność. SVG potrafi przechować wektorowe figury; sam zrzut ekranu jest rastrem."
-   }
-  ]
- },
- {
-  "id": "build",
-  "label": "Zrób wersję 1",
-  "title": "Praca w VectorCraft — pierwsza wersja",
-  "intro": "Wykonaj kroki. Po każdym porównaj swój plik z opisem efektu.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Praca w VectorCraft — pierwsza wersja",
-   "paragraphs": [
-    "Prostokąt i koło mają opis kształtu. Możesz zmienić ich rozmiar, a program obliczy nowy rysunek. W rastrze powiększasz istniejące próbki — piksele.",
-    "Zapisuj kopię roboczą skrótem Ctrl+S. Jeżeli polecenie zachowuje się inaczej niż w opisie, skorzystaj z pomocy nauczyciela; to program w fazie alfa."
-   ]
-  },
-  "time": 14,
-  "notes": [
-   "Uczniowie wykonują własny plik. Sprawdź po trzech minutach pierwszy widoczny efekt. Pomagaj pytaniem o aktywny obiekt i sprawdzenie efektu. Nie przejmuj pracy ucznia. Wariant awaryjny i wersje są w przygotowaniu nauczyciela.",
-   "Co musi zostać edytowalne w pliku roboczym?",
-   "Warstwy, obiekty lub ścieżki objęte zadaniem. Eksport jest osobną kopią do oglądania.",
-   "Zapis samego eksportu zamiast pliku roboczego uniemożliwia późniejszą poprawę warstw lub obiektów.",
-   "Wykonaj drugą wersję kolorystyczną bez ruszania wersji pierwszej.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "wordSteps",
-    "id": "g102-build",
-    "title": "Wykonaj w VectorCraft",
-    "steps": [
-     {
-      "title": "Porównaj dwa zapisy",
-      "instruction": "Otwórz 102-ikona.svg i 102-ikona.png w VectorCraft lub podglądzie. Powiększ oba do około 800%. Wskaż różnicę krawędzi.",
-      "check": "PNG ujawnia siatkę próbek, SVG przerysowuje kształt.",
-      "help": "Porównujesz dokładnie tę samą ikonę, nie dwa różne obrazki. PNG ma tylko 64 × 64 px."
-     },
-     {
-      "title": "Kopia i oddzielne figury",
-      "instruction": "Otwórz 102-figury.svg, zapisz lesson-102-nazwisko.vectorcraft. Zaznacz osobno prostokąt, koło i wąski prostokąt. Zmień kolory wypełnienia; zachowaj kontrast.",
-      "check": "Trzy elementy dają się osobno przesunąć i zmienić.",
-      "help": "Jeśli zaznacza się cały zestaw, rozwiń grupę w panelu obiektów albo rozgrupuj kopię. Nie rasteryzuj dokumentu."
-     },
-     {
-      "title": "Własny znak z figur",
-      "instruction": "Dodaj poziomy prostokąt, aby wraz z pionowym stworzyć znak plus w kole. Dopasuj grubość, położenie i kontrast. Ustaw jeden celowy obrys albo usuń przypadkowy.",
-      "check": "Plus jest wyśrodkowany i czytelny. Elementy pozostają figurami.",
-      "help": "Mniej detali pomaga przy małym rozmiarze. Nie dodawaj małych napisów do środka ikony."
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "improve",
-  "label": "Popraw i przenieś",
-  "title": "Nowy przypadek i poprawiony eksport",
-  "intro": "Zmień jeden warunek zadania. Zastosuj tę samą zasadę i sprawdź wynik.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Nowy przypadek i poprawiony eksport",
-   "paragraphs": [
-    "Nowy odbiorca potrzebuje wersji jednobarwnej. Zrób kopię ikony i zmień ją na dwa odcienie o mocnym kontraście.",
-    "Sprawdź miniaturę 64 px i większy widok. Wektor ma zachować kształt, ale decyzja o prostocie należy do Ciebie."
-   ]
-  },
-  "time": 10,
-  "notes": [
-   "Zostaw co najmniej siedem minut na poprawę. Podaj każdemu jedną uwagę do jawnego kryterium, np. K2: brzeg albo K3: czytelność. Uczeń poprawia plik i porównuje eksporty. Każdy poprawia sam; sąsiad może podpowiedzieć pytaniem, bez przejmowania klawiatury.",
-   "Która zmiana poprawiła wynik i jak to sprawdziłeś?",
-   "Sprawdź miniaturę 64 px i większy widok. Wektor ma zachować kształt, ale decyzja o prostocie należy do Ciebie.",
-   "Uczeń zaczyna od nowa zamiast poprawić wskazany fragment. Wskaż jedno kryterium i daj czas na drugą próbę.",
-   "Dla chętnych: wyeksportuj dodatkowy rozmiar i porównaj czytelność.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "wordSteps",
-    "id": "g102-improve",
-    "title": "Popraw, wyeksportuj i otwórz wynik",
-    "steps": [
-     {
-      "title": "Wariant do małego rozmiaru",
-      "instruction": "Zrób kopię znaku obok i uprość ją do jasnego oraz ciemnego koloru. Obejrzyj całą ikonę w miniaturze.",
-      "check": "Znaku plus nie trzeba zgadywać, a obrys nie zjada wypełnienia.",
-      "help": "Jeśli detale znikają, usuń je lub zwiększ ich grubość, zamiast tylko powiększać cały dokument."
-     },
-     {
-      "title": "Zapis i dwa eksporty",
-      "instruction": "Zapisz plik .vectorcraft. Wyeksportuj lesson-102-nazwisko.svg i lesson-102-nazwisko.png. Otwórz SVG w przeglądarce, PNG w podglądzie.",
-      "check": "SVG otwiera się bez brakujących elementów; PNG pokazuje tę samą kompozycję.",
-      "help": "Eksport SVG ma zawierać figury, nie sam osadzony zrzut. Pokaż nauczycielowi oddzielne obiekty w pliku roboczym."
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "review",
-  "label": "Obejrzyj plik",
-  "title": "Samoocena produktu i kontrola pojęć",
-  "intro": "Otwórz plik roboczy i eksport. W rubryce wybierz rzeczywisty stan, także 0 pkt.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Samoocena produktu i kontrola pojęć",
-   "paragraphs": [
-    "Rubryka to Twoja samoocena. Strona nie czyta obrazu, warstw ani pliku SVG. Nauczyciel ocenia produkt, otwierając go na Twoim komputerze.",
-    "Zaznaczenie wszystkich kryteriów nie jest automatyczną weryfikacją. Quiz poniżej sprawdza pojęcia, a nie wygląd pliku."
-   ]
-  },
-  "time": 6,
-  "notes": [
-   "Obejrzyj plik roboczy i eksport. Poproś o wskazanie konkretnej warstwy, punktu ścieżki lub rozmiaru w pikselach. Jeśli uczeń deklaruje komplet, ale nie umie pokazać efektu, wraca do kryterium. Nie oceniaj grafiki na podstawie punktów z quizu.",
-   "Po powiększeniu PNG widać piksele. Czy zmiana nazwy pliku na .svg naprawi kształt?",
-   "Rozszerzenie nie przelicza rastra na krzywe. W tej lekcji źródłem są prawdziwe figury wektorowe.",
-   "Uczeń ocenia sam wygląd miniatury, nie otwiera pliku roboczego albo myli deklarację z weryfikacją.",
-   "Sprawdź, czy wynik wygląda równie czytelnie w mniejszym podglądzie.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "wordRubric",
-    "id": "g102-rubric",
-    "title": "Samoocena pliku — 0–8 pkt",
-    "filename": "lesson-102-nazwisko.vectorcraft oraz eksport SVG i PNG",
-    "criteria": [
-     {
-      "label": "Porównanie rastra i wektora",
-      "points": 2,
-      "description": "0: brak porównania; 1: widoczna różnica bez wyjaśnienia; 2: wskazana różnica krawędzi i związek z pikselami/figurami."
-     },
-     {
-      "label": "Osobne figury",
-      "points": 2,
-      "description": "0: tylko spłaszczony obraz; 1: część elementów oddzielna; 2: koło, tło znaku i oba prostokąty plusa są osobno edytowalne."
-     },
-     {
-      "label": "Dwa czytelne warianty",
-      "points": 2,
-      "description": "0: brak własnej zmiany; 1: zmiana kolorów, ale znak ginie; 2: podstawowy i uproszczony wariant czytelne także w miniaturze."
-     },
-     {
-      "label": "Dokument i eksporty",
-      "points": 2,
-      "description": "0: brak plików; 1: sam dokument lub jeden eksport; 2: .vectorcraft, SVG i PNG otwierają się i przedstawiają tę samą kompozycję."
-     }
-    ]
-   },
-   {
-    "type": "choice",
-    "id": "g102-export",
-    "question": "Po powiększeniu PNG widać piksele. Czy zmiana nazwy pliku na .svg naprawi kształt?",
-    "options": [
-     "Tak, zawsze",
-     "Nie, trzeba zachować lub odtworzyć wektorowe figury",
-     "Tak, gdy dopiszesz więcej zer w rozmiarze"
-    ],
-    "correct": [
-     1
-    ],
-    "explanation": "Rozszerzenie nie przelicza rastra na krzywe. W tej lekcji źródłem są prawdziwe figury wektorowe.",
-    "hint": "Rozszerzenie nie przelicza rastra na krzywe. W tej lekcji źródłem są prawdziwe figury wektorowe."
-   }
-  ]
- },
- {
-  "id": "result",
-  "label": "Twój wynik",
-  "title": "Pokaż produkt i nazwij poprawkę",
-  "intro": "Zapisz plik, pokaż nauczycielowi wynik i odpowiedz na pytanie na wyjście.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Pokaż produkt i nazwij poprawkę",
-   "paragraphs": [
-    "Wynik quizu dotyczy trzech pytań na platformie. Nie jest oceną Twojej grafiki.",
-    "Na komputerze pozostaje zapisany plik. Odpowiedzi i samoocena znikną po odświeżeniu; strona niczego nie wysyła."
-   ]
-  },
-  "time": 4,
-  "notes": [
-   "Zbierz krótkie wyjaśnienie decyzji i potwierdź produkt w programie. Najczęstszy błąd zapisz do pytania rozpoczynającego kolejną lekcję.",
-   "Który fragment Twojej ikony uprościłeś i co pokazało porównanie PNG z SVG?",
-   "Uczeń wskazuje jedną konkretną zmianę i test, którym potwierdził poprawę.",
-   "Uczeń pokazuje tylko punkty quizu. Poproś o otwarcie eksportu i edytowalnej kopii.",
-   "Wróć do jednego pytania, które było najtrudniejsze na początku.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "resultCard",
-    "id": "g102-result",
-    "title": "Wynik pytań na platformie",
-    "hideGrade": true,
-    "sources": [
-     "g102-recall",
-     "g102-model",
-     "g102-export"
-    ],
-    "badges": [
-     {
-      "min": 0,
-      "name": "Pierwsza wersja",
-      "text": "Wróć do wyjaśnienia i popraw jeden wybór."
-     },
-     {
-      "min": 0.5,
-      "name": "Decyzje mają sens",
-      "text": "Pokaż teraz efekt w prawdziwym pliku."
-     },
-     {
-      "min": 0.85,
-      "name": "Gotowe do pokazania",
-      "text": "Rozumiesz pojęcia. Produkt obejrzy nauczyciel."
-     }
-    ]
-   },
-   {
-    "type": "text",
-    "id": "g102-exit",
-    "question": "Który fragment Twojej ikony uprościłeś i co pokazało porównanie PNG z SVG?",
-    "minLength": 20,
-    "placeholder": "Zmieniłem…, ponieważ… Sprawdziłem…",
-    "explanation": "Nazwij narzędzie lub ustawienie i widoczny efekt. Pokaż odpowiedź oraz plik nauczycielowi; strona niczego nie wysyła."
-   }
-  ]
- }
-];
 import {normalizeLessonReferences} from '../lesson-references.js';
-const referencedLesson = {...{
+const referencedLesson = {
  "id": "102",
  "grade": 1,
  "order": 37,
  "workspace": "desktop-vectorcraft",
  "title": "Tworzenie rysunków w grafice wektorowej",
- "subtitle": "VectorCraft na komputerze: Zbudujesz prostą ikonę klubu i zobaczysz, dlaczego wektor pozostaje czytelny po powiększeniu.",
+ "subtitle": "W programie VectorCraft zbudujesz z prostych figur znak klubu, który wygląda dobrze i na przycisku, i na banerze.",
  "topic": "Raster i wektor, figury, wypełnienie, obrys i SVG",
  "icon": "palette",
  "tags": [
@@ -348,9 +18,9 @@ const referencedLesson = {...{
  "curriculum": "PP 2024, liceum/technikum, zakres podstawowy: II.2 — dobór aplikacji i pracy lokalnej; II.3.a — tworzenie i przekształcanie grafiki 2D oraz dobór formatu. Modele 3D nie są realizowane w tej lekcji.",
  "format": {
   "name": "Krótki pokaz, własny plik i poprawa według kryterium",
-  "student": "Pracujesz w zainstalowanym VectorCraft; tytuł z GIMP/Inkscape pozostaje tytułem szkolnego rozkładu. Platforma daje instrukcję, pliki i pytania. Efektem jest własny plik roboczy oraz eksport, pokazane nauczycielowi.",
-  "teacher": "Powtórka bez notatek, pokaz jednej decyzji na innym przykładzie, pierwsza wersja ucznia i jedna uwaga do kryterium. Następnie uczeń ma wydzielony czas na poprawę i ponowne otwarcie eksportu. Reaguj na rozkład odpowiedzi, nie tylko na głos chętnych. Nie przedstawiaj quizu ani rubryki jako odczytu obrazu.",
-  "grouping": "Samodzielnie na własnej kopii. Pomoc sąsiada pytaniem jest opcją, bez przejmowania myszki.",
+  "student": "W temacie z rozkładu jest Inkscape, ale pracujesz w programie VectorCraft. Strona daje instrukcję, pliki i pytania. Obraz powstaje w programie i to jego pokazujesz nauczycielowi.",
+  "teacher": "Powiększ na rzutniku jedną ikonę w dwóch wersjach i pozwól uczniom samym nazwać różnicę. Potem pokaż rysowanie figury o podanych wymiarach.",
+  "grouping": "Samodzielnie, na własnej kopii pliku. Porównanie powiększonych ikon omów z całą klasą.",
   "methods": [
    {
     "name": "Przypominanie i powroty",
@@ -367,21 +37,336 @@ const referencedLesson = {...{
   ]
  },
  "objectives": [
-  "Odróżniam raster od wektora na powiększeniu.",
-  "Tworzę ikonę z oddzielnych figur.",
-  "Zapisuję edytowalny wektor i eksport SVG/PNG."
+  "Odróżniam obraz z pikseli od obrazu z figur po powiększeniu.",
+  "Buduję ikonę z osobnych figur i ustawiam je równo.",
+  "Zapisuję projekt oraz pliki SVG i PNG."
  ],
  "materials": [
-  "VectorCraft stacjonarny dla Windows, zainstalowany i sprawdzony przez administratora.",
-  "Pliki z etapu Start; wszystko lokalnie, bez konta i subskrypcji.",
-  "Folder ucznia na kopię roboczą lesson-102-nazwisko.vectorcraft i eksport."
+  "Komputer z programem VectorCraft, sprawdzonym wcześniej przez administratora.",
+  "Trzy pliki z etapu Start: początek ikony oraz ta sama mała ikona jako SVG i PNG.",
+  "Folder na projekt lesson-102-nazwisko.vectorcraft i dwa eksporty. Praca odbywa się bez konta."
  ],
  "teacherGuide": {
-  "preparation": "Weryfikacja źródeł 25.10.2026: VectorCraft 0.17.0, alfa. Szczegóły: docs/artcraft-desktop.md. Wersji nie sprawdzono na Windows 11 pracowni. Przed zajęciami administrator sprawdza otwieranie materiałów, zapis kopii i eksport na zwykłym koncie ucznia. Unikamy masek Ctrl+7 (#4120); warstwy dodajemy po zakończeniu edycji tekstu (#4118), a projekty pozostają małe (#4145). DO WERYFIKACJI w pracowni: Inkscape, jeśli zainstalowany. Pokaż odpowiednik narzędzia i zachowaj produkt/kryteria. Bez działającego edytora przełóż praktykę; quiz jej nie zastępuje. Nie wymagamy masek ani funkcji AI. W starterze tło jest zwykłym prostokątem, a znak składa się z oddzielnych figur. Po otwarciu sprawdź, czy import zachowuje obiekty.",
-  "summary": "Produkt: lesson-102-nazwisko.vectorcraft oraz SVG i PNG. Raster i wektor, figury, wypełnienie, obrys i SVG. Ocenę ustal po obejrzeniu pliku; rubryka 0–8 to samoocena, a karta z 3 pkt dotyczy wyłącznie pytań. Źródła obrazów: public/materials/grafika/README.md; wszystkie materiały są autorskie (CC0)."
+  "preparation": "Program VectorCraft 0.17.0 jest we wczesnej wersji alfa i tej wersji nie sprawdzono na Windows 11 w pracowni. Przed lekcją na koncie ucznia otwórz pliki, zapisz projekt i wykonaj eksport. Znane błędy tej wersji: #4120 i #4118 (niektóre skróty klawiszowe) oraz #4145 (duże zużycie pamięci). Jeśli program nie działa stabilnie, użyj Inkscape. DO WERYFIKACJI w pracowni: polskie nazwy poleceń z instrukcji i skróty klawiszowe. Sprawdź, czy po otwarciu 102-figury.svg każdą figurę da się zaznaczyć osobno. Tło jest zwykłym prostokątem. W tej lekcji nie używamy masek ani funkcji AI. Jeśli żaden edytor nie działa, przełóż praktykę, bo same pytania jej nie zastąpią. Źródła sprawdzono 25.10.2026 (docs/artcraft-desktop.md).",
+  "summary": "Produkt ucznia: lesson-102-nazwisko.vectorcraft, plik SVG i plik PNG. Uczeń tłumaczy różnicę po powiększeniu i pokazuje, że figury da się przesuwać osobno. Pracę ocenia nauczyciel po otwarciu plików. Rubryka 0–8 pkt to samoocena, a karta z 3 pkt dotyczy tylko pytań na platformie. Obrazy do lekcji są autorskie, na licencji CC0."
  },
- "exitTicket": "Który fragment Twojej ikony uprościłeś i co pokazało porównanie PNG z SVG?"
-},
- sections:plan.map(({time,notes,...section})=>({...section,...note(time,...notes)}))
+ "exitTicket": "Co zmienia się w wersji czarno-białej Twojego znaku? Opisz też różnicę między PNG i SVG po powiększeniu.",
+ "sections": [
+  {
+   "id": "start",
+   "label": "Start",
+   "title": "Pobierz początek ikony i dwa pliki do porównania",
+   "intro": "Ten sam znak bywa na koszulce, w telefonie i na plakacie. Dziś sprawdzisz, dlaczego jeden plik znosi powiększanie, a drugi nie.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Nowy program, podobne menu",
+    "paragraphs": [
+     "VectorCraft służy do rysowania z figur: prostokątów, kół i linii. Menu może być po polsku albo po angielsku, dlatego angielskie nazwy poleceń są w nawiasach.",
+     "Zapisz trzy pliki w folderze na dzisiejszą pracę. Dwa z nich to ta sama mała ikona. Różni je tylko sposób zapisu."
+    ]
+   },
+   "activities": [
+    {
+     "type": "choice",
+     "id": "g102-recall",
+     "question": "Z lekcji o obrazie głośnika: powiększasz mały plik PNG do wielkości plakatu. Co się stanie?",
+     "options": [
+      "Obraz się wyostrzy, bo pikseli przybędzie",
+      "Obraz się nie zmieni, bo PNG jest bez strat",
+      "Obraz się rozmyje, bo brakuje szczegółów"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Program musi zgadnąć brakujące punkty, więc krawędzie stają się rozmyte albo schodkowe. Dziś poznasz zapis, który tego problemu nie ma.",
+     "hint": "Przypomnij sobie, skąd program bierze nowe punkty, gdy małe zdjęcie ma zająć więcej miejsca."
+    },
+    {
+     "type": "download",
+     "id": "g102-file",
+     "file": "materials/grafika/102-figury.svg",
+     "label": "Pobierz starter ikony (.svg)",
+     "title": "Pobierz starter ikony (.svg)",
+     "description": "Ciemny kwadrat, żółte koło i pionowy pasek na jasnym tle, 900 × 600. Z tego pliku zrobisz swój znak."
+    },
+    {
+     "type": "download",
+     "id": "g102-vector",
+     "file": "materials/grafika/102-ikona.svg",
+     "label": "Pobierz małą ikonę wektorową (.svg)",
+     "title": "Pobierz małą ikonę wektorową (.svg)",
+     "description": "Mała ikona zapisana jako figury. Otwórz ją obok wersji PNG."
+    },
+    {
+     "type": "download",
+     "id": "g102-raster",
+     "file": "materials/grafika/102-ikona.png",
+     "label": "Pobierz tę samą ikonę rastrową (.png)",
+     "title": "Pobierz tę samą ikonę rastrową (.png)",
+     "description": "Ta sama ikona zapisana jako 64 × 64 piksele."
+    }
+   ],
+   "duration": 4,
+   "teacherNotes": "Po pytaniu poproś o przykłady rozmazanego logo z życia, na przykład na szyldzie lub koszulce. Nie tłumacz jeszcze przyczyny. Uczniowie zobaczą ją w pierwszym kroku pracy.",
+   "askStudents": "Gdzie zdarzyło Ci się zobaczyć rozmazane logo?",
+   "expectedAnswers": "Na banerze, w prezentacji albo na koszulce, gdy ktoś powiększył mały obrazek z internetu.",
+   "commonMistakes": "Uczeń otwiera SVG w PhotoCraft i dostaje piksele. Przypomnij, że dziś pracujemy w innym programie.",
+   "optionalExtension": "Znajdź stronę, na której logo pozostaje ostre po powiększeniu do 500%.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "model",
+   "label": "Zobacz decyzję",
+   "title": "Wybierz plik, który zniesie powiększenie",
+   "intro": "Zobacz dwa sposoby zapisania koła i wybierz plik dla drukarni.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Mozaika i przepis na rysunek",
+    "paragraphs": [
+     "Obraz rastrowy jest jak mozaika: składa się z ustalonej liczby pikseli. Tak działają zdjęcia, zrzuty ekranu oraz pliki PNG i JPG.",
+     "Obraz wektorowy jest jak przepis: „narysuj koło o takim środku i takiej średnicy”. Przy każdym powiększeniu program rysuje koło od nowa. Tak działają SVG i projekt programu VectorCraft."
+    ]
+   },
+   "activities": [
+    {
+     "type": "choice",
+     "id": "g102-model",
+     "question": "Klub chce mieć ten sam znak na długopisie i na trzymetrowym banerze. Który plik wyślesz do drukarni?",
+     "options": [
+      "Plik znak.svg zbudowany z figur",
+      "Plik znak.png, 64 × 64 piksele",
+      "Zrzut ekranu ze znakiem, znak.jpg"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "W pliku z figurami są kształty, więc drukarnia narysuje je w dowolnej wielkości. PNG i zrzut ekranu mają stałą liczbę pikseli i na banerze będą rozmyte.",
+     "hint": "Baner jest ogromny. W którym pliku kształty da się narysować od nowa, zamiast rozciągać punkty?"
+    }
+   ],
+   "duration": 7,
+   "teacherNotes": "Narysuj koło na kratkach, zamalowując całe pola, a obok cyrklem lub od ręki. Zapytaj, które da się powtórzyć na całej tablicy bez schodków. Potem uczniowie odpowiadają na pytanie.",
+   "askStudents": "Czy zdjęcie klasy może być zapisane jako przepis z kilku figur?",
+   "expectedAnswers": "Nie w prosty sposób. Zdjęcie ma tysiące odcieni, dlatego zapisuje się je w pikselach.",
+   "commonMistakes": "Uczeń uważa, że wektor jest zawsze lepszy. Podaj zdjęcie jako przykład, w którym piksele są właściwym wyborem.",
+   "optionalExtension": "Podziel na dwie grupy: logo, selfie, mapa metra, skan legitymacji, znak drogowy.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "build",
+   "label": "Zrób wersję 1",
+   "title": "Porównaj ikony i zbuduj znak plus",
+   "intro": "Najpierw obejrzyj powiększone ikony, a potem dokończ znak klubu. Efektem będzie równy plus w kole, złożony z osobnych figur.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Wypełnienie i obrys",
+    "paragraphs": [
+     "Każda figura ma wypełnienie, czyli kolor środka, i obrys, czyli kolor linii dookoła. Obrys można wyłączyć, wybierając Brak (None).",
+     "Na pasku narzędzi widać dwa kwadraty: pełny to wypełnienie, pusty w środku to obrys. Program zmienia ten, który leży na wierzchu. Jeśli kolor trafia na krawędź zamiast do środka, kliknij drugi kwadrat."
+    ]
+   },
+   "activities": [
+    {
+     "type": "wordSteps",
+     "id": "g102-build",
+     "title": "Zrób w VectorCraft znak klubu",
+     "steps": [
+      {
+       "title": "Porównaj powiększone ikony",
+       "instruction": "Przeciągnij 102-ikona.svg i 102-ikona.png na dwie karty przeglądarki. W każdej naciśnij kilka razy Ctrl i +, aż ikona będzie duża (najwyżej 500%). Obejrzyj brzeg żółtego koła.",
+       "check": "W SVG brzeg koła jest gładki. W PNG jest rozmyty albo ma schodki.",
+       "help": "Nie widzisz różnicy? Sprawdź, czy obie karty mają to samo powiększenie i czy jedna z nich na pewno pokazuje plik z końcówką .png."
+      },
+      {
+       "title": "Zmień kolory figur",
+       "instruction": "W VectorCraft otwórz 102-figury.svg (Plik → Otwórz, File → Open) i zapisz projekt jako lesson-102-nazwisko.vectorcraft. Naciśnij V (Zaznaczanie, Selection). Kliknij kolejno kwadrat, koło i pasek, a w panelu Kolor (Color) lub Próbki (Swatches) wybierz każdej figurze nowe wypełnienie.",
+       "check": "Każda figura ma kolor wybrany przez Ciebie. Kliknięcie koła zaznacza tylko koło.",
+       "help": "Zaznacza się wszystko naraz? Wybierz Obiekt → Rozgrupuj (Object → Ungroup). Przesunęło się całe tło? Naciśnij Ctrl+Z i kliknij dokładnie w figurę."
+      },
+      {
+       "title": "Dodaj poziomy pasek i wyrównaj znak",
+       "instruction": "Naciśnij M (Prostokąt, Rectangle) i kliknij raz w środku koła. Wpisz szerokość 140 i wysokość 50. Ustaw kolor pionowego paska i brak obrysu. Naciśnij V i z klawiszem Shift kliknij kwadrat, koło oraz oba paski. W panelu Okno → Wyrównaj (Window → Align) wyśrodkuj je w poziomie i w pionie.",
+       "check": "W kole widać równy plus. Ramiona mają tę samą grubość i długość.",
+       "help": "Okno z wymiarami się nie pojawia? Przeciągnij myszą, żeby narysować pasek, i popraw rozmiar w panelu Właściwości. Koło odsunęło się od kwadratu? Cofnij i zaznacz wszystkie cztery figury."
+      }
+     ]
+    }
+   ],
+   "duration": 14,
+   "teacherNotes": "Na pokazie narysuj figurę jednym kliknięciem i wpisaniem wymiarów. Nie buduj plusa za uczniów. Przy wyrównywaniu sprawdź, czy zaznaczają kwadrat razem z kołem i paskami.",
+   "askStudents": "Skąd wiadomo, że koło i paski są osobnymi figurami?",
+   "expectedAnswers": "Można kliknąć i przesunąć jedną z nich, a pozostałe zostają na miejscu.",
+   "commonMistakes": "Uczeń łapie jasne tło i przesuwa cały dokument. Ctrl+Z cofa ruch, a potem trzeba kliknąć dokładnie w figurę.",
+   "optionalExtension": "Zaokrągl końce plusa, zastępując paski prostokątami zaokrąglonymi.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "improve",
+   "label": "Popraw i przenieś",
+   "title": "Zrób wersję czarno-białą i eksporty",
+   "intro": "Klub zamawia też pieczątkę, która drukuje jednym kolorem. Przygotuj drugi znak obok pierwszego i zapisz oba w jednym pliku.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Mały znak potrzebuje mocnego kontrastu",
+    "paragraphs": [
+     "Pieczątka nie odda dwóch podobnych odcieni. Jasna część musi być biała, a ciemna czarna.",
+     "Zmniejszony podgląd szybko pokazuje kłopoty: zbyt cienkie linie i kolory, które się zlewają."
+    ]
+   },
+   "activities": [
+    {
+     "type": "wordSteps",
+     "id": "g102-improve",
+     "title": "Dodaj drugi wariant i zapisz pliki",
+     "steps": [
+      {
+       "title": "Zrób wariant czarno-biały",
+       "instruction": "Zaznacz z klawiszem Shift cztery figury znaku i przeciągnij je w lewo. Naciśnij Ctrl+C, a potem Ctrl+V i przeciągnij kopię na prawą stronę. W kopii ustaw czarny kwadrat, białe koło i czarny plus. Pomniejsz widok do około 20% (Ctrl i –).",
+       "check": "Na planszy są dwa znaki obok siebie i nic nie wystaje poza jej brzeg. Plus widać w obu, także w małym podglądzie.",
+       "help": "Kolorowy znak też zrobił się czarny? Były zaznaczone obie wersje. Cofnij, kliknij puste miejsce poza planszą i zaznacz tylko kopię. Do pełnego widoku wrócisz skrótem Ctrl+0."
+      },
+      {
+       "title": "Zapisz projekt, SVG i PNG",
+       "instruction": "Naciśnij Ctrl+S. Wybierz Plik → Eksportuj → Eksportuj jako (Export As), włącz Użyj obszarów kompozycji (Use Artboards), żeby zapisała się cała biała plansza, i zapisz plik SVG o nazwie lesson-102-nazwisko.svg. Powtórz to dla formatu PNG. Otwórz SVG w przeglądarce i powiększ.",
+       "check": "SVG i PNG pokazują te same dwa znaki na jasnym tle. Krawędzie SVG są gładkie przy 500%.",
+       "help": "W pliku brakuje części rysunku? Sprawdź, czy figury leżą na planszy i czy opcja obszarów kompozycji jest włączona. Program mógł dopisać do nazwy numer planszy i to nie jest błąd."
+      }
+     ]
+    }
+   ],
+   "duration": 10,
+   "teacherNotes": "Poproś kilka osób o odejście od ekranu na dwa metry i opisanie znaku. Jeśli plus się zlewa, wracają do kontrastu. Na eksport zostaw co najmniej trzy minuty.",
+   "askStudents": "Co trzeba zmienić, gdy plus znika w małym podglądzie?",
+   "expectedAnswers": "Zwiększyć kontrast albo pogrubić paski. Samo przybliżenie ekranu nie pomoże odbiorcy.",
+   "commonMistakes": "Uczeń eksportuje tylko PNG i uważa zadanie za skończone. Zapytaj, który plik dostanie drukarnia.",
+   "optionalExtension": "Zrób trzecią wersję: jasny znak na ciemnym tle.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "review",
+   "label": "Obejrzyj plik",
+   "title": "Sprawdź figury i oceń ikonę",
+   "intro": "Otwórz projekt oraz oba eksporty. Przy każdym wierszu rubryki najpierw spójrz na plik, a potem wybierz opis.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Jak szybko sprawdzić, że to nadal figury",
+    "paragraphs": [
+     "W projekcie kliknij jeden pasek i przesuń go. Powinien ruszyć się sam. Potem cofnij zmianę.",
+     "Nauczyciel zrobi ten sam test i powiększy SVG. Obejrzy też oba znaki w małym podglądzie."
+    ]
+   },
+   "activities": [
+    {
+     "type": "wordRubric",
+     "id": "g102-rubric",
+     "title": "Oceń swoją ikonę (0–8 pkt)",
+     "filename": "lesson-102-nazwisko.vectorcraft oraz eksport SVG i PNG",
+     "criteria": [
+      {
+       "label": "Porównanie SVG i PNG",
+       "points": 2,
+       "description": "0: brak porównania; 1: widać różnicę, ale nie wiadomo, skąd się bierze; 2: krawędzie wskazane i wyjaśnione pikselami oraz figurami."
+      },
+      {
+       "label": "Osobne figury",
+       "points": 2,
+       "description": "0: znak jest jednym obrazem; 1: część figur da się przesunąć; 2: kwadrat, koło i oba paski można zmieniać osobno."
+      },
+      {
+       "label": "Dwa czytelne znaki",
+       "points": 2,
+       "description": "0: brak własnych zmian; 1: jest drugi znak, ale plus się zlewa; 2: wersja kolorowa i czarno-biała są czytelne przy 20%."
+      },
+      {
+       "label": "Projekt i eksporty",
+       "points": 2,
+       "description": "0: brakuje plików; 1: jest projekt albo tylko jeden eksport; 2: projekt, SVG i PNG otwierają się i pokazują te same znaki."
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "id": "g102-export",
+     "question": "Kolega zmienił nazwę pliku logo.png na logo.svg i chce powiększyć znak na baner. Co mu powiesz?",
+     "options": [
+      "Teraz krawędzie będą gładkie",
+      "W pliku nadal są tylko piksele",
+      "Wystarczy wpisać większy rozmiar"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Nowa końcówka nazwy nie zamienia pikseli na figury, a program może takiego pliku w ogóle nie otworzyć. Znak trzeba narysować z figur albo wziąć z projektu.",
+     "hint": "Czy zmiana nazwy pliku zmienia to, co jest w środku?"
+    }
+   ],
+   "duration": 6,
+   "teacherNotes": "Poproś ucznia o przesunięcie jednego paska w projekcie. Jeśli rusza się cały znak, sprawdź, czy to grupa, czy wklejony obraz. Porównaj wynik z rubryką ucznia.",
+   "askStudents": "Przesuń jeden pasek plusa. Co się stało z resztą znaku?",
+   "expectedAnswers": "Reszta została na miejscu, bo każda figura jest osobnym obiektem.",
+   "commonMistakes": "Uczeń ocenia znak tylko w dużym powiększeniu. Poproś o widok 20%.",
+   "optionalExtension": "Zmień znak plus na inny prosty symbol z dwóch lub trzech figur.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "result",
+   "label": "Twój wynik",
+   "title": "Pokaż dwa znaki i opisz różnicę",
+   "intro": "Otwórz projekt na planszy z dwoma znakami, odbierz kartę i odpowiedz na pytanie.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Co przyda się na następnych zajęciach",
+    "paragraphs": [
+     "Umiesz już zaznaczać figury, zmieniać ich kolor i układać je równo. Kolejnym krokiem będzie rysowanie własnych kształtów z linii i krzywych.",
+     "Zachowaj projekt w folderze. Odpowiedzi na tej stronie znikną po odświeżeniu, a karta liczy tylko trzy pytania."
+    ]
+   },
+   "activities": [
+    {
+     "type": "resultCard",
+     "id": "g102-result",
+     "title": "Pytania o piksele i figury",
+     "hideGrade": true,
+     "sources": [
+      "g102-recall",
+      "g102-model",
+      "g102-export"
+     ],
+     "badges": [
+      {
+       "min": 0,
+       "name": "Pierwsze figury ułożone",
+       "text": "Wróć do porównania mozaiki i przepisu, a potem popraw odpowiedź."
+      },
+      {
+       "min": 0.5,
+       "name": "Rozpoznajesz oba zapisy",
+       "text": "Pokaż teraz różnicę na powiększonej ikonie."
+      },
+      {
+       "min": 0.85,
+       "name": "Znak w każdym rozmiarze",
+       "text": "Wiesz, który plik wybrać do druku, a który na ekran."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "g102-exit",
+     "question": "Co zmienia się w wersji czarno-białej Twojego znaku? Opisz też różnicę między PNG i SVG po powiększeniu.",
+     "minLength": 20,
+     "placeholder": "W wersji czarno-białej… Po powiększeniu PNG…, a SVG…",
+     "explanation": "Dobra odpowiedź podaje konkretną zmianę koloru lub kształtu i opisuje krawędź w obu plikach."
+    }
+   ],
+   "duration": 4,
+   "teacherNotes": "Pokaż na rzutniku dwa znaki uczniów w małym podglądzie i zapytaj, który łatwiej rozpoznać. Zanotuj, kto miał kłopot z wypełnieniem i obrysem, bo wróci on przy ścieżkach.",
+   "askStudents": "Co wyślesz do drukarni, a co wstawisz do prezentacji?",
+   "expectedAnswers": "Do drukarni SVG, bo można go powiększyć. Do prezentacji wystarczy PNG w odpowiednim rozmiarze.",
+   "commonMistakes": "Uczeń pisze, że SVG jest „ładniejszy”. Poproś o opis krawędzi po powiększeniu.",
+   "optionalExtension": "Sprawdź, ile kB waży Twój SVG, a ile PNG.",
+   "skipIfShortOnTime": false
+  }
+ ]
 };
 export default normalizeLessonReferences(referencedLesson);

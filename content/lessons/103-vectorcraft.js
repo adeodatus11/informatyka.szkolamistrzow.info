@@ -1,326 +1,12 @@
 // Klasa 1; tytuł wg rozkładu, praktyka w VectorCraft. Bez edytora na platformie.
-import {note} from '../schema.js';
-const plan = [
- {
-  "id": "start",
-  "label": "Start",
-  "title": "Cel i własna kopia",
-  "intro": "Narysujesz własny znak kierunku z figur i ścieżki, a potem poprawisz go jednym punktem.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Cel i własna kopia",
-   "paragraphs": [
-    "W lekcji 102 zbudowałeś ikonę z gotowych figur. Ścieżka pozwoli zrobić kształt, którego nie ma w zestawie prostokątów i kół.",
-    "Starter pokazuje dwie łamane: jedną otwartą i jedną zamkniętą. Nie musisz mieć pliku z poprzednich zajęć."
-   ]
-  },
-  "time": 4,
-  "notes": [
-   "Zadaj pytanie z poprzedniej lekcji bez notatek. Po odpowiedzi uczniowie czytają wyjaśnienie. Sprawdź, czy każdy ma własną kopię pliku; nie uruchamiaj instalacji w czasie zajęć.",
-   "Z lekcji 102: czym jest obrys figury?",
-   "Obrys biegnie po krawędzi, a wypełnienie leży wewnątrz kształtu.",
-   "Uczeń zmienia oryginał albo myli podgląd pliku z edytorem. Poproś o pokazanie nazwy i folderu kopii.",
-   "Szybsi opisują, komu przyda się gotowy obraz.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "choice",
-    "id": "g103-recall",
-    "question": "Z lekcji 102: czym jest obrys figury?",
-    "options": [
-     "Jej krawędzią",
-     "Nazwą folderu",
-     "Zawsze wypełnieniem wnętrza"
-    ],
-    "correct": [
-     0
-    ],
-    "explanation": "Obrys biegnie po krawędzi, a wypełnienie leży wewnątrz kształtu.",
-    "hint": "Obrys biegnie po krawędzi, a wypełnienie leży wewnątrz kształtu."
-   },
-   {
-    "type": "download",
-    "id": "g103-file",
-    "file": "materials/grafika/103-sciezka.svg",
-    "label": "Pobierz starter ścieżek (.svg)",
-    "title": "Pobierz starter ścieżek (.svg)",
-    "description": "Otwartą łamaną porównasz z zamkniętą. Potem utworzysz własny znak obok lub na nowym obszarze dokumentu."
-   }
-  ]
- },
- {
-  "id": "model",
-  "label": "Zobacz decyzję",
-  "title": "Jedna decyzja na przykładzie",
-  "intro": "Nauczyciel pokazuje jedną zmianę na kopii. Potem podejmij własną decyzję.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Jedna decyzja na przykładzie",
-   "paragraphs": [
-    "Ścieżka łączy punkty odcinkami lub krzywymi. Zaznaczanie bezpośrednie pozwala poprawić pojedynczy punkt, a nie przesuwać cały obiekt.",
-    "Zamknięcie ścieżki łączy koniec z początkiem. Przy własnym znaku dobierz celowo wypełnienie i obrys; przypadkowe otwarcie może dać inną krawędź, niż planowałeś."
-   ]
-  },
-  "time": 7,
-  "notes": [
-   "Modelowanie: mów na głos, dlaczego wybierasz warstwę, narzędzie lub format. Po pokazie zakryj wzór. Zbierz odpowiedź wszystkich na pytanie: ponad 70% dobrze — praca własna; 30–70% — dwa uzasadnienia i ponowna próba; poniżej 30% — powtórz tylko trudny krok na innych danych.",
-   "Chcesz wydłużyć tylko czubek strzałki. Co wybierzesz?",
-   "Przesunięcie jednego punktu zmienia lokalny fragment. Przenoszenie całego obiektu nie zmieni jego proporcji.",
-   "Uczeń kopiuje ruchy myszki bez sprawdzenia, jaki obiekt lub warstwa są aktywne. Poproś o wskazanie celu zmiany.",
-   "Przed kolejnym kliknięciem przewidź widoczny efekt.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "choice",
-    "id": "g103-model",
-    "question": "Chcesz wydłużyć tylko czubek strzałki. Co wybierzesz?",
-    "options": [
-     "Cały dokument",
-     "Pojedynczy punkt ścieżki narzędziem zaznaczania bezpośredniego",
-     "Eksport JPEG"
-    ],
-    "correct": [
-     1
-    ],
-    "explanation": "Przesunięcie jednego punktu zmienia lokalny fragment. Przenoszenie całego obiektu nie zmieni jego proporcji.",
-    "hint": "Przesunięcie jednego punktu zmienia lokalny fragment. Przenoszenie całego obiektu nie zmieni jego proporcji."
-   }
-  ]
- },
- {
-  "id": "build",
-  "label": "Zrób wersję 1",
-  "title": "Praca w VectorCraft — pierwsza wersja",
-  "intro": "Wykonaj kroki. Po każdym porównaj swój plik z opisem efektu.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Praca w VectorCraft — pierwsza wersja",
-   "paragraphs": [
-    "Ścieżka łączy punkty odcinkami lub krzywymi. Zaznaczanie bezpośrednie pozwala poprawić pojedynczy punkt, a nie przesuwać cały obiekt.",
-    "Zapisuj kopię roboczą skrótem Ctrl+S. Jeżeli polecenie zachowuje się inaczej niż w opisie, skorzystaj z pomocy nauczyciela; to program w fazie alfa."
-   ]
-  },
-  "time": 14,
-  "notes": [
-   "Uczniowie wykonują własny plik. Sprawdź po trzech minutach pierwszy widoczny efekt. Pomagaj pytaniem o aktywny obiekt i sprawdzenie efektu. Nie przejmuj pracy ucznia. Wariant awaryjny i wersje są w przygotowaniu nauczyciela.",
-   "Co musi zostać edytowalne w pliku roboczym?",
-   "Warstwy, obiekty lub ścieżki objęte zadaniem. Eksport jest osobną kopią do oglądania.",
-   "Zapis samego eksportu zamiast pliku roboczego uniemożliwia późniejszą poprawę warstw lub obiektów.",
-   "Wykonaj drugą wersję kolorystyczną bez ruszania wersji pierwszej.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "wordSteps",
-    "id": "g103-build",
-    "title": "Wykonaj w VectorCraft",
-    "steps": [
-     {
-      "title": "Otwórz i sprawdź dwa przykłady",
-      "instruction": "Otwórz 103-sciezka.svg, zapisz lesson-103-nazwisko.vectorcraft. Wskaż końce lewej otwartej łamanej i zamknięty obrys po prawej.",
-      "check": "Umiesz wskazać brakujący odcinek, a nie tylko różnicę koloru.",
-      "help": "Wypełnienie może wizualnie sugerować zamknięcie. Obejrzyj punkty i obrys ścieżki."
-     },
-     {
-      "title": "Narysuj własną strzałkę",
-      "instruction": "Obok przykładów lub na nowym obszarze narysuj piórem zamkniętą strzałkę w prawo z co najmniej pięciu punktów. Kliknięciem punktu początkowego zamknij obrys. Ustaw wypełnienie i kontrastowy obrys.",
-      "check": "Strzałka jest jednym zamkniętym kształtem, a nie kilkoma niezłączonymi kreskami.",
-      "help": "Na pierwszy raz wystarczą odcinki proste. Nie musisz od razu sterować uchwytami krzywych."
-     },
-     {
-      "title": "Dodaj figurę tła",
-      "instruction": "Narysuj prostokąt jako tabliczkę. Przesuń go za strzałkę. Dopasuj margines wokół znaku, nie ściskając strzałki.",
-      "check": "Strzałka i prostokąt są oddzielnymi obiektami; znak nie dotyka krawędzi tła.",
-      "help": "Jeśli tło zasłania strzałkę, popraw kolejność obiektów zamiast rysować znak drugi raz."
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "improve",
-  "label": "Popraw i przenieś",
-  "title": "Nowy przypadek i poprawiony eksport",
-  "intro": "Zmień jeden warunek zadania. Zastosuj tę samą zasadę i sprawdź wynik.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Nowy przypadek i poprawiony eksport",
-   "paragraphs": [
-    "Odbiorca mówi: „kierunek widać, ale czubek jest za krótki”. Zrób poprawkę na kopii znaku, zmieniając punkt ścieżki.",
-    "Pokaż różnicę przed i po. Obrys ma pozostać zamknięty i nie może sam się przecinać."
-   ]
-  },
-  "time": 10,
-  "notes": [
-   "Zostaw co najmniej siedem minut na poprawę. Podaj każdemu jedną uwagę do jawnego kryterium, np. K2: brzeg albo K3: czytelność. Uczeń poprawia plik i porównuje eksporty. Każdy poprawia sam; sąsiad może podpowiedzieć pytaniem, bez przejmowania klawiatury.",
-   "Która zmiana poprawiła wynik i jak to sprawdziłeś?",
-   "Pokaż różnicę przed i po. Obrys ma pozostać zamknięty i nie może sam się przecinać.",
-   "Uczeń zaczyna od nowa zamiast poprawić wskazany fragment. Wskaż jedno kryterium i daj czas na drugą próbę.",
-   "Dla chętnych: wyeksportuj dodatkowy rozmiar i porównaj czytelność.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "wordSteps",
-    "id": "g103-improve",
-    "title": "Popraw, wyeksportuj i otwórz wynik",
-    "steps": [
-     {
-      "title": "Popraw konkretny punkt",
-      "instruction": "Zduplikuj znak obok. Narzędziem zaznaczania bezpośredniego wybierz sam punkt czubka i przesuń go w prawo. Jeśli trzeba, dopasuj sąsiednie punkty.",
-      "check": "Zmienia się kształt czubka, a nie położenie całej strzałki.",
-      "help": "Jeśli porusza się wszystko, aktywne jest zwykłe zaznaczanie. Wybierz narzędzie do punktów."
-     },
-     {
-      "title": "Kontrola i eksport",
-      "instruction": "Sprawdź zamknięcie, margines, wypełnienie i obrys. Zapisz .vectorcraft. Wyeksportuj SVG i PNG, otwórz je i sprawdź czubek przy większym powiększeniu.",
-      "check": "Własna strzałka pozostaje ścieżką w pliku roboczym; eksport ma kompletny obrys.",
-      "help": "Jeżeli eksport zawiera tylko przykłady ze startera, ustaw właściwy obszar eksportu lub usuń przykłady z kopii przeznaczonej do publikacji."
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "review",
-  "label": "Obejrzyj plik",
-  "title": "Samoocena produktu i kontrola pojęć",
-  "intro": "Otwórz plik roboczy i eksport. W rubryce wybierz rzeczywisty stan, także 0 pkt.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Samoocena produktu i kontrola pojęć",
-   "paragraphs": [
-    "Rubryka to Twoja samoocena. Strona nie czyta obrazu, warstw ani pliku SVG. Nauczyciel ocenia produkt, otwierając go na Twoim komputerze.",
-    "Zaznaczenie wszystkich kryteriów nie jest automatyczną weryfikacją. Quiz poniżej sprawdza pojęcia, a nie wygląd pliku."
-   ]
-  },
-  "time": 6,
-  "notes": [
-   "Obejrzyj plik roboczy i eksport. Poproś o wskazanie konkretnej warstwy, punktu ścieżki lub rozmiaru w pikselach. Jeśli uczeń deklaruje komplet, ale nie umie pokazać efektu, wraca do kryterium. Nie oceniaj grafiki na podstawie punktów z quizu.",
-   "Co jest lepszym dowodem, że strzałka jest edytowalną ścieżką?",
-   "Nazwa i deklaracja nie pokazują budowy obiektu. Punkty i lokalna poprawka pozwalają ją obejrzeć.",
-   "Uczeń ocenia sam wygląd miniatury, nie otwiera pliku roboczego albo myli deklarację z weryfikacją.",
-   "Sprawdź, czy wynik wygląda równie czytelnie w mniejszym podglądzie.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "wordRubric",
-    "id": "g103-rubric",
-    "title": "Samoocena pliku — 0–8 pkt",
-    "filename": "lesson-103-nazwisko.vectorcraft oraz eksport SVG i PNG",
-    "criteria": [
-     {
-      "label": "Zamknięta własna ścieżka",
-      "points": 2,
-      "description": "0: brak własnej strzałki; 1: kształt jest, ale otwarty lub z osobnych kresek; 2: jedna zamknięta ścieżka z co najmniej pięcioma punktami."
-     },
-     {
-      "label": "Poprawa punktu",
-      "points": 2,
-      "description": "0: tylko przesunięcie całości; 1: punkt zmieniony, ale obrys uszkodzony; 2: poprawiony sam czubek, obrys zamknięty bez samoprzecięcia."
-     },
-     {
-      "label": "Figury i czytelność",
-      "points": 2,
-      "description": "0: brak tła lub kierunku; 1: znak czytelny, ale zły margines/obrys; 2: osobny prostokąt pod strzałką, czytelny kierunek i równy margines."
-     },
-     {
-      "label": "Plik i eksport",
-      "points": 2,
-      "description": "0: brak zapisu; 1: tylko jeden format lub eksport złego obszaru; 2: natywny plik, SVG i PNG z własnym znakiem otwierają się poprawnie."
-     }
-    ]
-   },
-   {
-    "type": "choice",
-    "id": "g103-export",
-    "question": "Co jest lepszym dowodem, że strzałka jest edytowalną ścieżką?",
-    "options": [
-     "Nazwanie pliku strzalka.svg",
-     "Pokazanie punktów i przesunięcie jednego z nich w pliku roboczym",
-     "Zaznaczenie checklisty"
-    ],
-    "correct": [
-     1
-    ],
-    "explanation": "Nazwa i deklaracja nie pokazują budowy obiektu. Punkty i lokalna poprawka pozwalają ją obejrzeć.",
-    "hint": "Nazwa i deklaracja nie pokazują budowy obiektu. Punkty i lokalna poprawka pozwalają ją obejrzeć."
-   }
-  ]
- },
- {
-  "id": "result",
-  "label": "Twój wynik",
-  "title": "Pokaż produkt i nazwij poprawkę",
-  "intro": "Zapisz plik, pokaż nauczycielowi wynik i odpowiedz na pytanie na wyjście.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Pokaż produkt i nazwij poprawkę",
-   "paragraphs": [
-    "Wynik quizu dotyczy trzech pytań na platformie. Nie jest oceną Twojej grafiki.",
-    "Na komputerze pozostaje zapisany plik. Odpowiedzi i samoocena znikną po odświeżeniu; strona niczego nie wysyła."
-   ]
-  },
-  "time": 4,
-  "notes": [
-   "Zbierz krótkie wyjaśnienie decyzji i potwierdź produkt w programie. Najczęstszy błąd zapisz do pytania rozpoczynającego kolejną lekcję.",
-   "Który punkt zmieniłeś i po czym poznajesz, że ścieżka nadal jest zamknięta?",
-   "Uczeń wskazuje jedną konkretną zmianę i test, którym potwierdził poprawę.",
-   "Uczeń pokazuje tylko punkty quizu. Poproś o otwarcie eksportu i edytowalnej kopii.",
-   "Wróć do jednego pytania, które było najtrudniejsze na początku.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "resultCard",
-    "id": "g103-result",
-    "title": "Wynik pytań na platformie",
-    "hideGrade": true,
-    "sources": [
-     "g103-recall",
-     "g103-model",
-     "g103-export"
-    ],
-    "badges": [
-     {
-      "min": 0,
-      "name": "Pierwsza wersja",
-      "text": "Wróć do wyjaśnienia i popraw jeden wybór."
-     },
-     {
-      "min": 0.5,
-      "name": "Decyzje mają sens",
-      "text": "Pokaż teraz efekt w prawdziwym pliku."
-     },
-     {
-      "min": 0.85,
-      "name": "Gotowe do pokazania",
-      "text": "Rozumiesz pojęcia. Produkt obejrzy nauczyciel."
-     }
-    ]
-   },
-   {
-    "type": "text",
-    "id": "g103-exit",
-    "question": "Który punkt zmieniłeś i po czym poznajesz, że ścieżka nadal jest zamknięta?",
-    "minLength": 20,
-    "placeholder": "Zmieniłem…, ponieważ… Sprawdziłem…",
-    "explanation": "Nazwij narzędzie lub ustawienie i widoczny efekt. Pokaż odpowiedź oraz plik nauczycielowi; strona niczego nie wysyła."
-   }
-  ]
- }
-];
 import {normalizeLessonReferences} from '../lesson-references.js';
-const referencedLesson = {...{
+const referencedLesson = {
  "id": "103",
  "grade": 1,
  "order": 38,
  "workspace": "desktop-vectorcraft",
  "title": "Rysowanie figur i ścieżek w programie Inkscape",
- "subtitle": "VectorCraft na komputerze: Narysujesz własny znak kierunku z figur i ścieżki, a potem poprawisz go jednym punktem.",
+ "subtitle": "W programie VectorCraft narysujesz strzałkę, której nie ma wśród gotowych figur, i poprawisz ją jednym ruchem.",
  "topic": "Figury, zamknięta ścieżka, punkty, wypełnienie i obrys",
  "icon": "palette",
  "tags": [
@@ -332,9 +18,9 @@ const referencedLesson = {...{
  "curriculum": "PP 2024, liceum/technikum, zakres podstawowy: II.2 — dobór aplikacji i pracy lokalnej; II.3.a — tworzenie i przekształcanie grafiki 2D oraz dobór formatu. Modele 3D nie są realizowane w tej lekcji.",
  "format": {
   "name": "Krótki pokaz, własny plik i poprawa według kryterium",
-  "student": "Pracujesz w zainstalowanym VectorCraft; tytuł z GIMP/Inkscape pozostaje tytułem szkolnego rozkładu. Platforma daje instrukcję, pliki i pytania. Efektem jest własny plik roboczy oraz eksport, pokazane nauczycielowi.",
-  "teacher": "Powtórka bez notatek, pokaz jednej decyzji na innym przykładzie, pierwsza wersja ucznia i jedna uwaga do kryterium. Następnie uczeń ma wydzielony czas na poprawę i ponowne otwarcie eksportu. Reaguj na rozkład odpowiedzi, nie tylko na głos chętnych. Nie przedstawiaj quizu ani rubryki jako odczytu obrazu.",
-  "grouping": "Samodzielnie na własnej kopii. Pomoc sąsiada pytaniem jest opcją, bez przejmowania myszki.",
+  "student": "W temacie z rozkładu jest Inkscape, ale pracujesz w programie VectorCraft. Strona daje instrukcję, pliki i pytania. Obraz powstaje w programie i to jego pokazujesz nauczycielowi.",
+  "teacher": "Pokaż Pióro na prostym trójkącie i zatrzymaj się przy zamykaniu kształtu. Strzałkę uczniowie rysują bez gotowego wzoru na ekranie.",
+  "grouping": "Samodzielnie, na własnej kopii pliku. Czytelność strzałek z odległości sprawdź z całą klasą.",
   "methods": [
    {
     "name": "Przypominanie i powroty",
@@ -355,21 +41,320 @@ const referencedLesson = {...{
   ]
  },
  "objectives": [
-  "Odróżniam figurę od otwartej i zamkniętej ścieżki.",
-  "Rysuję zamkniętą ścieżkę i poprawiam jej punkt.",
-  "Łączę ścieżkę z figurą w czytelny znak."
+  "Rozpoznaję otwartą i zamkniętą ścieżkę.",
+  "Rysuję piórem zamkniętą strzałkę i przesuwam jej punkt.",
+  "Układam strzałkę na tabliczce i zapisuję znak."
  ],
  "materials": [
-  "VectorCraft stacjonarny dla Windows, zainstalowany i sprawdzony przez administratora.",
-  "Pliki z etapu Start; wszystko lokalnie, bez konta i subskrypcji.",
-  "Folder ucznia na kopię roboczą lesson-103-nazwisko.vectorcraft i eksport."
+  "Komputer z programem VectorCraft, sprawdzonym wcześniej przez administratora.",
+  "Plik z dwoma przykładami z etapu Start. Praca odbywa się na komputerze, bez konta.",
+  "Folder na projekt lesson-103-nazwisko.vectorcraft oraz pliki SVG i PNG."
  ],
  "teacherGuide": {
-  "preparation": "Weryfikacja źródeł 25.10.2026: VectorCraft 0.17.0, alfa. Szczegóły: docs/artcraft-desktop.md. Wersji nie sprawdzono na Windows 11 pracowni. Przed zajęciami administrator sprawdza otwieranie materiałów, zapis kopii i eksport na zwykłym koncie ucznia. Unikamy masek Ctrl+7 (#4120); warstwy dodajemy po zakończeniu edycji tekstu (#4118), a projekty pozostają małe (#4145). DO WERYFIKACJI w pracowni: Inkscape, jeśli zainstalowany. Pokaż odpowiednik narzędzia i zachowaj produkt/kryteria. Bez działającego edytora przełóż praktykę; quiz jej nie zastępuje. Nie wymagamy operacji logicznych, efektów 3D ani automatycznego trasowania. Demonstracja nauczyciela może dotyczyć prostego trójkąta; uczeń buduje inny kształt — strzałkę.",
-  "summary": "Produkt: lesson-103-nazwisko.vectorcraft oraz SVG i PNG. Figury, zamknięta ścieżka, punkty, wypełnienie i obrys. Ocenę ustal po obejrzeniu pliku; rubryka 0–8 to samoocena, a karta z 3 pkt dotyczy wyłącznie pytań. Źródła obrazów: public/materials/grafika/README.md; wszystkie materiały są autorskie (CC0)."
+  "preparation": "Program VectorCraft 0.17.0 jest we wczesnej wersji alfa i tej wersji nie sprawdzono na Windows 11 w pracowni. Przed lekcją na koncie ucznia otwórz pliki, zapisz projekt i wykonaj eksport. Znane błędy tej wersji: #4120 i #4118 (niektóre skróty klawiszowe) oraz #4145 (duże zużycie pamięci). Jeśli program nie działa stabilnie, użyj Inkscape. DO WERYFIKACJI w pracowni: polskie nazwy poleceń z instrukcji i skróty klawiszowe. Na pokazie narysuj trójkąt, bo strzałka jest zadaniem ucznia. Nie używamy łączenia kształtów, efektów 3D ani automatycznego obrysowania zdjęć. Jeśli żaden edytor nie działa, przełóż praktykę, bo same pytania jej nie zastąpią. Źródła sprawdzono 25.10.2026 (docs/artcraft-desktop.md).",
+  "summary": "Produkt ucznia: lesson-103-nazwisko.vectorcraft, plik SVG i plik PNG. Uczeń pokazuje punkty strzałki i przesuwa jeden z nich. Pracę ocenia nauczyciel po otwarciu plików. Rubryka 0–8 pkt to samoocena, a karta z 3 pkt dotyczy tylko pytań na platformie. Obrazy do lekcji są autorskie, na licencji CC0."
  },
- "exitTicket": "Który punkt zmieniłeś i po czym poznajesz, że ścieżka nadal jest zamknięta?"
-},
- sections:plan.map(({time,notes,...section})=>({...section,...note(time,...notes)}))
+ "exitTicket": "Który punkt strzałki zmienił położenie i w którą stronę? Skąd wiesz, że ścieżka nadal jest zamknięta?",
+ "sections": [
+  {
+   "id": "start",
+   "label": "Start",
+   "title": "Pobierz dwie narysowane ścieżki",
+   "intro": "Szkoła potrzebuje strzałek do oznaczenia sal w dniu otwartym. Dziś zaprojektujesz jedną z nich.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Gdy gotowe figury nie wystarczą",
+    "paragraphs": [
+     "Ikonę klubu dało się złożyć z prostokątów i koła. Strzałki na drogowskaz nie ma wśród prostych figur, więc narysujesz ją punkt po punkcie.",
+     "Zapisz plik w folderze na dzisiejszą pracę. Są w nim dwa podobne kształty, ale tylko jeden jest dokończony."
+    ]
+   },
+   "activities": [
+    {
+     "type": "choice",
+     "id": "g103-recall",
+     "question": "Z lekcji o ikonie klubu: wybierasz czerwony, a kolor pojawia się tylko na linii dookoła koła. Co było włączone na pasku narzędzi?",
+     "options": [
+      "Obrys",
+      "Wypełnienie",
+      "Zaznaczanie"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "Obrys to linia dookoła figury. Żeby zmienić środek, trzeba najpierw kliknąć kwadrat wypełnienia.",
+     "hint": "Przypomnij sobie dwa kwadraty na pasku narzędzi. Który z nich dotyczy linii?"
+    },
+    {
+     "type": "download",
+     "id": "g103-file",
+     "file": "materials/grafika/103-sciezka.svg",
+     "label": "Pobierz starter ścieżek (.svg)",
+     "title": "Pobierz starter ścieżek (.svg)",
+     "description": "Dwa kwadratowe kształty na jasnym tle, 900 × 600. Pod nimi jest wolne miejsce na Twój znak."
+    }
+   ],
+   "duration": 4,
+   "teacherNotes": "Po pytaniu poproś jedną osobę o pokazanie na rzutniku, gdzie przełącza się wypełnienie i obrys. To przypomnienie oszczędzi pytań przy rysowaniu. Potem uczniowie pobierają plik.",
+   "askStudents": "Jakie strzałki lub znaki kierunku mijasz w szkole?",
+   "expectedAnswers": "Na przykład znak wyjścia ewakuacyjnego, strzałki do szatni albo oznaczenia parkingu.",
+   "commonMistakes": "Uczeń szuka gotowej strzałki w internecie. Powiedz, że celem jest nauka rysowania kształtu, którego nikt nie przygotował.",
+   "optionalExtension": "Naszkicuj na kartce trzy różne strzałki i policz w nich narożniki.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "model",
+   "label": "Zobacz decyzję",
+   "title": "Dobierz narzędzie do poprawki",
+   "intro": "Zobacz, z czego składa się narysowany kształt, i zdecyduj, czym go poprawić.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Punkty, ścieżka i dwa narzędzia zaznaczania",
+    "paragraphs": [
+     "Ścieżka to linia, która biegnie przez punkty, podobnie jak w łamigłówce „połącz kropki”. Jest zamknięta, gdy wraca do pierwszego punktu. Otwarta ma dwa wolne końce.",
+     "Zaznaczanie (klawisz V) chwyta cały kształt. Zaznaczanie bezpośrednie (klawisz A) chwyta pojedynczy punkt, a reszta zostaje na miejscu."
+    ]
+   },
+   "activities": [
+    {
+     "type": "choice",
+     "id": "g103-model",
+     "question": "Domek narysowano z pięciu punktów. Chcesz tylko podnieść szczyt dachu. Czego użyjesz?",
+     "options": [
+      "Zaznaczania, żeby chwycić cały domek",
+      "Zaznaczania bezpośredniego na jednym punkcie",
+      "Skalowania, żeby rozciągnąć cały domek"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Szczyt dachu to jeden punkt, więc wystarczy przesunąć właśnie jego. Przesuwanie albo rozciąganie całości zmieni też ściany.",
+     "hint": "Ile punktów domku ma się poruszyć, a ile powinno zostać na miejscu?"
+    }
+   ],
+   "duration": 7,
+   "teacherNotes": "Narysuj Piórem trójkąt i zostaw go niedomkniętego. Zapytaj, czego brakuje, a potem kliknij pierwszy punkt. Następnie przesuń jeden wierzchołek, żeby klasa zobaczyła działanie klawisza A.",
+   "askStudents": "Ile wolnych końców ma trójkąt, który właśnie został domknięty?",
+   "expectedAnswers": "Żadnego. Ostatni odcinek połączył się z pierwszym punktem.",
+   "commonMistakes": "Uczeń uznaje kształt za zamknięty, bo ma kolor w środku. Pokaż, że program potrafi wypełnić także otwartą ścieżkę.",
+   "optionalExtension": "Narysuj trójkąt i zmień go w strzałkę, dodając punkty.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "build",
+   "label": "Zrób wersję 1",
+   "title": "Narysuj strzałkę na tabliczce",
+   "intro": "Porównaj przykłady, a potem narysuj własny znak pod nimi. Efektem będzie strzałka w prawo na prostokątnej tabliczce.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Najprostsza strzałka ma pięć punktów",
+    "paragraphs": [
+     "Wyobraź sobie prostokątną deskę drogowskazu, której prawy bok kończy się szpicem. Taki kształt ma cztery narożniki i jeden czubek.",
+     "Pióro stawia punkt przy każdym kliknięciu. Klikaj krótko, bez przeciągania, a powstaną proste odcinki. Przeciągnięcie tworzy krzywą, której dziś nie potrzebujesz."
+    ]
+   },
+   "activities": [
+    {
+     "type": "wordSteps",
+     "id": "g103-build",
+     "title": "Narysuj znak w VectorCraft",
+     "steps": [
+      {
+       "title": "Znajdź przerwę w ścieżce",
+       "instruction": "Otwórz 103-sciezka.svg i zapisz projekt jako lesson-103-nazwisko.vectorcraft (Plik → Zapisz jako, File → Save As). Naciśnij A (Zaznaczanie bezpośrednie, Direct Selection) i kliknij linię najpierw lewego, potem prawego kształtu.",
+       "check": "Po zaznaczeniu widać punkty. Umiesz pokazać dwa wolne końce i brakujący bok jednego z kształtów.",
+       "help": "Nie patrz na kolor w środku, tylko obejdź wzrokiem całą linię. Zaznaczyło się tło? Kliknij dokładnie w grubą linię."
+      },
+      {
+       "title": "Narysuj strzałkę piórem",
+       "instruction": "Naciśnij P (Pióro, Pen). W wolnym miejscu pod lewym przykładem kliknij pięć punktów: lewy górny, prawy górny, czubek, prawy dolny i lewy dolny. Na końcu kliknij pierwszy punkt. Wybierz kolor wypełnienia i obrysu.",
+       "check": "Strzałka wskazuje w prawo i ma kolor w środku. Linia biegnie dookoła bez przerwy.",
+       "help": "Zostały dwa wolne końce? Zaznacz strzałkę i wybierz Obiekt → Ścieżka → Połącz (Object → Path → Join). Wyszły łuki? Cofnij i klikaj bez przeciągania myszy."
+      },
+      {
+       "title": "Podłóż tabliczkę",
+       "instruction": "Naciśnij M (Prostokąt, Rectangle) i narysuj tabliczkę większą od strzałki, z wolnym miejscem dookoła. Wybierz jej kolor. Potem kliknij Obiekt → Ułóż → Przesuń do tyłu (Object → Arrange → Send Backward).",
+       "check": "Strzałka leży na tabliczce i nie dotyka jej brzegów. Oba kształty da się kliknąć osobno.",
+       "help": "Tabliczka zniknęła? Trafiła pod jasne tło, bo wybrano „Przenieś pod spód”. Naciśnij Ctrl+Z i użyj polecenia „Przesuń do tyłu”."
+      }
+     ]
+    }
+   ],
+   "duration": 14,
+   "teacherNotes": "Po pięciu minutach sprawdź, czy strzałki są zamknięte. Gdy uczeń dostaje krzywe linie, przypomnij o krótkim kliknięciu. Przy tabliczce pilnuj polecenia przesuwającego o jeden poziom.",
+   "askStudents": "Po czym poznasz, że ostatnie kliknięcie zamknie kształt?",
+   "expectedAnswers": "Przy piórze pojawia się małe kółko, a po kliknięciu nie ma już wolnego końca.",
+   "commonMistakes": "Uczeń wysyła tabliczkę na sam spód i znika ona pod jasnym tłem. Cofnij i użyj przesunięcia o jeden poziom.",
+   "optionalExtension": "Narysuj strzałkę z siedmiu punktów, z wąskim trzonkiem i szerokim grotem.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "improve",
+   "label": "Popraw i przenieś",
+   "title": "Wydłuż czubek i zapisz znak",
+   "intro": "Osoba z końca korytarza widzi strzałkę, ale czubek wydaje jej się za tępy. Popraw go na kopii i porównaj obie wersje.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Zmieniaj jedno, porównuj dwa",
+    "paragraphs": [
+     "Zostaw pierwszą strzałkę bez zmian. Dzięki temu od razu zobaczysz, czy poprawka pomogła.",
+     "Obrys nie może się przecinać sam ze sobą. Dzieje się tak, gdy czubek przesuniesz na drugą stronę sąsiednich punktów."
+    ]
+   },
+   "activities": [
+    {
+     "type": "wordSteps",
+     "id": "g103-improve",
+     "title": "Popraw kopię i zapisz pliki",
+     "steps": [
+      {
+       "title": "Przesuń sam czubek",
+       "instruction": "Naciśnij V, z klawiszem Shift kliknij strzałkę i tabliczkę, a potem naciśnij Ctrl+C i Ctrl+V. Przeciągnij kopię na prawą stronę. Kliknij puste miejsce poza planszą, naciśnij A, kliknij sam czubek i przeciągnij go w prawo. Gdy zrobi się ciasno, naciśnij V, kliknij tabliczkę i pociągnij uchwyt na środku jej prawego boku.",
+       "check": "W kopii czubek jest dłuższy, a cztery pozostałe punkty strzałki są na swoich miejscach.",
+       "help": "Rusza się cała strzałka? Zaznaczone są wszystkie punkty. Kliknij puste miejsce poza planszą i dopiero potem jeden punkt."
+      },
+      {
+       "title": "Usuń przykłady i zapisz pliki",
+       "instruction": "Naciśnij V i usuń klawiszem Delete oba kwadratowe przykłady. Zapisz projekt (Ctrl+S). Wybierz Plik → Eksportuj → Eksportuj jako (Export As) z opcją Użyj obszarów kompozycji (Use Artboards) i zapisz lesson-103-nazwisko.svg. Tak samo zapisz PNG.",
+       "check": "W obu plikach są tylko Twoje dwa znaki na jasnym tle. Czubki są całe także po powiększeniu.",
+       "help": "Kawałek znaku jest ucięty? Wystaje poza planszę, więc przesuń go i zapisz jeszcze raz. Zniknęło jasne tło? Naciśnij Ctrl+Z, bo usunięto o jeden kształt za dużo."
+      }
+     ]
+    }
+   ],
+   "duration": 10,
+   "teacherNotes": "Poproś, by uczniowie obejrzeli swoje dwa znaki z odległości kilku kroków. Pytaj, który szybciej widać. Przypomnij o usunięciu przykładów przed eksportem.",
+   "askStudents": "Co widać lepiej po wydłużeniu czubka?",
+   "expectedAnswers": "Kierunek jest wyraźniejszy, bo szpic odróżnia się od prostokątnej części.",
+   "commonMistakes": "Uczeń przesuwa całą kopię i uważa to za poprawkę. Poproś o porównanie długości samego czubka.",
+   "optionalExtension": "Obróć kopię znaku o 180° i sprawdź, czy nadal wygląda dobrze.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "review",
+   "label": "Obejrzyj plik",
+   "title": "Pokaż punkty i oceń strzałkę",
+   "intro": "Otwórz projekt i oba eksporty. Zaznacz strzałkę, policz jej punkty, a potem wypełnij rubrykę.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Co może sprawdzić druga osoba",
+    "paragraphs": [
+     "Po zaznaczeniu strzałki narzędziem A widać wszystkie jej punkty. Każdy powinien łączyć się z dwoma sąsiednimi.",
+     "Nauczyciel poprosi o przesunięcie jednego z nich. Potem cofnij zmianę, żeby nie zepsuć gotowego znaku."
+    ]
+   },
+   "activities": [
+    {
+     "type": "wordRubric",
+     "id": "g103-rubric",
+     "title": "Oceń swój znak kierunku (0–8 pkt)",
+     "filename": "lesson-103-nazwisko.vectorcraft oraz eksport SVG i PNG",
+     "criteria": [
+      {
+       "label": "Zamknięta strzałka",
+       "points": 2,
+       "description": "0: brak własnej strzałki; 1: kształt ma przerwę albo składa się z osobnych kresek; 2: jedna zamknięta ścieżka z co najmniej pięciu punktów."
+      },
+      {
+       "label": "Poprawiony czubek",
+       "points": 2,
+       "description": "0: przesunięta tylko cała strzałka; 1: czubek zmieniony, ale obrys się przecina; 2: dłuższy czubek, a reszta kształtu bez zmian."
+      },
+      {
+       "label": "Tabliczka",
+       "points": 2,
+       "description": "0: brak tabliczki; 1: strzałka dotyka brzegu albo trudno ją odróżnić; 2: osobny prostokąt pod strzałką i wolne miejsce dookoła."
+      },
+      {
+       "label": "Projekt i eksporty",
+       "points": 2,
+       "description": "0: brakuje plików; 1: jest jeden eksport albo zostały w nim przykłady; 2: projekt, SVG i PNG pokazują tylko własne znaki."
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "id": "g103-export",
+     "question": "Dostajesz projekt ze strzałką. Jak sprawdzisz, że to ścieżka, a nie wklejony obrazek?",
+     "options": [
+      "Zobaczysz, czy nazwa kończy się na .svg",
+      "Spróbujesz przesunąć jeden z jej punktów",
+      "Sprawdzisz, czy krawędź jest ostra przy 100%"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Obrazek nie ma punktów do przesuwania, a ścieżka je ma. Nazwa pliku i ostry wygląd niczego nie przesądzają, bo w pliku SVG też może być wklejone zdjęcie.",
+     "hint": "Co da się zrobić ze ścieżką, a czego nie da się zrobić ze zdjęciem?"
+    }
+   ],
+   "duration": 6,
+   "teacherNotes": "Poproś o zaznaczenie strzałki i przejście palcem po ekranie od punktu do punktu. W ten sposób uczeń sam znajdzie przerwę. Porównaj obserwację z wybranym opisem w rubryce.",
+   "askStudents": "Pokaż punkt, który zmienił położenie. Które punkty zostały na miejscu?",
+   "expectedAnswers": "Zmienił się czubek. Cztery narożniki są tam, gdzie w pierwszej wersji.",
+   "commonMistakes": "Uczeń ocenia zamknięcie po kolorze wypełnienia. Poproś o obejrzenie obrysu dookoła.",
+   "optionalExtension": "Dodaj na tabliczce numer sali i sprawdź, czy nie zasłania strzałki.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "result",
+   "label": "Twój wynik",
+   "title": "Pokaż wersję przed i po",
+   "intro": "Otwórz projekt z dwoma znakami, odbierz kartę i opisz swoją poprawkę.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Od pięciu punktów do własnych kształtów",
+    "paragraphs": [
+     "W ten sam sposób powstają litery w logo, ikony aplikacji i mapy. Zawsze zaczyna się od kilku punktów, a potem poprawia się położenie każdego z nich.",
+     "Zachowaj projekt, bo odpowiedzi na stronie znikną po odświeżeniu. Karta liczy tylko trzy pytania."
+    ]
+   },
+   "activities": [
+    {
+     "type": "resultCard",
+     "id": "g103-result",
+     "title": "Pytania o punkty i ścieżki",
+     "hideGrade": true,
+     "sources": [
+      "g103-recall",
+      "g103-model",
+      "g103-export"
+     ],
+     "badges": [
+      {
+       "min": 0,
+       "name": "Pierwsza strzałka narysowana",
+       "text": "Wróć do opisu dwóch narzędzi zaznaczania i popraw odpowiedź."
+      },
+      {
+       "min": 0.5,
+       "name": "Punkty pod kontrolą",
+       "text": "Pokaż teraz, jak przesuwasz sam czubek."
+      },
+      {
+       "min": 0.85,
+       "name": "Droga wskazana",
+       "text": "Umiesz narysować własny kształt i go poprawić."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "g103-exit",
+     "question": "Który punkt strzałki zmienił położenie i w którą stronę? Skąd wiesz, że ścieżka nadal jest zamknięta?",
+     "minLength": 20,
+     "placeholder": "Przesunięty punkt to… Ścieżka jest zamknięta, bo…",
+     "explanation": "Dobra odpowiedź nazywa jeden punkt i opisuje obrys bez wolnych końców."
+    }
+   ],
+   "duration": 4,
+   "teacherNotes": "Wyświetl trzy strzałki w małym podglądzie i poproś klasę o wskazanie najlepiej widocznej. Zapytaj, co o tym zdecydowało. Zanotuj, kto nie domknął ścieżki.",
+   "askStudents": "Jaki inny kształt da się narysować z kilku punktów?",
+   "expectedAnswers": "Na przykład błyskawicę, gwiazdę, domek albo dymek komiksowy.",
+   "commonMistakes": "Uczeń pisze tylko „poprawiłem strzałkę”. Dopytaj, który punkt i w którą stronę.",
+   "optionalExtension": "Narysuj błyskawicę z siedmiu punktów na tej samej tabliczce.",
+   "skipIfShortOnTime": false
+  }
+ ]
 };
 export default normalizeLessonReferences(referencedLesson);

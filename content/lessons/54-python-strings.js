@@ -8,7 +8,7 @@ const referencedLesson = {
  curriculum:'Informatyka – liceum/technikum, zakres podstawowy (PP 2024): II.1 — programowanie w Pythonie (wejście/wyjście, warunki, pętle, funkcje) na danych tekstowych; I.2.b — przygotowanie do algorytmów na tekstach; I.3 — sprawdzanie programu na przykładowych danych (testy); II.2 — środowisko Python w przeglądarce.',
  format:{
   name:'Szybkie sukcesy: przewidź → uruchom → popraw',
-  student:'Pracujesz sam. Każde zadanie jest krótkie: najpierw przewidujesz, co wypisze program, potem uruchamiasz i porównujesz, a potem dopisujesz 1–3 linie, aż testy zaświecą się na zielono. Pierwszy działający program napiszesz w 3 minuty. Efekt: maskowanie karty, poprawianie imion, inicjały i walidator nicku — działające i przetestowane.',
+  student:'Każde zadanie jest krótkie. Przewidujesz, co wypisze program, uruchamiasz go i porównujesz. Potem dopisujesz od 1 do 3 linii, aż testy będą zielone.',
   teacher:'Lekcja dla klasy, która nie programowała od dłuższego czasu. Każdy etap ma ten sam rytm: przykład rozwiązany w czytance → przewidywanie wyniku (pythonLab „predict”) → małe zadanie z kodem i testami. Informacja zwrotna jest natychmiastowa: testy pokazują, co było oczekiwane, a co zwrócił kod, a błędy Pythona są tłumaczone na polski — uczeń poprawia i sprawdza ponownie (feedback prowadzący do poprawy). Twoja rola: odsyłasz do testu z ✗ zamiast podawać kod („co było oczekiwane? co dostałeś?”). Po etapie 3 zbierz na forum najczęstszy błąd z indeksami (liczenie od 1).',
   grouping:'Samodzielnie, każdy na swoim komputerze. Kto skończy wcześniej, może pomóc sąsiadowi pytaniem (bez przejmowania klawiatury) albo zrobić zadanie bonusowe.',
   methods:[
@@ -39,7 +39,7 @@ const referencedLesson = {
   {id:'first',label:'Pierwszy program',title:'Pierwszy program w 3 minuty',grouping:'solo',
    intro:'Przewidź, co wypisze program, i sprawdź jednym kliknięciem. Potem dopisz dwie linie. Błędy są OK — Python powie po polsku, co poprawić.',
    reading:{title:'print, len i upper',paragraphs:[
-    'print(…) wypisuje wartość. len(nick) to liczba znaków, nick[0] — pierwszy znak, a nick.upper() — nowy napis wielkimi literami. Kropka oznacza „wywołaj metodę tego napisu”.',
+    'print(…) wypisuje wartość. len(nick) to liczba znaków, nick[0] to pierwszy znak, a nick.upper() to nowy napis wielkimi literami. upper jest metodą, czyli funkcją, którą piszesz po kropce i która działa na tym jednym napisie.',
     'Zmienna to podpisane pudełko: imie = "Kuba" wkłada napis Kuba do pudełka imie. Później piszesz samo imie, bez cudzysłowu — wtedy Python bierze zawartość pudełka.'
    ],example:{question:'Co wypisze print("Ola".lower())?',answer:'ola — nowy napis małymi literami. Oryginalne "Ola" się nie zmienia.'}},
    ...note(5,'Pokaż na projektorze, gdzie wpisać przewidywanie i przycisk „Uruchom i porównaj”. Daj minutę na przewidywanie bez uruchamiania. Potem zadanie z dwiema liniami — to ma być pierwszy sukces dla każdego. Krąż po sali i sprawdzaj cudzysłowy i nawiasy.','Dlaczego len("Kot_Filemon") to 11, a nie 10?','Bo liczy się każdy znak, także podkreślnik _. K-o-t-_-F-i-l-e-m-o-n = 11.','Pisanie print("imie") w cudzysłowie (wypisuje słowo imie zamiast zawartości zmiennej), brak nawiasów po upper.','Dla szybkich: wypisz pierwszą i ostatnią literę imienia: print(imie[0], imie[-1]).'),
@@ -53,14 +53,15 @@ const referencedLesson = {
      starter:'imie = "Kuba"\n# 1) wypisz imię wielkimi literami\n# 2) wypisz liczbę znaków imienia\n',
      solution:'imie = "Kuba"\nprint(imie.upper())\nprint(len(imie))\n',
      tests:[{output:'KUBA\n4',label:'Wypisuje KUBA, a pod spodem 4'}],
-     hints:['Pierwsza linia: `print(imie.upper())`','Druga linia: `print(len(imie))`'],
+     hints:['W poprzednim programie były dwie linie, które robią to samo ze zmienną `nick`. Tutaj zmienna nazywa się `imie`.','Wielkie litery wypisze `print(imie.upper())`. W drugiej linii też użyj `print`, a w środku `len`.'],
      successText:'Pierwszy program dzisiaj działa.'}
    ]},
   {id:'slices',label:'Indeksy',title:'Indeksy i wycinki: „**** 1234”',grouping:'solo',
    intro:'Bank, sklep i operator pokazują tylko końcówkę numeru. To jeden wycinek napisu. Najpierw przewidź wyniki, potem napisz maskowanie numeru karty.',
    reading:{title:'Indeks i wycinek',paragraphs:[
-    'napis[i] to znak o indeksie i. Indeksy ujemne liczą od końca: napis[-1] to ostatni znak, napis[-4:] — cztery ostatnie. Indeks spoza napisu, np. napis[len(napis)], kończy się błędem IndexError.',
-    'Wycinek napis[a:b] to znaki od a do b − 1 (koniec nie wchodzi). Brak liczby oznacza „od początku” albo „do końca”, a napis[::-1] czyta napis od tyłu. Napisy skleja się znakiem +, a "*" * 4 daje "****".'
+    'napis[i] to znak o indeksie i. Indeksy ujemne liczą od końca: napis[-1] to ostatni znak, a napis[-2:] to dwa ostatnie. Indeks spoza napisu, np. napis[len(napis)], kończy się błędem IndexError.',
+    'Wycinek napis[a:b] to znaki od a do b − 1 (koniec nie wchodzi). Brak liczby oznacza „od początku” albo „do końca”, a napis[::-1] czyta napis od tyłu. Napisy skleja się znakiem +, a "*" * 4 daje "****".',
+    'W zadaniu uzupełniasz funkcję. def maskuj(numer): nadaje jej nazwę, a numer to parametr, czyli miejsce na dane. Numer karty wpisany w nawias przy wywołaniu to argument. return oddaje gotowy wynik i to jego sprawdzają testy.'
    ],example:{question:'Przykład rozwiązany: numer = "48600123456". Jak pokazać tylko 3 ostatnie cyfry?',answer:'numer[-3:] daje "456". "*" * (len(numer) - 3) + numer[-3:] daje "********456".'}},
    ...note(8,'Najpierw przewidywanie wycinków (3 min) — zbierz na forum odpowiedź dla t[2:6]. Większość klasy wpisze „forma” albo „orma”: wyjaśnij, że indeks końcowy nie wchodzi i liczymy od 0. Potem funkcja maskuj — krótka, ale uczy return. Krąż i pytaj: „ile znaków daje numer[-4:]?”.','Dlaczego t[2:6] daje 4 znaki, a nie 5?','Bo wycinek bierze indeksy 2, 3, 4, 5 — koniec (6) nie wchodzi. Długość wycinka to 6 − 2 = 4.','Liczenie indeksów od 1; numer[4:] zamiast numer[-4:] (bierze wszystko od piątego znaku); print zamiast return w funkcji (test dostaje None).','Dla szybkich: maskowanie e-maila — pierwsza litera, „***” i część od @ (np. j***@szkola.pl) z użyciem find("@").'),
    activities:[
@@ -78,7 +79,7 @@ const referencedLesson = {
       {call:'maskuj("4000 1234 5678 9010")',expected:"'**** 9010'",label:'Numer ze spacjami'},
       {call:'maskuj("1234")',expected:"'**** 1234'",label:'Krótki numer'}
      ],
-     hints:['4 ostatnie znaki to `numer[-4:]`.','Sklej napisy znakiem +: `return "**** " + numer[-4:]`'],
+     hints:['W przykładzie z telefonem trzy ostatnie cyfry dał zapis `numer[-3:]`. Ile znaków potrzebujesz tutaj?','Gwiazdki i spacja to zwykły napis w cudzysłowie. Sklej go z wycinkiem znakiem +.','Cała linia: `return "**** " + numer[-4:]`. Spacja jest wewnątrz cudzysłowu, zaraz za gwiazdkami.'],
      questions:[{q:'Co wypisze print("informatyka"[4:])?',answer:'rmatyka',inputLabel:'Wynik',explain:'Od indeksu 4 (litera r) do końca: „rmatyka”.',hint:'Indeks 4 to piąta litera — policz od zera.'}],
      summary:'Maskowanie karty: {passed}/{total} testów'}
    ]},
@@ -115,10 +116,10 @@ const referencedLesson = {
      hints:['Kolejność: def, potem pusty wynik, potem pętla po słowach, w pętli doklejanie, na końcu return.','W pętli wynik musi ROSNĄĆ: `wynik = wynik + …`. Linia bez `wynik +` zostawi tylko ostatnią literę.']}
    ]},
   {id:'loop',label:'Pętla i kody',title:'Pętla po znakach i kody liter',grouping:'solo',
-   intro:'Siła hasła, liczba cyfr w numerze, szyfr Cezara — wszystko to pętla po znakach. Prześledź program, potem napisz licznik cyfr w haśle.',
+   intro:'Siła hasła, liczba cyfr w numerze, prosty szyfr: za każdym razem program przechodzi pętlą po znakach. Prześledź program, potem napisz licznik cyfr w haśle.',
    reading:{title:'for znak in napis',paragraphs:[
     'Pętla for znak in haslo: wykonuje wcięty blok raz dla każdego znaku, od lewej. Warunek "0" <= znak <= "9" sprawdza, czy znak jest cyfrą — działa, bo cyfry mają kolejne kody 48–57. To samo robi metoda znak.isdigit().',
-    'ord(znak) zwraca kod znaku: ord("A") = 65, ord("a") = 97. chr(liczba) robi odwrotnie: chr(66) = "B". Różnica między wielką a małą literą to zawsze 32 — tak działały pierwsze programy zamieniające wielkość liter. Te dwie funkcje przydadzą się przy szyfrze Cezara.'
+    'ord(znak) zwraca kod znaku: ord("A") = 65, ord("a") = 97. chr(liczba) robi odwrotnie: chr(66) = "B". W alfabecie od A do Z mała litera ma kod większy o 32 od wielkiej. Na tych dwóch funkcjach opierają się proste szyfry.'
    ],example:{question:'Co wypisze print(chr(ord("a") + 1))?',answer:'b — kod a (97) + 1 = 98, a chr(98) to „b”.'}},
    ...note(8,'Śledzenie 2 minuty na projektorze: zatrzymaj się na kroku, w którym licznik rośnie, i zapytaj „dlaczego teraz?”. Potem uczniowie piszą funkcję sami. Zwróć uwagę na miejsce return — po pętli, nie w środku.','Dlaczego "0" <= znak <= "9" działa dla cyfr, skoro to napisy, a nie liczby?','Bo napisy porównuje się kodami znaków, a cyfry mają kolejne kody od 48 („0”) do 57 („9”).','licznik = 0 wewnątrz pętli (licznik ciągle się zeruje), return w środku pętli (funkcja kończy się po pierwszym znaku), porównanie znak == 0 (liczba zamiast napisu "0").','Dla szybkich: funkcja ile_wielkich(haslo) — warunek "A" <= znak <= "Z".'),
    activities:[
@@ -127,7 +128,7 @@ const referencedLesson = {
      code:'haslo = "Kot7!2"\nlicznik = 0\nfor znak in haslo:\n    if "0" <= znak <= "9":\n        licznik = licznik + 1\nprint("Cyfr:", licznik)\nprint(ord("A"), ord("a"), chr(66))\n',
      questions:[
       {q:'Ile razy wykona się linia 5 (licznik = licznik + 1)?',answer:'2',inputLabel:'Razy',explain:'Tylko dla znaków 7 i 2 — dwie cyfry w haśle.',hint:'Policz cyfry w „Kot7!2”.'},
-      {q:'Co wypisze ostatnia linia?',options:['`65 97 B`','`A a 66`','`65 65 B`','`1 1 2`'],correct:[0],explain:'ord("A") = 65, ord("a") = 97, chr(66) = „B”. Małe litery mają kody o 32 większe niż wielkie.',hint:'Przejdź do ostatniego kroku i spójrz na konsolę.'}
+      {q:'Co wypisze ostatnia linia?',options:['`65 97 B`','`A a 66`','`65 65 B`','`1 1 2`'],correct:[0],explain:'ord("A") = 65, ord("a") = 97, chr(66) = „B”. Litera B ma kod o jeden większy niż A.',hint:'Przejdź do ostatniego kroku i spójrz na konsolę.'}
      ]},
     {type:'pythonLab',id:'ps-digits',mode:'code',points:3,file:'haslo.py',title:'Ile cyfr ma hasło?',
      prompt:'Uzupełnij funkcję `ile_cyfr(haslo)`: przejdź pętlą po znakach i zlicz cyfry. Nie używaj `count` — ma działać pętla.',
@@ -140,19 +141,19 @@ const referencedLesson = {
       {call:'ile_cyfr("123456")',expected:'6'}
      ],
      sourceChecks:[{pattern:'\\bfor\\b',label:'Kod używa pętli for',hint:'Przejdź po znakach pętlą for znak in haslo:'}],
-     hints:['Pętla: `for znak in haslo:` (z dwukropkiem), w środku warunek z wcięciem.','Warunek: `if "0" <= znak <= "9":`, a pod nim `licznik = licznik + 1`. `return` zostaje poza pętlą.']}
+     hints:['Ten sam licznik widzisz w przykładzie „krok po kroku”. Które trzy linie robiły tam całą pracę?','Pętla to `for znak in haslo:`. W środku, z wcięciem, postaw warunek z cyframi "0" i "9" w cudzysłowie.','Warunek: `if "0" <= znak <= "9":`, a pod nim `licznik = licznik + 1`. `return` zostaje poza pętlą.']}
    ]},
-  {id:'nick',label:'Walidator',title:'Twój walidator nicku',grouping:'solo',
-   intro:'Na koniec połącz wszystko: funkcja nick_ok(nick) sprawdza reguły serwera gry. Zwraca True, gdy nick jest dobry, i False, gdy łamie którąś regułę. Sześć testów sprawdzi przypadki brzegowe.',
+  {id:'nick',label:'Walidator',title:'Napisz strażnika nicków',grouping:'solo',
+   intro:'Na koniec połącz wszystko: funkcja nick_ok(nick) sprawdza reguły serwera gry. Zwraca True, gdy nick jest dobry, i False, gdy łamie którąś regułę. Taki strażnik to walidator: program, który sprawdza dane. Sześć testów podsunie mu też podchwytliwe nicki.',
    reading:{title:'Funkcja, która mówi tak albo nie',paragraphs:[
-    'Reguły: od 3 do 16 znaków, bez spacji, bez słowa „admin” pisanego jakkolwiek (Admin, ADMIN). Każdą regułę sprawdzasz osobnym if. Gdy reguła jest złamana — return False i koniec funkcji. Jeśli żadna nie zadziałała, na końcu return True.',
-    'Operator in sprawdza, czy fragment jest w napisie: " " in nick. Żeby nie zależało od wielkości liter, porównuj wersję małymi literami: "admin" in nick.lower(). Pamiętaj z poprzedniej lekcji: taki filtr odrzuci też „badminton”.'
+    'Reguły: od 3 do 16 znaków, bez spacji, bez słowa „admin” pisanego jakkolwiek (Admin, ADMIN). Każdą regułę sprawdza osobny if. Pierwsza złamana reguła kończy funkcję i oddaje False. Dopiero nick, który przeszedł wszystkie, zasługuje na True.',
+    'Operator in sprawdza, czy fragment jest w napisie: "@" in adres daje True dla każdego adresu e-mail. Gdy wielkość liter nie ma znaczenia, sprawdzaj wersję zapisaną małymi literami, np. miasto.lower(). Uwaga: filtr na słowo „admin” odrzuci też niewinny nick „badminton”.'
    ]},
    ...note(7,'Praca samodzielna. Odsyłaj do testów: „który przypadek nie przechodzi?”. Najczęściej nie przechodzi „Admin123” (brak lower) albo nick o długości 16 (zły znak < zamiast <=). Kto skończy, robi bonus z etapu 4 albo pomaga sąsiadowi pytaniami.','Dlaczego test „16 znaków” jest ważny, skoro działa nick z 10 znakami?','To przypadek brzegowy — błąd w warunku (< zamiast <=) wychodzi tylko na granicy. Dobre testy sprawdzają granice: 2, 3, 16, 17 znaków.','Odwrócone warunki (return True przy złamaniu reguły), sprawdzanie "admin" in nick bez lower, sprawdzenie długości przez len(nick) > 3 (odrzuca nick 3-znakowy).','Dodaj regułę: nick nie może zaczynać się od cyfry (nick[0] i "0" <= … <= "9") i dopisz własny test w print.'),
    activities:[
     {type:'pythonLab',id:'ps-nick',mode:'code',points:4,file:'nick_ok.py',title:'Walidator nicku: nick_ok(nick)',
      prompt:'Uzupełnij funkcję. Reguły: długość od 3 do 16 znaków, bez spacji, bez słowa „admin” (bez względu na wielkość liter). Pierwsza reguła jest już napisana.',
-     starter:'def nick_ok(nick):\n    if len(nick) < 3 or len(nick) > 16:\n        return False\n    # reguła 2: spacja w nicku → False\n\n    # reguła 3: słowo admin (bez względu na wielkość liter) → False\n\n    return False\n\n\nprint(nick_ok("Kot_Filemon"), nick_ok("Admin123"))\n',
+     starter:'def nick_ok(nick):\n    if len(nick) < 3 or len(nick) > 16:\n        return False\n    # reguła 2: spacja w nicku → False\n\n    # reguła 3: słowo admin (bez względu na wielkość liter) → False\n\n    # tu dochodzi tylko dobry nick: co ma oddać funkcja?\n    return False\n\n\nprint(nick_ok("Kot_Filemon"), nick_ok("Admin123"))\n',
      solution:'def nick_ok(nick):\n    if len(nick) < 3 or len(nick) > 16:\n        return False\n    if " " in nick:\n        return False\n    if "admin" in nick.lower():\n        return False\n    return True\n\n\nprint(nick_ok("Kot_Filemon"), nick_ok("Admin123"))\n',
      tests:[
       {call:'nick_ok("Kot_Filemon")',expected:'True'},
@@ -162,18 +163,18 @@ const referencedLesson = {
       {call:'nick_ok("ala ma kota")',expected:'False',label:'Spacja'},
       {call:'nick_ok("SuperADMIN")',expected:'False',label:'„admin” wielkimi literami'}
      ],
-     hints:['Reguła 2: `if " " in nick:` i pod spodem `return False`.','Reguła 3: `if "admin" in nick.lower():` i `return False`.','Ostatnia linia funkcji ma zwracać True — nick przeszedł wszystkie reguły.'],
+     hints:['Przyjrzyj się gotowej regule 1: warunek, a pod nim `return False`. Reguły 2 i 3 mają taką samą budowę, zmienia się tylko warunek.','Spację znajdzie `" " in nick`. Słowo admin szukaj w `nick.lower()`, wtedy wielkość liter nie ma znaczenia.','Dobry nick nadal dostaje False? Zobacz, co oddaje ostatnia linia funkcji. Trafia do niej tylko nick, który przeszedł wszystkie reguły.'],
      summary:'Walidator nicku: {passed}/{total} testów'}
    ]},
   {id:'result',label:'Wynik',title:'Twój wynik',grouping:'class',
    intro:'Punkty z pytań i zadań w Pythonie. Zaznacz samoocenę i pokaż kartę nauczycielowi.',
    ...note(4,'Zbierz wnioski: która metoda była najbardziej przydatna i co zaskoczyło (zwykle −1 z find albo indeks od 0). Pytanie na wyjście. Zapowiedz: następnym razem napiszecie własne zliczanie, palindrom i porównywanie — bez gotowych metod.','Dlaczego samo s.upper() w osobnej linii nie zmienia napisu s?','Bo napisy są niezmienne — upper() tworzy nowy napis. Trzeba go zapisać: s = s.upper() albo od razu wypisać.','Przekonanie, że metoda „poprawia” zmienną w miejscu, jak w edytorze tekstu.','Zapytaj: które z dzisiejszych funkcji widzieliście w prawdziwych aplikacjach?'),
    activities:[{type:'resultCard',id:'result',title:'Napisy w Pythonie — wynik',sources:['ps-r1','ps-r2','ps-predict1','ps-first','ps-predict2','ps-mask','ps-name','ps-initials','ps-trace','ps-digits','ps-nick'],badges:[
-    {min:0,name:'print("Hello")',text:'Python znowu w grze. Wróć do zadań z ✗ — podpowiedzi naprawdę pomagają.'},
+    {min:0,name:'print("Hello")',text:'Pierwsze linie już działają. Wróć do zadań z ✗ i otwórz podpowiedzi po kolei.'},
     {min:0.5,name:'Obrabiacz napisów',text:'Wycinki, metody i pętle już działają. Jeszcze trochę pewności przy testach brzegowych.'},
-    {min:0.85,name:'**** 1234',text:'Maskujesz, poprawiasz i walidujesz jak backend dużej aplikacji. Bank by Cię zatrudnił.'}
+    {min:0.85,name:'**** 1234',text:'Maskujesz numery, poprawiasz imiona i sprawdzasz nicki jak serwer dużej aplikacji.'}
    ]}]}
  ],
- exitTicket:'Napis to ciąg znaków z indeksami od 0. Wycinki [a:b] nie biorą końca, ujemne indeksy liczą od końca. Metody str tworzą nowe napisy, find zwraca −1, gdy nie znajdzie fragmentu, a pętla for przechodzi po znakach — tak liczysz cyfry, sprawdzasz nick i (wkrótce) szyfrujesz.'
+ exitTicket:'Napis to ciąg znaków z indeksami od 0. Wycinki [a:b] nie biorą końca, ujemne indeksy liczą od końca. Metody str tworzą nowe napisy, find zwraca −1, gdy nie znajdzie fragmentu, a pętla for przechodzi po znakach jeden po drugim.'
 };
 export default normalizeLessonReferences(referencedLesson);

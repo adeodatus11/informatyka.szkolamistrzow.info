@@ -64,11 +64,15 @@ export default {
 Istniejący CSS: app/style.css (klasy .activity, .btn, .btn.secondary, .text-button, .choice, .feedback, .info-card, .muted, .small). Używaj ich. Kolory jasne tło, akcent #1f4fa3/#2f6fdb, zielony #16a36a, czerwony #d64545, żółty #f0b429. Ikony: `import {Icon} from '../icons.jsx'` — nazwy w components/icons.jsx (m.in. globe, search, idcard, table, funnel, mail, hash, board, house, energy, shield, palette, warning, trophy, group, check, close, right, left, reset, printer, projector, wifi, laptop, phone, camera, school, book, clock).
 Symulator ma wyglądać jak "prawdziwe" narzędzie (pasek adresu, okno programu, kreator), ale ze wskazanym napisem "symulacja".
 
+## Język i podpowiedzi
+Obowiązuje `docs/standard-tresci.md`. Każde pytanie, wiersz dopasowania i zadanie w Pythonie ma własną podpowiedź, która naprowadza i nie zdradza odpowiedzi. Komunikat po błędzie w symulatorze mówi, co sprawdzić. Sprawdzenie: `node scripts/content-quality.mjs NN` ma dać 0 uwag (pilnuje tego `tests/content-quality.test.mjs`).
+
 ## Weryfikacja (obowiązkowa przed raportem)
 Inni wykonawcy pracują RÓWNOLEGLE w tym samym katalogu — NIE uruchamiaj `npm run build` (nadpisuje pliki w katalogu głównym) ani git.
 1. `node --test tests/sims-<zakres>.test.mjs` i `npm test` (npm test może chwilowo nie przejść przez cudze pliki w trakcie tworzenia — oceniaj tylko swoje lekcje).
 2. `npx vite build --outDir <twój scratch>/dist --emptyOutDir` — musi się zbudować.
 3. Dev server na WŁASNYM porcie: `npx vite --host 127.0.0.1 --port <port> --strictPort` (w tle) i test Playwright (chromium: `chromium.launch({executablePath:'/opt/pw-browsers/chromium-1194/chrome-linux/chrome'})`; `import {chromium} from '@playwright/test'`; skrypt trzymaj w katalogu repo `tmp/` (jest w .gitignore), inaczej import nie znajdzie pakietu) — skrypt przechodzi każdą Twoją lekcję (`http://127.0.0.1:<port>/#/lesson/NN`): rozwiązuje symulatory, sprawdza kartę wyniku z max punktów, brak błędów w konsoli, szerokości 1366 i 1280 (dopracowane) oraz 390 px (tylko brak poziomego scrolla strony). Zrób zrzuty ekranu kluczowych widoków i OBEJRZYJ je (Read na PNG) — popraw brzydkie/nieczytelne miejsca. Zabij serwer na koniec.
+4. Automatyczny uczeń: `LESSONS=NN npx playwright test tests/solve-all.spec.js` przechodzi lekcję bezbłędnie i z błędami po drodze. Dla nowego symulatora dodaj `tests/solvers/<typ>.js` (wzór: `tests/solvers/base.js`).
 Raport końcowy (krótko): lista plików, typy symulatorów, co zweryfikowano, ewentualne potrzebne zmiany we wspólnych plikach, znane ograniczenia.
 
 ## Uwagi z budowy lekcji 35–43

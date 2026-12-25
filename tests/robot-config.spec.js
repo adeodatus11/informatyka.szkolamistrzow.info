@@ -14,7 +14,7 @@ for(const revert of [false,true])test(`Wynik starego programu nie nadpisuje edyc
  await editor.fill(PROJECTS.rover.solution+'\n# nowa wersja');
  if(revert)await editor.fill(PROJECTS.rover.solution);
  await page.locator('#r105-lab-scenario').selectOption('line');
- await expect(page.getByText('Kód się zmienił podczas obliczeń. Sprawdź ponownie aktualny program.',{exact:true})).toBeVisible({timeout:30000});
+ await expect(page.getByText('Kod się zmienił podczas obliczeń. Sprawdź ponownie aktualny program.',{exact:true})).toBeVisible({timeout:30000});
  await expect(editor).toHaveValue(PROJECTS.rover.solution+(revert?'':'\n# nowa wersja'));
  await expect(page.locator('#r105-lab-scenario')).toHaveValue('line');
  await expect(page.locator('.robotLab-header')).toContainText('0/8 pkt');

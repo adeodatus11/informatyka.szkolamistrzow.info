@@ -22,12 +22,12 @@ const PALINDROM = `def czy_palindrom(t):
 import {organizeSolo} from '../solo-organization.js';
 const lessonForSolo = {
  id:'55',grade:3,order:19,title:'Programowanie algorytmów na tekstach w języku Python – porównywanie tekstów i zliczanie znaku w tekście',
- subtitle:'Napiszesz od zera to, co robią count, == i < — i sprawdzisz testami, czy Twoje funkcje nie wywracają się na pustym tekście, wielkich literach i polskich znakach.',
+ subtitle:'Napiszesz własne wersje gotowych narzędzi Pythona. Testy pokażą, czy nie wywracają się na pustym tekście, wielkich literach i polskich znakach.',
  topic:'Własne funkcje na tekstach',icon:'code',tags:['zlicz','palindrom','anagram'],duration:45,
  curriculum:'Informatyka – liceum/technikum, zakres podstawowy (PP 2024): I.2.b — porównywanie tekstów (leksykograficzne, palindrom, anagram) i zliczanie znaku; II.1 — funkcje z parametrami, pętle, warunki, testowanie programu dla różnych danych; I.3 — przypadki brzegowe; II.2 — Python w przeglądarce.',
  format:{
   name:'Poziomy do zaliczenia: pokonaj bibliotekę',
-  student:'Pracujesz sam. Każdy poziom to funkcja, którą Python ma już wbudowaną (count, ==, <) — piszesz ją od zera i porównujesz z oryginałem. Kolejny poziom w etapie odblokowuje się po zaliczeniu poprzedniego. Przed sprawdzeniem zgadujesz, który test brzegowy wywróci Twój kod. Efekt: biblioteka czterech funkcji, które przechodzą wszystkie testy.',
+  student:'Każdy poziom to funkcja, którą piszesz od zera i sprawdzasz testami. Przed kliknięciem „Sprawdź” zgadnij, który test wywróci Twój kod.',
   teacher:'Mastery learning: zadania w etapach są ułożone poziomami, trudniejszy odblokowuje się po zaliczeniu łatwiejszego (requires), a każde nieudane sprawdzenie daje konkretną informację z testu. Metapoznanie: przed pisaniem uczeń przewiduje, który przypadek brzegowy (pusty tekst, wielkość liter, spacje, polskie znaki) będzie problemem, a po zaliczeniu porównuje swoją funkcję z wbudowaną. Etap „znajdź błąd” (licznik zerowany w pętli) pokazuje typowy błąd zanim uczeń sam go popełni. Twoja rola: zatrzymaj klasę po etapie 2 i zapytaj, kto zgadł, który test będzie trudny — to rozmowa o planowaniu testów, nie o kodzie.',
   grouping:'Samodzielnie, każdy na swoim komputerze. Para tylko jako opcja przy zadaniu bonusowym (anagram) — wtedy każdy i tak wpisuje kod u siebie.',
   methods:[
@@ -45,10 +45,10 @@ const lessonForSolo = {
  },
  sections:[
   {id:'start',label:'Start',title:'Pokonaj bibliotekę',grouping:'class',
-   intro:'Python ma gotowe count, == i <. Po co pisać je samemu? Bo na rozmowie o pracę i na maturze każą Ci to zrobić — i bo dopiero wtedy wiesz, co robią z wielkimi literami, pustym tekstem i polskimi znakami. Najpierw dwa pytania z poprzedniej lekcji, bez notatek.',
+   intro:'Python ma gotowe count, == i <. Po co pisać je samemu? Takie zadania padają na maturze i na rozmowach o pracę. A przede wszystkim zobaczysz, co te narzędzia robią z wielkimi literami, pustym tekstem i polskimi znakami. Najpierw dwa pytania z poprzedniej lekcji, bez notatek.',
    reading:{title:'Test brzegowy',paragraphs:[
-    'Program, który działa na „Ala ma kota”, może się wywrócić na pustym tekście, na „ALA” albo na „Łukasz”. Takie nietypowe dane to przypadki brzegowe. Programiści piszą testy najpierw dla nich — bo tam siedzą błędy.',
-    'W tej lekcji każda funkcja ma testy brzegowe. Zanim klikniesz „Sprawdź”, zgadnij, który test nie przejdzie. Jeśli trafisz — umiesz myśleć jak tester. Jeśli nie — wiesz, czego pilnować następnym razem.'
+    'Program, który działa na „Ala ma kota”, może się wywrócić na pustym tekście, na „ALA” albo na „Łukasz”. Takie nietypowe dane to przypadki brzegowe. Programiści sprawdzają je na początku, bo właśnie tam najczęściej kryje się błąd.',
+    'W tej lekcji każda funkcja ma testy brzegowe. Zanim klikniesz „Sprawdź”, zgadnij, który test nie przejdzie. Jeśli zgadniesz, myślisz już jak tester. Jeśli nie, wiesz, czego pilnować następnym razem.'
    ],example:{question:'Jakie testy brzegowe dobrać do funkcji zliczającej znak?',answer:'Pusty tekst (wynik 0), znak, którego nie ma (0), sam znak powtórzony („aaaa” → 4), wielka litera zamiast małej (A to nie a).'}},
    ...note(4,'Hak: zapytaj, ile wyjdzie z "Ala".count("a") — większość powie 2, a Python mówi 1. To wprowadzenie do przypadków brzegowych. Potem pytania powtórkowe bez notatek; omów pytanie o find, jeśli są błędy. Wszyscy otwierają etap 2 (ładowanie Pythona).','Ile zwróci "Ala".count("a") i dlaczego nie 2?','1 — wielkie A to inny znak (kod 65) niż małe a (97).','Przekonanie, że count ignoruje wielkość liter. Uczniowie nie pamiętają, że find zwraca −1.','Zapytaj, kto miał kiedyś błąd w aplikacji przez wielkie litery (np. login nie działał, bo był wpisany z wielkiej litery).'),
    activities:[
@@ -56,12 +56,13 @@ const lessonForSolo = {
     choice('pc-r2','Co zwróci "kot".find("x")?',['-1','0','None','Błąd programu'],[0],'find zwraca −1, gdy fragmentu nie ma. Dziś też będziesz wracać z funkcji ze specjalną odpowiedzią.','To wartość, która nie może być prawdziwym indeksem od lewej.')
    ]},
   {id:'count',label:'Zliczanie',title:'Poziom 1: zlicz bez count',grouping:'solo',
-   intro:'Najpierw znajdź błąd w cudzym kodzie — przewidź, co wypisze. Potem napisz własną funkcję zlicz(tekst, znak) i porównaj ją z count.',
-   reading:{title:'Licznik zawsze PRZED pętlą',paragraphs:[
-    'Schemat zliczania: licznik = 0 przed pętlą, w pętli warunek i licznik = licznik + 1, return po pętli. Każda z tych trzech linii ma swoje miejsce — przesunięta o jedno wcięcie zmienia wynik.',
-    'Metoda tekst.count(znak) robi to samo. Twoja funkcja i count muszą dawać identyczne wyniki dla tych samych danych — to najprostszy test, czy algorytm jest dobry.'
+   intro:'Najpierw przewidź, co wypisze cudzy program z błędem. Potem napisz własną funkcję zlicz(tekst, znak) i porównaj ją z gotową metodą count.',
+   reading:{title:'Liczenie jak gole w meczu',paragraphs:[
+    'Przed meczem wynik to 0. Po każdym golu dodajesz 1, a wynik ogłaszasz po ostatnim gwizdku. Program liczący znaki ma te same trzy momenty.',
+    'O tym, ile razy wykona się linia, decyduje wcięcie. Wcięta pod for wykonuje się dla każdego znaku. Bez wcięcia wykonuje się tylko raz.',
+    'Metoda tekst.count(znak) robi to samo. Twoja funkcja i count mają dawać identyczne wyniki dla tych samych danych.'
    ],example:{question:'Przykład rozwiązany: zlicz("kajak", "k")',answer:'licznik: k → 1, a → 1, j → 1, a → 1, k → 2. Wynik 2, tak samo jak "kajak".count("k").'}},
-   ...note(10,'Najpierw przewidywanie (2 min) — większość wpisze 2, a program wypisze 1. Zapytaj, kto wie dlaczego, zanim pokażesz wyjaśnienie. Potem funkcja zlicz. Po zaliczeniu uczniowie odpowiadają na pytanie o „Ala ma kota”: tu wraca wielkość liter.','Dlaczego błędny program wypisał 1 dla „banan”?','licznik = 0 jest w pętli, więc przy każdym znaku licznik się zeruje. Zostaje tylko wynik ostatniego znaku — n, więc 1.','return w środku pętli (koniec po pierwszym znaku), licznik + 1 bez przypisania, porównanie z nazwą zmiennej zamiast z parametrem znak.','Dla szybkich: zlicz_bez_wielkosci(tekst, znak) — dopisz lower() po obu stronach porównania.'),
+   ...note(10,'Najpierw przewidywanie (2 min) — większość wpisze 2, a program wypisze 1. Zapytaj, kto wie dlaczego, zanim pokażesz wyjaśnienie. Potem funkcja zlicz. Po zaliczeniu uczniowie liczą „a” w zdaniu „Ania je ananasa” (wynik 5): tu wraca wielkość liter.','Dlaczego błędny program wypisał 1 dla „banan”?','licznik = 0 jest w pętli, więc przy każdym znaku licznik się zeruje. Zostaje tylko wynik ostatniego znaku — n, więc 1.','return w środku pętli (koniec po pierwszym znaku), licznik + 1 bez przypisania, porównanie z nazwą zmiennej zamiast z parametrem znak.','Dla szybkich: zlicz_bez_wielkosci(tekst, znak) — dopisz lower() po obu stronach porównania.'),
    activities:[
     {type:'pythonLab',id:'pc-bug',mode:'predict',points:2,file:'blad.py',title:'Znajdź błąd: co wypisze ten program?',
      prompt:'Ktoś chciał policzyć litery „n” w słowie „banan”. Przeczytaj kod uważnie — jedna linia jest w złym miejscu. Co naprawdę wypisze program?',
@@ -80,14 +81,14 @@ const lessonForSolo = {
       {call:'all(zlicz(t, z) == t.count(z) for t, z in [("aaaa", "a"), ("Mississippi", "s"), ("", "x")])',expected:'True',label:'Te same wyniki co str.count'}
      ],
      sourceChecks:[{pattern:'tekst\\.count\\(',absent:true,label:'Funkcja nie używa gotowego count',hint:'Usuń count z funkcji zlicz — napisz pętlę z licznikiem. (W print poniżej funkcji count może zostać.)'}],
-     hints:['Przed pętlą: `licznik = 0`. Pętla: `for z in tekst:`','W pętli: `if z == znak:` i pod spodem (8 spacji) `licznik = licznik + 1`.','Na końcu, poza pętlą (4 spacje): `return licznik`.'],
-     questions:[{q:'Ile zwróci zlicz("Ala ma kota", "a")?',answer:'3',inputLabel:'Wynik',explain:'Trzy małe „a”: Al-a, m-a, kot-a. Wielkie A na początku to inny znak. Jeśli chcesz liczyć oba, porównuj z.lower() == znak.',hint:'Policz tylko małe a.'}]}
+     hints:['Wróć do programu z „bananem”. Która linia stała tam za głęboko? U siebie ustaw ją we właściwym miejscu.','Pętla to `for z in tekst:`. W środku postaw `if z == znak:`, a pod nim (8 spacji) zwiększ licznik o 1.','Na końcu, poza pętlą (4 spacje), wpisz `return licznik`. Jeśli stoi w pętli, funkcja kończy się po pierwszym znaku.'],
+     questions:[{q:'Ile odda zlicz("Ania je ananasa", "a")?',answer:'5',inputLabel:'Wynik',explain:'Jedno małe „a” na końcu słowa „Ania” i cztery w „ananasa”. Wielkie A na początku to inny znak. Żeby liczyć oba, porównuj z.lower() == znak.',hint:'Policz osobno w każdym słowie. Czy funkcja uzna wielkie A z początku zdania?'}]}
    ]},
   {id:'compare',label:'Porównanie',title:'Poziom 2: mniejszy(a, b) — Twoje własne <',grouping:'solo',
    intro:'Lista kontaktów, ranking graczy, sortowanie plików — wszędzie działa porównanie tekstów. Ułóż z klocków funkcję, która robi to samo co a < b. Testy porównają ją z prawdziwym <.',
    reading:{title:'Do pierwszej różnicy',paragraphs:[
-    'Pętla while idzie po indeksach i, dopóki oba teksty mają znak na pozycji i. Na pierwszej różnicy funkcja od razu zwraca a[i] < b[i] — porównanie dwóch znaków (kodów). Jeśli pętla dojdzie do końca krótszego tekstu bez różnicy, wygrywa krótszy: return len(a) < len(b).',
-    'Dla takich samych tekstów oba warunki dają False — „ala” nie jest mniejsza od „ala”. Dokładnie tak działa a < b w Pythonie, łącznie z pułapką: polskie litery mają duże kody, więc „Łukasz” jest „większy” niż „Zosia”.'
+    'Pętla while idzie po indeksach i, dopóki oba teksty mają znak na pozycji i. Na pierwszej różnicy funkcja od razu zwraca a[i] < b[i] — porównanie dwóch znaków (kodów). Jeśli pętla dojdzie do końca krótszego tekstu i nie znajdzie różnicy, o kolejności decyduje długość.',
+    'Dla takich samych tekstów oba warunki dają False — „ala” nie jest mniejsza od „ala”. Dokładnie tak działa a < b w Pythonie: liczą się kody znaków, a nie miejsce w alfabecie.'
    ],example:{question:'Przykład rozwiązany: mniejszy("ala", "alaska")',answer:'i = 0, 1, 2: znaki równe. Przy i = 3 tekst „ala” się kończy, pętla staje. len("ala") < len("alaska") → True.'}},
    ...note(11,'Układanka jest dla wszystkich; nie podpowiadaj od razu, którą linią jest pułapka. Po zaliczeniu zadaj pytanie o „Łukasz” i „Marek” na forum — i zapytaj, jak to naprawić (porównywać według alfabetu polskiego — w Pythonie robi to moduł locale, czego dziś nie robimy).','Dlaczego funkcja zwraca od razu a[i] < b[i], a nie sprawdza dalszych znaków?','Bo pierwsza różnica rozstrzyga kolejność — dalsze znaki nie mogą tego zmienić.','Pętla bez warunku i < len(b) (IndexError dla „alaska”, „ala”), return True/False na stałe zamiast porównania znaków, zła kolejność warunków.','Zapytaj, jak przerobić funkcję, żeby nie rozróżniała wielkości liter (lower() na początku).'),
    activities:[
@@ -104,7 +105,7 @@ const lessonForSolo = {
       {call:'mniejszy("", "a")',expected:'True',label:'Pusty tekst'},
       {call:'all(mniejszy(a, b) == (a < b) for a in ["Zosia", "adam", "Łukasz", "Ola", "Olaf"] for b in ["Zosia", "adam", "Łukasz", "Ola", "Olaf"])',expected:'True',label:'Te same wyniki co <'}
      ],
-     hints:['Kolejność: def, i = 0, while, if, return a[i] < b[i], i = i + 1, return len…','`i = i + 1` jest w pętli, ale NIE pod if (2 poziomy wcięcia, tak jak if). Ostatni return jest poza pętlą (1 poziom).']},
+     hints:['Pod nagłówkiem ustaw `i` na zero. Potem idzie pętla, która działa, dopóki oba teksty mają znak na pozycji `i`.','Różnica od razu kończy funkcję, więc jej `return` stoi najgłębiej. `i = i + 1` jest w pętli, ale już nie pod `if`.','Ostatni `return` stoi poza pętlą. Trafiasz do niego, gdy wszystkie wspólne znaki są równe. Kto ma być wtedy pierwszy: krótszy czy dłuższy tekst?']},
     {type:'pythonLab',id:'pc-less-q',mode:'code',points:1,file:'kontakty.py',title:'Sprawdź: kontakty po kodach',
      requires:'pc-less',requiresTitle:'Układanka: mniejszy(a, b)',
      prompt:'Uruchom program — sortuje kontakty wbudowanym `sorted`, czyli tym samym porównaniem co Twoja funkcja. Odpowiedz na pytanie.',
@@ -115,7 +116,7 @@ const lessonForSolo = {
    intro:'Dwa wskaźniki: i od lewej, j od prawej. Dopisz brakujący warunek, a potem odblokuj wersję zdaniową: „Kobyła ma mały bok”.',
    reading:{title:'Dwa wskaźniki',paragraphs:[
     'i = 0 wskazuje pierwszy znak, j = len(t) − 1 — ostatni. Dopóki i < j: jeśli znaki są różne, od razu return False. Jeśli równe — i idzie w prawo, j w lewo. Gdy się spotkają, wszystkie pary były równe: return True. Pusty tekst i jedna litera to też palindromy — pętla nie wykona się ani razu.',
-    'Zdania trzeba najpierw przygotować: zamienić na małe litery i usunąć spacje (t.lower().replace(" ", "")). Dopiero potem sprawdzasz palindrom tą samą funkcją. Rozdzielenie „przygotuj” i „sprawdź” to dobry nawyk — każdą część testujesz osobno.'
+    'Zdanie najpierw przygotuj: zamień na małe litery i usuń spacje. Pomogą metody lower i replace. Na przykład "a-b-c".replace("-", "") daje "abc", bo zamienia myślnik na pusty tekst. Dopiero potem sprawdzasz palindrom tą samą funkcją co dla słowa.'
    ],example:{question:'Przykład rozwiązany: „Elf układał kufle”',answer:'lower + bez spacji → „elfukładałkufle”. e = e, l = l, f = f, u = u, k = k, ł = ł, a = a, środkowe d zostaje. Palindrom.'}},
    ...note(9,'Poziom 3a jest krótki (jeden if). Poziom 3b odblokowuje się po 3a. Zapytaj przed sprawdzeniem: który test wywróci funkcję zdaniową, jeśli zapomnisz lower()? (Kobyła — K i k).','Dlaczego czy_palindrom("") zwraca True i czy to rozsądne?','Pętla while 0 < -1 się nie wykona, więc funkcja zwraca True. To umowa: pusty tekst czyta się tak samo od tyłu. Ważne, żeby funkcja się nie wywróciła.','return True wewnątrz pętli (sprawdza tylko pierwszą parę), brak j = j − 1 (pętla nieskończona — środowisko przerwie po 3 s), replace bez przypisania.','Dla szybkich: usuń też przecinki i znaki zapytania (kolejne replace albo pętla z isalpha).'),
    activities:[
@@ -131,7 +132,7 @@ const lessonForSolo = {
       {call:'czy_palindrom("x")',expected:'True',label:'Jedna litera'},
       {call:'czy_palindrom("Kajak")',expected:'False',label:'K ≠ k — wielkość liter się liczy'}
      ],
-     hints:['Warunek: `if t[i] != t[j]:` — z dwukropkiem, w pętli (8 spacji wcięcia).','Pod warunkiem (12 spacji): `return False`.']},
+     hints:['Znaki odczytasz przez `t[i]` i `t[j]`. Jakim znakiem Python sprawdza, że dwie wartości są różne?','Warunek `if t[i] != t[j]:` wstaw w pętli (8 spacji), nad liniami, które przesuwają wskaźniki.','Pod warunkiem (12 spacji) wpisz `return False`. Końcowe `return True` zostaw tam, gdzie jest.']},
     {type:'pythonLab',id:'pc-pal2',mode:'code',points:3,file:'palindrom_zdanie.py',title:'Poziom 3b: palindrom zdaniowy',
      requires:'pc-pal',requiresTitle:'Poziom 3a: czy_palindrom(t)',
      prompt:'Uzupełnij `czy_palindrom_zdanie(zdanie)`: najpierw zamień tekst na małe litery i usuń spacje, potem wywołaj gotową `czy_palindrom`.',
@@ -144,7 +145,7 @@ const lessonForSolo = {
       {call:'czy_palindrom_zdanie("Ala ma kota")',expected:'False'},
       {call:'czy_palindrom_zdanie("Kajak")',expected:'True',label:'Wielka litera na początku'}
      ],
-     hints:['Małe litery: `zdanie.lower()`. Bez spacji: `.replace(" ", "")`.','Połącz w jednej linii: `t = zdanie.lower().replace(" ", "")`'],
+     hints:['Potrzebujesz dwóch metod: `lower()` i `replace`. W przykładzie `replace` usunęło myślniki. Co chcesz usunąć tutaj?','Metody połączysz kropką: `t = zdanie.lower().replace(…, "")`. W miejscu kropek wpisz spację w cudzysłowie.'],
      summary:'Palindromy zdaniowe: {passed}/{total} testów'}
    ]},
   {id:'anagram',label:'Anagram',title:'Poziom 4: anagram z Twoim zlicz',grouping:'solo',
@@ -167,11 +168,11 @@ const lessonForSolo = {
       {call:'czy_anagram("aab", "abb")',expected:'False',label:'Te same litery, inna liczba'},
       {call:'czy_anagram("", "")',expected:'True',label:'Dwa puste teksty'}
      ],
-     hints:['Długości: `if len(a) != len(b):` i `return False`.','Pętla: `for litera in a:`, w niej `if zlicz(a, litera) != zlicz(b, litera):` i `return False`.']}
+     hints:['Zacznij od warunku, który nie potrzebuje pętli: porównaj `len(a)` i `len(b)`.','Pętla to `for litera in a:`. W środku porównaj `zlicz(a, litera)` z `zlicz(b, litera)`.','Obie różnice kończą funkcję przez `return False`. `return True` zostaje na końcu, poza pętlą.']}
    ]},
   {id:'result',label:'Wynik',title:'Twój wynik',grouping:'class',
    intro:'Punkty z poziomów. Zaznacz samoocenę i pokaż kartę nauczycielowi.',
-   ...note(4,'Zapytaj: który test brzegowy wywrócił najwięcej funkcji? (zwykle wielkość liter albo pusty tekst). Pytanie na wyjście. Zapowiedz: następnym razem wyszukiwanie wzorca — Ctrl+F w Twoim kodzie i licznik porównań.','Który test brzegowy najczęściej wywraca funkcje na tekstach i dlaczego?','Wielkość liter (A ≠ a, inne kody) i pusty tekst (pętla się nie wykonuje albo indeks wychodzi poza tekst).','„Działa dla mojego przykładu, więc działa” — jeden przykład to nie test.','Zapytaj, jakie testy dopisaliby do walidatora nicku z poprzedniej lekcji.'),
+   ...note(4,'Zapytaj: który test brzegowy wywrócił najwięcej funkcji? (zwykle wielkość liter albo pusty tekst). Pytanie na wyjście. Zapowiedz: następnym razem wyszukiwanie wzorca — Ctrl+F w Twoim kodzie i licznik porównań.','Który test brzegowy najczęściej wywraca funkcje na tekstach i dlaczego?','Wielkość liter (A ≠ a, inne kody) i pusty tekst (pętla się nie wykonuje albo indeks wychodzi poza tekst).','„Działa dla mojego przykładu, więc działa” — jeden przykład to nie test.','Zapytaj, jakie testy dopisaliby do strażnika nicków z lekcji o danych tekstowych.'),
    activities:[{type:'resultCard',id:'result',title:'Pokonaj bibliotekę — wynik',sources:['pc-r1','pc-r2','pc-bug','pc-zlicz','pc-less','pc-less-q','pc-pal','pc-pal2','pc-anagram'],badges:[
     {min:0,name:'Tester na stażu',text:'Pierwsze funkcje są. Wróć do testów z ✗ — każdy mówi, co poprawić.'},
     {min:0.5,name:'Autor własnego count',text:'Twoje funkcje robią to co biblioteka. Jeszcze kilka przypadków brzegowych i będą kuloodporne.'},
