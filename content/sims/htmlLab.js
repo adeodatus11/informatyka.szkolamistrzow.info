@@ -394,7 +394,7 @@ function cssIssue(i) {
 const lc = s => String(s || '').toLowerCase();
 const matchesAny = (text, list) => [].concat(list || []).some(p => p instanceof RegExp ? p.test(text) : lc(text).includes(lc(p)));
 const re = p => p instanceof RegExp ? p : new RegExp(p, 'i');
-const plural = (n, one, few, many) => n === 1 ? one : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? few : many;
+export const plural = (n, one, few, many) => n === 1 ? one : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? few : many;
 
 /** Elementy spełniające filtry kryterium (tekst min/max, wyłączenia, „zawiera element”). */
 function filtered(root, c) {
@@ -458,7 +458,7 @@ export function runCheck(c, ctx) {
       const imgs = select(root, 'img');
       if (imgs.length < (c.min ?? 1)) return {ok: false, info: `Obrazków: ${imgs.length} (min. ${c.min ?? 1}).`};
       if (c.exist !== false) { const bad = imgs.find(i => !imageExists(i.attrs.src)); if (bad) return {ok: false, info: `Linia ${bad.line}: pliku „${bad.attrs.src || '(brak src)'}” nie ma w folderze strony.`}; }
-      if (c.alt !== false) { const bad = imgs.find(i => !(i.attrs.alt || '').trim() || (c.altMin && i.attrs.alt.trim().length < c.altMin)); if (bad) return {ok: false, info: `Linia ${bad.line}: obrazek bez opisu alt.`}; }
+      if (c.alt !== false) { const bad = imgs.find(i => !(i.attrs.alt || '').trim() || (c.altMin && i.attrs.alt.trim().length < c.altMin)); if (bad) return {ok: false, info: `Linia ${bad.line}: ${(bad.attrs.alt || '').trim() ? `opis alt „${bad.attrs.alt.trim()}” jest za krótki, napisz, co widać na obrazku` : 'obrazek bez opisu alt'}.`}; }
       return {ok: true, info: `Obrazki: ${imgs.length}, wszystkie w porządku.`};
     }
     case 'closed': {
@@ -492,6 +492,9 @@ export function runCheck(c, ctx) {
       if (as.length < (c.min ?? 1)) return {ok: false, info: `Linków: ${as.length} (min. ${c.min ?? 1}).`};
       const bad = as.find(a => !(a.attrs.href || '').trim() || isLocalPath(a.attrs.href) || (c.pattern && !re(c.pattern).test(a.attrs.href)));
       if (bad) return {ok: false, info: `Linia ${bad.line}: ${!(bad.attrs.href || '').trim() ? 'link bez href' : isLocalPath(bad.attrs.href) ? 'link do Twojego dysku' : 'nieprawidłowy adres'}.`};
+      const ids = new Set(select(root, '[id]').map(el => el.attrs.id));
+      const lost = as.find(a => /^#./.test(a.attrs.href.trim()) && !ids.has(a.attrs.href.trim().slice(1)));
+      if (lost) return {ok: false, info: `Linia ${lost.line}: link prowadzi do ${lost.attrs.href.trim()}, ale żaden element nie ma id="${lost.attrs.href.trim().slice(1)}".`};
       return {ok: true, info: `Linki: ${as.length}, wszystkie z adresem.`};
     }
     case 'noLocal': {
@@ -506,7 +509,11 @@ export function runCheck(c, ctx) {
     case 'linked': return ctx.cssLinked ? {ok: true, info: 'style.css podłączony.'} : {ok: false, info: 'Brak <link rel="stylesheet" href="style.css">.'};
     case 'css': {
       const sels = [].concat(c.sel), props = [].concat(c.props || c.prop);
+      // anyProp: wystarczy, że jedna z właściwości ma dobrą wartość (np. max-width albo width)
+      if (c.anyProp) for (const p of props) { const pv = cssValue(ctx.css.rules, sels, p); if (pv) { const t = cssTest(c, pv, `${sels[0]} { ${p}: ${pv} }`); if (t.ok) return t; } }
       const v = cssValue(ctx.css.rules, sels, props);
+      // missingOk: kryterium „usuń regułę” — brak deklaracji też jest dobrym rozwiązaniem
+      if (!v && c.missingOk) return {ok: true, info: `Nie ma już ${props[0]} w regule ${sels[0]}.`};
       if (!v && ctx.tabRules && !ctx.cssLinked && cssValue(ctx.tabRules, sels, props)) return {ok: false, info: 'Reguła jest w style.css, ale arkusz nie jest podłączony w <head> — przeglądarka go nie widzi.'};
       if (!v) return {ok: false, info: `Brak reguły ${sels[0]} { ${props[0]}: …; }`};
       return cssTest(c, v, `${sels[0]} { ${props[0]}: ${v} }`);
@@ -547,7 +554,7 @@ function cssTest(c, v, where) {
     default: ok = true;
   }
   if (ok && c.pattern && !re(c.pattern).test(v)) ok = false;
-  const why = ok ? '' : c.test === 'dark' ? ' — za jasny' : c.test === 'light' ? ' — za ciemny' : c.test === 'colorful' ? ' — kolor zbyt szary albo za ciemny' : c.test === 'minPx' ? ` — za mało (min. ${c.value}px)` : (c.test === 'color' || c.test === 'notWhite') && !col ? ' — to nie jest kolor' : '';
+  const why = ok ? '' : c.test === 'dark' ? ' — za jasny' : c.test === 'light' ? ' — za ciemny' : c.test === 'colorful' ? ' — kolor zbyt szary albo za ciemny' : c.test === 'minPx' ? ` — za mało (min. ${String(c.value).replace('.', ',')}${c.unit ?? 'px'})` : (c.test === 'color' || c.test === 'notWhite') && !col ? ' — to nie jest kolor' : '';
   return {ok, info: where ? `Teraz: ${where}${why}` : `Teraz: ${v}${why}`};
 }
 /** Pierwszy kolor w wartości CSS (też w skrócie background: #000 url(…)). */
@@ -574,7 +581,7 @@ export function resolvedColors(rules, sel, inherit = []) {
  */
 export function runChecks(checks, ctx, keep = null) {
   const lost = (keep || []).find(k => select(ctx.root, k.sel).length < (k.min ?? 1));
-  return Object.fromEntries((checks || []).map(c => [c.id, lost ? {ok: false, info: `Brakuje ${lost.label || lost.sel} — nie usuwaj treści strony, tylko ją napraw.`} : runCheck(c, ctx)]));
+  return Object.fromEntries((checks || []).map(c => [c.id, lost ? {ok: false, lost: true, info: lost.info || `Brakuje ${lost.label || lost.sel} — nie usuwaj treści strony, tylko ją napraw.`} : runCheck(c, ctx)]));
 }
 /** Mapa {id: true/false} do zapisania w stanie. */
 export const passMap = results => Object.fromEntries(Object.entries(results).map(([k, r]) => [k, !!r.ok]));
@@ -758,7 +765,7 @@ export function buildDocument(html, css = '', {download = false} = {}) {
   const body = doctype ? src.slice(doctype[0].length) : src;
   const head = download
     ? '<!DOCTYPE html>\n<!-- Zapisano z edytora htmlLab (platforma Informatyka praktycznie). Arkusz style.css i obrazki z folderu strony są wbudowane w ten plik. -->\n'
-    : `<!DOCTYPE html><meta http-equiv="Content-Security-Policy" content="${escAttr(PREVIEW_CSP)}">`;
+    : `<!DOCTYPE html><meta http-equiv="Content-Security-Policy" content="${escAttr(PREVIEW_CSP)}"><base href="about:srcdoc">`; // bez <base> link „#sekcja” wczytałby do ramki całą platformę
   return {doc: head + body.replace(/^\s*\n/, ''), removed};
 }
 /** Nazwa pliku do pobrania: małe litery, bez polskich znaków i spacji. */

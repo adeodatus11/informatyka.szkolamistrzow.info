@@ -145,6 +145,8 @@
 .hl-show-head p{margin:0;line-height:1.5}
 .hl-show-frame{border:1px solid var(--hl-line);border-radius:10px;overflow:hidden;background:#fff}
 .hl-show-frame:fullscreen .hl-frame{height:100vh !important}
+.hl-browser:fullscreen{background:#fff}
+.hl-browser:fullscreen .hl-frame{height:calc(100vh - 66px)}
 .hl-show-checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;font-size:.9rem}
 .hl-show-checks li{display:flex;gap:7px;padding:6px 9px;border-radius:7px;background:#f1faf4;border:1px solid #a9d6bd}
 .hl-show-checks li.is-bad{background:#fdf3f3;border-color:#e6b3b3}
