@@ -43,8 +43,8 @@ export function organizeSolo(original){
  }
  if(['13','97'].includes(id)){
   l.format.name='Samodzielny escape room';l.format.student='Poznasz zapis szesnastkowy, rozwiążesz zadania na bitach i otworzysz cztery kłódki serwerowni. Każdą odpowiedź sprawdzasz na swoim urządzeniu.';
-  l.format.teacher='Pokaż jeden przykład konwersji. Uczniowie wykonują zadania i samodzielnie otwierają kłódki; po błędzie korzystają ze wskazówki i poprawiają wynik. Szybsi przechodzą do zadania z kolorem. Omów sposób sprawdzenia odpowiedzi.';
-  stage('escape').intro='Samodzielnie otwórz cztery kłódki. Kolejna odblokowuje się po poprzedniej. Przed wpisaniem kodu sprawdź obliczenie na kartce.';
+  l.format.teacher='Pokaż dwa przykłady na konwerterze. Uczniowie wykonują zadania i samodzielnie otwierają kłódki; po błędzie korzystają ze wskazówki i poprawiają wynik. Szybsi przechodzą do zadania z kolorem. Omów sposób sprawdzenia odpowiedzi.';
+  stage('escape').intro='Drzwi szkolnej serwerowni się zatrzasnęły. Otwórz cztery kłódki z kodami hex, jedną po drugiej. Każdy kod najpierw policz na kartce. Zegar rusza, gdy klikniesz „Start”.';
   stage('escape').teacherNotes='Każdy wykonuje pełną grę na własnym urządzeniu. Jeśli uczeń utknie, zapytaj o wagę cyfry i sposób sprawdzenia kodu; nie odsyłaj go do wyniku sąsiada.';
   stage('escape').optionalExtension='Zapisz wybrane słowo bez polskich znaków jako bajty ASCII i sprawdź odkodowanie.';
  }

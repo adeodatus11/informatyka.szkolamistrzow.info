@@ -120,6 +120,8 @@ test('hex: gra w kolory jest deterministyczna i punktuje 0–2', () => {
   assert.equal(hex.roundPointsFor(0), 2);
   assert.equal(hex.roundPointsFor(150), 1);
   assert.equal(hex.roundPointsFor(400), 0);
+  assert.match(hex.colorTip({r: 255, g: 51, b: 0}, {r: 255, g: 136, b: 0}), /zielony \(G\): w celu jest 88, u Ciebie 33\. Było go za mało/);
+  assert.equal(hex.colorTip(c, c), 'To dokładnie ten kolor.');
   const game = {rounds: Array.from({length: 5}, () => ({points: 2}))};
   const res = hex.colorGameResult({games: [game, {rounds: [{points: 1}]}]});
   assert.equal(res.best, 10);

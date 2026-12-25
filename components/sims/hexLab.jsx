@@ -5,7 +5,7 @@ import './hexLab.css';
 import {orderOptions,optionKey} from './optionOrder.js';
 import {HEX_DIGITS,bitsToByte,nibbles,decToHex,groupBin,hexTable,nibbleTasks,checkNibbleTask,taskPoints,
  powerFields,checkPower,colorLock,parseColor,colorToHex,checkColor,macLock,checkMac,asciiLock,asciiTable,checkAscii,
- escapeLocks,escapeResult,lockOpen,lockPoints,formatTime,normHex,isHex,hexToDec,colorRound,COLOR_ROUNDS,colorDistance,roundPointsFor,colorGameResult} from '../../content/sims/hexLab.js';
+ escapeLocks,escapeResult,lockOpen,lockPoints,formatTime,normHex,isHex,hexToDec,colorRound,COLOR_ROUNDS,colorDistance,roundPointsFor,colorTip,colorGameResult} from '../../content/sims/hexLab.js';
 
 const pts=n=>String(n).replace('.',',');
 function Msg({m}){if(!m)return null;return <div className={`hexlab-msg ${m.ok?'is-ok':'is-retry'}`} role="status"><Icon name={m.ok?'check':'warning'} size={20}/><span>{m.text}</span></div>;}
@@ -85,7 +85,7 @@ function Escape({value={},onChange}){
  const header=<span className="hexlab-hud"><span><Icon name="clock" size={16}/><b aria-label="Czas">{formatTime(elapsed)}</b></span><span className="hexlab-score">{r.score}/12 pkt</span></span>;
  if(!value.startedAt)return <Window dark title="SERWEROWNIA · zamek elektroniczny" right={header}><div className="hexlab-body hexlab-intro">
   <Icon name="shield" size={44}/><h3>Drzwi serwerowni właśnie się zatrzasnęły.</h3>
-  <p>System zamka ma 4 kłódki. Każda otwiera się dopiero po rozwiązaniu poprzedniej. Fabularnie macie 30 minut, zanim klimatyzacja się wyłączy i serwery zaczną się przegrzewać.</p>
+  <p>System zamka ma 4 kłódki. Następna odblokowuje się dopiero po otwarciu poprzedniej. Klimatyzacja właśnie się wyłączyła, a serwery robią się coraz cieplejsze. Zegar mierzy czas, ale za spokojną pracę nie tracisz punktów.</p>
   <ul className="hexlab-rules"><li><b>3 pkt</b> za kłódkę otwartą za 1. razem</li><li><b>2 pkt</b> za 2.–3. próbę</li><li><b>1 pkt</b> później — każda błędna próba daje mocniejszą podpowiedź</li></ul>
   <button type="button" className="btn" onClick={()=>save({...value,startedAt:Date.now(),active:0})}>Start — zegar rusza <Icon name="right" size={18}/></button></div></Window>;
  return <Window dark title="SERWEROWNIA · zamek elektroniczny" right={header}>
@@ -97,7 +97,7 @@ function Escape({value={},onChange}){
    {!st.solved&&<button type="button" className="btn" onClick={check}>Spróbuj otworzyć <Icon name="right" size={18}/></button>}
    <Msg m={st.msg}/>
    {st.solved&&active<escapeLocks.length-1&&<button type="button" className="btn" onClick={()=>save({...value,active:active+1})}>Następna kłódka <Icon name="right" size={18}/></button>}
-   {r.done&&<div className="hexlab-win" role="status"><Confetti/><Icon name="trophy" size={42}/><h3>Drzwi otwarte! Jesteście wolni.</h3><p>4/4 kłódek w czasie <b>{formatTime(value.finishedAt-value.startedAt)}</b>. Wynik: <b>{r.score}/12 pkt</b>.</p><p className="small">Szybcy? Przejdź do etapu „Trafisz kolor?” i zmierz się z grą.</p></div>}
+   {r.done&&<div className="hexlab-win" role="status"><Confetti/><Icon name="trophy" size={42}/><h3>Drzwi otwarte! Wychodzisz.</h3><p>4/4 kłódek w czasie <b>{formatTime(value.finishedAt-value.startedAt)}</b>. Wynik: <b>{r.score}/12 pkt</b>.</p><p className="small">Został Ci czas? Przejdź do następnego etapu i zagraj w „Trafisz kolor?”.</p></div>}
   </div>
  </Window>;
 }
@@ -112,14 +112,14 @@ function ColorGame({value={},onChange}){
  const total=game.rounds.reduce((s,r)=>s+r.points,0);const strongest=['czerwony (R)','zielony (G)','niebieski (B)'][[target.r,target.g,target.b].indexOf(Math.max(target.r,target.g,target.b))];
  return <Window title="Trafisz kolor? · gra" right={<span className="hexlab-score">Runda {Math.min(round+1,COLOR_ROUNDS)}/{COLOR_ROUNDS} · {total} pkt · rekord {res.best}/10</span>}>
   <div className="hexlab-body">
-   {showLast&&last&&<div className="hexlab-result" role="status"><div className="hexlab-swatches"><figure><span style={{background:last.target}}/><figcaption>Był: <b className="hexlab-mono">{last.target}</b></figcaption></figure><figure><span style={{background:last.guess}}/><figcaption>Twój: <b className="hexlab-mono">{last.guess}</b></figcaption></figure></div><p><b>+{last.points} pkt</b> · różnica kanałów: {last.dist} {last.points===2?'— snajper!':last.points===1?'— blisko.':'— następnym razem.'}</p></div>}
+   {showLast&&last&&<div className="hexlab-result" role="status"><div className="hexlab-swatches"><figure><span style={{background:last.target}}/><figcaption>Był: <b className="hexlab-mono">{last.target}</b></figcaption></figure><figure><span style={{background:last.guess}}/><figcaption>Twój: <b className="hexlab-mono">{last.guess}</b></figcaption></figure></div><p><b>+{last.points} pkt</b> {last.points===2?'· celny strzał':last.points===1?'· blisko':'· pudło'}. {colorTip(parseColor(last.guess),parseColor(last.target))}</p></div>}
    {!finished?<form onSubmit={shoot} className="hexlab-game">
     <div className="hexlab-target" style={{background:colorToHex(target)}} role="img" aria-label={`Kolor do odgadnięcia, runda ${round+1}`}/>
     <label className="hexlab-field hexlab-wide"><span>Twój kod koloru</span><span className="hexlab-input"><i>#</i><input value={guess} maxLength={7} autoComplete="off" spellCheck={false} placeholder="np. 3A9 lub 33AA99" onChange={e=>setGuess(e.target.value)}/></span></label>
     {err&&<p className="hexlab-bad" role="status">{err}</p>}
     <div className="hexlab-row"><button className="btn" type="submit">Strzelam <Icon name="right" size={18}/></button><button type="button" className="text-button" onClick={()=>setHint(true)}>Podpowiedź</button></div>
     {hint&&<p className="small muted" role="status">Najsilniejszy kanał: {strongest}. Ciemny kolor = małe liczby, jasny = duże.</p>}
-    <p className="small muted">Punkty: różnica kanałów do 96 → 2 pkt, do 192 → 1 pkt. Gra jest dla chętnych i nie wlicza się do oceny.</p>
+    <p className="small muted">Dodajemy różnice w trzech kanałach (R, G i B). Suma do 96 to 2 pkt, do 192 to 1 pkt. Gra jest dla chętnych i nie wlicza się do oceny.</p>
    </form>:<div className="hexlab-intro" role="status"><Icon name="palette" size={40}/><h3>Koniec gry: {total}/10 pkt</h3><p>Rekord: {res.best}/10. {total>=8?'Oko grafika. Serio.':total>=5?'Nieźle — kanały RGB już Cię słuchają.':'Kolory w hex to kwestia wprawy. Spróbuj jeszcze raz.'}</p><button type="button" className="btn secondary" onClick={()=>{save([...games,{rounds:[]}]);setShowLast(false);}}>Zagraj jeszcze raz (nowe kolory) <Icon name="reset" size={18}/></button></div>}
   </div>
  </Window>;
