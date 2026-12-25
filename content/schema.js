@@ -1,5 +1,7 @@
 export const note = (duration, teacherNotes, askStudents, expectedAnswers, commonMistakes, optionalExtension, skipIfShortOnTime = false) => ({duration, teacherNotes, askStudents, expectedAnswers, commonMistakes, optionalExtension, skipIfShortOnTime});
-export const choice = (id, question, options, correct, explanation, hint) => ({type:'choice', id, question, options, correct, explanation, hint: hint || 'Wróć do sytuacji z pytania i wybierz najprostsze uzasadnienie.'});
+// Awaryjna podpowiedź. Każde pytanie ma mieć własną — pilnuje tego tests/content-quality.test.mjs.
+export const GENERIC_HINT = 'Wróć do sytuacji z pytania i wybierz najprostsze uzasadnienie.';
+export const choice = (id, question, options, correct, explanation, hint) => ({type:'choice', id, question, options, correct, explanation, hint: hint || GENERIC_HINT});
 export const reveal = (id, cards) => ({type:'reveal', id, cards});
 const quickGuides={
  video02:['Rozpakuj ZIP przed pracą. Utwórz trzy foldery i przenieś do nich pliki według rozszerzeń.','Nadaj opisowe nazwy, spakuj folder ponownie i otwórz nowy ZIP, aby sprawdzić strukturę.'],

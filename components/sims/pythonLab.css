@@ -28,7 +28,8 @@
 .pl .btn:disabled{opacity:.55;cursor:not-allowed}
 .pl-btn-check{background:#1f4fa3;border-color:#1f4fa3}
 .pl-reset{margin-left:auto}
-.pl-keys{margin:-4px 0 0;font-size:.78rem;color:#54666c}
+.pl-code{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pl-keys{margin:-6px 0 0;font-size:.78rem;color:#54666c}
 
 /* Edytor */
 .pl-editor{display:flex;border:1px solid #b9c7be;border-radius:10px;background:#fbfcfa;overflow:hidden;font-family:var(--pl-mono);font-size:16px;line-height:24px}
