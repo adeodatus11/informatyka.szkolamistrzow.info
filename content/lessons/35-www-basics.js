@@ -86,7 +86,7 @@ const lessonForSolo = {
  objectives:['Wyjaśniam, co robi przeglądarka, a co serwer, gdy wpisuję adres strony.','Rozróżniam rolę HTML, CSS i JavaScriptu i wiem, dlaczego zrzut ekranu strony nie jest dowodem.','Zapisuję tytuł i rozdziały strony jako nagłówki <h1>–<h2>, tak jak style nagłówków w Wordzie.','Tworzę prostą stronę z nagłówkiem, akapitem, listą i obrazkiem z opisem alt.'],
  materials:['Komputer z przeglądarką (Chrome, Edge lub Firefox) — jeden na osobę; edytor HTML działa na platformie, bez instalacji i bez konta','Projektor do pokazania F12 i przykładu rozwiązanego','Opcjonalnie: kartka do planu strony w parze'],
  teacherGuide:{
-  preparation:'Sprawdź na komputerze z projektorem, czy działa F12 (narzędzia deweloperskie) — na niektórych komputerach szkolnych administrator je blokuje; wtedy hak pokazujesz tylko w edytorze na platformie. Strony uczniów istnieją tylko w ich przeglądarkach do odświeżenia — ocenę robisz przy komputerze ucznia w etapie 6 (widok „Twoja strona”). Pobranie pliku .html jest opcjonalne.',
+  preparation:'Sprawdź na komputerze z projektorem, czy działa F12 (narzędzia deweloperskie) — na niektórych komputerach szkolnych administrator je blokuje; wtedy hak pokazujesz tylko w edytorze na platformie. Strony uczniów istnieją tylko w ich przeglądarkach do odświeżenia — ocenę robisz przy komputerze ucznia w etapie „Wynik”, gdzie widać podgląd strony. Pobranie pliku .html jest opcjonalne.',
   summary:'Uczeń opisuje drogę strony (adres → DNS → serwer → HTML → przeglądarka), rozróżnia HTML/CSS/JS, zamienia „udawane nagłówki” na <h1>/<h2> i buduje stronę o hobby spełniającą 6 kryteriów. Na karcie wyniku: pytania, podmiana nagłówka, kolejność, dopasowania, poradnik i strona (maks. 17 pkt). Pytanie na wyjście: dlaczego screenshot strony nie jest dowodem?'
  },
  sections:[
@@ -94,8 +94,8 @@ const lessonForSolo = {
    intro:'Ktoś wrzuca na grupę klasy screena: „Jutro odwołane lekcje!”. Wygląda jak strona szkoły. Za 10 minut sam zrobisz taki obrazek — i zrozumiesz, dlaczego to żaden dowód. Najpierw dwa pytania z lekcji o Wordzie, bez notatek.',
    ...note(4,'Pokaż (albo opowiedz) screen z „odwołanymi lekcjami” i zapytaj, kto by uwierzył. Nie rozstrzygaj — wrócimy do tego w etapie 2. Dwa pytania powtórkowe z Worda bez notatek (retrieval practice); omów tylko błędne odpowiedzi. Podkreśl: nagłówki z Worda za chwilę spotkamy w HTML.','Skąd Word wie, co wstawić do spisu treści?','Z akapitów oznaczonych stylami Nagłówek 1, Nagłówek 2 itd. Ręcznie pogrubiony tekst nie jest nagłówkiem, więc go w spisie nie ma.','Uczniowie myślą, że wystarczy duża, pogrubiona czcionka. Word (i przeglądarka) patrzy na znaczenie akapitu, nie na wygląd.','Zapytaj, kto spotkał się z fałszywym screenem (np. „potwierdzenie przelewu” na OLX). To ten sam mechanizm.'),
    activities:[
-    choice('w35-r1','W Wordzie spis treści zrobił się sam. Z czego Word go zbudował?',['Z akapitów oznaczonych stylami Nagłówek 1 i Nagłówek 2','Z pogrubionych, większych linijek tekstu','Z pierwszych słów każdej strony','Z tekstu wpisanego w nagłówku i stopce strony'],[0],'Spis treści zbiera akapity ze stylami nagłówków. Dlatego w HTML też oznaczysz tytuły jako nagłówki <h1>, <h2> — wtedy przeglądarka i wyszukiwarka wiedzą, co jest tytułem.','Przypomnij sobie kartę Narzędzia główne → Style.'),
-    choice('w35-r2','Kolega zrobił tytuły rozdziałów ręcznie: pogrubienie i rozmiar 16. Co się stanie po kliknięciu „Aktualizuj spis treści”?',['Spis treści zaktualizuje się normalnie','Tych tytułów nie będzie w spisie — Word nie wie, że to nagłówki','Word sam zamieni je na Nagłówek 1','Spis treści zniknie z dokumentu'],[1],'Wygląd to nie znaczenie. Word bierze do spisu tylko akapity ze stylem nagłówka. Na stronach WWW jest identycznie: pogrubiony akapit to nie nagłówek.','Czy pogrubienie mówi Wordowi, że to tytuł rozdziału?')
+    choice('w35-r1','W Wordzie spis treści zrobił się sam. Z czego Word go zbudował?',['Z akapitów ze stylami Nagłówek 1 i 2','Z pogrubionych, większych linijek tekstu','Z pierwszych słów każdej strony','Z tekstu wpisanego w nagłówku i stopce strony'],[0],'Spis treści zbiera akapity ze stylami nagłówków. Dlatego w HTML też oznaczysz tytuły jako nagłówki <h1>, <h2> — wtedy przeglądarka i wyszukiwarka wiedzą, co jest tytułem.','Word nie ocenia wyglądu tekstu. Co nadajesz tytułowi na karcie Narzędzia główne, żeby Word wiedział, że to tytuł?'),
+    choice('w35-r2','Kolega zrobił tytuły rozdziałów ręcznie: pogrubienie i rozmiar 16. Co się stanie po kliknięciu „Aktualizuj spis treści”?',['Trafią do spisu, bo są duże i pogrubione','Spis je pominie, bo to zwykłe akapity','Word sam zamieni je na Nagłówek 1','Spis treści zniknie z dokumentu'],[1],'Wygląd to nie znaczenie. Word bierze do spisu tylko akapity ze stylem nagłówka. Na stronach WWW jest identycznie: pogrubiony akapit to nie nagłówek.','Dla Ciebie to tytuły, bo tak wyglądają. Po czym rozpoznaje je Word?')
    ]},
   {id:'kulisy',label:'Za kulisami',title:'HTML to tylko tekst',grouping:'solo',
    intro:'Każda strona to plik tekstowy z instrukcjami dla przeglądarki. Możesz go podejrzeć i zmienić — u siebie. Sprawdź to w dwóch miejscach: na tej stronie (F12) i w edytorze poniżej.',
@@ -108,13 +108,14 @@ const lessonForSolo = {
     {type:'htmlLab',id:'w35-fake',mode:'free',points:1,site:'gazeta-szkolna',title:'Podmień nagłówek „gazety”',product:'Fałszywy nagłówek',
      prompt:'Znajdź w kodzie linię z `<h1>` i zmień tekst między `<h1>` a `</h1>`, np. na „Jutro wolne dla wszystkich!”. Patrz na podgląd po prawej. Taki obrazek można by sfotografować i rozesłać — i nadal byłby fałszywy.',
      html:FAKE,doneText:'Gotowe — „gazeta” mówi teraz to, co chcesz. Na prawdziwym serwerze nic się nie zmieniło. Screenshot to nie dowód.'},
-    choice('w35-proof','Kolega przysyła screena ze strony szkoły: „Jutro odwołane lekcje!”. Co wiesz na pewno?',['Jest prawdziwy, bo widać logo szkoły','Nic — taki obraz da się zrobić w 10 sekund. Sprawdzę na stronie szkoły lub w dzienniku','Jest prawdziwy, bo widać adres strony','Jest prawdziwy, jeśli zrzut jest ostry i ma godzinę'],[1],'Logo, adres i godzina też są częścią obrazu, który można podmienić. Wiarygodne jest tylko źródło: strona szkoły albo dziennik, do którego wchodzisz sam.','Przypomnij sobie, co przed chwilą zrobiłeś w edytorze.')
+    choice('w35-proof','Kolega przysyła screena ze strony szkoły: „Jutro odwołane lekcje!”. Co wiesz na pewno?',['Że lekcji nie ma, bo widać logo szkoły','Tylko tyle, że ktoś ma taki obrazek','Że lekcji nie ma, bo widać adres strony','Że to podróbka, bo przyszła od kolegi'],[1],'Logo, adres i godzina też są częścią obrazu, który można podmienić. Żeby wiedzieć więcej, wejdź sam na stronę szkoły albo do dziennika i poszukaj ogłoszenia.','Twoja „gazeta” z edytora też ma nazwę, datę i godzinę. Czy dzięki temu mówi prawdę?')
    ]},
   {id:'droga',label:'Droga strony',title:'Co się dzieje po wpisaniu adresu?',grouping:'class',
-   intro:'Wpisujesz adres i po pół sekundy widzisz stronę. Po drodze dzieje się kilka rzeczy — i każda ma swój zawód w IT.',
-   reading:{title:'Klient, serwer i trzy języki strony',paragraphs:[
+   intro:'Wpisujesz adres i po pół sekundy widzisz stronę. Zobacz, co dzieje się po drodze i kto w firmie za to odpowiada.',
+   reading:{title:'Przeglądarka prosi, serwer odsyła pliki',paragraphs:[
     'Twoja przeglądarka to klient: prosi o stronę. Serwer to komputer, który przez całą dobę czeka na takie prośby i odsyła pliki. Adres URL (np. https://www.example.pl/menu.html) mówi, jakim sposobem (https), do jakiego serwera (www.example.pl) i po jaki plik (menu.html) iść. HTTPS oznacza połączenie szyfrowane — nikt po drodze nie podejrzy, co wpisujesz.',
-    'Serwer nie wysyła gotowego obrazka strony, tylko pliki z instrukcjami: najpierw plik HTML, a potem to, co w nim wskazano (arkusz stylów, obrazki, skrypty). Dopiero Twoja przeglądarka składa z nich to, co widzisz. Co jest w tych plikach — sprawdzisz w następnym etapie.'
+    'Serwer nie wysyła gotowego obrazka strony, tylko pliki z instrukcjami: najpierw plik HTML, a potem to, co w nim wskazano (arkusz stylów, obrazki, skrypty). Dopiero Twoja przeglądarka składa z nich to, co widzisz. Co jest w tych plikach — sprawdzisz w następnym etapie.',
+    'Przy stronie pracują różne osoby. UX designer projektuje, jak wygodnie się z niej korzysta. Front-end developer tworzy to, co działa w przeglądarce. Back-end developer pisze programy, które działają na serwerze.'
    ]},
    ...note(5,'Nauczanie jawne: przejdź z klasą schemat krok po kroku (przycisk „Odkryj kolejny krok”), przy DNS powiedz „książka telefoniczna internetu”. Potem uczniowie sami układają kolejność i dopasowują zawody. Omów jedno pytanie, w którym było najwięcej błędów.','Co robi serwer, a co przeglądarka, gdy otwierasz stronę?','Serwer odsyła pliki (HTML, CSS, obrazki). Przeglądarka je pobiera i rysuje z nich stronę na moim ekranie.','Uczniowie mylą przeglądarkę z wyszukiwarką (Chrome ≠ Google) i myślą, że strona „mieszka” w przeglądarce.','Zapytaj, który zawód z dopasowania wydaje się najciekawszy i czego by się trzeba nauczyć po technikum.'),
    activities:[
@@ -127,9 +128,9 @@ const lessonForSolo = {
     ]},
     {type:'sequence',id:'w35-seq',question:'Ułóż kroki w kolejności: od wpisania adresu do zobaczenia strony.',options:['DNS podaje adres IP serwera','Wpisujesz adres strony w pasku przeglądarki','Przeglądarka rysuje stronę z HTML i CSS','Serwer odsyła plik HTML','Przeglądarka prosi serwer o plik (HTTPS)'],correct:[1,0,4,3,2],explanation:'Adres → DNS (numer IP) → prośba do serwera → serwer odsyła HTML → przeglądarka rysuje stronę.',hint:'Zanim przeglądarka zapyta serwer, musi znać jego numer IP.'},
     {type:'matching',id:'w35-jobs',question:'Kto to robi w firmie, która tworzy strony?',options:['Front-end developer','Back-end developer','UX designer'],rows:[
-     {label:'Rysuje makiety i sprawdza z ludźmi, czy łatwo zamówić pizzę w 3 kliknięciach',correct:[2],explanation:'UX (user experience) to projektowanie wygody użytkownika.'},
-     {label:'Pisze HTML, CSS i JavaScript — wszystko, co działa w przeglądarce',correct:[0],explanation:'Front-end to „przód” strony: to, co widzisz.'},
-     {label:'Programuje serwer: zapis zamówień w bazie, logowanie, płatności',correct:[1],explanation:'Back-end to „zaplecze” — część na serwerze.'}
+     {label:'Rysuje makiety i sprawdza z ludźmi, czy łatwo zamówić pizzę w 3 kliknięciach',correct:[2],explanation:'UX (user experience) to projektowanie wygody użytkownika.',hint:'Ta osoba nie pisze jeszcze kodu. Sprawdza, czy klientowi jest wygodnie.'},
+     {label:'Sprawia, że menu pizzerii dobrze wygląda i na telefonie, i na laptopie',correct:[0],explanation:'Front-end to „przód” strony: to, co widzisz i klikasz w przeglądarce.',hint:'Efekt tej pracy widać od razu po otwarciu strony na telefonie.'},
+     {label:'Pisze program, który zapisuje zamówienia w bazie i sprawdza hasła',correct:[1],explanation:'Back-end to „zaplecze” strony, czyli część na serwerze.',hint:'Baza zamówień nie leży na telefonie klienta. Gdzie musi działać taki program?'}
     ]}
    ]},
   {id:'warstwy',label:'Trzy warstwy',title:'Trzy warstwy strony: HTML, CSS, JavaScript',grouping:'solo',
@@ -142,11 +143,11 @@ const lessonForSolo = {
    activities:[
     {type:'webLayers',id:'w35-layers',title:'Wyłącz warstwy po kolei'},
     {type:'matching',id:'w35-roles',question:'Przed chwilą wyłączałeś warstwy. Która za to odpowiada?',options:['HTML','CSS','JavaScript'],rows:[
-     {label:'Nagłówek „Menu”, lista pizz i zdjęcie',correct:[0],explanation:'Treść i jej znaczenie to HTML.'},
-     {label:'Czerwone tło, zaokrąglone przyciski, czcionka',correct:[1],explanation:'Wygląd to CSS.'},
-     {label:'Koszyk, który sam przelicza cenę po kliknięciu',correct:[2],explanation:'Zachowanie i obliczenia na stronie to JavaScript.'},
-     {label:'Sam przycisk „Dodaj” przy pizzy (bez koloru i bez działania)',correct:[0],explanation:'Przycisk jako element strony zapisuje się w HTML. Po wyłączeniu CSS i JS nadal był na stronie.'},
-     {label:'Komunikat „Dodano do koszyka!”, który wyskakuje po kliknięciu',correct:[2],explanation:'Reakcja na kliknięcie to zachowanie — JavaScript.'}
+     {label:'Nagłówek „Pizzeria u Bartka” i lista pizz',correct:[0],explanation:'Treść i jej znaczenie to HTML.',hint:'Przy którym wyłączonym przełączniku te teksty zniknęły ze strony?'},
+     {label:'Czerwone tło, zaokrąglone przyciski, czcionka',correct:[1],explanation:'Wygląd to CSS.',hint:'Treść była ta sama, a strona zrobiła się czarno-biała. Co wtedy wyłączyłeś?'},
+     {label:'Koszyk, który sam przelicza cenę po kliknięciu',correct:[2],explanation:'Zachowanie i obliczenia na stronie to JavaScript.',hint:'Klikaj „Dodaj” przy różnych ustawieniach przełączników. Kiedy suma przestaje rosnąć?'},
+     {label:'Sam przycisk „Dodaj” przy pizzy (bez koloru i bez działania)',correct:[0],explanation:'Przycisk jako element strony zapisuje się w HTML. Po wyłączeniu CSS i JS nadal był na stronie.',hint:'Wyłącz kolory i działanie naraz. Przycisk nadal stoi przy pizzy? Co go tam trzyma?'},
+     {label:'Komunikat „Dodano do koszyka!”, który wyskakuje po kliknięciu',correct:[2],explanation:'Reakcja na kliknięcie to zachowanie — JavaScript.',hint:'Zanim klikniesz, tego komunikatu nie ma na stronie. Co musi zadziałać, żeby się pojawił?'}
     ]},
    ]},
   {id:'anatomia',label:'Anatomia',title:'Znaczniki: style z Worda w wersji HTML',grouping:'class',
@@ -163,7 +164,7 @@ const lessonForSolo = {
      checks:[
       {id:'h1',type:'text',sel:'h1',includes:['praktyk'],label:'Tytuł poradnika jest nagłówkiem <h1>',hint:['Pierwsza linia w <body> to tytuł. Zamień `<p><b>` na `<h1>`, a `</b></p>` na `</h1>`.']},
       {id:'h2',type:'exists',sel:'h2',min:3,label:'Trzy tytuły rozdziałów są nagłówkami <h2>',hint:['Rozdziały to: „Zanim wyjdziesz z domu”, „Pierwsza godzina w firmie”, „Gdy czegoś nie wiesz”. Każdy zapisz jako `<h2>…</h2>`.']},
-      {id:'fake',type:'exists',sel:'p b',min:0,max:0,label:'Nie ma już „udawanych nagłówków” <p><b>…</b></p>',hint:['Zakładka „Walidator” pod edytorem nic tu nie podpowie — szukaj w kodzie `<b>`. Każde `<p><b>` zamień na nagłówek.']},
+      {id:'fake',type:'exists',sel:'p b',min:0,max:0,label:'Nie ma już „udawanych nagłówków” <p><b>…</b></p>',hint:['Poszukaj w kodzie znacznika `<b>`. Jeśli stoi zaraz za `<p>`, to udawany tytuł: oba znaczniki zastąp jednym nagłówkiem, także przy zamknięciu.']},
       {id:'title',type:'text',sel:'title',not:['Dokument bez nazwy'],min:10,label:'Karta przeglądarki ma opisowy <title>',hint:['W `<head>` zamień „Dokument bez nazwy” np. na „Pierwszy dzień na praktykach – poradnik”.']}
      ],doneText:'Poradnik ma prawdziwe nagłówki — konspekt wygląda jak spis treści w Wordzie.'}
    ]},
@@ -190,7 +191,7 @@ const lessonForSolo = {
    ]},
   {id:'wynik',label:'Wynik',title:'Twój wynik i Twoja strona',grouping:'class',
    intro:'Pokaż nauczycielowi swoją stronę (podgląd poniżej) i kartę wyniku. Strona żyje tylko w tej karcie przeglądarki — jeśli chcesz ją zachować, pobierz plik .html.',
-   ...note(4,'Obejrzyj strony przy komputerach (tryb „Pełny ekran” pomaga). Oceń według kryteriów widocznych pod podglądem: brak / częściowo / w pełni. Zadaj pytanie na wyjście. Zapowiedz: następnym razem więcej znaczników — tabele, linki i naprawianie zepsutej strony.','Dlaczego screenshot strony nie jest dowodem?','Bo HTML to tekst, który każdy może zmienić u siebie w przeglądarce (F12 albo edytor) i zrobić zrzut. Dowodem jest źródło: strona otwarta samodzielnie.','„Screen z adresem strony jest pewny” — adres na zrzucie też jest tylko obrazem.','Poproś o nazwanie jednej strony, której kod uczeń chciałby podejrzeć w domu przez F12, i jednej rzeczy, którą chce na niej znaleźć.'),
+   ...note(4,'Obejrzyj strony przy komputerach (tryb „Pełny ekran” pomaga). Oceń według kryteriów widocznych pod podglądem: brak / częściowo / w pełni. Zadaj pytanie na wyjście. Zapowiedz: następnym razem więcej znaczników — tabele, linki i naprawianie zepsutej strony.','Dlaczego screenshot strony nie jest dowodem?','Bo HTML to tekst, który każdy może zmienić u siebie w przeglądarce (F12 albo edytor) i zrobić zrzut. Dowodem jest źródło: strona otwarta samodzielnie.','„Screen z adresem strony jest pewny” — adres na zrzucie też jest tylko obrazem.','Poproś o nazwanie jednej strony, której kod uczeń chciałby podejrzeć przez F12, i jednej rzeczy, której będzie w nim szukać.'),
    activities:[
     {type:'htmlLab',id:'w35-show',mode:'show',from:'w35-hobby',title:'Twoja strona — pokaż ją nauczycielowi'},
     {type:'resultCard',id:'result',title:'Pierwsza strona WWW — wynik',sources:['w35-r1','w35-r2','w35-fake','w35-proof','w35-seq','w35-roles','w35-jobs','w35-headings','w35-hobby'],badges:[

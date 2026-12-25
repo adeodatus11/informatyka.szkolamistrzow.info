@@ -66,14 +66,13 @@ const lessonForSolo = {
  topic:'Znaczniki HTML: listy, tabele, linki, obrazki i dostępność',icon:'code',tags:['<table>','alt','napraw stronę'],duration:45,
  curriculum:'PP 2024 Informatyka – liceum/technikum, zakres podstawowy · II.2, II.3f: tworzenie strony WWW z użyciem znaczników HTML (nagłówki, listy, tabele, odnośniki, grafika); dostępność treści',
  format:{
-  name:'Warsztat: napraw → podyktuj → zbuduj',
+  name:'Warsztat: napraw → odtwórz → zbuduj',
   student:'Najpierw poznasz najważniejsze znaczniki i naprawisz stronę pizzerii z 6 błędami. Potem w parze dyktujecie sobie kod, a na koniec budujesz wizytówkę sprawdzaną automatycznie według 7 kryteriów. Efekt: Twoja wizytówka na ekranie, gotowa do pokazania.',
   teacher:'Start: retrieval practice z lekcji 35 (title, poprawne zamykanie). Krótko nauczanie jawne: karty znaczników i dopasowanie. Potem „napraw zepsutą stronę” — uczeń widzi objawy (pogrubiona połowa strony, brak zdjęcia), szuka przyczyn w kodzie, a walidator i stopniowane podpowiedzi prowadzą do poprawy (feedback prowadzący do poprawy). Dyktowanie w parach to tutoring rówieśniczy z rolami: dyktujący czyta kartę, piszący nie widzi karty; zamiana po 3 minutach. Wizytówka to zadanie samodzielne z jawnymi kryteriami; ocenę produktu robisz przy komputerze ucznia w etapie 6.',
   grouping:'Etapy 1–3 i 5 samodzielnie. Etap 4 w parach (dyktujący i piszący, zamiana ról po 3 minutach, każdy pisze u siebie). Bez pary (nieparzysta liczba osób albo ktoś woli sam): uczeń czyta kartę, zamyka ją i pisze kod z pamięci — zadanie i punkty są te same.',
   methods:[
    {name:'Retrieval practice',url:'https://metodyka.covepolska.pl/metoda-retrieval-practice.html'},
    {name:'Feedback prowadzący do poprawy',url:'https://metodyka.covepolska.pl/metoda-feedback-poprawa.html'},
-   {name:'Tutoring rówieśniczy (dyktowanie w parach)',url:'https://metodyka.covepolska.pl/metoda-peer-tutoring.html'},
    {name:'UDL — dostępność treści',url:'https://metodyka.covepolska.pl/metoda-udl.html'},
    {name:'Ocenianie kształtujące',url:'https://metodyka.covepolska.pl/metoda-ocenianie-ksztaltujace.html'}
   ]
@@ -82,7 +81,7 @@ const lessonForSolo = {
  materials:['Komputer z przeglądarką — jeden na osobę; edytor HTML na platformie, bez instalacji i bez konta','Projektor do pokazania kart znaczników i pierwszego błędu','Pary z sąsiadem z ławki przed etapem 4 (osoba bez pary pracuje sama)'],
  teacherGuide:{
   preparation:'Klucz do zepsutej strony: 1) </strong> po „we wtorki.”, 2) src="pizza.svg" zamiast ścieżki C:\\Users\\…, 3) alt z opisem pizzy, 4) <h3>Nasze pizze</h3> → <h2>, 5) <a href="…"> przy „Zamów online”, 6) pierwszy wiersz tabeli <th> zamiast <td>. Usunięcie treści nie zalicza błędu (symulator pilnuje, żeby akapity, menu, zdjęcie, tabela i link zostały). Ustal pary do dyktowania. Wizytówka: uczeń używa imienia lub pseudonimu i fikcyjnego e-maila — bez adresu i telefonu.',
-  summary:'Uczeń stosuje listy, tabelę z <th>, link z href i obrazek z alt, naprawia 6 błędów zepsutej strony i buduje wizytówkę spełniającą 7 kryteriów. Na karcie wyniku: pytania, dopasowanie, naprawa, dyktando i wizytówka (maks. 20 pkt). Pytanie na wyjście: co usłyszy niewidomy użytkownik przy obrazku bez alt?'
+  summary:'Uczeń stosuje listy, tabelę z <th>, link z href i obrazek z alt, naprawia 6 błędów zepsutej strony i buduje wizytówkę spełniającą 7 kryteriów. Na karcie wyniku: pytania, dopasowanie, naprawa, grafik odtworzony z karty i wizytówka (maks. 20 pkt). Pytanie na wyjście: co usłyszy niewidomy użytkownik przy obrazku bez alt?'
  },
  sections:[
   {id:'start',label:'Start',title:'„Obraz, obraz, link, link”',grouping:'class',
@@ -109,11 +108,11 @@ const lessonForSolo = {
      {title:'Wyróżnienie',icon:'warning',short:'<strong> <em>',text:'<strong> to coś ważnego (czytnik może to zaakcentować), <em> to akcent w zdaniu. Każde trzeba zamknąć — inaczej wyróżni się pół strony.'}
     ]),
     {type:'matching',id:'w36-match',question:'Który znacznik wybierzesz?',options:['<ul> i <li>','<table> i <th>','<a href="…">','<img alt="…">','<strong>'],rows:[
-     {label:'Składniki pizzy wypisane w punktach',correct:[0],explanation:'Lista punktowana: <ul> z elementami <li>.'},
-     {label:'Grafik dyżurów: dni w kolumnach, godziny w wierszach',correct:[1],explanation:'Dane w wierszach i kolumnach to tabela; nagłówki kolumn w <th>.'},
-     {label:'Przejście do strony z regulaminem promocji',correct:[2],explanation:'Odnośnik <a> z adresem w href.'},
-     {label:'Zdjęcie, które czytnik ekranu opisze słowami',correct:[3],explanation:'Obrazek z opisem w atrybucie alt.'},
-     {label:'Słowo „GRATIS” jako ważna informacja',correct:[4],explanation:'<strong> oznacza ważny fragment tekstu.'}
+     {label:'Składniki pizzy wypisane w punktach',correct:[0],explanation:'Lista punktowana: <ul> z elementami <li>.',hint:'Kolejność składników nie ma znaczenia, a każdy stoi w osobnej linii z kropką. Która karta to pokazuje?'},
+     {label:'Grafik dyżurów: dni w kolumnach, godziny w wierszach',correct:[1],explanation:'Dane w wierszach i kolumnach to tabela; nagłówki kolumn w <th>.',hint:'Dane układają się w dwóch kierunkach naraz: w bok i w dół. Czym zbudujesz taką siatkę?'},
+     {label:'Przejście do strony z regulaminem promocji',correct:[2],explanation:'Odnośnik <a> z adresem w href.',hint:'Ktoś klika i trafia na inną stronę. Który znacznik ma miejsce na adres?'},
+     {label:'Zdjęcie, które czytnik ekranu opisze słowami',correct:[3],explanation:'Obrazek z opisem w atrybucie alt.',hint:'Opisu nie widać na stronie, a czytnik i tak go przeczyta. Gdzie jest zapisany?'},
+     {label:'Słowo „GRATIS” jako ważna informacja',correct:[4],explanation:'<strong> oznacza ważny fragment tekstu.',hint:'Słowo zostaje w zdaniu, ma się tylko wyróżniać. Zajrzyj na ostatnią kartę.'}
     ]}
    ]},
   {id:'napraw',label:'Napraw',title:'Napraw stronę pizzerii',grouping:'solo',
@@ -141,10 +140,10 @@ const lessonForSolo = {
      card:{title:'Karta dyktującego (osoba pisząca nie zagląda)',text:'Czytaj powoli i nazywaj znaczniki. Możesz powtarzać, nie pokazuj ekranu.\n\n1. Nagłówek drugiego stopnia: „Grafik treningów”.\n\n2. Tabela. Pierwszy wiersz to nagłówki kolumn: Dzień, Godzina, Miejsce.\n\n3. Wiersz: Wtorek, 16:00, Hala sportowa.\n\n4. Wiersz: Czwartek, 17:30, Boisko.\n\n5. Pod tabelą akapit z linkiem „Regulamin klubu” prowadzącym do pliku regulamin.html.'},
      html:DICT,
      checks:[
-      {id:'h2',type:'text',sel:'h2',includes:['Grafik'],label:'Nagłówek <h2> „Grafik treningów”',hint:['`<h2>Grafik treningów</h2>`']},
+      {id:'h2',type:'text',sel:'h2',includes:['Grafik'],label:'Nagłówek <h2> „Grafik treningów”',hint:['Nagłówek drugiego stopnia to `<h2>…</h2>`. Tekst weź z punktu 1 na karcie.']},
       {id:'table',type:'table',minTh:3,minRows:2,label:'Tabela: 3 nagłówki <th> i 2 wiersze danych',hint:['Pierwszy wiersz: `<tr><th>Dzień</th><th>Godzina</th><th>Miejsce</th></tr>`.','Potem dwa wiersze z `<td>`, każdy w `<tr>…</tr>`.']},
       {id:'data',type:'exists',sel:'td',includes:['Wtorek','Czwartek','Hala','Boisko'],min:4,label:'Dni i miejsca zgadzają się z kartą',hint:['Poproś dyktującego o powtórzenie wierszy: Wtorek, 16:00, Hala sportowa oraz Czwartek, 17:30, Boisko.']},
-      {id:'link',type:'attr',sel:'a',attr:'href',pattern:'regulamin\\.html',label:'Link „Regulamin klubu” prowadzi do regulamin.html',hint:['`<p><a href="regulamin.html">Regulamin klubu</a></p>`']}
+      {id:'link',type:'attr',sel:'a',attr:'href',pattern:'regulamin\\.html',label:'Link „Regulamin klubu” prowadzi do regulamin.html',hint:['Nazwę pliku wpisujesz w `href`: `<a href="regulamin.html">…</a>`. Między znacznikami stoi tekst do kliknięcia, a całość w akapicie.']}
      ],doneText:'Grafik zgodny z kartą — dyktando zaliczone.'}
    ]},
   {id:'wizytowka',label:'Wizytówka',title:'Twoja wizytówka (mini-CV)',grouping:'solo',

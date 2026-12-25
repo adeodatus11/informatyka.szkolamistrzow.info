@@ -3,7 +3,7 @@ import {Icon} from '../icons.jsx';
 import './htmlLab.css';
 import {analyze, lint, runChecks, passMap, labResult, labMax, buildDocument, downloadName, highlight, editKey, applyEdit,
   SNIPPETS, CSS_SNIPPETS, insertSnippet, IMAGES, imageNames, imageDataUri, serpPreview, screenReader, headings, nodeText, select,
-  fmtRatio, SERP_TITLE_MAX, SERP_DESC_MAX} from '../../content/sims/htmlLab.js';
+  fmtRatio, plural, SERP_TITLE_MAX, SERP_DESC_MAX} from '../../content/sims/htmlLab.js';
 
 const pts = n => String(n).replace('.', ',');
 const MODE_LABEL = {free: 'Edytor', tasks: 'Zadanie z kryteriami', fix: 'Napraw stronę', serp: 'Podgląd w wyszukiwarce', theme: 'Motyw CSS', show: 'Produkt do pokazania'};
@@ -167,7 +167,7 @@ function Criteria({checks, results, hints, onHint, mode, done, passedLabel}) {
         <div>
           <span className="hl-sr">{r.ok ? 'Spełnione: ' : 'Jeszcze nie: '}</span>
           <b>{c.label}</b>
-          {r.info && (mode !== 'fix' || r.ok || used > 0) && <span className="hl-info">{r.info}</span>}
+          {r.info && (mode !== 'fix' || r.ok || r.lost || used > 0) && <span className="hl-info">{r.info}</span>}
           {used > 0 && <ul className="hl-hints">{hl.slice(0, used).map((h, i) => <li key={i}><Icon name="book" size={16}/><span><Rich text={h}/></span></li>)}</ul>}
           {!r.ok && used < hl.length && <button type="button" className="text-button hl-hint-btn" onClick={() => onHint(c.id)}>Podpowiedź{hl.length > 1 ? ` ${used + 1}/${hl.length}` : ''}{!done ? ' (−25% za to kryterium)' : ''}</button>}
         </div>
@@ -182,7 +182,7 @@ function Validator({items, onJump, collapsed}) {
     <button type="button" className="hl-lint-line" onClick={() => onJump(it)} aria-label={`Przejdź do linii ${it.line}${it.css ? ' w style.css' : ''}`}>{it.css ? 'style.css ' : ''}linia {it.line}</button>
     <span className="hl-lint-text">{it.text}</span>
   </li>)}</ul> : <p className="hl-lint-ok"><Icon name="check" size={16}/>Walidator nie widzi problemów.</p>;
-  const head = <><Icon name="warning" size={16}/>Walidator: {items.length ? `${errors} ${errors === 1 ? 'błąd' : errors > 1 && errors < 5 ? 'błędy' : 'błędów'}, ${items.length - errors} ${items.length - errors === 1 ? 'uwaga' : 'uwag'}` : 'czysto'}</>;
+  const head = <><Icon name="warning" size={16}/>Walidator: {items.length ? `${errors} ${plural(errors, 'błąd', 'błędy', 'błędów')}, ${items.length - errors} ${plural(items.length - errors, 'uwaga', 'uwagi', 'uwag')}` : 'czysto'}</>;
   if (collapsed) return <details className="hl-validator"><summary className="hl-panel-title">{head}<span className="small muted"> — otwórz, jeśli utkniesz</span></summary>{list}</details>;
   return <section className="hl-validator" aria-label="Walidator"><p className="hl-panel-title">{head}</p>{list}</section>;
 }
@@ -265,6 +265,7 @@ function Lab({data, value, onChange}) {
   const [tab, setTab] = useState(mode === 'theme' || data.startTab === 'css' ? 'css' : 'html');
   const [view, setView] = useState(mode === 'serp' ? 'serp' : 'preview');
   const ta = useRef(null);
+  const browser = useRef(null);
   const checks = theme ? theme.checks : data.checks || [];
   const hints = theme ? tv.hints || {} : mv.hints || {};
 
@@ -385,7 +386,7 @@ function Lab({data, value, onChange}) {
             <button type="button" aria-pressed={view === 'outline'} className={view === 'outline' ? 'is-on' : ''} onClick={() => setView('outline')}><Icon name="list" size={16}/>Konspekt</button>
           </div>
           <div className="hl-view">
-            {view === 'preview' && <div className="hl-browser">
+            {view === 'preview' && <div className="hl-browser" ref={browser}>
               <div className="hl-browser-bar" aria-hidden="true"><span className="hl-browser-tab">{title || 'Bez tytułu'}</span><span className="hl-browser-url">{(data.site || 'moja-strona')}/index.html</span></div>
               <Preview html={html} css={cssTab ? css : ''} title={`Podgląd na żywo: ${data.title}`}/>
             </div>}
@@ -393,6 +394,7 @@ function Lab({data, value, onChange}) {
             {view === 'outline' && <div className="hl-reader"><p className="small hl-pad">Konspekt z nagłówków — jak okienko nawigacji w Wordzie. Wyszukiwarki i czytniki ekranu korzystają z niego tak samo.</p><OutlineView root={a.root}/></div>}
             {view === 'serp' && <SerpView root={a.root} url={data.url} query={data.query}/>}
           </div>
+          {view === 'preview' && <div className="hl-toolbar"><button type="button" className="text-button" onClick={() => browser.current?.requestFullscreen?.()}><Icon name="projector" size={18}/>Pełny ekran (Esc zamyka)</button></div>}
           {mode !== 'free' && checks.length > 0 && <Criteria checks={checks} results={results} hints={hints} mode={mode} done={done} passedLabel={data.criteriaLabel} onHint={id => commit({hint: id})}/>}
           {mode === 'free' && <p className={`hl-feedback ${edited || mv.edited ? 'is-ok' : ''}`} role="status"><Icon name={edited || mv.edited ? 'check' : 'code'} size={18}/>{edited || mv.edited ? (data.doneText || 'Zmieniono kod — podgląd od razu pokazuje efekt.') : (data.waitText || 'Zmień coś w kodzie po lewej i patrz na podgląd.')}</p>}
         </div>

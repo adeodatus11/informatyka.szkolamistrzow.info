@@ -16,7 +16,7 @@ export const scenarios=[
    s1:{msgs:[them('Dzień dobry, bluza aktualna? Biorę bez targowania 🙂'),them('Zapłacę przez „Kup z wysyłką”, kurier sam odbierze. Tylko tu mi apka wariuje. Napisz na WhatsAppie: +48 7** *** 412, tam szybciej się dogadamy.')],
     flag:{name:'Przeniesienie rozmowy poza serwis',text:'Na WhatsAppie serwis nie widzi rozmowy i nie ostrzeże Cię przed linkiem. Do tego „biorę bez pytań” od konta założonego 2 dni temu.'},
     options:[
-     {text:'Odpisuję tutaj: „Aktualna. Rozmawiajmy na czacie Okazjo. Jak chcesz kupić, kliknij »Kup z wysyłką« w ogłoszeniu”.',say:'Aktualna. Rozmawiajmy na czacie Okazjo. Jak chcesz kupić, kliknij „Kup z wysyłką” w ogłoszeniu.',safe:true,reply:[them('Ok, jak wolisz 🙄 Już kupione!')],next:'s2'},
+     {text:'Odpisuję tutaj: „Aktualna. Kliknij »Kup z wysyłką« w ogłoszeniu”.',say:'Aktualna. Rozmawiajmy na czacie Okazjo. Jak chcesz kupić, kliknij „Kup z wysyłką” w ogłoszeniu.',safe:true,reply:[them('Ok, jak wolisz 🙄 Już kupione!')],next:'s2'},
      {text:'Piszę do niej na WhatsAppie. Tam faktycznie szybciej, a 80 zł to 80 zł.',safe:false,
       end:{loss:'1 960 zł',did:'Na WhatsAppie „Kasia” od razu wysyła link „odbierz płatność”. Strona wygląda jak Okazjo, prosi o dane karty i kod z SMS-a. Wpisujesz je i z konta znika 1 960 zł, czyli cała kasa z wakacyjnej pracy.',missed:'Przeniesienie rozmowy poza serwis. Na czacie Okazjo serwis może ostrzec przed linkiem, a na WhatsAppie jesteś z oszustem sam na sam.'}},
      {text:'Odpisuję: „Wolę odbiór osobisty w Krakowie, zapłacisz przy odbiorze”.',say:'Wolę odbiór osobisty w Krakowie, zapłacisz przy odbiorze.',safe:true,reply:[them('Nie dam rady, jestem z Gdańska 😅 Ale spokojnie, już zapłaciłam przez Okazjo!')],next:'s2'}
@@ -37,7 +37,7 @@ export const scenarios=[
       end:{loss:'1 960 zł',did:'„Konsultant” ma logo Okazjo w zdjęciu profilowym. Prowadzi Cię „krok po kroku przez weryfikację”: dane karty, kod z SMS-a, kliknięcie „Potwierdź” w aplikacji banku. Każdy krok to płatność dla oszusta.',missed:'Presja czasu i „konsultant” na prywatnym numerze. Kontakt do pomocy bierzesz tylko z aplikacji albo strony serwisu wpisanej ręcznie.'}},
      {text:'Dzwonię pod numer „konsultanta” z wiadomości. Rozmowa głosem jest pewniejsza niż czat.',safe:false,
       end:{loss:'1 960 zł',did:'Odbiera miły, spokojny „konsultant”. Prosi o odczytanie kodu z SMS-a „do odblokowania wypłaty”. Głos nie zmienia faktu, że to numer od oszusta.',missed:'Kontakt podany przez oszusta prowadzi do oszusta, nawet jeśli to telefon. Numer pomocy bierz tylko z aplikacji lub strony serwisu.'}},
-     {text:'Nie daję się popędzić. Kurier nie zabierze paczki, której nie nadałem. Sprawdzam pomoc w aplikacji Okazjo.',safe:true,reply:[sys('Pomoc Okazjo (w aplikacji): „Nie kontaktujemy się przez WhatsApp. Pieniądze ze sprzedaży trafiają na konto podane w Twoich ustawieniach”.')],next:'s4'}
+     {text:'Otwieram aplikację Okazjo i tam szukam pomocy. Kurier poczeka.',safe:true,reply:[sys('Pomoc Okazjo (w aplikacji): „Nie kontaktujemy się przez WhatsApp. Pieniądze ze sprzedaży trafiają na konto podane w Twoich ustawieniach”.')],next:'s4'}
     ]},
    s4:{msgs:[them('Ok, to inaczej. Podaj numer karty, datę ważności i ten kod z tyłu (CVV), to przeleję Ci 80 zł bezpośrednio + 20 zł za kłopot 🙏')],
     flag:{name:'Prośba o dane karty z CVV',text:'Żeby DOSTAĆ przelew, wystarczy numer konta. Numer karty, data i CVV służą do PŁACENIA. Kto o nie prosi, chce płacić Twoimi pieniędzmi.'},
@@ -97,20 +97,20 @@ export const scenarios=[
    k4:{msgs:[sys('Grupa klasowa 1TI, Zuza: „Bartek prosi mnie o BLIK, co mu jest?”')],
     flag:{name:'Oszust pisze do całej listy kontaktów',text:'Przejęte konto to dla oszusta setki osób, które ufają temu imieniu i zdjęciu. Im szybciej znajomi się dowiedzą, tym mniej osób straci pieniądze.'},
     options:[
-     {text:'Piszę na grupie: „Konto Bartka przejęte, nie wysyłajcie BLIK-a ani nie klikajcie jego linków”. Zgłaszam profil w Czatiku.',safe:true,reply:[sys('Grupa klasowa 1TI, Zuza: „Dzięki, właśnie miałam wysyłać 😳”')],next:'k5'},
-     {text:'Nic nie piszę. To sprawa Bartka, on sam ogarnie.',safe:false,
+     {text:'Piszę na grupie: „Konto Bartka przejęte, nie ślijcie BLIK-a”. Zgłaszam profil.',safe:true,reply:[sys('Grupa klasowa 1TI, Zuza: „Dzięki, właśnie miałam wysyłać 😳”')],next:'k5'},
+     {text:'Nic nie piszę. To sprawa Bartka, on sam to wszystkim wyjaśni.',safe:false,
       end:{loss:'400 zł u Zuzy',did:'Zanim Bartek odzyska konto, Zuza wysyła kod BLIK. 400 zł znika z jej konta.',missed:'Oszust pisze do wszystkich. Jedno ostrzeżenie na grupie mogło to zatrzymać.'}},
-     {text:'Piszę do oszusta na koncie Bartka: „Wiem, że to nie Ty. Oddaj konto, bo dzwonię na policję”. Czekam, co odpowie.',safe:false,
+     {text:'Piszę do oszusta: „Oddaj konto, bo dzwonię na policję”. Czekam, co odpowie.',safe:false,
       end:{loss:'dowody i czas',did:'Oszust odpisuje „xD”, usuwa całą rozmowę i Cię blokuje. W tym czasie pisze do kolejnych 30 osób.',missed:'Nie dyskutuj z oszustem. Ostrzeż znajomych, zrób zrzuty ekranu i zgłoś profil.'}}
     ]},
    k5:{msgs:[sms('Bartek','co mam teraz zrobić? ktoś w komentarzach napisał, że „pomoc techniczna Czatik” odzyska konto, jak im podam hasło i kod')],
-    flag:{name:'Fałszywa „pomoc techniczna”',text:'Pod postami o przejętych kontach roi się od fałszywych „pomocników”. Prawdziwy serwis nigdy nie prosi o hasło ani kod z SMS-a.'},
+    flag:{name:'Fałszywa „pomoc techniczna”',text:'Pod postami o przejętych kontach roi się od fałszywych „pomocników”. Prawdziwy serwis nigdy nie prosi o hasło ani kod z SMS-a. Po odzyskaniu konta Bartek włącza weryfikację dwuetapową.'},
     options:[
      {text:'Odpisuję: „Napisz do tej pomocy, szybciej odzyskasz konto”.',safe:false,
       end:{loss:'konto e-mail Bartka',did:'„Pomoc” bierze hasło i kod, a potem przejmuje też e-mail Bartka. Teraz oszust może resetować hasła do wszystkich jego kont.',missed:'Pomoc techniczna z komentarzy to kolejny oszust. Konto odzyskuje się tylko w oficjalnej aplikacji lub na stronie serwisu.'}},
-     {text:'Odpisuję: „Załóż nowe konto i zapomnij o starym”.',safe:false,
+     {text:'Odpisuję: „Załóż nowe konto i zapomnij o starym, tak będzie najprościej”.',safe:false,
       end:{loss:'kolejne ofiary',did:'Stare konto Bartka dalej działa w rękach oszusta. Przez tydzień prosi znajomych o BLIK i rozsyła link z „głosowaniem”.',missed:'Przejęte konto trzeba odzyskać albo zgłosić do serwisu, żeby je zablokował. Porzucone konto pracuje dla oszusta.'}},
-     {text:'Odpisuję: „Odzyskaj konto w aplikacji (»Nie pamiętam hasła«), wyloguj wszystkie urządzenia i włącz weryfikację dwuetapową”.',safe:true}
+     {text:'Odpisuję: „Kliknij w aplikacji »Nie pamiętam hasła« i wyloguj inne urządzenia”.',safe:true}
     ]}
   },
   lastChance:'Kluczowy był telefon do Bartka na zwykły numer (decyzja 2). Gdybyś wysłał kod, ostatnią szansą byłoby powiadomienie w aplikacji banku: „Wypłata z bankomatu 200 zł”. Czytaj je do końca.',

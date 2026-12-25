@@ -7,14 +7,19 @@ const part=p=>p?.ok?(p.tries===1?1:0.5):0;
 // ---------- Tryb 'domains': 5 adresów i Lista Ostrzeżeń ----------
 export const domains=[
  {id:'cert',url:'https://incydent.cert.pl/',from:'Wpisany ręcznie, żeby zgłosić oszustwo',safe:true,listed:false,
+  hint:'Kto wpisał ten adres: Ty czy obca osoba? Potem znajdź pierwszy „/” po „https://” i przeczytaj nazwę tuż przed nim.',
   why:'Domena to cert.pl (czytasz od końca do pierwszego „/”). To prawdziwy adres formularza CERT Polska do zgłaszania incydentów.'},
  {id:'fake-sub',url:'https://okazjo.pl.odbior-platnosci.top/karta',from:'Link od „kupującego” na WhatsAppie',safe:false,listed:true,
+  hint:'Zatrzymaj się na pierwszym „/” po „https://” i cofnij się o dwa słowa. Czy to na pewno okazjo.pl?',
   why:'Czytaj od końca: domena to odbior-platnosci.top. Początek „okazjo.pl” to tylko przebranie. Strona prosi o dane karty, żeby „odebrać” pieniądze.'},
  {id:'official',url:'https://okazjo.pl/moje-ogloszenia',from:'Aplikacja serwisu ogłoszeń z rozmowy z oszustem',safe:true,listed:false,
+  hint:'Znajdź pierwszy „/” po „https://”. Czy przed nim stoi dokładnie nazwa serwisu, bez żadnych dopisków?',
   why:'Domena to okazjo.pl: oficjalny adres fikcyjnego serwisu z rozmowy z oszustem. Wszedłeś przez aplikację, a nie przez link od obcej osoby.'},
  {id:'shop',url:'https://sneakers-outlet-70.shop/promo',from:'Reklama „-70%, tylko dziś”',safe:false,listed:true,
+  hint:'Czy znasz ten sklep skądś poza reklamą? Zobacz, co obiecuje i ile czasu Ci daje.',
   why:'Nowa domena z „-70” w nazwie, końcówka .shop, presja czasu i brak danych firmy. Klasyczny fałszywy sklep.'},
  {id:'fresh',url:'https://okazjo-wyplata.com/odbierz',from:'SMS: „Kupujący opłacił przedmiot. Odbierz 80 zł”',safe:false,listed:false,
+  hint:'Porównaj ten adres znak po znaku z prawdziwym okazjo.pl. Co stoi zaraz po słowie „okazjo”?',
   why:'Myślnik zamiast kropki: to zupełnie inna domena niż okazjo.pl. Założono ją wczoraj, więc nie ma jej jeszcze na Liście Ostrzeżeń. Brak na liście nie znaczy, że strona jest bezpieczna.'}
 ];
 export const domainVerdicts=[{id:'safe',label:'Wchodzę',short:'Adres jest w porządku'},{id:'bad',label:'Nie wchodzę',short:'To pułapka'}];
