@@ -4,7 +4,7 @@ const referencedLesson = {
  "grade": 2,
  "order": 25,
  "title": "Sterowanie nawadnianiem ogrodu – wprowadzenie do robotyki i zadanie projektowe",
- "subtitle": "Rośliny mają wodę, a pompa nie chodzi bez przerwy. Zaprogramujesz prosty układ, który podejmuje decyzję z odczytów.",
+ "subtitle": "Napiszesz program, który sam decyduje, kiedy włączyć pompę w ogrodzie, a kiedy ją zatrzymać.",
  "topic": "Robotyka: czujniki, program i próby",
  "icon": "code",
  "tags": [
@@ -16,9 +16,9 @@ const referencedLesson = {
  "curriculum": "I.1, I.3, II.1, II.2",
  "format": {
   "name": "Mały układ, konkretna próba, poprawa",
-  "student": "Pracujesz sam w symulatorze. Przewidujesz wynik, uruchamiasz próbę i poprawiasz układ według danych. Na koniec pokazujesz testy.",
-  "teacher": "Modeluj jeden przypadek na głos i zbierz odpowiedzi wszystkich. Następnie uczniowie samodzielnie tworzą rozwiązanie. Po błędzie odwołuj się do jednego kryterium i zostaw czas na poprawę. Przypadek ma zamknięte, fikcyjne dane i mierzalny wynik.",
-  "grouping": "Domyślnie samodzielnie. Przy sprawdzaniu scenariuszy można porównać tok rozumowania z sąsiadem; bez sztywnych ról. Osoba bez pary wykonuje te same próby samodzielnie.",
+  "student": "Pracujesz samodzielnie w symulatorze. Uruchamiasz próbę, szukasz w tabeli złego wiersza i poprawiasz program.",
+  "teacher": "Pokaż na głos jedną decyzję pompy, a potem oddaj pracę uczniom. Po błędzie pytaj o wiersz tabeli, nie o kod.",
+  "grouping": "Samodzielnie. Po laboratorium chętni mogą porównać swoje warunki z sąsiadem.",
   "methods": [
    {
     "name": "Przypominanie i powroty",
@@ -35,120 +35,121 @@ const referencedLesson = {
   ]
  },
  "objectives": [
-  "Odróżniam czujnik od elementu wykonawczego.",
-  "Piszę pętlę czytaj → decyduj → działaj.",
-  "Testuję próg, deszcz, noc i brak wody."
+  "Odróżniam czujnik od elementu wykonawczego, na przykład pompy.",
+  "Piszę pętlę: odczytaj, zdecyduj, wyślij polecenie.",
+  "Łączę kilka warunków słowami and i not.",
+  "Sprawdzam program na progu 30%, w deszczu, w nocy i przy pustym zbiorniku."
  ],
  "materials": [
   "Komputer z przeglądarką; Python i mikrokontroler działają lokalnie, bez konta.",
   "Projektor do krótkiego pokazu decyzji i odczytów."
  ],
  "teacherGuide": {
-  "preparation": "Przed dzwonkiem otwórz laboratorium, by załadować Python. Scenariusze i progi są fikcyjne. Metody COVE sprawdzono 25.10.2026. Jeśli szkoła ma zestawy micro:bit lub Arduino z Laboratoriów Przyszłości: DO WERYFIKACJI ze sprzętem w pracowni. Nauczyciel sprawdza zgodność API, zakres napięć, sterownik silników i instrukcję producenta. Uczniowie nie pracują z instalacją 230 V. Symulator nie potwierdza bezpieczeństwa prawdziwego układu.",
-  "summary": "Uczeń przechodzi model, samodzielne wykonanie i poprawę na danych. Karta: maks. 10 pkt, bez punktowania samego przypomnienia. Nauczyciel ocenia umiejętność wyjaśnienia decyzji; karta dotyczy symulacji."
+  "preparation": "Przed dzwonkiem otwórz etap Laboratorium, żeby Python zdążył się załadować. Progi i odczyty ogrodu są wymyślone na potrzeby ćwiczenia. Symulator nie potwierdza bezpieczeństwa prawdziwego układu, a uczniowie nie pracują z instalacją 230 V. Jeśli szkoła ma zestawy micro:bit lub Arduino, DO WERYFIKACJI ze sprzętem w pracowni: nazwy poleceń, zakres napięć i sposób sterowania pompą. Opisy metod COVE sprawdzono 25.10.2026.",
+  "summary": "Uczeń przechodzi od jednej decyzji na kartce do programu z czterema warunkami. Karta daje najwyżej 10 pkt: 1 za pytanie o próg, 8 za program i 1 za nowy czujnik. Pytanie powtórkowe nie jest punktowane. Karta dotyczy symulacji."
  },
  "sections": [
   {
    "id": "start",
    "label": "Start",
-   "title": "Po co ten układ?",
-   "intro": "Rośliny mają wodę, a pompa nie chodzi bez przerwy. Zaprogramujesz prosty układ, który podejmuje decyzję z odczytów.",
+   "title": "Przypomnij sobie, po co są trudne dane",
+   "intro": "Ogród trzeba podlewać także wtedy, gdy nikogo nie ma w domu. Dziś zrobi to program. Zacznij od pytania o testowanie, bo pompa sterowana błędnym programem może się zepsuć.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Dziś program steruje pompą, a nie ułamkami",
     "paragraphs": [
-     "Najpierw odpowiedz bez notatek. Po odpowiedzi przeczytaj wyjaśnienie i popraw ewentualny błąd.",
-     "Dziś pracujesz na fikcyjnych odczytach, bez prawdziwego zasilania i bez wysyłania danych."
+     "Program będzie dostawał odczyty z czterech czujników: wilgotności ziemi, deszczu, nocy i wody w zbiorniku. Na ich podstawie włączy albo wyłączy pompę.",
+     "Odczyty są wymyślone, a układ działa w symulatorze. Nie potrzebujesz płytki ani przewodów. Etap jest gotowy, gdy przy pytaniu zobaczysz poprawną odpowiedź."
     ]
    },
    "duration": 4,
-   "teacherNotes": "Poproś wszystkich o odpowiedź. Omów najczęstszy błąd z poprzedniej lekcji i połącz go z dzisiejszym przypadkiem. Powtórka nie jest kartkówką na stopień.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Test musi obejmować dane, z którymi program sobie nie poradzi. Dziś takim przypadkiem będzie pusty zbiornik.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Uczniowie odpowiadają bez notatek. Połącz mianownik 0 z pustym zbiornikiem: w obu przypadkach program musi przewidzieć daną, której wolelibyśmy nie dostać. To powtórka bez oceny.",
+   "askStudents": "Jaka dana może popsuć program, który steruje pompą?",
+   "expectedAnswers": "Pusty zbiornik, brak odczytu, wartość dokładnie równa progowi. W ułamkach taką daną był mianownik 0.",
+   "commonMistakes": "Uczeń uważa, że test ma potwierdzić, że program działa. Pokaż, że najwięcej daje test, który może się nie udać.",
+   "optionalExtension": "Wypisz trzy sytuacje, w których prawdziwa pompa w ogrodzie nie powinna ruszyć.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "choice",
      "id": "r82-recall",
-     "question": "Z poprzedniej lekcji o ułamkach: dlaczego testowaliśmy mianownik 0?",
+     "question": "W lekcji o ułamkach program dostawał też mianownik 0. Po co sprawdza się go na takiej danej?",
      "options": [
-      "Żeby sprawdzić dane niedozwolone",
-      "Bo każdy ułamek ma mianownik 0",
-      "Tylko dla ładnego wyniku"
+      "Żeby zobaczyć, jak reaguje na złe dane",
+      "Żeby szybciej skracał zwykłe ułamki",
+      "Żeby wynik był zawsze liczbą całkowitą"
      ],
      "correct": [
       0
      ],
-     "explanation": "Test musi obejmować dane, z którymi program sobie nie poradzi. Dziś takim przypadkiem będzie pusty zbiornik.",
-     "hint": "Test musi obejmować dane, z którymi program sobie nie poradzi. Dziś takim przypadkiem będzie pusty zbiornik."
+     "explanation": "Przez 0 nie można dzielić, więc bez takiego testu program kończy się błędem u użytkownika. Dziś podobną trudną daną będzie pusty zbiornik.",
+     "hint": "Przypomnij sobie, co wypisuje Python, gdy każesz mu dzielić przez 0."
     }
    ]
   },
   {
    "id": "model",
    "label": "Model",
-   "title": "Wejście → decyzja → wyjście",
-   "intro": "Nazwij dane wejściowe i oczekiwane działanie. Najpierw przejdź jeden przykład bez kodu.",
+   "title": "Prześledź jedną decyzję pompy",
+   "intro": "Zanim zajrzysz do kodu, przejdź jeden krok programu na sucho: odczyt, warunek, polecenie dla pompy.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Czujnik podaje liczbę, program decyduje, pompa wykonuje",
     "paragraphs": [
-     "Czujnik jest wejściem: podaje odczyt, np. wilgotność 20%. Pompa jest wyjściem: dostaje polecenie włącz albo wyłącz. Mikrokontroler powtarza czytaj → decyduj → działaj.",
-     "W tym modelu podlewamy przy wilgotności poniżej 30%, tylko w dzień, bez deszczu i z wodą w zbiorniku. To fikcyjne parametry ćwiczenia, nie instrukcja podlewania konkretnych roślin."
+     "Czujnik w ziemi mierzy wilgotność i podaje liczbę, na przykład 20%. To wejście programu. Pompa dostaje polecenie „włącz” albo „wyłącz”. To wyjście, a urządzenie, które coś robi na polecenie, nazywa się elementem wykonawczym. Program działa w mikrokontrolerze, czyli w małym komputerze na jednej płytce.",
+     "Liczba, przy której zmienia się decyzja, to próg. W tym ogrodzie wynosi 30%. Znak < czytaj „mniejsze niż”, a <= „mniejsze lub równe”. Dla 29% oba warunki są prawdziwe. Różnicę widać dopiero na samym progu."
     ]
    },
    "duration": 7,
-   "teacherNotes": "Modelowanie COVE: wypowiedz na głos dane, warunek i działanie. Przy większości poprawnych odpowiedzi przejdź dalej; przy podziale poproś o uzasadnienia, przy większości błędnych pokaż jeden inny przykład.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "30 < 30 jest fałszem. Granica też wymaga testu.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Przejdź na głos przykład z odczytem 20%: czujnik, warunek, polecenie. Potem uczniowie sami odpowiadają o 30%. Jeśli odpowiedzi się rozkładają, poproś o podstawienie liczby do warunku zamiast głosowania.",
+   "askStudents": "Które urządzenie w tym ogrodzie jest wejściem, a które wyjściem?",
+   "expectedAnswers": "Czujnik wilgotności jest wejściem, bo podaje liczbę. Pompa jest wyjściem, bo dostaje polecenie. Przy 30% warunek < 30 jest fałszywy.",
+   "commonMistakes": "Uczeń czyta < jako „do 30 włącznie”. Zapisz obok siebie 29 < 30 i 30 < 30 i zapytaj o każde osobno.",
+   "optionalExtension": "Zapisz warunek, przy którym pompa ruszy także przy dokładnie 30%.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "choice",
      "id": "r82-model",
-     "question": "Wilgotność wynosi dokładnie 30%. Warunek to wilgotnosc < 30. Co zrobi pompa?",
+     "question": "Program ma warunek wilgotnosc < 30. Czujnik podaje dokładnie 30%. Jakie polecenie dostanie pompa?",
      "options": [
-      "Włączy się",
-      "Wyłączy się",
-      "Nie da się sprawdzić"
+      "Włącz",
+      "Wyłącz",
+      "Żadne, bo pojawi się błąd"
      ],
      "correct": [
       1
      ],
-     "explanation": "30 < 30 jest fałszem. Granica też wymaga testu.",
-     "hint": "30 < 30 jest fałszem. Granica też wymaga testu."
+     "explanation": "Liczba 30 nie jest mniejsza od 30, więc warunek jest fałszywy i pompa ma być wyłączona. Wartość równą progowi zawsze sprawdzaj osobno.",
+     "hint": "Wstaw liczbę z czujnika w miejsce nazwy wilgotnosc. Czy takie zdanie jest prawdziwe?"
     }
    ]
   },
   {
    "id": "lab",
    "label": "Laboratorium",
-   "title": "Zbuduj i przetestuj",
-   "intro": "Najpierw uruchom próbę „Sucho → mokro”. Kod działa dla prostego przypadku. Następnie sprawdź wszystkie scenariusze. Dodaj warunki deszczu, nocy i wody. Pompa i dioda muszą działać zgodnie z regułą.",
+   "title": "Naucz pompę omijać deszcz, noc i pusty zbiornik",
+   "intro": "Kod startowy patrzy tylko na wilgotność. Wybierz scenariusz, kliknij „Uruchom próbę” i porównaj tabelę z kryteriami. Popraw program, a na końcu kliknij „Sprawdź wszystkie scenariusze”. Skończysz, gdy przy każdym scenariuszu pojawi się ✓.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Jak połączyć kilka warunków",
     "paragraphs": [
-     "Nie kopiuj od razu całego rozwiązania. Sprawdź w tabeli pierwszy zły wiersz. Do warunku dołącz brak deszczu, dzień i wodę. Po poprawie uruchom cały komplet.",
-     "Najpierw wypróbuj jedną zmianę, potem sprawdź całość. Nie zgaduj: wróć do wiersza tabeli, który pokazuje problem."
+     "Słowo and znaczy „i jednocześnie”: całość jest prawdziwa tylko wtedy, gdy prawdziwa jest każda część. Słowo not odwraca odpowiedź. Zapis mam_rower and not pada znaczy: mam rower i nie pada.",
+     "Czujniki deszczu, nocy i wody podają 1, gdy odpowiedź brzmi „tak”, a 0, gdy brzmi „nie”. Dopisuj po jednym warunku i po każdym uruchom próbę. Próby nie zmieniają punktów, więc możesz ich zrobić dowolnie wiele."
     ]
    },
    "duration": 23,
-   "teacherNotes": "W pierwszych trzech minutach tego etapu uruchom z uczniami pierwszy przebieg albo podłącz zasilanie i masę. Potem pracują sami. Daj jedną uwagę do konkretnego warunku i co najmniej siedem minut na poprawę. Chętna para może porównać przebiegi, każdy sam tłumaczy decyzję.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Nie kopiuj od razu całego rozwiązania. Sprawdź w tabeli pierwszy zły wiersz. Do warunku dołącz brak deszczu, dzień i wodę. Po poprawie uruchom cały komplet.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Uruchom wspólnie próbę „Sucho → mokro” i pokaż w tabeli wiersze 20% i 30%. Dalej uczniowie pracują samodzielnie. Osobę, która utknęła, poproś o wskazanie pierwszego złego wiersza. Podpowiedzi pod edytorem nie odbierają punktów, a po trzech nieudanych sprawdzeniach można zobaczyć rozwiązanie.",
+   "askStudents": "W którym wierszu tabeli pompa działa, choć nie powinna? Którego czujnika program tam nie czyta?",
+   "expectedAnswers": "W scenariuszu „Deszcz i pusty zbiornik”: w pierwszym wierszu pada, w drugim nie ma wody. Kod startowy czyta tylko wilgotność.",
+   "commonMistakes": "Uczeń łączy warunki słowem or albo pomija not przed deszczem i nocą. Poproś, by przeczytał swój warunek jako zwykłe zdanie.",
+   "optionalExtension": "Zapisz na kartce warunek dla ogrodu z dwoma zbiornikami, w którym wystarczy woda w jednym z nich.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "robotLab",
      "id": "r82-lab",
-     "title": "Program i próby",
+     "title": "Sterownik pompy",
      "mode": "code",
      "points": 8,
      "project": "garden"
@@ -158,66 +159,66 @@ const referencedLesson = {
   {
    "id": "transfer",
    "label": "Nowy przypadek",
-   "title": "Sprawdź poza przykładem",
-   "intro": "Zmień sytuację. Czy Twoje rozwiązanie nadal zachowuje się właściwie?",
+   "title": "Dołóż do ogrodu czujnik mrozu",
+   "intro": "Dobry program łatwo rozbudować. Sprawdź, czy umiesz dopisać kolejny warunek do tego z laboratorium.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Jedna fałszywa część zatrzymuje pompę",
     "paragraphs": [
-     "Warunek bezpieczeństwa ma pierwszeństwo. Program ma sprawdzać także stan zbiornika.",
-     "Wyjaśnij na jednym odczycie, dlaczego wybrane działanie jest zgodne z kryterium."
+     "W warunku z and wystarczy jedna fałszywa część, żeby całość była fałszywa. Dlatego przy pustym zbiorniku pompa stoi, nawet gdy ziemia jest zupełnie sucha.",
+     "Taki warunek to blokada bezpieczeństwa. Pompa pracująca bez wody przegrzewa się i psuje, więc ochrona sprzętu jest ważniejsza niż podlewanie."
     ]
    },
    "duration": 7,
-   "teacherNotes": "Zbierz uzasadnienia, nie tylko litery odpowiedzi. Jeśli uczeń wybierze zły wariant, poproś o odczyt wejść po kolei i daj czas na poprawę w laboratorium.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Warunek bezpieczeństwa ma pierwszeństwo. Program ma sprawdzać także stan zbiornika.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Uczniowie najpierw podstawiają pod każdą odpowiedź dzień z mrozem, potem dzień bez mrozu. Zbierz uzasadnienia. Kto wybrał „or”, niech sprawdzi suchy, bezmroźny dzień z deszczem.",
+   "askStudents": "Jaką wartość ma mieć cały warunek w dniu z mrozem?",
+   "expectedAnswers": "Fałsz, bo pompa ma stać. read(\"mroz\") daje wtedy 1, a not zamienia to na fałsz.",
+   "commonMistakes": "Uczeń dopisuje czujnik bez not, bo „mróz jest ważny”. Zapytaj, kiedy taka część warunku będzie prawdziwa.",
+   "optionalExtension": "Wymyśl jeszcze jeden czujnik dla ogrodu i zapisz jego część warunku.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "choice",
      "id": "r82-transfer",
-     "question": "Wilgotność 10%, dzień, nie pada, ale zbiornik jest pusty. Co jest ważniejsze?",
+     "question": "read(\"mroz\") podaje 1, gdy jest mróz. Pompa ma wtedy stać. Co dopiszesz na końcu warunku podlewania?",
      "options": [
-      "Próg wilgotności: włącz pompę",
-      "Wyłącz pompę, bo nie ma wody",
-      "Zwiększ prędkość pompy"
+      "and read(\"mroz\")",
+      "and not read(\"mroz\")",
+      "or not read(\"mroz\")"
      ],
      "correct": [
       1
      ],
-     "explanation": "Warunek bezpieczeństwa ma pierwszeństwo. Program ma sprawdzać także stan zbiornika.",
-     "hint": "Warunek bezpieczeństwa ma pierwszeństwo. Program ma sprawdzać także stan zbiornika."
+     "explanation": "W mroźny dzień not zamienia 1 na fałsz, więc cały warunek jest fałszywy. Zapis z or włączałby pompę w każdy dzień bez mrozu, także w deszczu i bez wody.",
+     "hint": "Sprawdź każdy dopisek dla dnia z mrozem, a potem dla dnia bez mrozu, w którym pada."
     }
    ]
   },
   {
    "id": "result",
    "label": "Wynik",
-   "title": "Pokaż działający układ",
-   "intro": "Pokaż sprawdzone scenariusze albo połączenia. Nazwij błąd, który udało Ci się poprawić.",
+   "title": "Pokaż wynik i nazwij swoją poprawkę",
+   "intro": "Karta zbiera punkty z pytań i laboratorium. Zaznacz przy celach, co już umiesz, i pokaż kartę nauczycielowi.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Trzy kroki, które wrócą w każdym robocie",
     "paragraphs": [
-     "Karta pokazuje punkty z ćwiczeń w symulacji. Nie potwierdza działania prawdziwego sprzętu.",
-     "Pomyśl, który warunek lub przewód sprawdzisz najpierw, gdy układ nie zadziała."
+     "Każdy sterownik powtarza to samo: odczytaj czujniki, zdecyduj, wyślij polecenie. Zmieniają się tylko czujniki i urządzenia.",
+     "Punkty dotyczą symulacji. Przy prawdziwej pompie trzeba by jeszcze sprawdzić zasilanie i połączenia."
     ]
    },
    "duration": 4,
-   "teacherNotes": "Poproś o jedną konkretną poprawkę z uzasadnieniem. Zapisz trudny warunek do powtórki na następnej lekcji oraz za tydzień.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Testuję próg, deszcz, noc i brak wody.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Poproś kilka osób o jedno zdanie: który wiersz tabeli był zły i jaki warunek go naprawił. Zanotuj warunek, który sprawił klasie najwięcej kłopotu. Przyda się na początku następnej lekcji.",
+   "askStudents": "Który scenariusz najdłużej nie chciał przejść i dlaczego?",
+   "expectedAnswers": "Najczęściej „Deszcz i pusty zbiornik”, bo wymaga dwóch nowych warunków, w tym jednego bez not.",
+   "commonMistakes": "Uczeń mówi „poprawiłem kod” bez wskazania warunku. Poproś o jeden konkretny odczyt i polecenie dla pompy.",
+   "optionalExtension": "Opisz w dwóch zdaniach, jak ten sam program mógłby pilnować szklarni.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "resultCard",
      "id": "result",
-     "title": "Układ po testach",
+     "title": "Sterownik ogrodu po testach",
      "sources": [
       "r82-model",
       "r82-lab",
@@ -226,24 +227,24 @@ const referencedLesson = {
      "badges": [
       {
        "min": 0,
-       "name": "Pierwszy odczyt",
-       "text": "Popraw jeden wskazany warunek lub przewód."
+       "name": "Pompa reaguje na suszę",
+       "text": "Wróć do tabeli i znajdź pierwszy wiersz niezgodny z kryteriami."
       },
       {
        "min": 0.5,
-       "name": "Sterowanie nabiera sensu",
-       "text": "Część przypadków już działa. Sprawdź granice."
+       "name": "Pompa omija część zagrożeń",
+       "text": "Sprawdź jeszcze raz deszcz, noc i pusty zbiornik."
       },
       {
        "min": 0.85,
-       "name": "Sprawdzone na brzegu",
-       "text": "Potrafisz wyjaśnić decyzje także w nietypowych sytuacjach."
+       "name": "Ogród w dobrych rękach",
+       "text": "Twój program chroni pompę i podlewa wtedy, gdy trzeba."
       }
      ]
     }
    ]
   }
  ],
- "exitTicket": "Który odczyt lub przewód ujawnił błąd? Co zmieniłeś i jak sprawdziłeś poprawę?"
+ "exitTicket": "Który wiersz tabeli pokazał błąd w Twoim programie? Napisz, jaki warunek go naprawił."
 };
 export default normalizeLessonReferences(referencedLesson);

@@ -4,7 +4,7 @@ const referencedLesson = {
  "grade": 2,
  "order": 30,
  "title": "Budowanie robota – tworzenie oprogramowania",
- "subtitle": "Ten sam Rover-2 ma przejechać trasę, ominąć przeszkodę i reagować na STOP. Teraz połączenia dostaną program.",
+ "subtitle": "Rover-2 ma połączone przewody, ale nie wie, co robić. Napiszesz program, dzięki któremu ominie przeszkodę, znajdzie linię i posłucha STOP.",
  "topic": "Robotyka: czujniki, program i próby",
  "icon": "code",
  "tags": [
@@ -16,9 +16,9 @@ const referencedLesson = {
  "curriculum": "I.1, I.3, II.1, II.2, IV.1",
  "format": {
   "name": "Mały układ, konkretna próba, poprawa",
-  "student": "Pracujesz sam w symulatorze. Przewidujesz wynik, uruchamiasz próbę i poprawiasz układ według danych. Na koniec pokazujesz testy.",
-  "teacher": "Modeluj jeden przypadek na głos i zbierz odpowiedzi wszystkich. Następnie uczniowie samodzielnie tworzą rozwiązanie. Po błędzie odwołuj się do jednego kryterium i zostaw czas na poprawę. Przypadek ma zamknięte, fikcyjne dane i mierzalny wynik.",
-  "grouping": "Domyślnie samodzielnie. Przy sprawdzaniu scenariuszy można porównać tok rozumowania z sąsiadem; bez sztywnych ról. Osoba bez pary wykonuje te same próby samodzielnie.",
+  "student": "Pracujesz samodzielnie. Wczytujesz połączenia z poprzedniej lekcji, piszesz program i sprawdzasz go w dwóch scenariuszach.",
+  "teacher": "Najpierw kolejność reguł na jednym przykładzie, potem kod. Po błędzie pytaj, która reguła powinna była wygrać.",
+  "grouping": "Samodzielnie. Chętni mogą przed pisaniem kodu opowiedzieć sąsiadowi reguły w kolejności.",
   "methods": [
    {
     "name": "Przypominanie i powroty",
@@ -39,120 +39,121 @@ const referencedLesson = {
   ]
  },
  "objectives": [
-  "Programuję ten sam model Rover-2.",
-  "Ustalam priorytety STOP, przeszkody i linii.",
-  "Testuję granicę 20 cm i analizuję tabelę działań."
+  "Układam reguły robota od najważniejszej: STOP, przeszkoda, linia, jazda prosto.",
+  "Steruję mocą dwóch silników liczbami od 0 do 100.",
+  "Sprawdzam program na granicy 20 cm i w sytuacji, gdy pasują dwie reguły."
  ],
  "materials": [
   "Komputer z przeglądarką; Python i mikrokontroler działają lokalnie, bez konta.",
   "Projektor do krótkiego pokazu decyzji i odczytów."
  ],
  "teacherGuide": {
-  "preparation": "Przed dzwonkiem otwórz laboratorium, by załadować Python. Scenariusze i progi są fikcyjne. Metody COVE sprawdzono 25.10.2026. Jeśli szkoła ma zestawy micro:bit lub Arduino z Laboratoriów Przyszłości: DO WERYFIKACJI ze sprzętem w pracowni. Nauczyciel sprawdza zgodność API, zakres napięć, sterownik silników i instrukcję producenta. Uczniowie nie pracują z instalacją 230 V. Symulator nie potwierdza bezpieczeństwa prawdziwego układu.",
-  "summary": "Uczeń przechodzi model, samodzielne wykonanie i poprawę na danych. Karta: maks. 10 pkt, bez punktowania samego przypomnienia. Wczytywanie JSON odbywa się lokalnie. Awaryjnie można odtworzyć ten sam model Rover-2. Nauczyciel ocenia umiejętność wyjaśnienia decyzji; karta dotyczy symulacji."
+  "preparation": "Przed dzwonkiem otwórz etap Laboratorium, żeby Python zdążył się załadować. Uczniowie potrzebują pliku Rover-2-polaczenia.json z poprzedniej lekcji. Kto go nie ma, klika „Odtwórz model Rover-2”. Symulator pokazuje moc silników, ale nie rysuje toru jazdy. Symulator nie potwierdza bezpieczeństwa prawdziwego układu, a uczniowie nie pracują z instalacją 230 V. Jeśli szkoła ma zestawy micro:bit lub Arduino, DO WERYFIKACJI ze sprzętem w pracowni: zakres mocy silników, sterownik i miejsce do bezpiecznej jazdy. Opisy metod COVE sprawdzono 25.10.2026.",
+  "summary": "Uczeń zapisuje cztery reguły ruchu w jednej instrukcji if. Karta daje najwyżej 10 pkt: 1 za wybór reguły, 8 za program i 1 za miejsce nowego warunku. Pytanie powtórkowe nie jest punktowane. Karta dotyczy symulacji."
  },
  "sections": [
   {
    "id": "start",
    "label": "Start",
-   "title": "Po co ten układ?",
-   "intro": "Ten sam Rover-2 ma przejechać trasę, ominąć przeszkodę i reagować na STOP. Teraz połączenia dostaną program.",
+   "title": "Przypomnij sobie drogę prądu do silnika",
+   "intro": "Robot z poprzedniej lekcji ma już wszystkie przewody. Zanim napiszesz program, przypomnij sobie, do czego trafią jego polecenia.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Co Rover-2 będzie umiał po tej lekcji",
     "paragraphs": [
-     "Najpierw odpowiedz bez notatek. Po odpowiedzi przeczytaj wyjaśnienie i popraw ewentualny błąd.",
-     "Dziś pracujesz na fikcyjnych odczytach, bez prawdziwego zasilania i bez wysyłania danych."
+     "Pojedzie prosto po linii, skręci przed przeszkodą, poszuka linii, gdy ją zgubi, i stanie po wciśnięciu STOP.",
+     "Przygotuj plik Rover-2-polaczenia.json. Jeśli go nie masz, w laboratorium odtworzysz ten sam model jednym przyciskiem."
     ]
    },
    "duration": 4,
-   "teacherNotes": "Poproś wszystkich o odpowiedź. Omów najczęstszy błąd z poprzedniej lekcji i połącz go z dzisiejszym przypadkiem. Powtórka nie jest kartkówką na stopień.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Sygnał logiczny nie jest zasilaniem silnika. Używamy tego samego Rover-2.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Poproś o odszukanie pliku z połączeniami już teraz, zanim zacznie się programowanie. Pytanie o sterownik omów krótko, pokazując schemat z poprzedniej lekcji.",
+   "askStudents": "Którędy biegnie polecenie od programu do koła?",
+   "expectedAnswers": "Program, pin D5 albo D6, sterownik silników, silnik, koło.",
+   "commonMistakes": "Uczeń pomija sterownik i mówi, że pin kręci silnikiem. Przypomnij, że pin daje tylko słaby sygnał.",
+   "optionalExtension": "Wskaż na schemacie, które części robota przestaną działać po odłączeniu 5 V.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "choice",
      "id": "r105-recall",
-     "question": "Z lekcji montażu: dlaczego silnik jest podłączony przez sterownik?",
+     "question": "Dlaczego silniki Rover-2 są podłączone przez sterownik, a nie wprost do pinów płytki?",
      "options": [
-      "Żeby zmienić tytuł projektu",
-      "Żeby pominąć zasilanie",
-      "Pin mikrokontrolera wysyła sygnał, a sterownik zasila silnik"
+      "Bo pin potrafi tylko czytać dane",
+      "Bo sterownik mierzy odległość",
+      "Bo pin daje za mało prądu"
      ],
      "correct": [
       2
      ],
-     "explanation": "Sygnał logiczny nie jest zasilaniem silnika. Używamy tego samego Rover-2.",
-     "hint": "Sygnał logiczny nie jest zasilaniem silnika. Używamy tego samego Rover-2."
+     "explanation": "Pin wysyła słaby sygnał z poleceniem. Sterownik zamienia go na prąd z zasilania 5 V, który wystarcza silnikom.",
+     "hint": "Porównaj, ile prądu potrzebuje dioda, a ile kręcący się silnik."
     }
    ]
   },
   {
    "id": "model",
    "label": "Model",
-   "title": "Wejście → decyzja → wyjście",
-   "intro": "Nazwij dane wejściowe i oczekiwane działanie. Najpierw przejdź jeden przykład bez kodu.",
+   "title": "Wybierz regułę, która wygrywa",
+   "intro": "Robot często widzi kilka rzeczy naraz. Zanim napiszesz kod, ustal, którą regułę ma wtedy wykonać.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Cztery reguły w stałej kolejności",
     "paragraphs": [
-     "Wczytaj plik Rover-2-polaczenia.json z poprzedniej lekcji. Jeśli go nie masz, odtwórz wzorcowy model. Przycisk STOP jest na D2, odległość na A0, linia na A1; D5/D6 sterują silnikami.",
-     "Reguły mają kolejność: najpierw STOP, potem przeszkoda <=20 cm, potem brak linii, na końcu jazda prosto. Wartości prędkości są umowne, od 0 do 100; symulator nie oblicza toru jazdy ani dynamiki."
+     "Reguły czytaj od góry: STOP zatrzymuje oba silniki, przeszkoda 20 cm od robota lub bliżej każe skręcić, brak linii każe jej szukać, a w każdym innym przypadku robot jedzie prosto. Wykonuje się tylko pierwsza, która pasuje.",
+     "Silnik dostaje liczbę od 0 do 100, czyli procent mocy. Płytka bardzo szybko włącza i wyłącza prąd: przy 30 płynie on przez 30% czasu. Ten sposób nazywa się PWM.",
+     "Robot skręca, gdy koła mają różną moc. Jeśli kręci się tylko prawe, skręca w lewo."
     ]
    },
    "duration": 7,
-   "teacherNotes": "Modelowanie COVE: wypowiedz na głos dane, warunek i działanie. Przy większości poprawnych odpowiedzi przejdź dalej; przy podziale poproś o uzasadnienia, przy większości błędnych pokaż jeden inny przykład.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "STOP kończy ruch niezależnie od pozostałych czujników.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Zapisz cztery reguły na tablicy i czytaj je od góry dla odczytu z pustą drogą. Uczniowie sami rozstrzygają przypadek z przeszkodą i brakiem linii. Pokaż ręką, jak skręca pojazd z jednym kręcącym się kołem.",
+   "askStudents": "Co zrobi robot, gdy droga jest wolna, linia widoczna, a STOP niewciśnięty?",
+   "expectedAnswers": "Pojedzie prosto, oba silniki dostaną 30. Trzy wcześniejsze reguły nie pasują.",
+   "commonMistakes": "Uczeń łączy dwie reguły i podaje średnią mocy. Podkreśl, że wykonuje się dokładnie jedna reguła.",
+   "optionalExtension": "Dobierz moc obu silników tak, żeby robot skręcał łagodnie w prawo.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "choice",
      "id": "r105-model",
-     "question": "STOP jest wciśnięty i czujnik widzi przeszkodę 10 cm. Co ma pierwszeństwo?",
+     "question": "Odczyty: odległość 10 cm, linia = 0, STOP = 0. Co zrobi robot?",
      "options": [
-      "Skręt w prawo",
-      "Oba silniki 0",
-      "Jazda wzdłuż linii"
+      "Poszuka linii: lewy 20, prawy 0",
+      "Skręci: lewy 0, prawy 30",
+      "Pojedzie prosto: oba 30"
      ],
      "correct": [
       1
      ],
-     "explanation": "STOP kończy ruch niezależnie od pozostałych czujników.",
-     "hint": "STOP kończy ruch niezależnie od pozostałych czujników."
+     "explanation": "Pasują dwie reguły: przeszkoda i brak linii. Przeszkoda jest wyżej na liście, więc wygrywa, a robot nie sprawdza już linii.",
+     "hint": "Czytaj reguły od góry i zatrzymaj się na pierwszej, która pasuje do odczytów."
     }
    ]
   },
   {
    "id": "lab",
    "label": "Laboratorium",
-   "title": "Zbuduj i przetestuj",
-   "intro": "Wczytaj lub odtwórz Rover-2. Uruchom próbę „Przeszkoda i wolna droga”. Dodaj warunki w podanej kolejności. Sprawdź także scenariusz „Linia znika”, odległość dokładnie 20 cm i STOP.",
+   "title": "Zapisz cztery reguły w programie",
+   "intro": "Wczytaj plik z połączeniami albo odtwórz model. Kod startowy każe robotowi zawsze jechać prosto. Uruchom oba scenariusze, znajdź wiersze, w których to błąd, i dopisz reguły. Skończysz, gdy oba scenariusze będą miały ✓.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Dlaczego jeden ciąg if, elif, else",
     "paragraphs": [
-     "Użyj jednej drabinki if/elif/else. Dwie osobne instrukcje if mogą nadpisać polecenie STOP. Najpierw oblicz lewy i prawy, potem ustaw wyjścia i odczekaj 1000 ms.",
-     "Najpierw wypróbuj jedną zmianę, potem sprawdź całość. Nie zgaduj: wróć do wiersza tabeli, który pokazuje problem."
+     "Dwie osobne instrukcje if wykonują się jedna po drugiej, więc druga może zmienić to, co ustawiła pierwsza. Robot dostałby polecenie STOP, a chwilę później polecenie jazdy.",
+     "W jednym ciągu if, elif, else wykona się tylko jeden przypadek. Dopisuj reguły po jednej i po każdej uruchom próbę."
     ]
    },
    "duration": 23,
-   "teacherNotes": "W pierwszych trzech minutach tego etapu uruchom z uczniami pierwszy przebieg albo podłącz zasilanie i masę. Potem pracują sami. Daj jedną uwagę do konkretnego warunku i co najmniej siedem minut na poprawę. Chętna para może porównać przebiegi, każdy sam tłumaczy decyzję.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Użyj jednej drabinki if/elif/else. Dwie osobne instrukcje if mogą nadpisać polecenie STOP. Najpierw oblicz lewy i prawy, potem ustaw wyjścia i odczekaj 1000 ms.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Uruchom z klasą kod startowy i pokaż w tabeli wiersz 15 cm: robot jedzie prosto w przeszkodę. Potem praca własna. Gdy ktoś ma dobre reguły w złej kolejności, poproś o przeczytanie wiersza, w którym wciśnięto STOP.",
+   "askStudents": "W którym wierszu widać, że reguły są w złej kolejności?",
+   "expectedAnswers": "W wierszu, do którego pasują dwie reguły: 10 cm i brak linii, albo wciśnięty STOP przy widocznej linii.",
+   "commonMistakes": "Uczeń pisze < 20 zamiast <= 20 albo zapomina o diodzie przy STOP. Odeślij do wiersza z odczytem 20 cm i do kolumny z poleceniami.",
+   "optionalExtension": "Zapisz na kartce, jak zmieni się tabela, gdy regułę linii postawisz przed przeszkodą.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "robotLab",
      "id": "r105-lab",
-     "title": "Program i próby",
+     "title": "Program dla Rover-2",
      "mode": "code",
      "points": 8,
      "project": "rover",
@@ -163,66 +164,66 @@ const referencedLesson = {
   {
    "id": "transfer",
    "label": "Nowy przypadek",
-   "title": "Sprawdź poza przykładem",
-   "intro": "Zmień sytuację. Czy Twoje rozwiązanie nadal zachowuje się właściwie?",
+   "title": "Dołóż zwalnianie przed przeszkodą",
+   "intro": "Robot ma jeszcze zwalniać, zanim dojedzie do przeszkody. Wybierz miejsce, w którym nowy warunek zadziała.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Gdy odczyt pasuje do dwóch warunków",
     "paragraphs": [
-     "Warunek obejmuje <=20, więc granica wymaga skrętu. Nie pomyl < z <=.",
-     "Wyjaśnij na jednym odczycie, dlaczego wybrane działanie jest zgodne z kryterium."
+     "Wyobraź sobie kasę biletową: dzieci do 7 lat wchodzą za darmo, a do 18 lat ze zniżką. Jeśli program najpierw sprawdzi wiek <= 18, sześciolatek zapłaci za bilet.",
+     "Komputer nie szuka najlepszego warunku, tylko pierwszego prawdziwego."
     ]
    },
    "duration": 7,
-   "teacherNotes": "Zbierz uzasadnienia, nie tylko litery odpowiedzi. Jeśli uczeń wybierze zły wariant, poproś o odczyt wejść po kolei i daj czas na poprawę w laboratorium.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Warunek obejmuje <=20, więc granica wymaga skrętu. Nie pomyl < z <=.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Najpierw przeczytajcie przykład z biletami. Potem uczniowie sprawdzają odczyt 15 cm dla każdego z trzech miejsc i sami wybierają odpowiedź.",
+   "askStudents": "Co zrobi robot przy 15 cm, jeśli najpierw sprawdzi warunek <= 40?",
+   "expectedAnswers": "Tylko zwolni i pojedzie prosto w przeszkodę, bo do warunku <= 20 już nie dojdzie.",
+   "commonMistakes": "Uczeń ustawia warunki rosnąco według ważności, nie zakresu, i nie sprawdza konkretnej liczby. Poproś o podstawienie 15 i 30.",
+   "optionalExtension": "Zapisz warunki dla trzech stref: skręt do 20 cm, wolna jazda do 40 cm i szybka jazda dalej.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "choice",
      "id": "r105-transfer",
-     "question": "Przeszkoda jest dokładnie 20 cm od robota. Jaka decyzja pasuje do specyfikacji?",
+     "question": "Od 40 cm robot ma jechać wolniej, a od 20 cm skręcać. Gdzie wstawisz elif odleglosc <= 40?",
      "options": [
-      "Jedź prosto",
-      "Zignoruj odległość",
-      "Skręć: lewy 0, prawy 30"
+      "Przed warunkiem ze STOP",
+      "Przed warunkiem <= 20",
+      "Po warunku <= 20"
      ],
      "correct": [
       2
      ],
-     "explanation": "Warunek obejmuje <=20, więc granica wymaga skrętu. Nie pomyl < z <=.",
-     "hint": "Warunek obejmuje <=20, więc granica wymaga skrętu. Nie pomyl < z <=."
+     "explanation": "Odczyt 15 cm spełnia oba warunki, a wygrywa wcześniejszy. Dlatego <= 20 musi stać przed <= 40. Inaczej robot tylko by zwolnił i uderzył w przeszkodę.",
+     "hint": "Podstaw 15 cm. Który warunek zadziała pierwszy przy każdym ustawieniu?"
     }
    ]
   },
   {
    "id": "result",
    "label": "Wynik",
-   "title": "Pokaż działający układ",
-   "intro": "Pokaż sprawdzone scenariusze albo połączenia. Nazwij błąd, który udało Ci się poprawić.",
+   "title": "Odbierz kartę programisty robota",
+   "intro": "Sprawdź punkty i zaznacz przy celach, co już umiesz. To ostatnia lekcja z robotami w tej klasie.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Od pompy do robota w pięciu projektach",
     "paragraphs": [
-     "Karta pokazuje punkty z ćwiczeń w symulacji. Nie potwierdza działania prawdziwego sprzętu.",
-     "Pomyśl, który warunek lub przewód sprawdzisz najpierw, gdy układ nie zadziała."
+     "Ogród, okno, radio i Rover-2 działają według tego samego planu: odczytaj, zdecyduj, wyślij polecenie. Zmieniała się tylko liczba czujników i reguł.",
+     "Prawdziwy robot dodałby poślizg kół, rozładowaną baterię i niedokładne czujniki. Dlatego po symulacji zawsze jest próba na podłodze."
     ]
    },
    "duration": 4,
-   "teacherNotes": "Poproś o jedną konkretną poprawkę z uzasadnieniem. Zapisz trudny warunek do powtórki na następnej lekcji oraz za tydzień.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Testuję granicę 20 cm i analizuję tabelę działań.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Zapytaj, który z projektów był najtrudniejszy i dlaczego. Odpowiedzi podpowiedzą, czy przed następnym programowaniem powtórzyć warunki, czy pamięć stanu.",
+   "askStudents": "Która reguła była najtrudniejsza do sprawdzenia i na jakim odczycie to zobaczyłeś lub zobaczyłaś?",
+   "expectedAnswers": "Najczęściej przeszkoda dokładnie 20 cm od robota albo wiersz z przeszkodą i brakiem linii jednocześnie.",
+   "commonMistakes": "Uczeń ocenia program po jednym udanym scenariuszu. Pokaż, że drugi scenariusz sprawdza zupełnie inną regułę.",
+   "optionalExtension": "Zaprojektuj piątą regułę robota i wskaż jej miejsce na liście.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "resultCard",
      "id": "result",
-     "title": "Układ po testach",
+     "title": "Rover-2 gotowy do jazdy",
      "sources": [
       "r105-model",
       "r105-lab",
@@ -231,24 +232,24 @@ const referencedLesson = {
      "badges": [
       {
        "min": 0,
-       "name": "Pierwszy odczyt",
-       "text": "Popraw jeden wskazany warunek lub przewód."
+       "name": "Silniki dostają polecenia",
+       "text": "Znajdź wiersz, w którym robot jedzie prosto, choć nie powinien."
       },
       {
        "min": 0.5,
-       "name": "Sterowanie nabiera sensu",
-       "text": "Część przypadków już działa. Sprawdź granice."
+       "name": "Robot zna część reguł",
+       "text": "Sprawdź kolejność i odczyt dokładnie 20 cm."
       },
       {
        "min": 0.85,
-       "name": "Sprawdzone na brzegu",
-       "text": "Potrafisz wyjaśnić decyzje także w nietypowych sytuacjach."
+       "name": "Robot podejmuje dobre decyzje",
+       "text": "STOP, przeszkoda i linia są obsłużone we właściwej kolejności."
       }
      ]
     }
    ]
   }
  ],
- "exitTicket": "Który odczyt lub przewód ujawnił błąd? Co zmieniłeś i jak sprawdziłeś poprawę?"
+ "exitTicket": "Robot widzi przeszkodę i jednocześnie gubi linię. Skąd program wie, co zrobić?"
 };
 export default normalizeLessonReferences(referencedLesson);

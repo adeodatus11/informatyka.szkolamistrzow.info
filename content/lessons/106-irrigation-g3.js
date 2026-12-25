@@ -5,7 +5,7 @@ const referencedLesson = {
  "grade": 3,
  "order": 29,
  "title": "Projekt sterowania nawadnianiem ogrodu",
- "subtitle": "Zaprogramuj pompę, która oszczędza wodę, pamięta poprzedni stan i reaguje na brak wody.",
+ "subtitle": "Zaprogramujesz pompę, która podlewa tylko wtedy, gdy trzeba, nie przełącza się co chwilę i staje przy pustym zbiorniku.",
  "topic": "Robotyka: czujniki, program i próby",
  "icon": "code",
  "tags": [
@@ -17,9 +17,9 @@ const referencedLesson = {
  "curriculum": "I.1, I.3, II.1, II.2, IV.1",
  "format": {
   "name": "Mały układ, konkretna próba, poprawa",
-  "student": "Pracujesz sam w symulatorze. Przewidujesz wynik, uruchamiasz próbę i poprawiasz układ według danych. Na koniec pokazujesz testy.",
-  "teacher": "Modeluj jeden przypadek na głos i zbierz odpowiedzi wszystkich. Następnie uczniowie samodzielnie tworzą rozwiązanie. Po błędzie odwołuj się do jednego kryterium i zostaw czas na poprawę. Przypadek ma zamknięte, fikcyjne dane i mierzalny wynik.",
-  "grouping": "Domyślnie samodzielnie. Przy sprawdzaniu scenariuszy można porównać tok rozumowania z sąsiadem; bez sztywnych ról. Osoba bez pary wykonuje te same próby samodzielnie.",
+  "student": "Pracujesz samodzielnie w symulatorze. Poznajesz układ na jednym przykładzie, a potem budujesz cały program i sprawdzasz go na trudnych odczytach.",
+  "teacher": "To jedyna lekcja o ogrodzie w tej klasie, więc najpierw krótko wprowadź czujnik, pompę i próg. Słowo histereza podaj po przykładzie.",
+  "grouping": "Samodzielnie. Chętni mogą po laboratorium porównać kolejność warunków z sąsiadem.",
   "methods": [
    {
     "name": "Przypominanie i powroty",
@@ -40,120 +40,122 @@ const referencedLesson = {
   ]
  },
  "objectives": [
-  "Wyjaśniam histerezę na dwóch progach.",
-  "Zachowuję stan między odczytami.",
-  "Nadaję zabezpieczeniom pierwszeństwo."
+  "Odróżniam czujnik, który podaje odczyt, od pompy, która wykonuje polecenie.",
+  "Wyjaśniam na przykładzie pompy, po co są dwa progi, czyli histereza.",
+  "Zapisuję stan pompy w zmiennej i ustawiam zabezpieczenia przed progami."
  ],
  "materials": [
   "Komputer z przeglądarką; Python i mikrokontroler działają lokalnie, bez konta.",
   "Projektor do krótkiego pokazu decyzji i odczytów."
  ],
  "teacherGuide": {
-  "preparation": "Przed dzwonkiem otwórz laboratorium, by załadować Python. Scenariusze i progi są fikcyjne. Metody COVE sprawdzono 25.10.2026. Jeśli szkoła ma zestawy micro:bit lub Arduino z Laboratoriów Przyszłości: DO WERYFIKACJI ze sprzętem w pracowni. Nauczyciel sprawdza zgodność API, zakres napięć, sterownik silników i instrukcję producenta. Uczniowie nie pracują z instalacją 230 V. Symulator nie potwierdza bezpieczeństwa prawdziwego układu.",
-  "summary": "Klasa 3 ma jedną lekcję ogrodu: krótkie wprowadzenie do API, potem projekt z histerezą i bezpieczeństwem. Karta obejmuje model, robotLab i transfer (maks.10 pkt). Uczeń przechodzi model, samodzielne wykonanie i poprawę na danych.  Nauczyciel ocenia umiejętność wyjaśnienia decyzji; karta dotyczy symulacji."
+  "preparation": "Przed dzwonkiem otwórz etap Laboratorium, żeby Python zdążył się załadować. Klasa nie musi znać robotyki: polecenia read, write i sleep_ms są opisane nad edytorem. Progi 30% i 50% są wymyślone. Symulator nie potwierdza bezpieczeństwa prawdziwego układu, a uczniowie nie pracują z instalacją 230 V. Jeśli szkoła ma zestawy micro:bit lub Arduino, DO WERYFIKACJI ze sprzętem w pracowni: nazwy poleceń, zakres napięć i sposób sterowania pompą. Opisy metod COVE sprawdzono 25.10.2026.",
+  "summary": "Klasa 3 ma jedną lekcję ogrodu: krótkie wprowadzenie, a potem projekt z dwoma progami i zabezpieczeniami. Karta daje najwyżej 10 pkt: 1 za przykład z pompą, 8 za program i 1 za ocenę progów. Pytanie powtórkowe nie jest punktowane. Karta dotyczy symulacji."
  },
  "sections": [
   {
    "id": "start",
    "label": "Start",
-   "title": "Po co ten układ?",
-   "intro": "Ogród ma oszczędzać wodę i nie przełączać pompy co sekundę. W 45 minut stworzysz i sprawdzisz sterownik na fikcyjnych odczytach.",
+   "title": "Zastanów się, czego program ma nie robić",
+   "intro": "Pompa w ogrodzie działa bez nadzoru, więc jej program musi poradzić sobie także z kłopotami. Zacznij od przykładu, który znasz z ułamków.",
    "grouping": "solo",
    "reading": {
-    "title": "Wyjaśnienie: Po co ten układ?",
+    "title": "Od kalkulatora do sterownika",
     "paragraphs": [
-     "Najpierw odpowiedz bez notatek. Po odpowiedzi przeczytaj wyjaśnienie i popraw ewentualny błąd.",
-     "Dziś pracujesz na fikcyjnych odczytach, bez prawdziwego zasilania i bez wysyłania danych."
+     "Kalkulator ułamków najwyżej pokaże błąd. Sterownik pompy może zalać grządkę albo zepsuć silnik, dlatego dziś sprawdzisz program także w deszczu, w nocy i bez wody.",
+     "Odczyty są wymyślone, a układ działa w symulatorze. Nie potrzebujesz płytki ani przewodów."
     ]
    },
    "duration": 4,
-   "teacherNotes": "Poproś wszystkich o odpowiedź. Omów najczęstszy błąd z poprzedniej lekcji i połącz go z dzisiejszym przypadkiem. Powtórka nie jest kartkówką na stopień.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Czujnik dostarcza odczyt. Program decyduje, a pompa wykonuje polecenie.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Zapytaj, co w kalkulatorze ułamków było niedozwolone, a potem poproś o podobne przypadki w ogrodzie. Zapisz je na tablicy. Wrócisz do tej listy w laboratorium.",
+   "askStudents": "W jakich sytuacjach pompa nie powinna ruszyć, choć ziemia jest sucha?",
+   "expectedAnswers": "Gdy pada, gdy jest noc i gdy zbiornik jest pusty. Mogą paść też inne pomysły, na przykład mróz.",
+   "commonMistakes": "Uczeń podaje tylko „gdy jest mokro”. Dopytaj o sytuacje, które mogą uszkodzić samą pompę.",
+   "optionalExtension": "Podaj program z telefonu, który odmawia działania przy złych danych, i napisz, jak o tym informuje.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "choice",
      "id": "g3-106-recall",
-     "question": "Z lekcji 90: dlaczego kalkulator odrzuca mianownik 0?",
+     "question": "Dlaczego kalkulator ułamków odrzucał mianownik 0, zamiast od razu liczyć?",
      "options": [
-      "Bo dane mogą naruszać warunki działania programu",
-      "Bo nie lubi krótkich liczb",
-      "Bo 0 jest zawsze napisem"
+      "Bo takiego działania nie da się wykonać",
+      "Bo wynik miałby za dużo cyfr po przecinku",
+      "Bo zero wpisane z klawiatury jest napisem"
      ],
      "correct": [
       0
      ],
-     "explanation": "Najpierw sprawdzamy warunki poprawnego działania. W ogrodzie też: brak wody ma wyłączyć pompę.",
-     "hint": "Wróć do sytuacji z pytania i wybierz najprostsze uzasadnienie."
+     "explanation": "Przez 0 nie można dzielić, więc program sprawdza dane przed obliczeniem. Sterownik pompy tak samo sprawdzi najpierw, czy w zbiorniku jest woda.",
+     "hint": "Spróbuj w pamięci podzielić 3 przez 0. Jaki wynik miałby pokazać program?"
     }
    ]
   },
   {
    "id": "model",
    "label": "Model",
-   "title": "Wejście → decyzja → wyjście",
-   "intro": "Nazwij dane wejściowe i oczekiwane działanie. Najpierw przejdź jeden przykład bez kodu.",
+   "title": "Prześledź pompę między progami",
+   "intro": "Poznaj układ na przykładzie, a potem powiedz, co zrobi pompa przy podanych odczytach.",
    "grouping": "solo",
    "reading": {
-    "title": "Wyjaśnienie: Czytaj → decyduj → działaj",
+    "title": "Czujnik, próg i pamięć pompy",
     "paragraphs": [
-     "Czujnik daje wejście, program podejmuje decyzję, a pompa wykonuje polecenie. read(\"wilgotnosc\") czyta procent, write(\"pompa\", True) włącza pompę. sleep_ms(1000) przesuwa czas symulacji o sekundę. To API ćwiczenia, nie gotowy sterownik konkretnego zestawu.",
-     "Pompa startuje przy wilgotności<30%, a zatrzymuje się przy>=50%. Między progami zachowuje poprzedni stan: to histereza. Deszcz, noc lub brak wody wyłączają ją natychmiast. Wszystkie progi są fikcyjne."
+     "Czujnik w ziemi podaje wilgotność, na przykład 20%. To wejście programu. Pompa jest wyjściem: dostaje polecenie „włącz” albo „wyłącz”. Program działa w mikrokontrolerze, czyli małym komputerze na płytce, i powtarza: odczytaj, zdecyduj, wyślij polecenie.",
+     "Próg to liczba, przy której zmienia się decyzja. Z jednym progiem 30% pompa przełączałaby się przy każdym wahaniu od 29% do 31%. Dlatego ma dwa: rusza poniżej 30%, a staje od 50%.",
+     "Między progami robi to, co robiła wcześniej. Takie sterowanie nazywa się histerezą. Program musi przy nim pamiętać, czy pompa działa."
     ]
    },
    "duration": 7,
-   "teacherNotes": "Pokaż wejście, decyzję i wyjście oraz odczyty29→31→49→50. Zapytaj wszystkich, czy pompa ma się wyłączyć przy31; przy błędzie porównaj jeden próg z dwoma. Przy większości poprawnych przejdź do kodu.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "31 leży między progami. Stan zostaje aż do 50% lub zadziałania zabezpieczenia.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Narysuj oś z progami 30 i 50 i prześledź na głos odczyty 20, 40 i 55. Dopiero wtedy podaj słowo histereza. Pytanie o spadek do 40% uczniowie rozwiązują samodzielnie.",
+   "askStudents": "Dlaczego przy 40% pompa raz działa, a raz stoi?",
+   "expectedAnswers": "Bo 40% leży między progami. Liczy się to, co pompa robiła przy poprzednim odczycie.",
+   "commonMistakes": "Uczeń uważa 40% za „prawie sucho” i włącza pompę. Poproś o wskazanie liczby, od której pompa rusza.",
+   "optionalExtension": "Ułóż sześć odczytów, przy których pompa włączy się dokładnie dwa razy.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "choice",
      "id": "r83-model",
-     "question": "Pompa już działa. Wilgotność wzrosła z 29% do 31%. Co robi w modelu z progami 30/50?",
+     "question": "Pompa ma progi 30% i 50%. Stanęła przy 52%, a teraz odczyt spadł do 40%. Co robi?",
      "options": [
-      "Dalej działa",
-      "Wyłącza się",
-      "Włącza się drugi raz"
+      "Nadal stoi",
+      "Od razu rusza",
+      "Rusza na chwilę"
      ],
      "correct": [
       0
      ],
-     "explanation": "31 leży między progami. Stan zostaje aż do 50% lub zadziałania zabezpieczenia.",
-     "hint": "31 leży między progami. Stan zostaje aż do 50% lub zadziałania zabezpieczenia."
+     "explanation": "Odczyt 40% leży między progami, więc nie ma powodu do zmiany. Pompa ruszy dopiero, gdy wilgotność spadnie poniżej 30%.",
+     "hint": "Ustal, przy jakiej liczbie pompa rusza. Czy odczyt już tam dotarł?"
     }
    ]
   },
   {
    "id": "lab",
    "label": "Laboratorium",
-   "title": "Zbuduj i przetestuj",
-   "intro": "Uruchom „Wahania wokół progu”. Obecny kod przełącza przy każdej zmianie 29/31. Zastąp go pamięcią pompa i dwoma progami. Przetestuj także deszcz, noc i pusty zbiornik.",
+   "title": "Zbuduj sterownik ogrodu",
+   "intro": "Kod startowy działa, ale przełącza pompę przy każdym wahaniu. Uruchom próbę „Wahania wokół progu”, znajdź to w tabeli i popraw program według kryteriów. Skończysz, gdy oba scenariusze będą miały ✓.",
    "grouping": "solo",
    "reading": {
-    "title": "Wyjaśnienie: Zbuduj i przetestuj",
+    "title": "Jak nie zgubić stanu pompy",
     "paragraphs": [
-     "Zacznij od zmiennej pompa = False przed pętlą. Nie przypisuj jej od nowa w każdym obrocie bez potrzeby. Najpierw zabezpieczenia, potem dolny i górny próg.",
-     "Najpierw wypróbuj jedną zmianę, potem sprawdź całość. Nie zgaduj: wróć do wiersza tabeli, który pokazuje problem."
+     "Wartość zmiennej zostaje, dopóki program jej nie zmieni. Kod startowy zmienia zmienną pompa przy każdym odczycie, dlatego nic nie pamięta. Zmieniaj ją tylko wtedy, gdy jest powód.",
+     "Użyj jednego ciągu if, elif, elif. Python wykonuje pierwszy prawdziwy przypadek i pomija resztę, więc kolejność decyduje, co jest najważniejsze.",
+     "Po deszczu pompa nie wraca sama do pracy. Czeka, aż wilgotność znów spadnie poniżej 30%."
     ]
    },
    "duration": 23,
-   "teacherNotes": "W pierwszych trzech minutach tego etapu uruchom z uczniami pierwszy przebieg albo podłącz zasilanie i masę. Potem pracują sami. Daj jedną uwagę do konkretnego warunku i co najmniej siedem minut na poprawę. Chętna para może porównać przebiegi, każdy sam tłumaczy decyzję.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Zacznij od zmiennej pompa = False przed pętlą. Nie przypisuj jej od nowa w każdym obrocie bez potrzeby. Najpierw zabezpieczenia, potem dolny i górny próg.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Przeczytajcie wspólnie opis poleceń nad edytorem i uruchomcie kod startowy. Poproś o wskazanie wierszy 29% i 31%. Potem praca własna. Po dziesięciu minutach przypomnij o podpowiedziach, które nie odbierają punktów.",
+   "askStudents": "Który warunek ma być pierwszy i dlaczego?",
+   "expectedAnswers": "Deszcz, noc lub brak wody. Inaczej sucha ziemia włączyłaby pompę przy pustym zbiorniku.",
+   "commonMistakes": "Uczeń dodaje else, które wyłącza pompę między progami. Zapytaj, co ma zrobić program przy 31%, jeśli przed chwilą było 29%.",
+   "optionalExtension": "Oblicz, ile razy pompa zmieni stan w pierwszym scenariuszu z jednym progiem, a ile z dwoma.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "robotLab",
      "id": "r83-lab",
-     "title": "Program i próby",
+     "title": "Sterownik ogrodu",
      "mode": "code",
      "points": 8,
      "project": "gardenHysteresis"
@@ -163,66 +165,66 @@ const referencedLesson = {
   {
    "id": "transfer",
    "label": "Nowy przypadek",
-   "title": "Sprawdź poza przykładem",
-   "intro": "Zmień sytuację. Czy Twoje rozwiązanie nadal zachowuje się właściwie?",
+   "title": "Oceń pomysł na inne progi",
+   "intro": "Klient chce zmienić ustawienia Twojego sterownika. Przewidź skutek, zanim się zgodzisz.",
    "grouping": "solo",
    "reading": {
-    "title": "Wyjaśnienie: Sprawdź poza przykładem",
+    "title": "Skąd biorą się dwie liczby",
     "paragraphs": [
-     "Zabezpieczenie wyzerowało stan. Sam powrót suchej pogody nie uruchamia pompy pomiędzy progami.",
-     "Wyjaśnij na jednym odczycie, dlaczego wybrane działanie jest zgodne z kryterium."
+     "Dolny próg zależy od roślin: niżej ziemia jest dla nich za sucha. Górny mówi, kiedy wody już wystarczy.",
+     "Ważny jest też odstęp między progami. Tyle musi się zmienić wilgotność, zanim pompa dostanie następne polecenie."
     ]
    },
    "duration": 7,
-   "teacherNotes": "Zbierz uzasadnienia, nie tylko litery odpowiedzi. Jeśli uczeń wybierze zły wariant, poproś o odczyt wejść po kolei i daj czas na poprawę w laboratorium.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Zabezpieczenie wyzerowało stan. Sam powrót suchej pogody nie uruchamia pompy pomiędzy progami.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Poproś o narysowanie na osi progów 30 i 50, a pod nimi 30 i 32. Uczniowie porównują długość odcinków i przewidują pracę pompy. Zbierz uzasadnienia przed odsłonięciem odpowiedzi.",
+   "askStudents": "Jak długo pompa będzie pracować, jeśli ma podnieść wilgotność tylko z 29% do 32%?",
+   "expectedAnswers": "Krótko. Potem równie szybko wilgotność spadnie poniżej 30% i pompa ruszy znowu.",
+   "commonMistakes": "Uczeń sądzi, że niższy górny próg to więcej wody. Zapytaj, przy jakiej wilgotności pompa kończy pracę.",
+   "optionalExtension": "Zaproponuj progi dla kaktusów i dla pomidorów. Uzasadnij odstęp między nimi.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "choice",
      "id": "r83-transfer",
-     "question": "Po deszczu pompa jest wyłączona, wilgotność 35%. Czy ma się włączyć?",
+     "question": "Klient chce zmienić progi z 30% i 50% na 30% i 32%. Jaki będzie skutek?",
      "options": [
-      "Tak, bo nie pada",
-      "Nie, czeka na spadek poniżej 30%",
-      "Tak, bo jest poniżej 50%"
+      "Rośliny dostaną więcej wody",
+      "Pompa będzie ruszać częściej",
+      "Deszcz nie zatrzyma już pompy"
      ],
      "correct": [
       1
      ],
-     "explanation": "Zabezpieczenie wyzerowało stan. Sam powrót suchej pogody nie uruchamia pompy pomiędzy progami.",
-     "hint": "Zabezpieczenie wyzerowało stan. Sam powrót suchej pogody nie uruchamia pompy pomiędzy progami."
+     "explanation": "Pompa szybko dojdzie do 32% i stanie, a wilgotność szybko spadnie poniżej 30% i pompa ruszy znowu. Zbyt mały odstęp psuje to, co dawały dwa progi.",
+     "hint": "Wyobraź sobie oba progi blisko siebie i wróć do wahań z laboratorium."
     }
    ]
   },
   {
    "id": "result",
    "label": "Wynik",
-   "title": "Pokaż działający układ",
-   "intro": "Pokaż sprawdzone scenariusze albo połączenia. Nazwij błąd, który udało Ci się poprawić.",
+   "title": "Pokaż projekt jak klientowi",
+   "intro": "Karta zbiera punkty z pytań i laboratorium. Zaznacz przy celach, co już umiesz, i przygotuj jedno zdanie o działaniu programu.",
    "grouping": "solo",
    "reading": {
-    "title": "Wyjaśnienie: Pokaż działający układ",
+    "title": "Co powiedzieć o swoim projekcie",
     "paragraphs": [
-     "Karta pokazuje punkty z ćwiczeń w symulacji. Nie potwierdza działania prawdziwego sprzętu.",
-     "Pomyśl, który warunek lub przewód sprawdzisz najpierw, gdy układ nie zadziała."
+     "Klienta nie interesuje kod, tylko zachowanie: kiedy pompa rusza, kiedy staje i co ją zatrzymuje w razie kłopotów.",
+     "Powiedz też uczciwie, czego nie sprawdzono. Symulator nie zna prawdziwej pompy, przewodów ani zasilania."
     ]
    },
    "duration": 4,
-   "teacherNotes": "Poproś o jedną konkretną poprawkę z uzasadnieniem. Zapisz trudny warunek do powtórki na następnej lekcji oraz za tydzień.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Nadaję zabezpieczeniom pierwszeństwo.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Dwie lub trzy osoby przedstawiają działanie programu jednym zdaniem, bez czytania kodu. Reszta sprawdza, czy padły oba progi i zabezpieczenia.",
+   "askStudents": "Jak opiszesz działanie pompy komuś, kto nie zna Pythona?",
+   "expectedAnswers": "Rusza poniżej 30%, staje od 50%, a deszcz, noc i pusty zbiornik zatrzymują ją od razu.",
+   "commonMistakes": "Uczeń opowiada kolejne linie kodu. Poproś o jedno zdanie zaczynające się od słów „Pompa rusza, gdy…”.",
+   "optionalExtension": "Napisz krótką instrukcję obsługi sterownika dla właściciela ogrodu.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "resultCard",
      "id": "result",
-     "title": "Układ po testach",
+     "title": "Projekt ogrodu gotowy",
      "sources": [
       "r83-model",
       "r83-lab",
@@ -231,24 +233,24 @@ const referencedLesson = {
      "badges": [
       {
        "min": 0,
-       "name": "Pierwszy odczyt",
-       "text": "Popraw jeden wskazany warunek lub przewód."
+       "name": "Pompa działa, ale nerwowo",
+       "text": "Zacznij od wierszy 29% i 31% w pierwszym scenariuszu."
       },
       {
        "min": 0.5,
-       "name": "Sterowanie nabiera sensu",
-       "text": "Część przypadków już działa. Sprawdź granice."
+       "name": "Sterownik zaczyna pamiętać",
+       "text": "Sprawdź jeszcze deszcz, noc i pusty zbiornik."
       },
       {
        "min": 0.85,
-       "name": "Sprawdzone na brzegu",
-       "text": "Potrafisz wyjaśnić decyzje także w nietypowych sytuacjach."
+       "name": "Sterownik godny zaufania",
+       "text": "Oszczędza wodę i chroni pompę w trudnych sytuacjach."
       }
      ]
     }
    ]
   }
  ],
- "exitTicket": "Pokaż przebieg pomiędzy progami i próbę bez wody. Wyjaśnij, który warunek ma pierwszeństwo."
+ "exitTicket": "Pokaż w tabeli odczyt między progami i próbę bez wody. Wyjaśnij, która reguła zdecydowała w każdej z nich."
 };
 export default normalizeLessonReferences(referencedLesson);
