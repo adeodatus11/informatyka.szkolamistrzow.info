@@ -4,7 +4,7 @@ const referencedLesson = {
  "grade": 2,
  "order": 27,
  "title": "Projekt „Zamknij okno”",
- "subtitle": "Burza zaczyna się, gdy nikogo nie ma przy oknie. Napiszesz sterowanie, które reaguje na dwa czujniki i przycisk STOP.",
+ "subtitle": "Zaczyna padać, a okno zostało otwarte. Zaprogramujesz mechanizm, który je zamknie i ostrzeże dźwiękiem.",
  "topic": "Robotyka: czujniki, program i próby",
  "icon": "code",
  "tags": [
@@ -16,9 +16,9 @@ const referencedLesson = {
  "curriculum": "I.1, I.3, II.1, II.2",
  "format": {
   "name": "Mały układ, konkretna próba, poprawa",
-  "student": "Pracujesz sam w symulatorze. Przewidujesz wynik, uruchamiasz próbę i poprawiasz układ według danych. Na koniec pokazujesz testy.",
-  "teacher": "Modeluj jeden przypadek na głos i zbierz odpowiedzi wszystkich. Następnie uczniowie samodzielnie tworzą rozwiązanie. Po błędzie odwołuj się do jednego kryterium i zostaw czas na poprawę. Przypadek ma zamknięte, fikcyjne dane i mierzalny wynik.",
-  "grouping": "Domyślnie samodzielnie. Przy sprawdzaniu scenariuszy można porównać tok rozumowania z sąsiadem; bez sztywnych ról. Osoba bez pary wykonuje te same próby samodzielnie.",
+  "student": "Pracujesz samodzielnie w symulatorze. Zaczynasz od programu, który rusza serwem zawsze, i uczysz go czekać na właściwy moment.",
+  "teacher": "Pokaż jeden wiersz tabeli z trzema wejściami i zapytaj o oba polecenia. Potem uczniowie pracują sami.",
+  "grouping": "Samodzielnie. Chętni mogą porównać z sąsiadem tabelę dla scenariusza „Przycisk bezpieczeństwa”.",
   "methods": [
    {
     "name": "Przypominanie i powroty",
@@ -35,120 +35,121 @@ const referencedLesson = {
   ]
  },
  "objectives": [
-  "Łączę odczyty deszczu i kontaktronu.",
-  "Steruję serwem i buzzerem.",
-  "Testuję STOP i zamknięte okno."
+  "Czytam stan okna z kontaktronu i łączę go z czujnikiem deszczu.",
+  "Wysyłam zgodne polecenia do serwa i buzzera z jednej decyzji.",
+  "Sprawdzam, czy STOP zatrzymuje ruch, a zamknięte okno nie jest dociskane."
  ],
  "materials": [
   "Komputer z przeglądarką; Python i mikrokontroler działają lokalnie, bez konta.",
   "Projektor do krótkiego pokazu decyzji i odczytów."
  ],
  "teacherGuide": {
-  "preparation": "Przed dzwonkiem otwórz laboratorium, by załadować Python. Scenariusze i progi są fikcyjne. Metody COVE sprawdzono 25.10.2026. Jeśli szkoła ma zestawy micro:bit lub Arduino z Laboratoriów Przyszłości: DO WERYFIKACJI ze sprzętem w pracowni. Nauczyciel sprawdza zgodność API, zakres napięć, sterownik silników i instrukcję producenta. Uczniowie nie pracują z instalacją 230 V. Symulator nie potwierdza bezpieczeństwa prawdziwego układu.",
-  "summary": "Uczeń przechodzi model, samodzielne wykonanie i poprawę na danych. Karta: maks. 10 pkt, bez punktowania samego przypomnienia. Nauczyciel ocenia umiejętność wyjaśnienia decyzji; karta dotyczy symulacji."
+  "preparation": "Przed dzwonkiem otwórz etap Laboratorium, żeby Python zdążył się załadować. Kąty 0° i 90° to umowne polecenia, a nie ruch prawdziwej ramy okna. Symulator nie potwierdza bezpieczeństwa prawdziwego układu, a uczniowie nie pracują z instalacją 230 V. Jeśli szkoła ma zestawy micro:bit lub Arduino, DO WERYFIKACJI ze sprzętem w pracowni: zakres kąta serwa, jego zasilanie i siłę potrzebną do ruchu. Opisy metod COVE sprawdzono 25.10.2026.",
+  "summary": "Uczeń łączy trzy wejścia w jedną decyzję i steruje nią dwoma urządzeniami. Karta daje najwyżej 10 pkt: 1 za wiersz tabeli, 8 za program i 1 za rozbudowę o noc. Pytanie powtórkowe nie jest punktowane. Karta dotyczy symulacji."
  },
  "sections": [
   {
    "id": "start",
    "label": "Start",
-   "title": "Po co ten układ?",
-   "intro": "Burza zaczyna się, gdy nikogo nie ma przy oknie. Napiszesz sterowanie, które reaguje na dwa czujniki i przycisk STOP.",
+   "title": "Wróć na chwilę do pompy z dwoma progami",
+   "intro": "W tym projekcie poznasz nowe czujniki i nowe urządzenia. Zanim to zrobisz, sprawdź, co pamiętasz o sterowaniu, które nie przełącza się bez przerwy.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Co zbudujesz w tej lekcji",
     "paragraphs": [
-     "Najpierw odpowiedz bez notatek. Po odpowiedzi przeczytaj wyjaśnienie i popraw ewentualny błąd.",
-     "Dziś pracujesz na fikcyjnych odczytach, bez prawdziwego zasilania i bez wysyłania danych."
+     "Program dostanie trzy informacje: czy pada, czy okno jest otwarte i czy ktoś wcisnął STOP. Na tej podstawie ruszy mechanizmem okna i włączy dźwięk.",
+     "Tu nie będzie dwóch progów, bo każdy odczyt to tylko 0 albo 1. Zostanie za to zasada, że zabezpieczenie jest ważniejsze od ruchu."
     ]
    },
    "duration": 4,
-   "teacherNotes": "Poproś wszystkich o odpowiedź. Omów najczęstszy błąd z poprzedniej lekcji i połącz go z dzisiejszym przypadkiem. Powtórka nie jest kartkówką na stopień.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Dwa różne progi ograniczają przełączanie. Dziś warunki bezpieczeństwa zastosujesz do serwa.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Po odpowiedziach narysuj oś z progami 30% i 50% i zapytaj o jeden odczyt pośrodku. Wystarczą dwie minuty. Zapowiedz, że dziś czujniki dają tylko 0 lub 1.",
+   "askStudents": "Dlaczego czujnik deszczu, który daje tylko 0 lub 1, nie potrzebuje dwóch progów?",
+   "expectedAnswers": "Nie ma wartości pośrednich, więc nie ma odczytu, który waha się wokół progu.",
+   "commonMistakes": "Uczeń myśli, że histereza to nazwa czujnika. Przypomnij pompę, która między progami robi to, co robiła.",
+   "optionalExtension": "Wymień dwa urządzenia domowe z czujnikiem, który daje tylko „tak” albo „nie”.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "choice",
      "id": "r84-recall",
-     "question": "Z lekcji 83: co robi histereza?",
+     "question": "Pompa miała progi 30% i 50%. Co robił program, gdy odczyt był między nimi?",
      "options": [
-      "Zmienia jednostkę odczytu",
-      "Usuwa wszystkie czujniki",
-      "Zachowuje stan między dwoma progami"
+      "Wyłączał pompę",
+      "Pytał o nowy próg",
+      "Nie zmieniał stanu"
      ],
      "correct": [
       2
      ],
-     "explanation": "Dwa różne progi ograniczają przełączanie. Dziś warunki bezpieczeństwa zastosujesz do serwa.",
-     "hint": "Dwa różne progi ograniczają przełączanie. Dziś warunki bezpieczeństwa zastosujesz do serwa."
+     "explanation": "Między progami nie ma powodu do zmiany, więc pompa robi to, co robiła. To właśnie histereza. W projekcie z oknem ważniejsza będzie kolejność i łączenie warunków.",
+     "hint": "Przypomnij sobie odczyt 31% tuż po 29%. Czy pompa wtedy stanęła?"
     }
    ]
   },
   {
    "id": "model",
    "label": "Model",
-   "title": "Wejście → decyzja → wyjście",
-   "intro": "Nazwij dane wejściowe i oczekiwane działanie. Najpierw przejdź jeden przykład bez kodu.",
+   "title": "Ustal polecenia dla jednego wiersza tabeli",
+   "intro": "Program ma dwa wyjścia i za każdym razem musi wysłać polecenie do obu. Prześledź to najpierw bez pisania kodu.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Kontaktron, serwo i buzzer, czyli czym steruje program",
     "paragraphs": [
-     "Kontaktron wykrywa stan okna. W modelu okno=1 oznacza otwarte. Czujnik deszczu daje 1, gdy pada. Serwo dostaje 90° jako polecenie zamknięcia albo 0° jako brak ruchu.",
-     "Zamykaj tylko przy deszczu i otwartym oknie. STOP natychmiast blokuje ruch. Buzzer ma sygnalizować ruch. Model pokazuje polecenie sterownika; nie oblicza siły ani położenia prawdziwego okna."
+     "Kontaktron to czujnik z magnesem na ramie okna. Gdy okno się uchyla, magnes się oddala i program czyta okno = 1. Zamknięte okno daje 0.",
+     "Serwo to silnik, który ustawia się pod zadanym kątem. Tutaj 90° znaczy „zamykaj”, a 0° znaczy „nie ruszaj”. Buzzer to brzęczyk. Ma dźwięczeć tylko wtedy, gdy okno się zamyka, żeby ktoś zdążył zabrać rękę.",
+     "Okno zamykamy, gdy pada, jest otwarte i nikt nie trzyma przycisku STOP."
     ]
    },
    "duration": 7,
-   "teacherNotes": "Modelowanie COVE: wypowiedz na głos dane, warunek i działanie. Przy większości poprawnych odpowiedzi przejdź dalej; przy podziale poproś o uzasadnienia, przy większości błędnych pokaż jeden inny przykład.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Nie wymuszaj ruchu zamkniętego okna. W modelu brak ruchu to 0°.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Pokaż na prawdziwym oknie w sali, gdzie byłby magnes kontaktronu. Przeczytaj na głos przypadek „pada, otwarte, STOP wolny” i ustalcie oba polecenia. Pytanie uczniowie rozwiązują sami.",
+   "askStudents": "Po co programowi kontaktron, skoro wie już, że pada?",
+   "expectedAnswers": "Żeby nie dociskać zamkniętego okna. Bez niego serwo pracowałoby przez cały deszcz.",
+   "commonMistakes": "Uczeń czyta okno = 1 jako „okno zamknięte”. Zapisz na tablicy 1 = otwarte i wróć do przykładu.",
+   "optionalExtension": "Wypisz wszystkie kombinacje trzech wejść 0/1. Przy ilu z nich serwo ma się ruszyć?",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "choice",
      "id": "r84-model",
-     "question": "Pada, ale kontaktron zgłasza zamknięte okno. Jakie polecenie jest właściwe?",
+     "question": "Odczyty: deszcz = 1, okno = 0, stop = 0. Które polecenia są właściwe?",
      "options": [
-      "Serwo 90° bez końca",
-      "Serwo 0°, bez buzzera",
-      "Zignoruj kontaktron"
+      "Serwo 90°, buzzer włączony",
+      "Serwo 0°, buzzer wyłączony",
+      "Serwo 0°, buzzer włączony"
      ],
      "correct": [
       1
      ],
-     "explanation": "Nie wymuszaj ruchu zamkniętego okna. W modelu brak ruchu to 0°.",
-     "hint": "Nie wymuszaj ruchu zamkniętego okna. W modelu brak ruchu to 0°."
+     "explanation": "Pada, ale okno jest już zamknięte, więc nie ma czego zamykać. Serwo nie rusza, a skoro nie ma ruchu, buzzer milczy.",
+     "hint": "Sprawdź, co oznacza okno = 0. Czy jest jeszcze co zamykać?"
     }
    ]
   },
   {
    "id": "lab",
    "label": "Laboratorium",
-   "title": "Zbuduj i przetestuj",
-   "intro": "Uruchom próbę „Otwarte okno i deszcz”. Kod startowy porusza serwem zawsze. Utwórz warunek zamykaj, sprawdź kontaktron i STOP. Buzzer ma działać tylko razem z poleceniem ruchu.",
+   "title": "Zamknij okno tylko wtedy, gdy trzeba",
+   "intro": "Kod startowy wysyła serwu 90° w każdej próbie. Uruchom oba scenariusze i wypisz wiersze, w których okno nie powinno się ruszać. Dopisz warunki i sprawdź całość. Skończysz, gdy oba scenariusze będą miały ✓.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Jedna decyzja, dwa polecenia",
     "paragraphs": [
-     "Wypisz trzy warunki osobno: pada, okno otwarte, STOP niewciśnięty. Połącz je przez and. Sprawdź także moment, w którym kontaktron zgłasza już zamknięcie.",
-     "Najpierw wypróbuj jedną zmianę, potem sprawdź całość. Nie zgaduj: wróć do wiersza tabeli, który pokazuje problem."
+     "Serwo i buzzer mają działać razem. Policz decyzję raz, zapisz ją w zmiennej i użyj w obu poleceniach. Wtedy poprawka w jednym miejscu działa wszędzie.",
+     "Python potrafi wybrać jedną z dwóch liczb w jednej linii: cena = 5 if uczen else 10. Gdy uczen jest prawdą, cena wynosi 5, a w innym przypadku 10. Możesz też użyć zwykłego if i else."
     ]
    },
    "duration": 23,
-   "teacherNotes": "W pierwszych trzech minutach tego etapu uruchom z uczniami pierwszy przebieg albo podłącz zasilanie i masę. Potem pracują sami. Daj jedną uwagę do konkretnego warunku i co najmniej siedem minut na poprawę. Chętna para może porównać przebiegi, każdy sam tłumaczy decyzję.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Wypisz trzy warunki osobno: pada, okno otwarte, STOP niewciśnięty. Połącz je przez and. Sprawdź także moment, w którym kontaktron zgłasza już zamknięcie.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Uruchom z klasą pierwszy scenariusz i poproś o wskazanie wierszy, w których serwo rusza niepotrzebnie. Przy pracy własnej pytaj o jeden wiersz naraz. Najczęściej brakuje warunku z przyciskiem STOP.",
+   "askStudents": "W których wierszach serwo dostaje 90°, choć okno nie powinno się ruszać?",
+   "expectedAnswers": "Tam, gdzie nie pada albo okno jest już zamknięte, oraz w pierwszym wierszu drugiego scenariusza, gdzie wciśnięto STOP.",
+   "commonMistakes": "Uczeń poprawia tylko serwo, a buzzer zostawia włączony na stałe. Pokaż kolumnę z poleceniami i zapytaj, czy dźwięk ma sens bez ruchu.",
+   "optionalExtension": "Narysuj schemat blokowy tej decyzji z trzema pytaniami, na które odpowiada się tak lub nie.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "robotLab",
      "id": "r84-lab",
-     "title": "Program i próby",
+     "title": "Sterownik okna",
      "mode": "code",
      "points": 8,
      "project": "window"
@@ -158,66 +159,66 @@ const referencedLesson = {
   {
    "id": "transfer",
    "label": "Nowy przypadek",
-   "title": "Sprawdź poza przykładem",
-   "intro": "Zmień sytuację. Czy Twoje rozwiązanie nadal zachowuje się właściwie?",
+   "title": "Zamykaj okno także na noc",
+   "intro": "Domownicy proszą o zmianę: okno ma się zamykać, gdy pada albo gdy jest noc. Wybierz warunek, który to zapewni.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Kiedy użyć or i po co nawias",
     "paragraphs": [
-     "STOP blokuje ruch i sygnał ruchu. Sam deszcz nie może go ominąć.",
-     "Wyjaśnij na jednym odczycie, dlaczego wybrane działanie jest zgodne z kryterium."
+     "Słowo or znaczy „wystarczy jedno z nich”. Zapis sobota or niedziela jest prawdziwy w oba dni weekendu, a and nie byłby prawdziwy nigdy.",
+     "Python łączy and wcześniej niż or, podobnie jak mnoży przed dodawaniem. Gdy or ma się wykonać najpierw, weź tę część w nawias."
     ]
    },
    "duration": 7,
-   "teacherNotes": "Zbierz uzasadnienia, nie tylko litery odpowiedzi. Jeśli uczeń wybierze zły wariant, poproś o odczyt wejść po kolei i daj czas na poprawę w laboratorium.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "STOP blokuje ruch i sygnał ruchu. Sam deszcz nie może go ominąć.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Poproś, by uczniowie sprawdzili każdą odpowiedź dla pogodnej nocy z otwartym oknem. Kto ma wątpliwości, podstawia 0 i 1 w zeszycie. Wróć do porównania z mnożeniem i dodawaniem.",
+   "askStudents": "Które z czterech warunków muszą być spełnione zawsze, a z których wystarczy jeden?",
+   "expectedAnswers": "Zawsze: okno otwarte i STOP niewciśnięty. Wystarczy jedno z dwojga: deszcz albo noc.",
+   "commonMistakes": "Uczeń łączy wszystko słowem and, bo „tak było w laboratorium”. Zapytaj, czy okno zamknie się w suchą noc.",
+   "optionalExtension": "Usuń nawias z poprawnej odpowiedzi i znajdź przypadek, w którym program zadziała inaczej.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "choice",
      "id": "r84-transfer",
-     "question": "Pada i okno jest otwarte, ale ktoś nacisnął STOP. Co wyślesz?",
+     "question": "Który warunek zamyka otwarte okno w deszczu albo w nocy i nadal słucha przycisku STOP?",
      "options": [
-      "Serwo 90°",
-      "Serwo 0° i buzzer wyłączony",
-      "Tylko buzzer włączony"
+      "deszcz and noc and okno and not stop",
+      "(deszcz or noc) and okno and not stop",
+      "(deszcz or noc) and okno and stop"
      ],
      "correct": [
       1
      ],
-     "explanation": "STOP blokuje ruch i sygnał ruchu. Sam deszcz nie może go ominąć.",
-     "hint": "STOP blokuje ruch i sygnał ruchu. Sam deszcz nie może go ominąć."
+     "explanation": "Wystarczy deszcz albo noc, dlatego w nawiasie jest or. Otwarte okno i niewciśnięty STOP są potrzebne zawsze, więc łączy je and.",
+     "hint": "Sprawdź każdy zapis dla suchej nocy: deszcz 0, noc 1, okno 1, stop 0. Który jest prawdziwy?"
     }
    ]
   },
   {
    "id": "result",
    "label": "Wynik",
-   "title": "Pokaż działający układ",
-   "intro": "Pokaż sprawdzone scenariusze albo połączenia. Nazwij błąd, który udało Ci się poprawić.",
+   "title": "Odbierz kartę projektu okna",
+   "intro": "Sprawdź punkty i zaznacz przy celach, co już umiesz. Potem odpowiedz jednym zdaniem na pytanie końcowe.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Czego symulator nie sprawdził",
     "paragraphs": [
-     "Karta pokazuje punkty z ćwiczeń w symulacji. Nie potwierdza działania prawdziwego sprzętu.",
-     "Pomyśl, który warunek lub przewód sprawdzisz najpierw, gdy układ nie zadziała."
+     "Program wysłał właściwe polecenia, ale symulator nie wie, czy prawdziwe serwo ma dość siły, żeby domknąć ramę.",
+     "W prawdziwym mechanizmie potrzebne byłyby jeszcze próby z oknem, które się zacięło, i ze słabą baterią."
     ]
    },
    "duration": 4,
-   "teacherNotes": "Poproś o jedną konkretną poprawkę z uzasadnieniem. Zapisz trudny warunek do powtórki na następnej lekcji oraz za tydzień.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Testuję STOP i zamknięte okno.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Zapytaj dwie osoby o wiersz, który najdłużej nie pasował do kryteriów. Podkreśl, że poprawny program i sprawny mechanizm to dwie różne rzeczy.",
+   "askStudents": "Co jeszcze trzeba sprawdzić, zanim taki mechanizm trafi na prawdziwe okno?",
+   "expectedAnswers": "Siłę serwa, zasilanie, zachowanie przy przeszkodzie i to, czy STOP działa bez opóźnienia.",
+   "commonMistakes": "Uczeń uznaje 8 punktów za dowód, że urządzenie jest bezpieczne. Przypomnij, że symulator sprawdza tylko polecenia.",
+   "optionalExtension": "Zaproponuj, jak program mógłby wykryć, że okno się zacięło.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "resultCard",
      "id": "result",
-     "title": "Układ po testach",
+     "title": "Okno gotowe na burzę",
      "sources": [
       "r84-model",
       "r84-lab",
@@ -226,24 +227,24 @@ const referencedLesson = {
      "badges": [
       {
        "min": 0,
-       "name": "Pierwszy odczyt",
-       "text": "Popraw jeden wskazany warunek lub przewód."
+       "name": "Serwo już się rusza",
+       "text": "Znajdź wiersz, w którym ruch jest niepotrzebny."
       },
       {
        "min": 0.5,
-       "name": "Sterowanie nabiera sensu",
-       "text": "Część przypadków już działa. Sprawdź granice."
+       "name": "Okno reaguje na część sytuacji",
+       "text": "Sprawdź zamknięte okno i przycisk STOP."
       },
       {
        "min": 0.85,
-       "name": "Sprawdzone na brzegu",
-       "text": "Potrafisz wyjaśnić decyzje także w nietypowych sytuacjach."
+       "name": "Okno pilnuje się samo",
+       "text": "Program zamyka je w porę i słucha przycisku STOP."
       }
      ]
     }
    ]
   }
  ],
- "exitTicket": "Który odczyt lub przewód ujawnił błąd? Co zmieniłeś i jak sprawdziłeś poprawę?"
+ "exitTicket": "Dlaczego program sprawdza kontaktron, chociaż wie już, że pada deszcz?"
 };
 export default normalizeLessonReferences(referencedLesson);

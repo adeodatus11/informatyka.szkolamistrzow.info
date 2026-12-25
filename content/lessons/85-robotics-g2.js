@@ -4,7 +4,7 @@ const referencedLesson = {
  "grade": 2,
  "order": 28,
  "title": "Projekt „Wycisz radio”",
- "subtitle": "Hałas w pokoju rośnie. Radio ma się wyciszyć, ale nie może przełączać się przy każdym głośniejszym słowie.",
+ "subtitle": "Ktoś dzwoni albo zaczyna mówić, a radio samo cichnie. Zaprogramujesz je tak, żeby nie wracało przy każdej krótkiej przerwie.",
  "topic": "Robotyka: czujniki, program i próby",
  "icon": "code",
  "tags": [
@@ -16,11 +16,14 @@ const referencedLesson = {
  "curriculum": "I.1, I.3, II.1, II.2",
  "format": {
   "name": "Mały układ, konkretna próba, poprawa",
-  "student": "Pracujesz sam w symulatorze. Przewidujesz wynik, uruchamiasz próbę i poprawiasz układ według danych. Na koniec pokazujesz testy.",
-  "teacher": "Modeluj jeden przypadek na głos i zbierz odpowiedzi wszystkich. Następnie uczniowie samodzielnie tworzą rozwiązanie. Po błędzie odwołuj się do jednego kryterium i zostaw czas na poprawę. Przypadek ma zamknięte, fikcyjne dane i mierzalny wynik.",
-  "grouping": "Domyślnie samodzielnie. Przy sprawdzaniu scenariuszy można porównać tok rozumowania z sąsiadem; bez sztywnych ról. Osoba bez pary wykonuje te same próby samodzielnie.",
+  "student": "Pracujesz samodzielnie w symulatorze. Szukasz odczytu, przy którym radio wraca za wcześnie, i poprawiasz program.",
+  "teacher": "Zacznij od pytania, kiedy radio ma wrócić, a nie od słowa histereza. Uczniowie znają je już z ogrodu.",
+  "grouping": "Samodzielnie. Pytanie o gniazdko w etapie „Nowy przypadek” warto omówić z całą klasą.",
   "methods": [
-   {"name":"Problem, przypadek, projekt","url":"https://metodyka.covepolska.pl/metoda-problem-projekt-przypadek.html"},
+   {
+    "name": "Problem, przypadek, projekt",
+    "url": "https://metodyka.covepolska.pl/metoda-problem-projekt-przypadek.html"
+   },
    {
     "name": "Przypominanie i powroty",
     "url": "https://metodyka.covepolska.pl/metoda-przypominanie-i-powroty.html"
@@ -36,120 +39,120 @@ const referencedLesson = {
   ]
  },
  "objectives": [
-  "Steruję przekaźnikiem na podstawie odczytu.",
-  "Stosuję histerezę i STOP.",
-  "Odróżniam symulację logiczną od instalacji elektrycznej."
+  "Steruję przekaźnikiem i diodą na podstawie odczytu hałasu.",
+  "Pamiętam stan radia między progami 50 i 70 oraz po zwolnieniu STOP.",
+  "Wyjaśniam, dlaczego udany test programu nie pozwala podłączyć układu do gniazdka."
  ],
  "materials": [
   "Komputer z przeglądarką; Python i mikrokontroler działają lokalnie, bez konta.",
   "Projektor do krótkiego pokazu decyzji i odczytów."
  ],
  "teacherGuide": {
-  "preparation": "Przed dzwonkiem otwórz laboratorium, by załadować Python. Scenariusze i progi są fikcyjne. Metody COVE sprawdzono 25.10.2026. Jeśli szkoła ma zestawy micro:bit lub Arduino z Laboratoriów Przyszłości: DO WERYFIKACJI ze sprzętem w pracowni. Nauczyciel sprawdza zgodność API, zakres napięć, sterownik silników i instrukcję producenta. Uczniowie nie pracują z instalacją 230 V. Symulator nie potwierdza bezpieczeństwa prawdziwego układu.",
-  "summary": "Uczeń przechodzi model, samodzielne wykonanie i poprawę na danych. Karta: maks. 10 pkt, bez punktowania samego przypomnienia. Nauczyciel ocenia umiejętność wyjaśnienia decyzji; karta dotyczy symulacji."
+  "preparation": "Przed dzwonkiem otwórz etap Laboratorium, żeby Python zdążył się załadować. Hałas jest podany w umownych jednostkach od 0 do 100, nie w decybelach. Symulator nie potwierdza bezpieczeństwa prawdziwego układu, a uczniowie nie pracują z instalacją 230 V. Jeśli szkoła ma zestawy micro:bit lub Arduino, DO WERYFIKACJI ze sprzętem w pracowni: typ modułu przekaźnika, jego zasilanie i bateryjny odbiornik zamiast sieci. Opisy metod COVE sprawdzono 25.10.2026.",
+  "summary": "Uczeń przenosi dwa progi z ogrodu na radio i dodaje przycisk STOP z pamięcią. Karta daje najwyżej 10 pkt: 1 za odczyt na progu, 8 za program i 1 za decyzję o bezpieczeństwie. Pytanie powtórkowe nie jest punktowane. Karta dotyczy symulacji."
  },
  "sections": [
   {
    "id": "start",
    "label": "Start",
-   "title": "Po co ten układ?",
-   "intro": "Hałas w pokoju rośnie. Radio ma się wyciszyć, ale nie może przełączać się przy każdym głośniejszym słowie.",
+   "title": "Przypomnij sobie, co robi przycisk STOP",
+   "intro": "W projekcie okna STOP zatrzymywał serwo. W tej lekcji ten sam przycisk wyciszy radio, więc zacznij od sprawdzenia, jak działał.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Co ma robić radio",
     "paragraphs": [
-     "Najpierw odpowiedz bez notatek. Po odpowiedzi przeczytaj wyjaśnienie i popraw ewentualny błąd.",
-     "Dziś pracujesz na fikcyjnych odczytach, bez prawdziwego zasilania i bez wysyłania danych."
+     "Radio gra, dopóki w pokoju jest dość cicho. Gdy robi się głośno, program je wycisza, a dioda pokazuje, że to celowe.",
+     "Kłopot pojawia się w krótkich przerwach w rozmowie. Bez dobrego programu radio wracałoby po każdym zdaniu."
     ]
    },
    "duration": 4,
-   "teacherNotes": "Poproś wszystkich o odpowiedź. Omów najczęstszy błąd z poprzedniej lekcji i połącz go z dzisiejszym przypadkiem. Powtórka nie jest kartkówką na stopień.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "STOP blokuje działanie. Dziś też może natychmiast wyciszyć urządzenie.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Poproś o wskazanie odczytu, który w tym przypadku zdecydował. Osobie, która nie robiła projektu okna, wystarczy zasada: STOP jest ważniejszy od pogody.",
+   "askStudents": "Dlaczego STOP sprawdza się przed innymi warunkami?",
+   "expectedAnswers": "Człowiek może widzieć coś, czego czujniki nie zmierzą. Jego decyzja ma pierwszeństwo.",
+   "commonMistakes": "Uczeń uważa, że STOP tylko wyłącza dźwięk. W projekcie okna blokował ruch i sygnał jednocześnie.",
+   "optionalExtension": "Wskaż w domu urządzenie z przyciskiem, który przerywa pracę niezależnie od programu.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "choice",
      "id": "r85-recall",
-     "question": "Z projektu okna: jaki warunek ma pierwszeństwo przed ruchem serwa?",
+     "question": "Pada, okno jest otwarte, ale ktoś trzyma przycisk STOP. Co wysyłał program z projektu okna?",
      "options": [
-      "Ładna pogoda",
-      "Wciśnięty STOP",
-      "Dowolny dźwięk"
+      "Serwo 90°, bo pada deszcz",
+      "Serwo 0°, bo STOP blokuje ruch",
+      "Serwo 90°, ale bez buzzera"
      ],
      "correct": [
       1
      ],
-     "explanation": "STOP blokuje działanie. Dziś też może natychmiast wyciszyć urządzenie.",
-     "hint": "STOP blokuje działanie. Dziś też może natychmiast wyciszyć urządzenie."
+     "explanation": "STOP zatrzymuje ruch bez względu na pogodę. Dziś ten sam przycisk od razu wyciszy radio.",
+     "hint": "Pomyśl, po co mechanizm ma taki przycisk, skoro są już czujniki."
     }
    ]
   },
   {
    "id": "model",
    "label": "Model",
-   "title": "Wejście → decyzja → wyjście",
-   "intro": "Nazwij dane wejściowe i oczekiwane działanie. Najpierw przejdź jeden przykład bez kodu.",
+   "title": "Sprawdź, co się dzieje dokładnie na progu",
+   "intro": "Radio też ma dwa progi, ale działa odwrotnie niż pompa: wysoki odczyt wyłącza, a niski włącza.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Przekaźnik włącza radio, dioda mówi, że je wyciszono",
     "paragraphs": [
-     "Przekaźnik jest wyjściem: w modelu True włącza radio. Dioda świeci, gdy radio jest wyciszone. Odczyt hałasu jest w umownych jednostkach; nie jest pomiarem dB.",
-     "Początkowo radio gra. Powyżej 70 wycisz, poniżej 50 włącz ponownie. Pomiędzy progami i dokładnie na 50 lub 70 zachowaj stan. STOP wycisza natychmiast."
+     "Przekaźnik to włącznik, który przełącza program, a nie palec. Polecenie True włącza radio, a False je wycisza. Dioda świeci odwrotnie: wtedy, gdy radio milczy.",
+     "Program wycisza radio powyżej 70 i włącza je poniżej 50. Słowa „powyżej” i „poniżej” nie obejmują samego progu. Przy 50 włączone radio gra dalej, a wyciszone nadal milczy."
     ]
    },
    "duration": 7,
-   "teacherNotes": "Modelowanie COVE: wypowiedz na głos dane, warunek i działanie. Przy większości poprawnych odpowiedzi przejdź dalej; przy podziale poproś o uzasadnienia, przy większości błędnych pokaż jeden inny przykład.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "60 jest pomiędzy progami. Powrót dźwięku nastąpi dopiero poniżej 50.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Zapytaj najpierw o odczyt 71, potem o 70. Różnica jednej jednostki pokazuje, co znaczy „powyżej”. Niech uczniowie zapiszą warunek znakiem > i sprawdzą obie liczby.",
+   "askStudents": "Jakim znakiem zapiszesz „powyżej 70” i co wychodzi dla liczby 70?",
+   "expectedAnswers": "Znakiem >. Warunek 70 > 70 jest fałszywy, więc program nie wycisza radia.",
+   "commonMistakes": "Uczeń czyta „powyżej 70” jako „od 70”. Porównaj z progiem 50% w ogrodzie, który był zapisany słowami „co najmniej”.",
+   "optionalExtension": "Zmień opis tak, żeby radio cichło już przy 70. Który znak w warunku się zmieni?",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "choice",
      "id": "r85-model",
-     "question": "Radio jest wyciszone, odczyt spada do 60. Co się stanie?",
+     "question": "Radio gra. Hałas rośnie z 65 do dokładnie 70. Co zrobi program?",
      "options": [
-      "Radio od razu wróci",
-      "Przekaźnik się uszkodzi",
-      "Zostanie wyciszone"
+      "Wyciszy radio",
+      "Włączy diodę",
+      "Nic nie zmieni"
      ],
      "correct": [
       2
      ],
-     "explanation": "60 jest pomiędzy progami. Powrót dźwięku nastąpi dopiero poniżej 50.",
-     "hint": "60 jest pomiędzy progami. Powrót dźwięku nastąpi dopiero poniżej 50."
+     "explanation": "Radio cichnie powyżej 70, a 70 nie jest większe od 70. Gra więc dalej, a dioda pozostaje zgaszona. Wyciszy je dopiero odczyt taki jak 71.",
+     "hint": "Zapisz regułę wyciszania znakiem > i wstaw do niej liczbę z pytania."
     }
    ]
   },
   {
    "id": "lab",
    "label": "Laboratorium",
-   "title": "Zbuduj i przetestuj",
-   "intro": "Uruchom próbę „Hałas i histereza”. Kod startowy gubi stan. Przenieś gra = True przed pętlę i zmieniaj go tylko po przekroczeniu progów albo STOP. Dioda ma pokazywać wyciszenie.",
+   "title": "Nie włączaj radia za wcześnie",
+   "intro": "Uruchom próbę „Hałas i histereza” i znajdź odczyt, przy którym radio wraca, choć powinno milczeć. Popraw decyzję, a potem dodaj STOP. Skończysz, gdy oba scenariusze będą miały ✓.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Kiedy zmienna gra może się zmienić",
     "paragraphs": [
-     "Sprawdź w tabeli moment 71 → 68 → 60 → 50 → 49. Dopiero ostatni odczyt pozwala ponownie włączyć radio. Użyj if i elif, bez końcowego else zmieniającego stan.",
-     "Najpierw wypróbuj jedną zmianę, potem sprawdź całość. Nie zgaduj: wróć do wiersza tabeli, który pokazuje problem."
+     "Zmienna gra ma na początku wartość True, bo radio gra. W pętli zmieniaj ją tylko w dwóch sytuacjach: gdy trzeba wyciszyć i gdy wolno włączyć. We wszystkich innych przypadkach zostaw ją w spokoju.",
+     "Po zwolnieniu STOP radio nie wraca od razu. Program czeka na cichy odczyt poniżej 50, tak samo jak po głośnej rozmowie."
     ]
    },
    "duration": 23,
-   "teacherNotes": "W pierwszych trzech minutach tego etapu uruchom z uczniami pierwszy przebieg albo podłącz zasilanie i masę. Potem pracują sami. Daj jedną uwagę do konkretnego warunku i co najmniej siedem minut na poprawę. Chętna para może porównać przebiegi, każdy sam tłumaczy decyzję.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Sprawdź w tabeli moment 71 → 68 → 60 → 50 → 49. Dopiero ostatni odczyt pozwala ponownie włączyć radio. Użyj if i elif, bez końcowego else zmieniającego stan.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Poproś, by każdy najpierw wskazał w tabeli odczyt 68 i powiedział, co zrobił program, a co powinien. Potem praca własna. Gdy ktoś dopisze else, zapytaj o odczyt 60.",
+   "askStudents": "Co program ma zrobić przy odczycie 60, jeśli przed chwilą było 71?",
+   "expectedAnswers": "Nic nie zmieniać, czyli dalej milczeć. Radio wróci dopiero przy odczycie takim jak 49.",
+   "commonMistakes": "Uczeń pisze dwa osobne if, a drugi od razu odwraca decyzję po wciśnięciu STOP. Pokaż pierwszy wiersz scenariusza „Przycisk STOP”: hałas 30 i STOP = 1.",
+   "optionalExtension": "Zaplanuj na kartce trzeci stan: radio gra ciszej, gdy hałas jest między 50 a 70.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "robotLab",
      "id": "r85-lab",
-     "title": "Program i próby",
+     "title": "Sterownik radia",
      "mode": "code",
      "points": 8,
      "project": "radio"
@@ -159,66 +162,66 @@ const referencedLesson = {
   {
    "id": "transfer",
    "label": "Nowy przypadek",
-   "title": "Sprawdź poza przykładem",
-   "intro": "Zmień sytuację. Czy Twoje rozwiązanie nadal zachowuje się właściwie?",
+   "title": "Oceń pomysł kolegi z gniazdkiem",
+   "intro": "Program działa bez błędów. Zanim ktoś zechce użyć go w domu, ustal, co te testy naprawdę sprawdziły.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Program zna tylko jedną stronę przekaźnika",
     "paragraphs": [
-     "Nie wykonujemy instalacji sieciowej. Przeniesienie kodu wymaga sprawdzenia zestawu, zasilania i instrukcji przez nauczyciela.",
-     "Wyjaśnij na jednym odczycie, dlaczego wybrane działanie jest zgodne z kryterium."
+     "Płytka pracuje na napięciu 3–5 V. Przekaźnik oddziela ją od drugiego obwodu, przez który może płynąć znacznie większy prąd. Program nie wie, co tam podłączono.",
+     "W szkolnym zestawie po drugiej stronie jest bateria i mała żarówka. Domowe gniazdko ma 230 V, a porażenie takim napięciem zagraża życiu."
     ]
    },
    "duration": 7,
-   "teacherNotes": "Zbierz uzasadnienia, nie tylko litery odpowiedzi. Jeśli uczeń wybierze zły wariant, poproś o odczyt wejść po kolei i daj czas na poprawę w laboratorium.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Nie wykonujemy instalacji sieciowej. Przeniesienie kodu wymaga sprawdzenia zestawu, zasilania i instrukcji przez nauczyciela.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Omów to pytanie na głos. Zapytaj, które z ryzyk symulator w ogóle mógł zauważyć. Nie pokazuj podłączania przekaźnika do sieci, także jako przykładu, czego nie robić.",
+   "askStudents": "Co dokładnie sprawdziły testy w laboratorium?",
+   "expectedAnswers": "Tylko to, czy program wysyła właściwe polecenia dla podanych odczytów. Nie sprawdziły przewodów, izolacji ani prądu.",
+   "commonMistakes": "Uczeń ufa przyciskowi STOP jako zabezpieczeniu przed porażeniem. Wyjaśnij, że STOP w programie nie odłącza przewodu od napięcia.",
+   "optionalExtension": "Znajdź na zasilaczu od telefonu napięcie wejściowe i wyjściowe i porównaj obie liczby.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "choice",
      "id": "r85-transfer",
-     "question": "Dlaczego w prawdziwej pracowni nie podłączasz przekaźnika do sieci 230 V w ramach tego ćwiczenia?",
+     "question": "Wszystkie testy są zielone. Kolega chce podłączyć ten przekaźnik do gniazdka i sterować lampą. Co odpowiesz?",
      "options": [
-      "Bo Python tego nie lubi",
-      "Model ćwiczy logikę; pracujemy tylko z bezpiecznym zestawem pod nadzorem",
-      "Bo przekaźnik jest czujnikiem"
+      "Można, bo program nie ma błędów",
+      "Nie, bo testy nie badały prądu",
+      "Można, jeśli dodamy drugi STOP"
      ],
      "correct": [
       1
      ],
-     "explanation": "Nie wykonujemy instalacji sieciowej. Przeniesienie kodu wymaga sprawdzenia zestawu, zasilania i instrukcji przez nauczyciela.",
-     "hint": "Nie wykonujemy instalacji sieciowej. Przeniesienie kodu wymaga sprawdzenia zestawu, zasilania i instrukcji przez nauczyciela."
+     "explanation": "Symulator sprawdził decyzje programu, a nie przewody, izolację ani obciążenie przekaźnika. Instalację 230 V wykonuje elektryk. W szkole wystarczy obwód z baterią.",
+     "hint": "Wypisz, co symulator porównywał w tabeli. Czy było tam coś o przewodach?"
     }
    ]
   },
   {
    "id": "result",
    "label": "Wynik",
-   "title": "Pokaż działający układ",
-   "intro": "Pokaż sprawdzone scenariusze albo połączenia. Nazwij błąd, który udało Ci się poprawić.",
+   "title": "Odbierz kartę projektu radia",
+   "intro": "Sprawdź punkty i zaznacz przy celach, co już umiesz. Karta dotyczy programu w symulatorze.",
    "grouping": "solo",
    "reading": {
-    "title": "Wskazówki do etapu",
+    "title": "Pompa i radio mają ten sam szkielet",
     "paragraphs": [
-     "Karta pokazuje punkty z ćwiczeń w symulacji. Nie potwierdza działania prawdziwego sprzętu.",
-     "Pomyśl, który warunek lub przewód sprawdzisz najpierw, gdy układ nie zadziała."
+     "W obu programach jest zmienna ze stanem, dwa progi i blokada, która ma pierwszeństwo. Zmieniły się liczby i kierunek: pompę włącza niski odczyt, a radio wysoki odczyt wycisza.",
+     "Rozpoznawanie takich szkieletów oszczędza czas. Nowy projekt zaczynasz od znanego programu, a nie od pustej strony."
     ]
    },
    "duration": 4,
-   "teacherNotes": "Poproś o jedną konkretną poprawkę z uzasadnieniem. Zapisz trudny warunek do powtórki na następnej lekcji oraz za tydzień.",
-   "askStudents": "Co zmienisz i na jakim odczycie to sprawdzisz?",
-   "expectedAnswers": "Odróżniam symulację logiczną od instalacji elektrycznej.",
-   "commonMistakes": "Pomylenie odczytu czujnika z poleceniem dla elementu wykonawczego. Poproś o wskazanie wejścia i wyjścia.",
-   "optionalExtension": "Zmień jeden próg i przewidź, który przypadek będzie wymagał nowego wyniku.",
+   "teacherNotes": "Połóż obok siebie program pompy i radia i poproś o wskazanie trzech podobieństw. To dobre przygotowanie do robota, w którym warunków będzie więcej.",
+   "askStudents": "Co wspólnego mają program pompy i program radia?",
+   "expectedAnswers": "Zmienną, która pamięta stan, dwa progi oraz warunek nadrzędny: brak wody albo STOP.",
+   "commonMistakes": "Uczeń porównuje urządzenia zamiast programów. Poproś, by wskazał podobne linie kodu.",
+   "optionalExtension": "Wymień trzecie urządzenie, które mogłoby użyć tego samego szkieletu, i podaj jego dwa progi.",
    "skipIfShortOnTime": false,
    "activities": [
     {
      "type": "resultCard",
      "id": "result",
-     "title": "Układ po testach",
+     "title": "Radio, które słucha otoczenia",
      "sources": [
       "r85-model",
       "r85-lab",
@@ -227,24 +230,24 @@ const referencedLesson = {
      "badges": [
       {
        "min": 0,
-       "name": "Pierwszy odczyt",
-       "text": "Popraw jeden wskazany warunek lub przewód."
+       "name": "Radio reaguje na hałas",
+       "text": "Znajdź odczyt, po którym wraca za wcześnie."
       },
       {
        "min": 0.5,
-       "name": "Sterowanie nabiera sensu",
-       "text": "Część przypadków już działa. Sprawdź granice."
+       "name": "Radio pamięta, że milczy",
+       "text": "Sprawdź jeszcze powrót po zwolnieniu przycisku STOP."
       },
       {
        "min": 0.85,
-       "name": "Sprawdzone na brzegu",
-       "text": "Potrafisz wyjaśnić decyzje także w nietypowych sytuacjach."
+       "name": "Radio nie przeszkadza",
+       "text": "Cichnie w porę i wraca dopiero, gdy jest spokojnie."
       }
      ]
     }
    ]
   }
  ],
- "exitTicket": "Który odczyt lub przewód ujawnił błąd? Co zmieniłeś i jak sprawdziłeś poprawę?"
+ "exitTicket": "Hałas wynosi 60. Skąd program wie, czy radio ma teraz grać, czy milczeć?"
 };
 export default normalizeLessonReferences(referencedLesson);

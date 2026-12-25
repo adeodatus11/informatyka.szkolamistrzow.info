@@ -1,334 +1,12 @@
 // Klasa 1; tytuł wg rozkładu, praktyka w PhotoCraft. Bez edytora na platformie.
-import {note} from '../schema.js';
-const plan = [
- {
-  "id": "start",
-  "label": "Start",
-  "title": "Cel i własna kopia",
-  "intro": "Przygotujesz miniaturę klubu gier. Tło, pad i tytuł zachowasz na osobnych warstwach.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Cel i własna kopia",
-   "paragraphs": [
-    "Z lekcji 33 o poradniku pamiętasz, że plik roboczy i wersja do oglądania mają inne zadania. Teraz tę samą zasadę wykorzystasz w grafice.",
-    "Materiały są autorskimi ilustracjami fikcyjnego klubu, bez cudzych znaków firmowych. Zacznij od własnej kopii."
-   ]
-  },
-  "time": 4,
-  "notes": [
-   "Zadaj pytanie z poprzedniej lekcji bez notatek. Po odpowiedzi uczniowie czytają wyjaśnienie. Sprawdź, czy każdy ma własną kopię pliku; nie uruchamiaj instalacji w czasie zajęć.",
-   "Z lekcji o poradniku: po co zachować plik roboczy obok wersji do oglądania?",
-   "Plik roboczy zachowuje strukturę do dalszej edycji. Eksport służy do oglądania i udostępniania.",
-   "Uczeń zmienia oryginał albo myli podgląd pliku z edytorem. Poproś o pokazanie nazwy i folderu kopii.",
-   "Szybsi opisują, komu przyda się gotowy obraz.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "choice",
-    "id": "g99-recall",
-    "question": "Z lekcji o poradniku: po co zachować plik roboczy obok wersji do oglądania?",
-    "options": [
-     "Żeby móc później poprawić elementy pracy",
-     "Żeby plik ważył dwa razy więcej",
-     "Żeby ukryć autora"
-    ],
-    "correct": [
-     0
-    ],
-    "explanation": "Plik roboczy zachowuje strukturę do dalszej edycji. Eksport służy do oglądania i udostępniania.",
-    "hint": "Plik roboczy zachowuje strukturę do dalszej edycji. Eksport służy do oglądania i udostępniania."
-   },
-   {
-    "type": "download",
-    "id": "g99-bg",
-    "file": "materials/grafika/99-tlo.png",
-    "label": "Pobierz tło miniatury (.png)",
-    "title": "Pobierz tło miniatury (.png)",
-    "description": "1200 × 675 px; otwórz w PhotoCraft i od razu zapisz własną kopię roboczą."
-   },
-   {
-    "type": "download",
-    "id": "g99-object",
-    "file": "materials/grafika/99-pad.png",
-    "label": "Pobierz ilustrację pada (.png)",
-    "title": "Pobierz ilustrację pada (.png)",
-    "description": "500 × 500 px, przezroczyste tło. Wstaw jako osobną warstwę; to autorski fikcyjny kontroler."
-   }
-  ]
- },
- {
-  "id": "model",
-  "label": "Zobacz decyzję",
-  "title": "Jedna decyzja na przykładzie",
-  "intro": "Nauczyciel pokazuje jedną zmianę na kopii. Potem podejmij własną decyzję.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Jedna decyzja na przykładzie",
-   "paragraphs": [
-    "Warstwy działają jak przezroczyste kartki. Tło jest najniżej, obiekt nad nim, a tekst na wierzchu. Ukrycie warstwy zmienia podgląd, ale nie usuwa jej zawartości.",
-    "PNG może zachować przezroczystość, ale zwykły eksport PNG spłaszcza kompozycję. Edytowalne warstwy zachowaj osobno w pliku .pcraft albo PSD."
-   ]
-  },
-  "time": 7,
-  "notes": [
-   "Modelowanie: mów na głos, dlaczego wybierasz warstwę, narzędzie lub format. Po pokazie zakryj wzór. Zbierz odpowiedź wszystkich na pytanie: ponad 70% dobrze — praca własna; 30–70% — dwa uzasadnienia i ponowna próba; poniżej 30% — powtórz tylko trudny krok na innych danych.",
-   "Tytuł zniknął pod ilustracją pada. Co sprawdzisz najpierw?",
-   "Przesuń warstwę tekstu nad pad i włącz jej widoczność. Nie trzeba wpisywać tytułu ponownie.",
-   "Uczeń kopiuje ruchy myszki bez sprawdzenia, jaki obiekt lub warstwa są aktywne. Poproś o wskazanie celu zmiany.",
-   "Przed kolejnym kliknięciem przewidź widoczny efekt.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "choice",
-    "id": "g99-model",
-    "question": "Tytuł zniknął pod ilustracją pada. Co sprawdzisz najpierw?",
-    "options": [
-     "Rozdzielczość monitora",
-     "Kolejność i widoczność warstwy tekstu",
-     "Nazwę folderu"
-    ],
-    "correct": [
-     1
-    ],
-    "explanation": "Przesuń warstwę tekstu nad pad i włącz jej widoczność. Nie trzeba wpisywać tytułu ponownie.",
-    "hint": "Przesuń warstwę tekstu nad pad i włącz jej widoczność. Nie trzeba wpisywać tytułu ponownie."
-   }
-  ]
- },
- {
-  "id": "build",
-  "label": "Zrób wersję 1",
-  "title": "Praca w PhotoCraft — pierwsza wersja",
-  "intro": "Wykonaj kroki. Po każdym porównaj swój plik z opisem efektu.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Praca w PhotoCraft — pierwsza wersja",
-   "paragraphs": [
-    "Warstwy działają jak przezroczyste kartki. Tło jest najniżej, obiekt nad nim, a tekst na wierzchu. Ukrycie warstwy zmienia podgląd, ale nie usuwa jej zawartości.",
-    "Zapisuj kopię roboczą skrótem Ctrl+S. Jeżeli polecenie zachowuje się inaczej niż w opisie, skorzystaj z pomocy nauczyciela; to program w fazie alfa."
-   ]
-  },
-  "time": 14,
-  "notes": [
-   "Uczniowie wykonują własny plik. Sprawdź po trzech minutach pierwszy widoczny efekt. Pomagaj pytaniem o aktywny obiekt i sprawdzenie efektu. Nie przejmuj pracy ucznia. Wariant awaryjny i wersje są w przygotowaniu nauczyciela.",
-   "Co musi zostać edytowalne w pliku roboczym?",
-   "Warstwy, obiekty lub ścieżki objęte zadaniem. Eksport jest osobną kopią do oglądania.",
-   "Zapis samego eksportu zamiast pliku roboczego uniemożliwia późniejszą poprawę warstw lub obiektów.",
-   "Wykonaj drugą wersję kolorystyczną bez ruszania wersji pierwszej.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "wordSteps",
-    "id": "g99-build",
-    "title": "Wykonaj w PhotoCraft",
-    "steps": [
-     {
-      "title": "Otwórz tło i zapisz kopię",
-      "instruction": "Otwórz 99-tlo.png w PhotoCraft. Zapisz jako lesson-99-nazwisko.pcraft (albo PSD, jeśli tę wersję sprawdzono w pracowni). Nazwij warstwę Tło.",
-      "check": "Dokument ma 1200 × 675 px, a plik roboczy własną nazwę.",
-      "help": "Jeśli otwieranie kończy się awarią, zgłoś to nauczycielowi. Wersja 0.16.0 ma takie zgłoszenie; nie powtarzaj w kółko tej samej próby."
-     },
-     {
-      "title": "Pad na osobnej warstwie",
-      "instruction": "Otwórz 99-pad.png, zaznacz cały obraz, skopiuj i wklej do tła jako nową warstwę. Nazwij ją Pad. Narzędziem przenoszenia ustaw go po prawej, a przekształceniem zmniejsz z zachowaniem proporcji.",
-      "check": "W panelu masz Tło i Pad. Ukrycie Pada zostawia samo tło.",
-      "help": "Jeśli zaznacza się Tło, wskaż warstwę Pad. Jeżeli po przekształceniu pad jest rozciągnięty, cofnij i zachowaj proporcje."
-     },
-     {
-      "title": "Tytuł na trzeciej warstwie",
-      "instruction": "Narzędziem tekstowym wpisz KLUB GIER po lewej. Nazwij warstwę Tytuł, ustaw czytelny kolor i wielkość. Zapisz kopię roboczą.",
-      "check": "Tło, Pad i Tytuł są trzema osobnymi, nazwanymi warstwami. Tekst nie zasłania pada.",
-      "help": "Nie maluj napisu pędzlem. Tekst ma pozostać możliwy do poprawienia."
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "improve",
-  "label": "Popraw i przenieś",
-  "title": "Nowy przypadek i poprawiony eksport",
-  "intro": "Zmień jeden warunek zadania. Zastosuj tę samą zasadę i sprawdź wynik.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Nowy przypadek i poprawiony eksport",
-   "paragraphs": [
-    "Klub zmienia nazwę na GRAMY PO LEKCJACH. Popraw tylko warstwę tekstową i dopasuj jej wielkość.",
-    "Wynik sprawdzasz w małym podglądzie: tytuł ma być czytelny, pad proporcjonalny, a tło nie może zakrywać obu elementów."
-   ]
-  },
-  "time": 10,
-  "notes": [
-   "Zostaw co najmniej siedem minut na poprawę. Podaj każdemu jedną uwagę do jawnego kryterium, np. K2: brzeg albo K3: czytelność. Uczeń poprawia plik i porównuje eksporty. Każdy poprawia sam; sąsiad może podpowiedzieć pytaniem, bez przejmowania klawiatury.",
-   "Która zmiana poprawiła wynik i jak to sprawdziłeś?",
-   "Wynik sprawdzasz w małym podglądzie: tytuł ma być czytelny, pad proporcjonalny, a tło nie może zakrywać obu elementów.",
-   "Uczeń zaczyna od nowa zamiast poprawić wskazany fragment. Wskaż jedno kryterium i daj czas na drugą próbę.",
-   "Dla chętnych: wyeksportuj dodatkowy rozmiar i porównaj czytelność.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "wordSteps",
-    "id": "g99-improve",
-    "title": "Popraw, wyeksportuj i otwórz wynik",
-    "steps": [
-     {
-      "title": "Sprawdź kolejność i widoczność",
-      "instruction": "Wyłącz po kolei Pad i Tytuł, potem włącz obie warstwy. Zmień napis na GRAMY PO LEKCJACH. Przesuń tekst nad Pad, jeśli jest zasłonięty.",
-      "check": "Każdy element można ukryć i poprawić oddzielnie.",
-      "help": "Jeżeli po ukryciu znika wszystko, prawdopodobnie pracujesz na spłaszczonym eksporcie. Wróć do pliku roboczego."
-     },
-     {
-      "title": "Eksport i ponowne otwarcie",
-      "instruction": "Wyeksportuj całą kompozycję do lesson-99-nazwisko.png. Otwórz PNG w podglądzie obrazów i obejrzyj przy 25% wielkości. Zachowaj także plik roboczy.",
-      "check": "Eksport ma 1200 × 675 px i czytelny tytuł; w pliku roboczym nadal są trzy warstwy.",
-      "help": "Jeśli zapisujesz PNG zamiast .pcraft, użyj eksportu lub zapisu kopii, aby nie stracić pliku z warstwami."
-     }
-    ]
-   }
-  ]
- },
- {
-  "id": "review",
-  "label": "Obejrzyj plik",
-  "title": "Samoocena produktu i kontrola pojęć",
-  "intro": "Otwórz plik roboczy i eksport. W rubryce wybierz rzeczywisty stan, także 0 pkt.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Samoocena produktu i kontrola pojęć",
-   "paragraphs": [
-    "Rubryka to Twoja samoocena. Strona nie czyta obrazu, warstw ani pliku SVG. Nauczyciel ocenia produkt, otwierając go na Twoim komputerze.",
-    "Zaznaczenie wszystkich kryteriów nie jest automatyczną weryfikacją. Quiz poniżej sprawdza pojęcia, a nie wygląd pliku."
-   ]
-  },
-  "time": 6,
-  "notes": [
-   "Obejrzyj plik roboczy i eksport. Poproś o wskazanie konkretnej warstwy, punktu ścieżki lub rozmiaru w pikselach. Jeśli uczeń deklaruje komplet, ale nie umie pokazać efektu, wraca do kryterium. Nie oceniaj grafiki na podstawie punktów z quizu.",
-   "Które dwa pliki pokażesz nauczycielowi?",
-   "Plik roboczy pokazuje edytowalność warstw, PNG — wygląd gotowej miniatury.",
-   "Uczeń ocenia sam wygląd miniatury, nie otwiera pliku roboczego albo myli deklarację z weryfikacją.",
-   "Sprawdź, czy wynik wygląda równie czytelnie w mniejszym podglądzie.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "wordRubric",
-    "id": "g99-rubric",
-    "title": "Samoocena pliku — 0–8 pkt",
-    "filename": "lesson-99-nazwisko.pcraft oraz eksport PNG",
-    "criteria": [
-     {
-      "label": "Trzy nazwane warstwy",
-      "points": 2,
-      "description": "0: jedna spłaszczona warstwa; 1: dwa oddzielne elementy; 2: Tło, Pad i Tytuł można osobno wskazać i ukryć."
-     },
-     {
-      "label": "Czytelny tytuł i proporcje",
-      "points": 2,
-      "description": "0: tytułu nie da się odczytać lub pad jest zniekształcony; 1: jeden problem został; 2: tytuł czytelny przy 25%, pad proporcjonalny."
-     },
-     {
-      "label": "Poprawiona wersja",
-      "points": 2,
-      "description": "0: brak zmiany; 1: nowy napis jest, ale źle mieści się w kadrze; 2: nowy napis dopasowany bez przebudowy pozostałych warstw."
-     },
-     {
-      "label": "Plik roboczy oraz PNG",
-      "points": 2,
-      "description": "0: brak zapisanych plików; 1: jest tylko jeden z nich; 2: oba otwierają się poprawnie, PNG ma 1200 × 675 px."
-     }
-    ]
-   },
-   {
-    "type": "choice",
-    "id": "g99-export",
-    "question": "Które dwa pliki pokażesz nauczycielowi?",
-    "options": [
-     "Tylko PNG",
-     "Tylko zrzut punktów z quizu",
-     "Plik z warstwami i osobny PNG"
-    ],
-    "correct": [
-     2
-    ],
-    "explanation": "Plik roboczy pokazuje edytowalność warstw, PNG — wygląd gotowej miniatury.",
-    "hint": "Plik roboczy pokazuje edytowalność warstw, PNG — wygląd gotowej miniatury."
-   }
-  ]
- },
- {
-  "id": "result",
-  "label": "Twój wynik",
-  "title": "Pokaż produkt i nazwij poprawkę",
-  "intro": "Zapisz plik, pokaż nauczycielowi wynik i odpowiedz na pytanie na wyjście.",
-  "grouping": "solo",
-  "reading": {
-   "title": "Zasada: Pokaż produkt i nazwij poprawkę",
-   "paragraphs": [
-    "Wynik quizu dotyczy trzech pytań na platformie. Nie jest oceną Twojej grafiki.",
-    "Na komputerze pozostaje zapisany plik. Odpowiedzi i samoocena znikną po odświeżeniu; strona niczego nie wysyła."
-   ]
-  },
-  "time": 4,
-  "notes": [
-   "Zbierz krótkie wyjaśnienie decyzji i potwierdź produkt w programie. Najczęstszy błąd zapisz do pytania rozpoczynającego kolejną lekcję.",
-   "Którą warstwę poprawiłeś po zmianie nazwy klubu i jak sprawdziłeś jej czytelność?",
-   "Uczeń wskazuje jedną konkretną zmianę i test, którym potwierdził poprawę.",
-   "Uczeń pokazuje tylko punkty quizu. Poproś o otwarcie eksportu i edytowalnej kopii.",
-   "Wróć do jednego pytania, które było najtrudniejsze na początku.",
-   false
-  ],
-  "activities": [
-   {
-    "type": "resultCard",
-    "id": "g99-result",
-    "title": "Wynik pytań na platformie",
-    "hideGrade": true,
-    "sources": [
-     "g99-recall",
-     "g99-model",
-     "g99-export"
-    ],
-    "badges": [
-     {
-      "min": 0,
-      "name": "Pierwsza wersja",
-      "text": "Wróć do wyjaśnienia i popraw jeden wybór."
-     },
-     {
-      "min": 0.5,
-      "name": "Decyzje mają sens",
-      "text": "Pokaż teraz efekt w prawdziwym pliku."
-     },
-     {
-      "min": 0.85,
-      "name": "Gotowe do pokazania",
-      "text": "Rozumiesz pojęcia. Produkt obejrzy nauczyciel."
-     }
-    ]
-   },
-   {
-    "type": "text",
-    "id": "g99-exit",
-    "question": "Którą warstwę poprawiłeś po zmianie nazwy klubu i jak sprawdziłeś jej czytelność?",
-    "minLength": 20,
-    "placeholder": "Zmieniłem…, ponieważ… Sprawdziłem…",
-    "explanation": "Nazwij narzędzie lub ustawienie i widoczny efekt. Pokaż odpowiedź oraz plik nauczycielowi; strona niczego nie wysyła."
-   }
-  ]
- }
-];
 import {normalizeLessonReferences} from '../lesson-references.js';
-const referencedLesson = {...{
+const referencedLesson = {
  "id": "99",
  "grade": 1,
  "order": 15,
  "workspace": "desktop-photocraft",
  "title": "Tworzenie obrazu i praca z warstwami w programie GIMP",
- "subtitle": "PhotoCraft na komputerze: Przygotujesz miniaturę klubu gier. Tło, pad i tytuł zachowasz na osobnych warstwach.",
+ "subtitle": "W programie PhotoCraft złożysz miniaturę klubu gier. Każdy element będzie na osobnej warstwie, więc zmienisz go w kilka sekund.",
  "topic": "Warstwy rastra, kolejność, widoczność, tekst i eksport PNG",
  "icon": "palette",
  "tags": [
@@ -340,9 +18,9 @@ const referencedLesson = {...{
  "curriculum": "PP 2024, liceum/technikum, zakres podstawowy: II.2 — dobór aplikacji i pracy lokalnej; II.3.a — tworzenie i przekształcanie grafiki 2D oraz dobór formatu. Modele 3D nie są realizowane w tej lekcji.",
  "format": {
   "name": "Krótki pokaz, własny plik i poprawa według kryterium",
-  "student": "Pracujesz w zainstalowanym PhotoCraft; tytuł z GIMP/Inkscape pozostaje tytułem szkolnego rozkładu. Platforma daje instrukcję, pliki i pytania. Efektem jest własny plik roboczy oraz eksport, pokazane nauczycielowi.",
-  "teacher": "Powtórka bez notatek, pokaz jednej decyzji na innym przykładzie, pierwsza wersja ucznia i jedna uwaga do kryterium. Następnie uczeń ma wydzielony czas na poprawę i ponowne otwarcie eksportu. Reaguj na rozkład odpowiedzi, nie tylko na głos chętnych. Nie przedstawiaj quizu ani rubryki jako odczytu obrazu.",
-  "grouping": "Samodzielnie na własnej kopii. Pomoc sąsiada pytaniem jest opcją, bez przejmowania myszki.",
+  "student": "W temacie z rozkładu jest GIMP, ale pracujesz w programie PhotoCraft. Strona daje instrukcję, pliki i pytania. Obraz powstaje w programie i to jego pokazujesz nauczycielowi.",
+  "teacher": "Pokaż jedną operację na warstwie, a potem oddaj czas uczniom. Każdemu daj jedną uwagę do miniatury i chwilę na poprawkę.",
+  "grouping": "Samodzielnie, na własnej kopii pliku. Sąsiad może podpowiedzieć słowem, ale nie przejmuje myszki.",
   "methods": [
    {
     "name": "Przypominanie i powroty",
@@ -359,21 +37,328 @@ const referencedLesson = {...{
   ]
  },
  "objectives": [
-  "Tworzę kompozycję z co najmniej trzech nazwanych warstw.",
-  "Zmieniam kolejność i widoczność bez kasowania treści.",
-  "Zapisuję edytowalną kopię i osobny eksport PNG."
+  "Składam obraz z trzech nazwanych warstw.",
+  "Zmieniam kolejność i widoczność warstw, nie kasując ich zawartości.",
+  "Zapisuję projekt z warstwami i osobny obraz PNG."
  ],
  "materials": [
-  "PhotoCraft stacjonarny dla Windows, zainstalowany i sprawdzony przez administratora.",
-  "Pliki z etapu Start; wszystko lokalnie, bez konta i subskrypcji.",
-  "Folder ucznia na kopię roboczą lesson-99-nazwisko.pcraft i eksport."
+  "Komputer z programem PhotoCraft, sprawdzonym wcześniej przez administratora.",
+  "Dwa pliki do pobrania z etapu Start. Praca odbywa się na komputerze, bez konta.",
+  "Folder na projekt lesson-99-nazwisko.pcraft i gotowy obraz PNG."
  ],
  "teacherGuide": {
-  "preparation": "Weryfikacja źródeł 25.10.2026: PhotoCraft 0.16.0, early alpha. Szczegóły: docs/artcraft-desktop.md. Wersji nie sprawdzono na Windows 11 pracowni. Przed zajęciami administrator sprawdza otwieranie materiałów, zapis kopii i eksport na zwykłym koncie ucznia. PhotoCraft #9508 zgłasza crash 0.16.0 przy otwieraniu plików; jeśli próba nie przechodzi, wybierz sprawdzoną starszą wersję lub GIMP. DO WERYFIKACJI w pracowni: GIMP, jeśli zainstalowany. Pokaż odpowiednik narzędzia i zachowaj produkt/kryteria. Bez działającego edytora przełóż praktykę; quiz jej nie zastępuje. Pokazuj na innym tytule niż zadanie ucznia. Odmiany poleceń i skróty sprawdź w wersji pracowni; alternatywny zapis roboczy to PSD, eksport zawsze PNG.",
-  "summary": "Produkt: lesson-99-nazwisko.pcraft oraz PNG. Warstwy rastra, kolejność, widoczność, tekst i eksport PNG. Ocenę ustal po obejrzeniu pliku; rubryka 0–8 to samoocena, a karta z 3 pkt dotyczy wyłącznie pytań. Źródła obrazów: public/materials/grafika/README.md; wszystkie materiały są autorskie (CC0)."
+  "preparation": "Program PhotoCraft 0.16.0 jest we wczesnej wersji alfa i tej wersji nie sprawdzono na Windows 11 w pracowni. Przed lekcją na koncie ucznia otwórz pliki, zapisz projekt i wykonaj eksport. Zgłoszenie #9508 opisuje zamykanie się programu przy otwieraniu plików. Jeśli tak jest w pracowni, użyj sprawdzonej starszej wersji albo GIMP-a. DO WERYFIKACJI w pracowni: polskie nazwy poleceń z instrukcji i skróty klawiszowe. Pokazuj na innym napisie niż KLUB GIER. Jeśli żaden edytor nie działa, przełóż praktykę, bo same pytania jej nie zastąpią. Źródła sprawdzono 25.10.2026 (docs/artcraft-desktop.md).",
+  "summary": "Produkt ucznia: lesson-99-nazwisko.pcraft oraz PNG. Uczeń składa miniaturę z trzech warstw, zmienia sam napis i eksportuje obraz. Pracę ocenia nauczyciel po otwarciu plików. Rubryka 0–8 pkt to samoocena, a karta z 3 pkt dotyczy tylko pytań na platformie. Obrazy do lekcji są autorskie, na licencji CC0."
  },
- "exitTicket": "Którą warstwę poprawiłeś po zmianie nazwy klubu i jak sprawdziłeś jej czytelność?"
-},
- sections:plan.map(({time,notes,...section})=>({...section,...note(time,...notes)}))
+ "exitTicket": "Która warstwa zmieniła się po zmianie nazwy klubu? Po czym poznajesz, że tytuł jest czytelny?",
+ "sections": [
+  {
+   "id": "start",
+   "label": "Start",
+   "title": "Pobierz tło i pada",
+   "intro": "Klub gier potrzebuje miniatury, którą łatwo zmienić, gdy zmieni się nazwa albo kolor. Odpowiedz na pytanie, a potem pobierz dwa pliki.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Co powstanie w tej lekcji",
+    "paragraphs": [
+     "Miniatura będzie miała 1200 × 675 pikseli. Piksel to najmniejszy kwadracik obrazu. Obraz zbudowany z pikseli nazywa się rastrowym, tak jak zdjęcie z telefonu.",
+     "Utwórz folder na dzisiejszą pracę i zapisz w nim oba pobrane pliki. Klub i kontroler są wymyślone, więc wolno Ci użyć tych obrazów."
+    ]
+   },
+   "activities": [
+    {
+     "type": "choice",
+     "id": "g99-recall",
+     "question": "Z lekcji „Praktyczny poradnik”: masz poradnik w pliku DOCX i jego wersję PDF. Trzeba zmienić jeden nagłówek. Który plik otworzysz?",
+     "options": [
+      "DOCX, bo można w nim zmieniać tekst",
+      "PDF, bo wygląda jak gotowa praca",
+      "Dowolny, bo treść jest taka sama"
+     ],
+     "correct": [
+      0
+     ],
+     "explanation": "DOCX jest plikiem do pracy, a PDF do oglądania i wysyłania. W grafice jest tak samo: projekt z warstwami służy do zmian, a PNG do pokazania.",
+     "hint": "Pomyśl, w którym z tych plików działają style i pisanie w dowolnym miejscu."
+    },
+    {
+     "type": "download",
+     "id": "g99-bg",
+     "file": "materials/grafika/99-tlo.png",
+     "label": "Pobierz tło miniatury (.png)",
+     "title": "Pobierz tło miniatury (.png)",
+     "description": "Jasnoniebieskie tło z pomarańczowym kołem, 1200 × 675 pikseli."
+    },
+    {
+     "type": "download",
+     "id": "g99-object",
+     "file": "materials/grafika/99-pad.png",
+     "label": "Pobierz ilustrację pada (.png)",
+     "title": "Pobierz ilustrację pada (.png)",
+     "description": "Pad do gier na przezroczystym tle, 500 × 500 pikseli."
+    }
+   ],
+   "duration": 4,
+   "teacherNotes": "Uczniowie odpowiadają bez notatek, potem pobierają pliki. Sprawdź, czy każdy ma własny folder. Nie instaluj programu w trakcie zajęć. Kto nie może otworzyć pliku, przesiada się od razu.",
+   "askStudents": "Kiedy plik do poprawiania przydaje się bardziej niż gotowy obraz?",
+   "expectedAnswers": "Gdy klient zmienia zdanie: inna nazwa, kolor albo termin. W gotowym obrazie takiej zmiany nie da się zrobić szybko.",
+   "commonMistakes": "Uczeń otwiera pobrany plik w podglądzie zdjęć i myśli, że to edytor. Poproś, by uruchomił PhotoCraft i otworzył plik z menu.",
+   "optionalExtension": "Sprawdź we właściwościach obu plików, ile mają pikseli i ile zajmują miejsca.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "model",
+   "label": "Zobacz decyzję",
+   "title": "Ustal, czemu nie widać tytułu",
+   "intro": "Obejrzyj pokaz nauczyciela na innym obrazie. Potem rozwiąż mały problem z panelem warstw.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Warstwy są jak folie ułożone jedna na drugiej",
+    "paragraphs": [
+     "Na każdej folii jest jeden element. To, co leży wyżej w panelu Warstwy, zasłania to, co niżej. Kolejność zmieniasz, przeciągając warstwę w panelu.",
+     "Oko przy warstwie włącza i wyłącza jej widoczność. Ukryta warstwa niczego nie traci, więc możesz ją pokazać w każdej chwili."
+    ]
+   },
+   "activities": [
+    {
+     "type": "choice",
+     "id": "g99-model",
+     "question": "W panelu Warstwy widzisz od góry: Tło, Pad, Tytuł. Wszystkie mają włączone oko, a na obrazie jest samo tło. Co zrobisz?",
+     "options": [
+      "Włączysz oko przy warstwie Tytuł",
+      "Przeciągniesz Tło na sam dół",
+      "Wpiszesz jeszcze raz cały tytuł"
+     ],
+     "correct": [
+      1
+     ],
+     "explanation": "Tło leży na górze i zasłania resztę. Po przeciągnięciu na dół widać i pad, i tytuł. Niczego nie trzeba robić od nowa.",
+     "hint": "Wszystkie warstwy są widoczne. Która leży na wierzchu i co zasłania?"
+    }
+   ],
+   "duration": 7,
+   "teacherNotes": "Na swoim obrazie z trzema warstwami przeciągnij jedną pod drugą i ukryj ją okiem. Mów, co widać w panelu, a co na obrazie. Potem uczniowie sami rozwiązują przypadek z pytania.",
+   "askStudents": "Po czym odróżnisz warstwę ukrytą od zasłoniętej?",
+   "expectedAnswers": "Przy ukrytej brakuje oka w panelu. Zasłonięta ma oko, ale leży pod inną warstwą.",
+   "commonMistakes": "Uczeń wpisuje tytuł drugi raz, bo go nie widzi. Poproś, by najpierw przeczytał nazwy warstw w panelu.",
+   "optionalExtension": "Zaproponuj kolejność warstw dla plakatu: zdjęcie, przyciemnienie, logo i data.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "build",
+   "label": "Zrób wersję 1",
+   "title": "Złóż miniaturę z trzech warstw",
+   "intro": "Wykonaj trzy kroki w PhotoCraft. Po każdym porównaj ekran z opisem „Sprawdź efekt”. Skończysz, gdy w panelu będą warstwy Tytuł, Pad i Tło.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Jak czytać nazwy poleceń",
+    "paragraphs": [
+     "Zapis Plik → Otwórz znaczy: kliknij menu Plik, a potem Otwórz. W nawiasie jest nazwa angielska, bo program może mówić po angielsku. Język zmienisz w Edycja → Preferencje → Interfejs (Edit → Preferences → Interface).",
+     "Nie widzisz panelu Warstwy? Włącz go w menu Okno → Warstwy (Window → Layers). Po każdym udanym kroku naciśnij Ctrl+S."
+    ]
+   },
+   "activities": [
+    {
+     "type": "wordSteps",
+     "id": "g99-build",
+     "title": "Zrób w PhotoCraft pierwszą wersję",
+     "steps": [
+      {
+       "title": "Otwórz tło i zapisz projekt",
+       "instruction": "Wybierz Plik → Otwórz (File → Open) i wskaż 99-tlo.png. Wybierz Plik → Zapisz jako (Save As), typ PhotoCraft, i nazwij plik lesson-99-nazwisko.pcraft. Potem kliknij warstwę w panelu Warstwy, wybierz Warstwa → Zmień nazwę warstwy (Layer → Rename Layer) i wpisz Tło.",
+       "check": "Na karcie dokumentu jest nazwa lesson-99-nazwisko.pcraft, a w panelu Warstwy jedna warstwa Tło.",
+       "help": "Program zamyka się przy otwieraniu pliku? To znany błąd tej wersji. Zgłoś go nauczycielowi, zamiast próbować kilka razy z rzędu."
+      },
+      {
+       "title": "Wklej pada na osobną warstwę",
+       "instruction": "Otwórz 99-pad.png, naciśnij Ctrl+A i Ctrl+C. Wróć na kartę z tłem i naciśnij Ctrl+V. Nową warstwę nazwij Pad. Wybierz Edycja → Dowolne przekształcanie (Edit → Free Transform, Ctrl+T), zmniejsz pada, ciągnąc za narożnik, przesuń go na prawą stronę i naciśnij Enter.",
+       "check": "Kliknij oko przy warstwie Pad. Zostaje samo tło, a po drugim kliknięciu pad wraca.",
+       "help": "Pad jest rozciągnięty? Naciśnij Ctrl+Z i ciągnij za narożnik bez klawisza Shift. Przesuwa się tło? Kliknij najpierw warstwę Pad."
+      },
+      {
+       "title": "Dodaj tytuł jako tekst",
+       "instruction": "Naciśnij T (narzędzie Tekst poziomy, Horizontal Type). Kliknij po lewej stronie obrazu i wpisz KLUB GIER. Na pasku pod menu ustaw ciemny kolor i rozmiar około 90. Nazwij warstwę Tytuł i naciśnij Ctrl+S.",
+       "check": "Panel pokazuje od góry: Tytuł, Pad, Tło. Napis jest ciemny, mieści się po lewej i nie dotyka pada.",
+       "help": "Napis ma zły rozmiar? Kliknij go narzędziem Tekst, zaznacz przez Ctrl+A i wpisz inną liczbę. Nie maluj liter pędzlem, bo nie poprawisz ich potem z klawiatury."
+      }
+     ]
+    }
+   ],
+   "duration": 14,
+   "teacherNotes": "Po trzech minutach sprawdź, czy każdy zapisał projekt pod własną nazwą. Najwięcej kłopotów sprawia wklejanie: uczniowie zapominają wrócić na kartę z tłem. Pytaj, która warstwa jest teraz zaznaczona.",
+   "askStudents": "Którą warstwę masz teraz zaznaczoną i skąd to wiesz?",
+   "expectedAnswers": "Tę, która jest podświetlona w panelu Warstwy. Na niej działają narzędzia.",
+   "commonMistakes": "Uczeń zapisuje od razu PNG i traci warstwy. Poproś o pokazanie końcówki .pcraft w nazwie pliku.",
+   "optionalExtension": "Dodaj czwartą warstwę z małym podpisem „nabór do piątku”.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "improve",
+   "label": "Popraw i przenieś",
+   "title": "Zmień nazwę klubu i wyeksportuj obraz",
+   "intro": "Klub zmienił nazwę na GRAMY PO LEKCJACH. Popraw tylko napis, a potem zapisz obraz, który można wysłać.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Eksport skleja warstwy w jeden obraz",
+    "paragraphs": [
+     "Plik PNG otworzy każdy telefon i każda przeglądarka, ale nie ma w nim warstw. Dlatego eksportujesz kopię, a projekt .pcraft zostawiasz do zmian.",
+     "Miniaturę ogląda się zwykle w małym rozmiarze. Napis, który dobrze wygląda na całym ekranie, może być nieczytelny na liście filmów."
+    ]
+   },
+   "activities": [
+    {
+     "type": "wordSteps",
+     "id": "g99-improve",
+     "title": "Popraw napis i zapisz PNG",
+     "steps": [
+      {
+       "title": "Popraw istniejący napis",
+       "instruction": "Naciśnij T, kliknij w litery napisu i zaznacz wszystko przez Ctrl+A. Wpisz GRAMY PO LEKCJACH w dwóch wierszach, rozdzielonych klawiszem Enter. Zmniejsz rozmiar tekstu, aż zmieści się po lewej stronie. Naciśnij Ctrl+S.",
+       "check": "W panelu nadal są trzy warstwy, a nowy napis nie zachodzi na pada.",
+       "help": "Pojawiła się czwarta warstwa z tekstem? Usuń ją i kliknij dokładnie w stare litery. Napis schował się pod padem? Przeciągnij warstwę Tytuł na samą górę panelu."
+      },
+      {
+       "title": "Zapisz PNG i obejrzyj go z daleka",
+       "instruction": "Wybierz Plik → Eksportuj → Eksportuj jako (File → Export → Export As). Ustaw format PNG, kliknij Eksportuj i nazwij plik lesson-99-nazwisko.png. Otwórz go dwuklikiem w folderze i pomniejsz podgląd do około 25%.",
+       "check": "Tytuł da się przeczytać w pomniejszeniu. We właściwościach pliku, na karcie Szczegóły, jest rozmiar 1200 × 675.",
+       "help": "Nie widzisz pliku? Sprawdź folder wybrany przy eksporcie. Jeśli tytuł jest nieczytelny, wróć do projektu, powiększ napis i wyeksportuj obraz jeszcze raz."
+      }
+     ]
+    }
+   ],
+   "duration": 10,
+   "teacherNotes": "Zostaw co najmniej siedem minut. Każdemu daj jedną uwagę, na przykład do wielkości napisu lub odstępu od pada. Zwróć uwagę, czy uczeń poprawia istniejący tekst, czy dokłada nowy.",
+   "askStudents": "Które warstwy zostały bez zmian po zmianie nazwy klubu?",
+   "expectedAnswers": "Tło i Pad. Zmieniła się tylko warstwa Tytuł, bo napis jest osobnym elementem.",
+   "commonMistakes": "Uczeń wpisuje nową nazwę na nowej warstwie, a stara prześwituje pod spodem. Poproś o ukrywanie warstw po kolei.",
+   "optionalExtension": "Zrób drugą wersję kolorystyczną napisu na kopii warstwy i ukryj tę, której nie używasz.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "review",
+   "label": "Obejrzyj plik",
+   "title": "Sprawdź oba pliki i oceń miniaturę",
+   "intro": "Otwórz projekt i PNG obok siebie. W każdym wierszu rubryki wybierz opis, który pasuje do Twojej pracy, także wtedy, gdy to 0 punktów.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Rubryka jest dla Ciebie, ocena od nauczyciela",
+    "paragraphs": [
+     "Strona nie widzi Twojego obrazu. Rubryka pomaga znaleźć to, co warto jeszcze poprawić, a nauczyciel obejrzy pliki na Twoim komputerze.",
+     "Jeśli w którymś wierszu masz mniej niż 2 punkty, popraw miniaturę teraz i wybierz opis jeszcze raz."
+    ]
+   },
+   "activities": [
+    {
+     "type": "wordRubric",
+     "id": "g99-rubric",
+     "title": "Oceń swoją miniaturę (0–8 pkt)",
+     "filename": "lesson-99-nazwisko.pcraft oraz eksport PNG",
+     "criteria": [
+      {
+       "label": "Trzy nazwane warstwy",
+       "points": 2,
+       "description": "0: jest jedna sklejona warstwa; 1: osobne są tylko dwa elementy; 2: Tło, Pad i Tytuł mają nazwy i można je ukryć osobno."
+      },
+      {
+       "label": "Czytelny tytuł i proporcje",
+       "points": 2,
+       "description": "0: tytułu nie da się przeczytać albo pad jest rozciągnięty; 1: został jeden taki problem; 2: tytuł jest czytelny przy 25%, a pad ma dobre proporcje."
+      },
+      {
+       "label": "Nowa nazwa klubu",
+       "points": 2,
+       "description": "0: napis się nie zmienił; 1: jest nowy, ale nie mieści się w kadrze; 2: jest nowy, dobrze dopasowany, a reszta obrazu bez zmian."
+      },
+      {
+       "label": "Projekt i PNG",
+       "points": 2,
+       "description": "0: brakuje obu plików; 1: jest tylko jeden; 2: oba się otwierają, a PNG ma 1200 × 675 pikseli."
+      }
+     ]
+    },
+    {
+     "type": "choice",
+     "id": "g99-export",
+     "question": "Kolega skasował projekt i został mu tylko PNG. Klub prosi o inny kolor tytułu. Dlaczego to kłopot?",
+     "options": [
+      "PNG nie zapisze nowego koloru liter",
+      "PNG otwiera się tylko w przeglądarce",
+      "W PNG tytuł jest sklejony z tłem"
+     ],
+     "correct": [
+      2
+     ],
+     "explanation": "Eksport połączył wszystkie warstwy w jeden obraz, więc napisu nie da się już zaznaczyć i zmienić. W projekcie .pcraft zajęłoby to kilka sekund.",
+     "hint": "Przypomnij sobie, co dzieje się z warstwami podczas eksportu."
+    }
+   ],
+   "duration": 6,
+   "teacherNotes": "Podejdź do każdego i poproś o ukrycie jednej warstwy. To najszybszy dowód, że projekt ma warstwy. Porównaj rubrykę ucznia z tym, co widać na ekranie, i nazwij jedną różnicę.",
+   "askStudents": "Jak pokażesz mi w kilka sekund, że Twój projekt ma trzy warstwy?",
+   "expectedAnswers": "Otworzę plik .pcraft i wyłączę po kolei oko przy warstwach Tytuł i Pad.",
+   "commonMistakes": "Uczeń przyznaje sobie komplet, choć ma tylko PNG. Poproś o otwarcie pliku .pcraft.",
+   "optionalExtension": "Odsuń się od ekranu na dwa metry i sprawdź, czy tytuł nadal da się przeczytać.",
+   "skipIfShortOnTime": false
+  },
+  {
+   "id": "result",
+   "label": "Twój wynik",
+   "title": "Pokaż miniaturę nauczycielowi",
+   "intro": "Zapisz projekt, otwórz PNG i opisz krótko swoją poprawkę. Tym kończysz lekcję.",
+   "grouping": "solo",
+   "reading": {
+    "title": "Co zostaje na komputerze, a co na stronie",
+    "paragraphs": [
+     "W Twoim folderze zostają dwa pliki: projekt i PNG. Przydadzą się, bo na następnych lekcjach użyjesz podobnych kroków.",
+     "Punkty na karcie dotyczą trzech pytań, nie miniatury. Po odświeżeniu strony odpowiedzi znikną, więc najpierw pokaż kartę."
+    ]
+   },
+   "activities": [
+    {
+     "type": "resultCard",
+     "id": "g99-result",
+     "title": "Pytania o warstwy",
+     "hideGrade": true,
+     "sources": [
+      "g99-recall",
+      "g99-model",
+      "g99-export"
+     ],
+     "badges": [
+      {
+       "min": 0,
+       "name": "Warstwy zaczynają się układać",
+       "text": "Wróć do wyjaśnienia o foliach i popraw jedną odpowiedź."
+      },
+      {
+       "min": 0.5,
+       "name": "Wiesz, co zasłania co",
+       "text": "Pokaż to teraz w swoim projekcie."
+      },
+      {
+       "min": 0.85,
+       "name": "Miniatura pod kontrolą",
+       "text": "Rozumiesz warstwy i eksport. Obraz obejrzy nauczyciel."
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "id": "g99-exit",
+     "question": "Która warstwa zmieniła się po zmianie nazwy klubu? Po czym poznajesz, że tytuł jest czytelny?",
+     "minLength": 20,
+     "placeholder": "Zmiana dotyczy warstwy… Tytuł jest czytelny, bo…",
+     "explanation": "Dobra odpowiedź podaje nazwę warstwy i sposób sprawdzenia, na przykład podgląd w małym rozmiarze."
+    }
+   ],
+   "duration": 4,
+   "teacherNotes": "Poproś o przeczytanie odpowiedzi na pytanie końcowe i pokazanie jej na ekranie. Zanotuj, czy klasa myliła warstwę ukrytą z zasłoniętą. Od tego zacznij następną lekcję.",
+   "askStudents": "Co w Twojej miniaturze zmieniłoby się najłatwiej, a co najtrudniej?",
+   "expectedAnswers": "Najłatwiej tekst, kolor i położenie warstw. Najtrudniej sam rysunek pada, bo jest obrazem z pikseli.",
+   "commonMistakes": "Uczeń pokazuje kartę z punktami zamiast plików. Poproś o otwarcie folderu.",
+   "optionalExtension": "Wymyśl nazwę dla kolejnych wersji pliku, żeby od razu było wiadomo, która jest najnowsza.",
+   "skipIfShortOnTime": false
+  }
+ ]
 };
 export default normalizeLessonReferences(referencedLesson);
