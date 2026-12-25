@@ -103,11 +103,5 @@ export function organizeSolo(original){
   stage('conclude').teacherNotes=stage('conclude').teacherNotes.replace(/ Przy pracy w parze[^.]*\./,'');
  }
  if(id==='76'){const a=stage('rehearse').activities.find(a=>a.type==='checklist');if(a)a.explanation='To Twoja deklaracja. Platforma nie słyszy próby; przeczytaj wystąpienie półgłosem w widoku prezentera i popraw jedną rzecz.';}
- if(['112','115','119','121'].includes(id)){
-  const s=stage('improve');s.teacherNotes='Samodzielnie sprawdź wymiary i połączenia według kryteriów. Zapisz jedną potrzebną zmianę, wykonaj poprawkę i porównaj wersje. Nauczyciel może podpowiedzieć pytaniem.';
-  for(const a of s.activities)for(const st of a.steps||[])st.instruction=st.instruction.replace(/^W parze pokaż plan[^.]*; solo /,'Samodzielnie ').replace(/^Pokaż partnerowi lub nauczycielowi projekt i wymagania\. Wskażcie jedną zmianę,/,'Porównaj projekt z wymaganiami i wybierz jedną zmianę,').replace(' Bez pary wykonaj kontrolę z listą wymagań.',' Wykonaj kontrolę z listą wymagań.');
-  s.reading.paragraphs[0]=s.activities.find(a=>a.steps)?.steps[0].instruction||s.reading.paragraphs[0];
-  l.teacherGuide.preparation=l.teacherGuide.preparation.replace(/W parze sąsiad[^.]*\. Solo[^.]*\./,'Uczeń samodzielnie sprawdza model od tyłu oraz wymiary i zapisuje uwagę do poprawy.').replace(/W parze partner[^.]*\./,'Uczeń sam sprawdza kolizje i skalę własnego modelu.').replace('W parze każdy poprawia swój model, wariant solo identyczny.','Każdy samodzielnie poprawia swój model.');
- }
  return l;
 }
