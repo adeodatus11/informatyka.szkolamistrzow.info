@@ -32,7 +32,7 @@ export function WordRubric({data,value={},onChange,lesson}){const app=desktopApp
    <div><label htmlFor={`${data.id}-criterion-${i}`}>{c.label}<span>0–{c.points} pkt</span></label><p id={`${data.id}-description-${i}`}>{c.description}</p></div>
    <select id={`${data.id}-criterion-${i}`} aria-describedby={`${data.id}-description-${i}`} value={ratings[i]??''} onChange={e=>update(i,e.target.value)}><option value="">Oceń swój plik</option>{Array.from({length:c.points+1},(_,n)=><option key={n} value={n}>{n} pkt</option>)}</select>
   </div>)}</div>
-  <p className="word-rubric-total" role="status">{complete?`Twoja samoocena: ${total}/${max} pkt. Pokaż dokument nauczycielowi.`:`Sprawdzone kryteria: ${data.criteria.filter((_,i)=>Number.isInteger(ratings[i])).length}/${data.criteria.length}. Maksymalnie ${max} pkt za dokument.`}</p>
+  <p className="word-rubric-total" role="status">{complete?`Twoja samoocena: ${total}/${max} pkt. Pokaż pracę nauczycielowi.`:`Sprawdzone kryteria: ${data.criteria.filter((_,i)=>Number.isInteger(ratings[i])).length}/${data.criteria.length}. Maksymalnie ${max} pkt za pracę.`}</p>
   <p className="small muted">Punkty z tej listy nie są doliczane do quizu. Zaznaczenia znikną po odświeżeniu strony; plik zapisany na komputerze pozostanie.</p>
  </section>;
 }
