@@ -23,10 +23,13 @@ async function press(root,name){await root.getByRole('button',{name}).first().cl
 const isDone=root=>root.evaluate(e=>e.classList.contains('is-done'));
 
 /* ───────── code ───────── */
+// Zadania, w których pierwsze uruchomienie ma się celowo skończyć błędem: dane, które uczeń wpisuje na końcu.
+const finalInput={'wd-break':'200\n10'};
 async function solveCode({root,a}){
  const editor=root.locator('textarea.pl-textarea');
  const tested=a.tests?.length||a.sourceChecks?.length;
  if(a.solution)await editor.fill(a.solution);
+ if(finalInput[a.id])await root.locator('.pl-stdin textarea').fill(finalInput[a.id]);
  const message=await press(root,tested?/^Sprawdź \(/:/^Uruchom$/);
  await expect(verdict(root),message).toHaveClass(/is-ok/);
 }

@@ -11,7 +11,8 @@ export function isDone(a,answers){
  if(a.type==='dentalSimulator')return !!dentalProgress(answers[a.stateKey])[a.mode];
  return !!activityValue(a,answers)?.done;
 }
-export const scoreOf=(a,answers)=>activityScore(a,activityValue(a,answers));
+// Baza gabinetu nie ma osobnych punktów: na karcie wyniku liczą się pytania do niej.
+export const scoreOf=(a,answers)=>a.type==='dentalSimulator'?{score:0,max:0}:activityScore(a,activityValue(a,answers));
 /** Tekst informacji zwrotnej widocznej w aktywności, bez zbędnych odstępów. */
 export async function textOf(locator){return (await locator.first().innerText()).replace(/\s+/g,' ').trim();}
 /** Indeks pierwszej błędnej odpowiedzi. */
