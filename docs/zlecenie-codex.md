@@ -126,7 +126,8 @@ Pełna wersja: `docs/profil-ucznia.md` (zwłaszcza pkt 6 i 6a).
 
 - `npm test`, `node --test tests/sims-*.test.mjs`, `node scripts/check-curriculum.mjs`.
 - `npm run build` (buduje i kopiuje wynik do katalogu głównego — to jest publikowane przez GitHub Pages).
-- Playwright: `npx playwright test` (konfiguracja w `playwright.config.js`; w chmurze bez Chrome ustaw `channel: undefined` i `launchOptions.executablePath` na Chromium). Każda nowa lekcja: wszystkie etapy, karta wyniku, axe WCAG 2.1 AA bez naruszeń. Dodatkowo własny skrypt: przejście lekcji z rozwiązaniem zadań → karta wyniku = maksimum, brak błędów konsoli, 1366 i 1280 px dopracowane, 390 px bez poziomego przewijania, zrzuty obejrzane.
+- Treść: `node scripts/content-quality.mjs NN` → 0 uwag (zasady: `docs/standard-tresci.md`).
+- Playwright: `npx playwright test` (w chmurze bez Chrome: `PW_BUNDLED=1 npx playwright test --trace off`). `tests/solve-all.spec.js` przechodzi każdą lekcję jak uczeń; nowy symulator potrzebuje `tests/solvers/<typ>.js`. Każda nowa lekcja: wszystkie etapy, karta wyniku, axe WCAG 2.1 AA bez naruszeń. Dodatkowo własny skrypt: przejście lekcji z rozwiązaniem zadań → karta wyniku = maksimum, brak błędów konsoli, 1366 i 1280 px dopracowane, 390 px bez poziomego przewijania, zrzuty obejrzane.
 - Podgląd zbudowanej strony: `node scripts/serve.mjs` (port 4174) — obsługuje `.mjs`/`.wasm`, więc Python działa także na buildzie.
 - Znany, niezwiązany błąd: `tests/dental.spec.js:7` — nie naprawiaj w tym PR, nie wliczaj.
 
