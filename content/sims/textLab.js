@@ -216,15 +216,15 @@ const pair = (id, a, b, tip) => {
 export const COMPARE_QUESTIONS = [
   pair('c-ali', 'Alicja', 'Ala', 'Porównuj od lewej: A = A, l = l, a kontra i. Która litera jest wcześniej w alfabecie?'),
   pair('c-ola', 'Olaf', 'Ola', 'Pierwsze trzy znaki są równe. Co się dzieje, gdy jeden z tekstów się skończy?'),
-  pair('c-case', 'adam', 'Zosia', 'Komputer nie patrzy na alfabet, tylko na kody: wielkie litery A–Z mają kody 65–90, małe a–z — 97–122.'),
+  pair('c-case', 'adam', 'Zosia', 'Tu decydują kody, a nie alfabet. Wielkie litery A–Z mają kody 65–90, małe a–z mają 97–122. Porównaj „a” i „Z”.'),
   pair('c-pl', 'Łukasz', 'Marek', 'Polskie litery nie leżą w tabeli kodów między L i M. „Ł” ma kod 321, a „M” — 77.'),
 ];
 export const CONTACTS = ['Marek', 'Łukasz', 'adam', 'Zosia', 'Ela', 'Ola', 'Lena'];
 export const CONTACTS_QUESTION = {
-  id: 'c-fix', prompt: 'Program posortował kontakty kodami znaków (lewa kolumna). „adam” i „Łukasz” wylądowali na końcu. Jak to naprawić?',
-  options: ['Porównywać litery według polskiego alfabetu i bez względu na wielkość liter — tak robi telefon', 'Zamienić wszystkie litery na wielkie — to w zupełności wystarczy', 'Usunąć z listy kontakty z polskimi znakami', 'Sortować listę od końca'],
+  id: 'c-fix', prompt: 'Program posortował kontakty kodami znaków (lista wyżej). „adam” i „Łukasz” wylądowali na końcu. Jak to naprawić?',
+  options: ['Porównywać według polskiego alfabetu, bez względu na wielkość liter', 'Zamienić przed porównaniem wszystkie litery na wielkie', 'Usunąć z listy kontakty z polskimi znakami', 'Posortować tę samą listę od końca'],
   correct: 0,
-  explain: 'Telefon porównuje według reguł języka (tzw. collation): „a” = „A”, a „Ł” stoi między „L” i „M”. Same wielkie litery nie wystarczą — „Ł” (kod 321) nadal byłoby za „Z” (90).',
+  explain: 'Telefon porównuje według reguł języka: „a” i „A” traktuje tak samo, a „Ł” stawia między „L” i „M”. Same wielkie litery nie wystarczą, bo „Ł” (kod 321) nadal byłoby za „Z” (kod 90).',
   tip: 'Sprawdź obie przyczyny: wielkość liter (adam) i polską literę (Łukasz). Która odpowiedź naprawia obie?',
 };
 export const compareQuestions = [...COMPARE_QUESTIONS, CONTACTS_QUESTION];
@@ -240,7 +240,7 @@ export const DETECTIVE = [
     explain: `Teraz „A” też pasuje: ${countTrace(COUNT_TEXT, 'a').count} małych + 2 wielkie = ${countTrace(COUNT_TEXT, 'a', true).count}. „ę” to osobna litera — nie liczy się jako „a”.`, tip: 'Dodaj do poprzedniego wyniku wielkie „A”. Czy „ę” jest literą „a”?'},
   {id: 'd-kajak', group: 'Palindrom', kind: 'pal', text: 'kajak', normalize: false,
     prompt: 'Słowo „kajak”. Wskaźnik L idzie od lewej, P od prawej. Ile par liter porówna algorytm, zanim odpowie „palindrom”?', answer: String(palindromeTrace('kajak').comparisons), inputLabel: 'Liczba porównań',
-    explain: 'k = k, a = a, a środkowe „j” zostaje samo — nie ma z czym go porównać. 2 porównania.', tip: 'Pary to (k, k), (a, a)… Czy środkowa litera potrzebuje pary?'},
+    explain: 'k = k, a = a, a środkowe „j” zostaje samo — nie ma z czym go porównać. 2 porównania.', tip: 'Połącz pierwszą literę z ostatnią, drugą z przedostatnią. Czy środkowa litera ma parę?'},
   {id: 'd-raw', group: 'Palindrom', kind: 'pal', text: 'Kobyła ma mały bok', normalize: false,
     prompt: '„Kobyła ma mały bok”. Algorytm porównuje znaki dokładnie: wielkość liter i spacje się liczą. Co odpowie?', options: ['To palindrom', 'To nie palindrom'], correct: palindromeTrace('Kobyła ma mały bok').ok ? 0 : 1,
     explain: 'Już pierwsza para: „K” ≠ „k” (kody 75 i 107). Komputer nie wie, że dla człowieka to ta sama litera.', tip: 'Porównaj pierwszy i ostatni znak dokładnie, z wielkością liter.'},
@@ -268,10 +268,10 @@ export const PATTERN_RUNS = [
 ];
 export const PATTERN_QUESTIONS = [
   {id: 'p-windows', prompt: 'Tekst ma 10 znaków, wzorzec — 3. Ile okien (pozycji startowych wzorca) sprawdzi algorytm naiwny?', options: ['3', '7', '8', '10'], correct: 2,
-    explain: `Okna zaczynają się na pozycjach 0, 1, …, 7 — to 10 − 3 + 1 = ${windowsCount(10, 3)}. Okno na pozycji 8 nie zmieściłoby wzorca.`, tip: 'Ostatnie okno musi się zmieścić w tekście: wzorzec 3-znakowy kończy się na pozycji 9. Gdzie się zaczyna?'},
+    explain: `Okna zaczynają się na pozycjach 0, 1, …, 7 — to 10 − 3 + 1 = ${windowsCount(10, 3)}. Okno na pozycji 8 nie zmieściłoby wzorca.`, tip: 'Ostatnie okno kończy się na ostatnim znaku tekstu, czyli na pozycji 9. Na której pozycji się zaczyna? Liczysz też okno 0.'},
   {id: 'p-cost', prompt: 'Regulamin sklepu ma 20 000 znaków. Szukasz słowa „zwrot” (5 liter). Ile porównań wykona algorytm naiwny w najgorszym razie?', options: ['około 20 000', 'około 100 000', 'około 400 000 000', 'dokładnie 5'], correct: 1,
-    explain: `Okien jest 20 000 − 5 + 1 = ${windowsCount(20000, 5).toLocaleString('pl-PL')}, w każdym najwyżej 5 porównań: ${(windowsCount(20000, 5) * 5).toLocaleString('pl-PL')} ≈ 100 000. Dla komputera to ułamek sekundy.`, tip: 'Policz: liczba okien × długość wzorca.'},
-  {id: 'p-real', prompt: 'W prawdziwym tekście algorytm naiwny zwykle robi znacznie mniej porównań niż w najgorszym razie. Dlaczego?', options: ['Bo w większości okien różnica wychodzi już na pierwszym znaku i od razu przesuwa wzorzec', 'Bo komputer pomija co drugie okno', 'Bo porównuje tylko pierwsze litery słów', 'Bo zapamiętuje cały tekst na pamięć'], correct: 0,
+    explain: `Okien jest 20 000 − 5 + 1 = ${windowsCount(20000, 5).toLocaleString('pl-PL')}, w każdym najwyżej 5 porównań: ${(windowsCount(20000, 5) * 5).toLocaleString('pl-PL')} ≈ 100 000. Dla komputera to ułamek sekundy.`, tip: 'Okien jest prawie tyle, ile znaków w tekście. Ile porównań może wymagać jedno okno przy wzorcu z 5 liter?'},
+  {id: 'p-real', prompt: 'W prawdziwym tekście algorytm naiwny zwykle robi znacznie mniej porównań niż w najgorszym razie. Dlaczego?', options: ['W większości okien różni się już pierwszy znak', 'Komputer pomija co drugie okno', 'Porównuje tylko pierwsze litery słów', 'Komputer zna wcześniej cały tekst'], correct: 0,
     explain: 'W rundzie 1 większość okien odpadła po jednym porównaniu. Najgorszy przypadek to teksty typu „aaaaaaab” ze wzorcem „aab” — tam w każdym oknie porównania idą aż do ostatniego znaku wzorca.', tip: 'Przypomnij sobie rundę 1: ile porównań miała większość okien?'},
 ];
 
@@ -297,7 +297,18 @@ export function patternResult(v = {}) {
   const score = PATTERN_RUNS.reduce((s, r) => s + runResult(r, runs[r.id]), 0) + qPoints(PATTERN_QUESTIONS, q);
   const done = PATTERN_RUNS.every(r => runs[r.id]?.done) && allSolved(PATTERN_QUESTIONS, q);
   const errors = PATTERN_RUNS.reduce((s, r) => s + (runs[r.id]?.errors || 0), 0);
-  return {score, max: PATTERN_MAX, done, summary: done ? `Algorytm naiwny przejęty: ${PATTERN_RUNS.length} rundy, błędnych kroków: ${errors}` : undefined};
+  return {score, max: PATTERN_MAX, done, summary: done ? `Wyszukiwanie wzorca: ${PATTERN_RUNS.length} rundy, błędnych kroków: ${errors}` : undefined};
+}
+/** Podpowiedź po złym ruchu: kieruje wzrok na znaki albo na długość wzorca, ale nie podaje właściwego przycisku. */
+export function stepHint(step, m, action) {
+  const ct = show(step.ct), cp = show(step.cp);
+  if (!step.eq) return `Jeszcze nie. Porównaj znaki pod ▼ i nad ▲: „${ct}” i „${cp}”. Czy w tym oknie wzorzec może jeszcze pasować?`;
+  if (step.action === 'next') return action === 'shift'
+    ? `Jeszcze nie. „${ct}” i „${cp}” to ten sam znak, więc to okno nadal może pasować.`
+    : `Jeszcze nie. Znak się zgadza, ale to dopiero ${step.j + 1} z ${m} znaków wzorca. Czy to wystarczy na trafienie?`;
+  return action === 'shift'
+    ? `Jeszcze nie. „${ct}” i „${cp}” to ten sam znak. Ile znaków wzorca już się zgadza?`
+    : `Jeszcze nie. Zgadza się już ${step.j + 1} z ${m} znaków wzorca. Czy został jakiś znak do porównania?`;
 }
 /** Stan rundy po kliknięciu akcji: {k (numer kroku), errors, done, last:{ok, text}}. */
 export function runStep(run, st = {}, action) {
@@ -305,11 +316,7 @@ export function runStep(run, st = {}, action) {
   const k = st.k || 0;
   if (st.done || k >= tr.steps.length) return st;
   const step = tr.steps[k];
-  const label = ACTIONS.find(a => a.id === step.action).label;
-  if (action !== step.action) {
-    const why = step.eq ? (step.action === 'found' ? `„${show(step.ct)}” = „${show(step.cp)}” i to ostatni znak wzorca — cały wzorzec pasuje.` : `„${show(step.ct)}” = „${show(step.cp)}”, ale to jeszcze nie koniec wzorca.`) : `„${show(step.ct)}” ≠ „${show(step.cp)}”.`;
-    return {...st, k, errors: (st.errors || 0) + 1, last: {ok: false, text: `Nie tym razem: ${why} Właściwy ruch: „${label}”.`}};
-  }
+  if (action !== step.action) return {...st, k, errors: (st.errors || 0) + 1, last: {ok: false, text: stepHint(step, tr.m, action)}};
   const next = k + 1, done = next >= tr.steps.length;
   const text = step.action === 'found' ? `Trafienie na pozycji ${step.s}!` : step.action === 'shift' ? 'Dobrze — przesuwasz wzorzec.' : 'Dobrze — porównujesz następny znak.';
   return {...st, k: next, errors: st.errors || 0, done, last: {ok: true, text: done ? `${text} Kolejne okno nie mieści się w tekście — koniec. Porównań: ${tr.comparisons}, trafienia: ${tr.found.join(', ')}.` : text}};
