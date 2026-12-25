@@ -6,9 +6,9 @@ export const LAYERS=[
   code:`<h1>Pizzeria u Bartka</h1>
 <p>Na wynos i na miejscu.</p>
 <ul>
-  <li>Margherita – 28 zł <button>Dodaj</button></li>
-  <li>Pepperoni – 34 zł <button>Dodaj</button></li>
-  <li>Wege – 31 zł <button>Dodaj</button></li>
+  <li>Margherita – 28 zł <button data-cena="28">Dodaj</button></li>
+  <li>Pepperoni – 34 zł <button data-cena="34">Dodaj</button></li>
+  <li>Wege – 31 zł <button data-cena="31">Dodaj</button></li>
 </ul>
 <p id="koszyk">Koszyk: 0 zł</p>`},
  {id:'css',name:'CSS',file:'style.css',role:'wygląd',

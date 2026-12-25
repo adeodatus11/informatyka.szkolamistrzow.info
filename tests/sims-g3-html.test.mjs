@@ -1,8 +1,10 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {analyze,runChecks,passMap,labResult,buildDocument,lint} from '../content/sims/htmlLab.js';
 import {lessonScore} from '../content/scoring.js';
-import l91,{SOLUTION_HTML,SOLUTION_CSS} from '../content/lessons/91-website-stages-g3.js';
-import l108,{SOLUTION_CSS as CANARY_CSS} from '../content/lessons/108-canary-css-g3.js';
+import l91 from '../content/lessons/91-website-stages-g3.js';
+import l108 from '../content/lessons/108-canary-css-g3.js';
+import {SOLUTIONS} from './fixtures/html-solutions.js';
+const SOLUTION_HTML=SOLUTIONS['g3-91-html'].html,SOLUTION_CSS=SOLUTIONS['g3-91-css'].css,CANARY_CSS=SOLUTIONS['g3-108-layout'].css;
 const acts=l=>l.sections.flatMap(s=>s.activities);
 for(const l of [l91,l108]){
  test(`${l.id}:45min,karta i wszystkie kryteria sprawdzają rozwiązanie`,()=>{

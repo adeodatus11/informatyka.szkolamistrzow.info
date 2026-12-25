@@ -1,6 +1,6 @@
 import React from 'react';
 import {Icon} from '../icons.jsx';
-import {offer,badMail,badCount,toggleMark,checkSpot,spotSolved,spotResult,senders,attachments,skeleton,criteria,checkMail,mailReady,composeResult,chat,firstMove,chooseMove,toneCriteria,checkTone,toneSolved,toneResult} from '../../content/sims/proMail.js';
+import {offer,badMail,badCount,toggleMark,checkSpot,spotSolved,spotHint,spotResult,senders,attachments,skeleton,criteria,checkMail,mailReady,composeResult,chat,firstMove,chooseMove,toneCriteria,checkTone,toneSolved,toneResult} from '../../content/sims/proMail.js';
 import {orderOptions,optionKey} from './optionOrder.js';
 import './proMail.css';
 
@@ -41,7 +41,7 @@ function Spot({value={},onChange}){
    <div className="pm-row pm-att"><span><Icon name="file" size={18}/> Załącznik:</span>{byArea('Załącznik').map(frag)}</div>
   </div>
   <div className="inline-actions"><button className="btn" disabled={!marked.length||solved} onClick={()=>save(checkSpot(value))}>Sprawdź zaznaczenia <Icon name="right" size={18}/></button><span className="muted small">Zaznaczono: {marked.length}</span></div>
-  {last&&!value.dirty&&<div className={`pm-feedback ${solved?'ok':'retry'}`} role="status"><Icon name={solved?'check':'warning'} size={20}/><p>{solved?`Wszystkie ${badCount} błędów znalezione. ${value.checks===1?'Bez pomyłki: pełna pula punktów.':'Po poprawkach: część punktów za drugą próbę.'} Poniżej poprawiona wersja: przykład, z którego skorzystasz za chwilę.`:`Znalezione błędy: ${badCount-last.missing}/${badCount}.${last.wrong.length?` ${last.wrong.length} ${last.wrong.length===1?'zaznaczenie nie jest błędem':'zaznaczenia nie są błędami'}: odznacz je (wyjaśnienie pod fragmentem).`:''}${last.missing?` Brakuje jeszcze ${last.missing}. Sprawdź adres nadawcy, temat, powitanie, podpis i załącznik.`:''}`}</p></div>}
+  {last&&!value.dirty&&<div className={`pm-feedback ${solved?'ok':'retry'}`} role="status"><Icon name={solved?'check':'warning'} size={20}/><p>{solved?`Wszystkie ${badCount} błędów znalezione. ${value.checks===1?'Bez pomyłki: pełna pula punktów.':'Po poprawkach: część punktów za drugą próbę.'} Poniżej poprawiona wersja: przykład, z którego skorzystasz za chwilę.`:`Znalezione błędy: ${badCount-last.missing}/${badCount}.${last.wrong.length?` ${last.wrong.length} ${last.wrong.length===1?'zaznaczenie nie jest błędem':'zaznaczenia nie są błędami'}: odznacz je (wyjaśnienie pod fragmentem).`:''}${last.missing?` Do znalezienia: ${last.missing}. ${spotHint(value)}`:''}`}</p></div>}
   {solved&&<div className="pm-model"><h4><Icon name="check" size={20}/> Wzór: ten sam e-mail po poprawkach</h4>
    <dl><dt>Od</dt><dd>jan.kowalski.2010@poczta-przyklad.pl <small>(imię i nazwisko w adresie)</small></dd><dt>Do</dt><dd>{offer.email}</dd><dt>Temat</dt><dd>Zgłoszenie na praktyki zawodowe, Jan Kowalski, kl. 1 <small>(kto i w jakiej sprawie)</small></dd></dl>
    <p className="pm-model-body">Dzień dobry, <small>(powitanie)</small><br/><br/>jestem uczniem 1 klasy technikum informatycznego w Zielonkowie. <small>(kim jestem)</small> Chciałbym odbyć u Państwa praktyki zawodowe w maju i czerwcu 2027 r. <small>(o co proszę i kiedy)</small> Znam podstawy Worda i lubię naprawiać komputery. <small>(dlaczego ja)</small> W załączniku przesyłam CV. Będę wdzięczny za odpowiedź. <small>(załącznik, uprzejmość)</small><br/><br/>Z poważaniem<br/>Jan Kowalski <small>(podpis)</small></p>
@@ -94,7 +94,7 @@ function Tone({data,value={},onChange}){
   <div className="pm-chat" aria-label="Rozmowa na grupie klasowej">{chat.map((c,i)=><div key={i} className={`pm-msg ${c.angry?'angry':''}`}><b>{c.who}</b><p>{c.text}</p></div>)}</div>
   <fieldset className="pm-step"><legend>1. Jesteś w grupie z Bartkiem. Co robisz najpierw?</legend>
    <div className="choices">{orderOptions(optionKey('proMail','move',firstMove.map(o=>o.text)),firstMove).map(([i,o],pos)=><button key={o.text} data-option={i} className={`choice ${mv?.choice===i?'selected':''}`} aria-pressed={mv?.choice===i} disabled={mv?.ok&&mv.choice!==i} onClick={()=>save(chooseMove(value,i))}><span className="choice-letter">{String.fromCharCode(65+pos)}</span><span>{o.text}</span></button>)}</div>
-   {mv&&<div className={`pm-feedback ${mv.ok?'ok':'retry'}`} role="status"><Icon name={mv.ok?'check':'warning'} size={20}/><p>{mv.ok?`${mv.tries===1?'+1 pkt.':'+0,5 pkt.'} Netykieta: krytykuj prywatnie, chwal publicznie. Rozmowa w cztery oczy nie upokarza Bartka przed klasą.`:firstMove[mv.choice].why}</p></div>}
+   {mv&&<div className={`pm-feedback ${mv.ok?'ok':'retry'}`} role="status"><Icon name={mv.ok?'check':'warning'} size={20}/><p>{mv.ok?`${mv.tries===1?'+1 pkt.':'+0,5 pkt.'} Netykieta: krytykuj prywatnie, chwal publicznie. Rozmowa w cztery oczy nie upokarza Bartka przed klasą. Na grupie wystarczy: „Ogarniamy slajdy 5–8, dam znać”.`:firstMove[mv.choice].why}</p></div>}
   </fieldset>
   {mv?.ok&&<fieldset className="pm-step"><legend>2. Napisz do Bartka zamiast Marka</legend>
    <p className="small">Ten sam cel: slajdy 5–8 mają być gotowe. Ale bez krzyku i obrażania. Napisz prywatną wiadomość asertywną: mówisz o problemie, swoich potrzebach i prosisz o konkret.</p>

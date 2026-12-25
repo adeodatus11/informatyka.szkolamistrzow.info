@@ -84,7 +84,7 @@ function Footer({value,save}){
   <div className="lic-preview"><p className="lic-label">Podgląd stopki pod plakatem</p><p className="lic-preview-text">{footerPreview(sel)||<em>Wybierz elementy powyżej.</em>}</p></div>
   <div className="inline-actions"><button className="btn" disabled={!sel.length||f.ok} onClick={()=>save({footer:{...checkFooter(f),checked:true}})}>Sprawdź stopkę <Icon name="right" size={18}/></button></div>
   {f.checked&&(f.ok?<Feedback ok>{f.tries===1?'Bezbłędnie: +2 pkt.':'Poprawione: +1 pkt.'} Stopka spełnia warunki CC BY-SA 4.0: autor, źródło, licencja, zaznaczona zmiana i ta sama licencja dla przeróbki.</Feedback>
-   :<Feedback ok={false}><p>Jeszcze nie. {f.missing?.length?`Brakuje ${f.missing.length} elem.:`:''}</p><ul>{f.missing?.map(id=><li key={id}><b>Brak:</b> {byId(id).why}</li>)}{f.wrong?.map(id=><li key={id}><b>Zbędne „{byId(id).text}”:</b> {byId(id).why}</li>)}</ul></Feedback>)}
+   :<Feedback ok={false}><p>Jeszcze nie. {f.missing?.length?`Brakujące elementy: ${f.missing.length}. `:''}{f.wrong?.length?`Zbędne elementy: ${f.wrong.length}.`:''}</p><ul>{f.missing?.map(id=><li key={id}><b>Brak:</b> {byId(id).why}</li>)}{f.wrong?.map(id=><li key={id}><b>Zbędne „{byId(id).text}”:</b> {byId(id).why}</li>)}</ul></Feedback>)}
   <aside className="lic-galleries"><p className="lic-label"><Icon name="search" size={18}/>Gdzie szukać grafik na licencjach CC (wskazówka, nie musisz teraz wchodzić)</p><ul>{galleries.map(g=><li key={g.name}><a href={g.url} target="_blank" rel="noopener noreferrer">{g.name}</a> — {g.tip}</li>)}</ul></aside>
  </div>;
 }
@@ -93,7 +93,7 @@ function Card({value,save}){
  const set=(k,v)=>save({card:{...card,[k]:v}});
  const text=cardText(card,!!value.footer?.ok);
  return <div className="lic-panel">
-  <p className="lic-instr">Teraz Wasz projekt: aplikacja, grafika, zdjęcia albo strona z lekcji o WWW. Odpowiedzcie na pytania kreatora — licencja i stopka powstaną same. Wydawca dopisuje uzasadnienie.</p>
+  <p className="lic-instr">Teraz Wasz projekt: aplikacja, grafika, zdjęcia albo strona z lekcji o WWW. Odpowiedzcie na pytania kreatora — licencja i stopka powstaną same. Na końcu dopiszcie uzasadnienie.</p>
   <div className="lic-card-grid">
    <div className="lic-card-form">
     <label htmlFor="lic-card-name">Nazwa projektu</label><input id="lic-card-name" maxLength={60} value={card.name||''} placeholder="np. Plan lekcji 1C" onChange={e=>set('name',e.target.value)}/>
