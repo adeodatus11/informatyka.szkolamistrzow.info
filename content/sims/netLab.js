@@ -67,19 +67,19 @@ export const natSteps = [
 ];
 export const natQuiz = {
  id: 'nat',
- question: 'Kuba gra na konsoli (192.168.1.30). Jaki adres widzi serwer gry?',
- options: ['192.168.1.30 — adres konsoli', '192.168.1.1 — adres routera od strony domu', '203.0.113.77 — publiczny adres routera od operatora', 'Numer seryjny konsoli'],
+ question: 'Siostra Kuby włącza tę samą grę na laptopie (192.168.1.24). Jaki adres widzi teraz serwer gry?',
+ options: ['192.168.1.24, czyli adres laptopa', '192.168.1.1, czyli adres routera od strony domu', '203.0.113.77, czyli adres routera od strony internetu', '192.168.1.30, czyli adres konsoli Kuby'],
  correct: 2,
  explain: 'Serwer w internecie widzi publiczny adres routera. Wszystkie urządzenia w Twoim domu wychodzą do internetu pod tym jednym adresem. Dlatego ban „na IP” w grze może trafić całe mieszkanie.',
- hint: 'Adresy 192.168.x.x działają tylko w domu. Kto „wychodzi” z nimi do internetu?'
+ hint: 'Obejrzyj krok 2 w przykładzie z konsolą. Jaki adres nadawcy router wpisuje do pakietu, zanim wyśle go do internetu?'
 };
 export const classifyItems = [
- {ip: '192.168.1.30', kind: 'private', why: '192.168.x.x to pula prywatna — typowa w domowych routerach.'},
- {ip: '10.12.0.57', kind: 'private', why: '10.x.x.x to pula prywatna — często w szkołach i firmach.'},
- {ip: '203.0.113.77', kind: 'public', why: 'Nie należy do żadnej puli prywatnej, więc jest publiczny — widać go w internecie.'},
- {ip: '172.20.5.9', kind: 'private', why: '172.16.x.x–172.31.x.x to trzecia pula prywatna. 20 mieści się między 16 a 31.'},
- {ip: '172.40.1.1', kind: 'public', why: '172.40 jest poza pulą 172.16–172.31, więc to adres publiczny.'},
- {ip: '192.168.1.256', kind: 'invalid', why: 'Każda z czterech liczb w IPv4 jest od 0 do 255. 256 się nie mieści.'}
+ {ip: '192.168.7.15', kind: 'private', hint: 'Porównaj dwie pierwsze liczby z listą pul nad adresami.', why: '192.168.x.x to pula prywatna — typowa w domowych routerach.'},
+ {ip: '10.12.0.57', kind: 'private', hint: 'Tu wystarczy pierwsza liczba. Poszukaj jej na liście pul.', why: '10.x.x.x to pula prywatna — często w szkołach i firmach.'},
+ {ip: '198.51.100.23', kind: 'public', hint: 'Sprawdź po kolei trzy pule z listy. Czy ten adres zaczyna się jak któraś z nich?', why: 'Nie należy do żadnej puli prywatnej, więc jest publiczny — widać go w internecie.'},
+ {ip: '172.20.5.9', kind: 'private', hint: 'Przy 172 liczy się też druga liczba. Porównaj ją z zakresem od 16 do 31.', why: '172.16.x.x–172.31.x.x to trzecia pula prywatna. 20 mieści się między 16 a 31.'},
+ {ip: '172.40.1.1', kind: 'public', hint: 'Samo 172 na początku nie wystarczy. Sprawdź, czy druga liczba mieści się w puli.', why: '172.40 jest poza pulą 172.16–172.31, więc to adres publiczny.'},
+ {ip: '192.168.1.256', kind: 'invalid', hint: 'Obejrzyj każdą z czterech liczb osobno. Jaka może być największa?', why: 'Każda z czterech liczb w IPv4 jest od 0 do 255. 256 się nie mieści.'}
 ];
 export const classifyOptions = [['private', 'Prywatny'], ['public', 'Publiczny'], ['invalid', 'Błędny']];
 export function checkClassify(state = {}) {
@@ -90,7 +90,7 @@ export function checkClassify(state = {}) {
  const checks = (state.checks || 0) + 1;
  const solved = wrong.length === 0;
  return {...state, checks, solved, wrong, solvedAt: solved ? checks : undefined,
-  msg: {ok: solved, text: solved ? (checks === 1 ? 'Wszystko dobrze za pierwszym razem.' : 'Teraz wszystko dobrze.') + ' Zapamiętaj trzy pule prywatne: 10.x, 172.16–31.x, 192.168.x.' : `Do poprawy: ${wrong.length}. Przy błędnych adresach jest podpowiedź.`}};
+  msg: {ok: solved, text: solved ? (checks === 1 ? 'Wszystko dobrze za pierwszym razem.' : 'Teraz wszystko dobrze.') + ' Zapamiętaj trzy pule prywatne: 10.x, 172.16–31.x, 192.168.x.' : `Do poprawy: ${wrong.length}. Podpowiedź jest pod każdym zaznaczonym adresem.`}};
 }
 export function addressResult(st = {}) {
  const q = quizPoints(st.nat);
@@ -146,10 +146,10 @@ export const packetQuizzes = {
   explain: 'Internet ma wiele połączeń między węzłami. Gdy jeden padnie, routery wybierają inną drogę. Dlatego awaria jednego kabla zwykle nie wyłącza internetu — co najwyżej rośnie ping.',
   hint: 'Porównaj trasy w tabeli: przez które miasta poszły pakiety?'},
  game: {id: 'game', question: 'W grze online zginął pakiet z Twoją pozycją sprzed 50 ms. Co zwykle robi gra?',
-  options: ['Nie wysyła go ponownie — za chwilę leci nowsza pozycja; przy dużej utracie pakietów postać „teleportuje się”', 'Zatrzymuje grę, aż pakiet dotrze', 'Wysyła ponownie całą rozgrywkę od początku', 'Zgubione pakiety w grach nie zdarzają się'],
+  options: ['Pomija go i czeka na następną pozycję', 'Zatrzymuje się, aż ten pakiet dotrze', 'Prosi o niego jeszcze raz, jak przy zdjęciu', 'Cofa rundę do początku'],
   correct: 0,
-  explain: 'Plik (zdjęcie) musi dojść w całości, więc brakujący pakiet wysyła się ponownie. W grze i rozmowie wideo liczy się „teraz” — stara pozycja jest bez sensu. Utrata pakietów w grze to przeskoki postaci i „gumowe” ruchy.',
-  hint: 'Czy pozycja sprzed chwili jest jeszcze komuś potrzebna?'}
+  explain: 'Plik (zdjęcie) musi dojść w całości, więc brakujący pakiet wysyła się ponownie. W grze i rozmowie wideo liczy się „teraz” — stara pozycja nikomu się nie przyda. Gdy ginie dużo pakietów, postać przeskakuje z miejsca na miejsce.',
+  hint: 'Zanim pakiet przyszedłby drugi raz, postać będzie już gdzie indziej. Czy stara pozycja się przyda?'}
 };
 export const missingQuiz = {id: 'missing', question: 'Którego pakietu brakuje? Poproś o ponowne wysłanie właśnie jego.', options: ['1', '2', '3', '4', '5', '6'], correct: 4,
  explain: 'Brakowało pakietu 5. Telefon kolegi prosi tylko o niego — nie trzeba wysyłać całego zdjęcia od nowa.',
@@ -270,8 +270,9 @@ export function checkPing(input, target, source = 'live') {
   if (v === 32) return R(false, '32 to liczba bajtów w każdym pakiecie, nie czas. Szukaj „Czas średni”.');
   if (v === sample.ttl) return R(false, 'TTL to licznik przeskoków, które pakiet jeszcze może zrobić, a nie czas. Szukaj „Czas średni”.');
   if (v === sample.pingMin || v === sample.pingMax) return R(false, 'To minimum albo maksimum. W paszporcie zapisujemy czas średni — ostatnia liczba w statystyce.');
-  return R(false, 'Ta liczba nie pasuje. Szukaj w statystyce na dole: „Czas średni = … ms”.');
+  return R(false, 'Tej liczby nie ma przy „Czas średni”. To ostatnia linia wyniku, ostatnia liczba.');
  }
+ if (/:\/\/|\//.test(String(target ?? ''))) return R(false, 'W polu z adresem strony wpisz samą nazwę, bez https:// i bez ukośników, np. nazwa-strony.pl. Tak samo w poleceniu ping.', {noCount: true});
  if (!validTarget(target)) return R(false, 'Najpierw wpisz, do czego robisz ping — adres strony (np. nazwa.pl) albo adres IP.', {noCount: true});
  const v = parseMs(input);
  if (v === null) return R(false, 'Wpisz samą liczbę milisekund z „Czas średni”, np. 25.');

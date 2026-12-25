@@ -48,10 +48,10 @@ function Password({st,set}){
   <section className="sec-task sec-kanon"><h4><Icon name="search" size={20}/>Jak sprawdzić, czy hasło wyciekło — i go nie zdradzić?</h4>
    <div className="sec-samples" role="group" aria-label="Hasło do sprawdzenia w wyciekach (przykład)">{samples.slice(0,3).map(s=><button type="button" key={s} aria-pressed={kan===s} className={kan===s?'is-on':''} onClick={()=>setKan(s)}><code>{s}</code></button>)}</div>
    <ol className="sec-kanon-steps">
-    <li><b>Twój komputer liczy skrót (SHA-1) hasła.</b> Z hasła powstaje ciąg 40 znaków. Ze skrótu nie da się odtworzyć hasła.<code className="sec-hash"><mark>{k.prefix}</mark>{k.suffix}</code></li>
-    <li><b>Do serwisu wychodzi tylko 5 pierwszych znaków:</b> <code><mark>{k.prefix}</mark></code>. Taki początek ma setki różnych haseł.</li>
+    <li><b>Twój komputer liczy skrót (SHA-1) hasła.</b> Skrót to ciąg 40 znaków wyliczony z hasła. Nie da się go zamienić z powrotem na hasło.<code className="sec-hash"><mark>{k.prefix}</mark>{k.suffix}</code></li>
+    <li><b>Do serwisu wychodzi tylko 5 pierwszych znaków:</b> <code><mark>{k.prefix}</mark></code>. Reszta skrótu zostaje w Twoim komputerze.</li>
     <li><b>Serwis odsyła wszystkie znane końcówki z tym początkiem</b> (tu kilka z kilkuset, przykład):<ul className="sec-suffixes">{k.list.map((s,i)=><li key={s} className={i===k.matchIndex?'is-match':''}><code>{s}</code>{i===k.matchIndex&&<b> ← pasuje</b>}</li>)}</ul></li>
-    <li><b>Twój komputer sam porównuje.</b> Końcówka pasuje — to hasło jest w wyciekach. Serwis nie wie, które hasło sprawdzałeś.</li>
+    <li><b>Twój komputer sam porównuje.</b> Jeśli któraś końcówka pasuje, hasło jest w wyciekach.</li>
    </ol>
    <Quiz q={kanonQuiz} state={st.kanon} onAnswer={i=>set({...st,kanon:answerQuiz(st.kanon,i,kanonQuiz.correct)})}/>
   </section>
@@ -68,7 +68,7 @@ function Audit({st,set}){
   <div className="sec-risk" aria-live="polite">
    <div className="sec-risk-top"><b>Poziom ryzyka: {risk}/100 — {riskLevel(risk)}</b><span>Naprawione luki: {r.fixed}/{rows.length}</span></div>
    <div className="sec-risk-bar" role="img" aria-label={`Ryzyko ${risk} na 100, ${riskLevel(risk)}`}><span className={`r-${riskLevel(risk)==='wysokie'?'hi':riskLevel(risk)==='średnie'?'mid':'lo'}`} style={{width:`${Math.max(2,risk)}%`}}/></div>
-   <p className="small">Kuba ma 16 lat. Przejrzyj jego ustawienia i wybierz najlepszą opcję tam, gdzie widzisz lukę. Uwaga: nie każde ustawienie jest dziurą, a niektóre „poprawki” to pułapki. Punkt za lukę naprawioną pierwszym wyborem, pół — po poprawce.</p>
+   <p className="small">Kuba ma 16 lat. Opis pod ustawieniem powie Ci, co jeszcze jest nie tak. Punkt za lukę naprawioną pierwszym wyborem, pół punktu po poprawce.</p>
   </div>
   <div className="sec-tabs" role="group" aria-label="Urządzenia i konta Kuby">{devices.map(d=>{const n=rows.filter(x=>x.device===d.id).length;return <button type="button" key={d.id} aria-pressed={tab===d.id} onClick={()=>setTab(d.id)}><Icon name={d.icon} size={20}/><span>{d.name}</span><em>{fixedIn(d.id)}/{n}</em></button>;})}</div>
   {devices.filter(d=>d.id===tab).map(d=><div key={d.id} className="sec-device">
@@ -86,7 +86,7 @@ function Audit({st,set}){
 function Plan({value,st,set}){
  const r=planResult(st);const marks=st.marks||{};const audit=auditResult(value.audit);const today=r.today;const doneItems=st.doneItems||{};
  return <div className="sec-panel">
-  <p className="small">Wybierz <b>{PLAN_SIZE} rzeczy</b>, które dziś włączysz albo sprawdzisz na swoim telefonie, koncie lub komputerze (np. na przerwie albo po lekcjach). To, co już masz, oznacz „Już mam”. Bez punktów — to Twoja lista.</p>
+  <p className="small">Wybierz <b>{PLAN_SIZE} rzeczy</b>, które dziś włączysz albo sprawdzisz na swoim telefonie, koncie lub komputerze (np. na przerwie albo po lekcjach). To, co już masz, oznacz „Już mam”. Bez punktów, to Twoja lista. Szary tekst mówi, gdzie szukać ustawienia. Nazwy różnią się między telefonami, więc skorzystaj z lupy na górze ustawień.</p>
   <p className="sec-count" aria-live="polite">Na dziś: <b>{today.length}/{r.need}</b> · już mam: {r.have.length}</p>
   <ul className="sec-plan-list">{planItems.map(it=>{const m=marks[it.id];return <li key={it.id} className={m?`is-${m}`:''}>
    <div><b>{it.text}</b><small>{it.where}</small></div>

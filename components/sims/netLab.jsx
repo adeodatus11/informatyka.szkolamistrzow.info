@@ -44,7 +44,7 @@ function Address({st,set}){
    <p className="small muted">Pule prywatne: <code>10.x.x.x</code>, <code>172.16.x.x–172.31.x.x</code>, <code>192.168.x.x</code>. Każda z 4 liczb: od 0 do 255.</p>
    <ul>{classifyItems.map((it,i)=>{const bad=(cls.wrong||[]).includes(i);const good=cls.solved;return <li key={it.ip} className={bad?'is-bad':good?'is-ok':''}>
     <code>{it.ip}</code><div role="group" aria-label={`Adres ${it.ip}`}>{classifyOptions.map(([k,l])=><button type="button" key={k} aria-pressed={picks[i]===k} disabled={cls.solved} onClick={()=>pick(i,k)}>{l}</button>)}</div>
-    {(bad||good)&&<small>{bad?'Do poprawy. ':''}{it.why}</small>}</li>;})}</ul>
+    {(bad||good)&&<small>{bad?`Do poprawy. ${it.hint}`:it.why}</small>}</li>;})}</ul>
    <div className="inline-actions"><button type="button" className="btn" disabled={cls.solved} onClick={()=>set({...st,classify:checkClassify(cls)})}>Sprawdź adresy<Icon name="check" size={18}/></button></div>
    {cls.msg&&<Msg ok={cls.msg.ok}>{cls.msg.text}</Msg>}
   </fieldset>
@@ -83,7 +83,7 @@ function Packets({st,set}){
  return <div className="nlab-panel">
   <div className="nlab-send">
    <Photo have={[1,2,3,4,5,6]} label="Na Twoim telefonie: zdjęcie podzielone na 6 pakietów"/>
-   <div><p>Wysyłasz koledze w Gdańsku zdjęcie z wycieczki. Telefon dzieli je na <b>pakiety</b> — małe porcje z numerem, adresem nadawcy i odbiorcy. W rzeczywistości pakietów byłyby tysiące, tu jest 6, żeby było widać.</p>
+   <div><p>Wysyłasz koledze w Gdańsku zdjęcie z wycieczki. Prawdziwe zdjęcie to tysiące <b>pakietów</b>. Tu jest ich 6, żeby dało się śledzić każdy.</p>
     {!sent&&<button type="button" className="btn" onClick={()=>set({...st,sent:true})}>Wyślij zdjęcie<Icon name="right" size={18}/></button>}</div>
   </div>
   {sent&&<>
@@ -129,11 +129,11 @@ function Cmd({st,set}){
   </div>
   <ol className="nlab-steps">
    <li><h4>Otwórz wiersz poleceń</h4>
-    {mode==='live'?<p>Naciśnij klawisz <kbd>Windows</kbd>, wpisz <kbd>cmd</kbd> i naciśnij <kbd>Enter</kbd>. Otworzy się czarne okno z tekstem <code>C:\Users\…&gt;</code>. Ustaw je obok przeglądarki. <span className="muted">Nie działa? Spróbuj <kbd>Windows</kbd> + <kbd>R</kbd>, wpisz <kbd>cmd</kbd>, <kbd>OK</kbd>. Dalej nic — włącz tryb przykładowy powyżej.</span></p>
-     :<p>W trybie zastępczym czytasz wyniki, które ktoś zapisał na komputerze w innej pracowni. Zasada jest ta sama: szukasz właściwej linii.</p>}</li>
+    {mode==='live'?<p>Naciśnij klawisz <kbd>Windows</kbd>, wpisz <kbd>cmd</kbd> i naciśnij <kbd>Enter</kbd>. Otworzy się czarne okno z tekstem <code>C:\Users\…&gt;</code>. Ustaw je obok przeglądarki. <span className="muted">Nie działa? Spróbuj <kbd>Windows</kbd> + <kbd>R</kbd>, wpisz <kbd>cmd</kbd>, <kbd>OK</kbd>. Dalej nic? Wybierz wyżej „CMD zablokowane — czytam przykład”.</span></p>
+     :<p>Nie musisz nic otwierać. Czytasz wyniki zapisane na komputerze w innej pracowni i szukasz w nich właściwej linii.</p>}</li>
    <li><h4>Twój adres i brama: <code>ipconfig</code></h4>
-    <p>{mode==='live'&&!isSample('ipv4')?<>Wpisz <kbd>ipconfig</kbd> i <kbd>Enter</kbd>. Znajdź kartę, która jest połączona (Ethernet albo Wi-Fi — nie ta z napisem „Nośnik odłączony”). Przepisz dwie linie.</>:<>Znajdź w wyniku kartę, która jest połączona, i przepisz dwie linie.</>}</p>
-    {mode==='live'&&<SourceToggle st={st} set={set} step="ipv4" label="ipconfig nie działa — w tym kroku czytam przykład"/>}
+    <p>{mode==='live'&&!isSample('ipv4')?<>Wpisz <kbd>ipconfig</kbd> i <kbd>Enter</kbd>. Znajdź kartę, która jest połączona (Ethernet albo Wi-Fi — nie ta z napisem „Nośnik odłączony”). Przepisz z niej dwie linie. <span className="muted">System po angielsku? Szukaj „IPv4 Address” i „Default Gateway”.</span></>:<>Znajdź w wyniku kartę, która jest połączona, i przepisz dwie linie.</>}</p>
+    {mode==='live'&&<SourceToggle st={st} set={set} step="ipv4" label="ipconfig nie działa, więc w tym kroku czytam przykład"/>}
     {isSample('ipv4')&&<Console text={sampleOutputs.ipconfig} label="Przykładowy wynik polecenia ipconfig" hl={[c.ipv4?.ok&&c.ipv4.src==='sample'&&answerLines.ipv4,c.gateway?.ok&&c.gateway.src==='sample'&&answerLines.gateway]}/>}
     <div className="nlab-row"><Field id="nl-ipv4" label="Adres IPv4" value={inp.ipv4} onChange={v=>setIn('ipv4',v)} hint="np. 192.168.0.15"/><button type="button" className="btn secondary" onClick={()=>check('ipv4')}>Sprawdź</button></div>
     {res('ipv4')}
@@ -141,14 +141,14 @@ function Cmd({st,set}){
     {res('gateway')}</li>
    <li><h4>Opóźnienie: <code>ping</code></h4>
     <div className="nlab-row"><Field id="nl-pred" label="Najpierw zgadnij: ile ms (milisekund)?" value={inp.prediction} onChange={v=>setIn('prediction',v)} hint="np. 50" mono={false} inputMode="numeric"/><p className="small muted nlab-predhint">Bez punktów. Porównasz w paszporcie.</p></div>
-    <p>{mode==='live'&&!isSample('ping')?<>Wpisz <kbd>ping</kbd>, spację i adres strony, którą znasz (np. strony szkoły albo gry), np. <code>ping nazwa-strony.pl</code>. Poczekaj na 4 odpowiedzi. Na dole, w statystyce, znajdź <b>„Czas średni”</b>.</>:<>W statystyce na dole znajdź <b>„Czas średni”</b>.</>}</p>
-    {mode==='live'&&<SourceToggle st={st} set={set} step="ping" label="Widzę „Upłynął limit czasu żądania” — w tym kroku czytam przykład"/>}
+    <p>{mode==='live'&&!isSample('ping')?<>Wpisz <kbd>ping</kbd>, spację i adres strony z tablicy albo strony szkoły, np. <code>ping nazwa-strony.pl</code>. Sam adres, bez <code>https://</code>. Naciśnij <kbd>Enter</kbd> i poczekaj na 4 odpowiedzi. Na dole, w statystyce, znajdź <b>„Czas średni”</b> (po angielsku „Average”). <span className="muted">Napis „nie może znaleźć hosta” oznacza zwykle literówkę w adresie.</span></>:<>W statystyce na dole znajdź <b>„Czas średni”</b>.</>}</p>
+    {mode==='live'&&<SourceToggle st={st} set={set} step="ping" label="Ping nie działa (np. „Upłynął limit czasu żądania”), więc w tym kroku czytam przykład"/>}
     {isSample('ping')&&<Console text={sampleOutputs.ping} label="Przykładowy wynik polecenia ping" hl={[c.ping?.ok&&c.ping.src==='sample'&&answerLines.ping]}/>}
-    <div className="nlab-row">{!isSample('ping')&&<Field id="nl-target" label="Do czego robiłeś ping?" value={inp.pingTarget} onChange={v=>setIn('pingTarget',v)} hint="np. nazwa-strony.pl"/>}<Field id="nl-ping" label="Czas średni (ms)" value={inp.ping} onChange={v=>setIn('ping',v)} hint="np. 25" inputMode="numeric"/><button type="button" className="btn secondary" onClick={()=>check('ping')}>Sprawdź</button></div>
+    <div className="nlab-row">{!isSample('ping')&&<Field id="nl-target" label="Adres, do którego idzie ping" value={inp.pingTarget} onChange={v=>setIn('pingTarget',v)} hint="np. nazwa-strony.pl"/>}<Field id="nl-ping" label="Czas średni (ms)" value={inp.ping} onChange={v=>setIn('ping',v)} hint="np. 25" inputMode="numeric"/><button type="button" className="btn secondary" onClick={()=>check('ping')}>Sprawdź</button></div>
     {res('ping')}</li>
    <li><h4>Trasa: <code>tracert</code></h4>
-    <p>{mode==='live'&&!isSample('hops')?<>Wpisz <kbd>tracert</kbd> i ten sam adres co przy ping, np. <code>tracert nazwa-strony.pl</code>. Trwa to do minuty. Każdy wiersz z numerem to jeden <b>przeskok</b> — router po drodze. Gwiazdki <code>*</code> to router, który nie odpowiedział — też się liczy.</>:<>Każdy wiersz z numerem to jeden <b>przeskok</b> — router po drodze. Gwiazdki <code>*</code> to router, który nie odpowiedział — też się liczy.</>}</p>
-    {mode==='live'&&<SourceToggle st={st} set={set} step="hops" label="Tracert zatrzymuje się na zaporze (same gwiazdki) — w tym kroku czytam przykład"/>}
+    <p>{mode==='live'&&!isSample('hops')?<>Wpisz <kbd>tracert</kbd> i ten sam adres co przy ping, np. <code>tracert nazwa-strony.pl</code>. Trwa to minutę, czasem dłużej. Gdy widzisz już tylko kolejne wiersze gwiazdek, przerwij: <kbd>Ctrl</kbd> + <kbd>C</kbd> i zaznacz przykład. Każdy wiersz z numerem to jeden <b>przeskok</b> — router po drodze. Gwiazdki <code>*</code> to router, który nie odpowiedział — też się liczy.</>:<>Każdy wiersz z numerem to jeden <b>przeskok</b> — router po drodze. Gwiazdki <code>*</code> to router, który nie odpowiedział — też się liczy.</>}</p>
+    {mode==='live'&&<SourceToggle st={st} set={set} step="hops" label="Tracert pokazuje same gwiazdki albo trwa za długo, więc w tym kroku czytam przykład"/>}
     {isSample('hops')&&<Console text={sampleOutputs.tracert} label="Przykładowy wynik polecenia tracert" hl={[c.hops?.ok&&c.hops.src==='sample'&&answerLines.hops]}/>}
     <div className="nlab-row"><Field id="nl-hops" label="Liczba przeskoków (numer ostatniego wiersza)" value={inp.hops} onChange={v=>setIn('hops',v)} hint="np. 9" inputMode="numeric"/><button type="button" className="btn secondary" onClick={()=>check('hops')}>Sprawdź</button></div>
     {res('hops')}</li>
@@ -170,14 +170,14 @@ function Passport({value,st,set}){
    <dl>
     <div><dt>Adres IPv4</dt><dd><code>{p.ipv4}</code><small>{kindLabel[p.ipKind]}{p.sample.ipv4?' · przykład':''}</small></dd></div>
     <div><dt>Brama (router)</dt><dd><code>{p.gateway}</code><small>tędy wychodzi wszystko poza sieć lokalną</small></dd></div>
-    <div><dt>Ping</dt><dd>{fmtMs(p.ping)} ms<small>{p.pingTarget}{p.prediction!==null?` · przewidywałem: ${p.prediction} ms`:''}</small></dd></div>
+    <div><dt>Ping</dt><dd>{fmtMs(p.ping)} ms<small>{p.pingTarget}{p.prediction!==null?` · przewidywanie: ${p.prediction} ms`:''}</small></dd></div>
     <div><dt>Tracert</dt><dd>{p.hops} przeskoków<small>{p.sample.hops?'przykład':'pomiar własny'}</small></dd></div>
    </dl>
    <div className="nlab-lats" aria-label="Porównanie opóźnień">{bars.map(b=><div key={b.l} className={`nlab-lat ${b.me?'is-me':''}`}><span className="nlab-lat-l">{b.l}</span><span className="nlab-lat-track" aria-hidden="true"><i style={{width:`${Math.max(1.5,100*b.v/maxV)}%`}}/></span><b>{b.n}</b></div>)}</div>
-   <p className="small nlab-phys"><Icon name="energy" size={16}/>Fizyka laga: światło w światłowodzie robi ok. 200 km na 1 ms. Warszawa – Nowy Jork to ok. 6 900 km, więc tam i z powrotem co najmniej ok. {minPingMs(6900)} ms — bez żadnych routerów po drodze. Żadna aplikacja „do pingu” tego nie przeskoczy.</p>
+   <p className="small nlab-phys"><Icon name="energy" size={16}/>Fizyka laga: Warszawa – Nowy Jork to ok. 6 900 km, więc ping nie spadnie poniżej ok. {minPingMs(6900)} ms. Żadna aplikacja „do pingu” tego nie przeskoczy.</p>
   </article>
   <label className="nlab-field nlab-concl" htmlFor="nl-concl"><span>Wniosek: co sprawdzisz najpierw, gdy w grze pojawi się lag? Wykorzystaj dzisiejsze pomiary (1–2 zdania).</span>
-   <textarea id="nl-concl" rows={3} maxLength={400} value={txt} onChange={e=>set({...st,conclusion:e.target.value})} placeholder="Np. Najpierw ping do bramy: jeśli już tu jest dużo ms, winne jest moje Wi-Fi. Potem wybieram serwer gry w Europie."/></label>
+   <textarea id="nl-concl" rows={3} maxLength={400} value={txt} onChange={e=>set({...st,conclusion:e.target.value})} placeholder="Najpierw zrobię ping do…, bo… Jeśli wynik będzie duży, to…"/></label>
   <p className={`small ${txt.trim().length>=CONCLUSION_MIN?'nlab-good':'muted'}`} role="status">{txt.trim().length>=CONCLUSION_MIN?'Paszport gotowy. Pokaż go nauczycielowi razem z kartą wyniku.':`Napisz co najmniej ${CONCLUSION_MIN} znaków (masz ${txt.trim().length}).`}</p>
  </div>;
 }
