@@ -99,7 +99,7 @@ const referencedLesson = {
    "reading": {
     "title": "Przekaźnik włącza radio, dioda mówi, że je wyciszono",
     "paragraphs": [
-     "Przekaźnik to włącznik, który przełącza program, a nie palec. Polecenie True włącza radio, a False je wycisza. Dioda świeci odwrotnie: wtedy, gdy radio milczy.",
+     "Przekaźnik to włącznik, którym steruje program, a nie Twój palec. Polecenie True włącza radio, a False je wycisza. Dioda świeci odwrotnie: wtedy, gdy radio milczy.",
      "Program wycisza radio powyżej 70 i włącza je poniżej 50. Słowa „powyżej” i „poniżej” nie obejmują samego progu. Przy 50 włączone radio gra dalej, a wyciszone nadal milczy."
     ]
    },
@@ -183,7 +183,7 @@ const referencedLesson = {
     {
      "type": "choice",
      "id": "r85-transfer",
-     "question": "Wszystkie testy są zielone. Kolega chce podłączyć ten przekaźnik do gniazdka i sterować lampą. Co odpowiesz?",
+     "question": "Wszystkie scenariusze mają znak ✓. Kolega chce podłączyć ten przekaźnik do gniazdka i sterować lampą. Co odpowiesz?",
      "options": [
       "Można, bo program nie ma błędów",
       "Nie, bo testy nie badały prądu",

@@ -181,7 +181,7 @@ const referencedLesson = {
       },
       {
        "title": "Podłóż tło i dodaj podpis",
-       "instruction": "Otwórz 100-tlo.png, naciśnij Ctrl+A i Ctrl+C, wróć do projektu i naciśnij Ctrl+V. Nazwij warstwę Nowe tło i przeciągnij ją w panelu pod Paczkę. Naciśnij T i pod paczką wpisz: FOTOMONTAŻ: ZMIENIONE TŁO. Zapisz projekt (Ctrl+S).",
+       "instruction": "Otwórz 100-tlo.png, naciśnij Ctrl+A i Ctrl+C, wróć do projektu i naciśnij Ctrl+V. Nazwij warstwę Nowe tło i przeciągnij ją w panelu pod Paczkę. Naciśnij T i pod paczką wpisz: FOTOMONTAŻ: ZMIENIONE TŁO. Żeby zakończyć pisanie, kliknij inne narzędzie na pasku. Zapisz projekt (Ctrl+S).",
        "check": "Paczka stoi na zielonym tle, a pod nią jest czytelny podpis.",
        "help": "Widzisz samo zielone tło? Leży nad paczką, więc przeciągnij je niżej. Jeśli nie da się przeciągnąć, sprawdź, czy maska z poprzedniego kroku na pewno powstała."
       }

@@ -185,7 +185,7 @@ const referencedLesson = {
     {
      "type": "choice",
      "id": "r105-transfer",
-     "question": "Od 40 cm robot ma jechać wolniej, a od 20 cm skręcać. Gdzie wstawisz elif odleglosc <= 40?",
+     "question": "Przy 40 cm lub bliżej robot ma zwolnić, a przy 20 cm lub bliżej skręcić. Gdzie wstawisz elif read(\"odleglosc\") <= 40?",
      "options": [
       "Przed warunkiem ze STOP",
       "Przed warunkiem <= 20",

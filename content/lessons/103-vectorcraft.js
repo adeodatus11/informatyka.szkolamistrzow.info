@@ -209,7 +209,7 @@ const referencedLesson = {
      "steps": [
       {
        "title": "Przesuń sam czubek",
-       "instruction": "Naciśnij V, z klawiszem Shift kliknij strzałkę i tabliczkę, a potem naciśnij Ctrl+C i Ctrl+V. Przeciągnij kopię na prawą stronę. Kliknij puste miejsce poza planszą, naciśnij A, kliknij sam czubek i przeciągnij go w prawo. Gdy zrobi się ciasno, poszerz tabliczkę.",
+       "instruction": "Naciśnij V, z klawiszem Shift kliknij strzałkę i tabliczkę, a potem naciśnij Ctrl+C i Ctrl+V. Przeciągnij kopię na prawą stronę. Kliknij puste miejsce poza planszą, naciśnij A, kliknij sam czubek i przeciągnij go w prawo. Gdy zrobi się ciasno, naciśnij V, kliknij tabliczkę i pociągnij uchwyt na środku jej prawego boku.",
        "check": "W kopii czubek jest dłuższy, a cztery pozostałe punkty strzałki są na swoich miejscach.",
        "help": "Rusza się cała strzałka? Zaznaczone są wszystkie punkty. Kliknij puste miejsce poza planszą i dopiero potem jeden punkt."
       },

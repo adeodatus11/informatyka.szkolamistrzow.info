@@ -52,7 +52,7 @@ const referencedLesson = {
   {
    "id": "start",
    "label": "Start",
-   "title": "Przypomnij sobie, po co są trudne dane",
+   "title": "Przypomnij sobie, po co testuje się złe dane",
    "intro": "Ogród trzeba podlewać także wtedy, gdy nikogo nie ma w domu. Dziś zrobi to program. Zacznij od pytania o testowanie, bo pompa sterowana błędnym programem może się zepsuć.",
    "grouping": "solo",
    "reading": {
@@ -97,7 +97,7 @@ const referencedLesson = {
     "title": "Czujnik podaje liczbę, program decyduje, pompa wykonuje",
     "paragraphs": [
      "Czujnik w ziemi mierzy wilgotność i podaje liczbę, na przykład 20%. To wejście programu. Pompa dostaje polecenie „włącz” albo „wyłącz”. To wyjście, a urządzenie, które coś robi na polecenie, nazywa się elementem wykonawczym. Program działa w mikrokontrolerze, czyli w małym komputerze na jednej płytce.",
-     "Liczba, przy której zmienia się decyzja, to próg. W tym ogrodzie wynosi 30%. Znak < czytaj „mniejsze niż”, a <= „mniejsze lub równe”. Dla 29% oba warunki są prawdziwe. Różnicę widać dopiero na samym progu."
+     "Liczba, przy której zmienia się decyzja, to próg. W tym ogrodzie wynosi 30%. Znak < czytaj „mniejsze niż”, a <= „mniejsze lub równe”. Odczyt 29% spełnia i wilgotnosc < 30, i wilgotnosc <= 30. Różnicę widać dopiero na samym progu."
     ]
    },
    "duration": 7,

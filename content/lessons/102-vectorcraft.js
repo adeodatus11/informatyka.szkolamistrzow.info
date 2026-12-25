@@ -227,7 +227,7 @@ const referencedLesson = {
       },
       {
        "title": "Zapisz projekt, SVG i PNG",
-       "instruction": "Naciśnij Ctrl+S. Wybierz Plik → Eksportuj → Eksportuj jako (Export As), włącz Użyj obszarów kompozycji (Use Artboards) i zapisz plik SVG o nazwie lesson-102-nazwisko.svg. Powtórz to dla formatu PNG. Otwórz SVG w przeglądarce i powiększ.",
+       "instruction": "Naciśnij Ctrl+S. Wybierz Plik → Eksportuj → Eksportuj jako (Export As), włącz Użyj obszarów kompozycji (Use Artboards), żeby zapisała się cała biała plansza, i zapisz plik SVG o nazwie lesson-102-nazwisko.svg. Powtórz to dla formatu PNG. Otwórz SVG w przeglądarce i powiększ.",
        "check": "SVG i PNG pokazują te same dwa znaki na jasnym tle. Krawędzie SVG są gładkie przy 500%.",
        "help": "W pliku brakuje części rysunku? Sprawdź, czy figury leżą na planszy i czy opcja obszarów kompozycji jest włączona. Program mógł dopisać do nazwy numer planszy i to nie jest błąd."
       }

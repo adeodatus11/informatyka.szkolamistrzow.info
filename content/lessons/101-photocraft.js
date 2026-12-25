@@ -169,7 +169,7 @@ const referencedLesson = {
        "title": "Usuń plamkę Pieczątką",
        "instruction": "Kliknij warstwę Korekta i naciśnij S (Pieczątka, Clone Stamp). Ustaw rozmiar trochę większy od plamki. Trzymając Alt, kliknij czystą podłogę tuż obok. Puść Alt i zamaluj plamkę.",
        "check": "Plamki nie ma, a w jej miejscu nie widać krawędzi łaty. Głośnik wygląda tak samo jak wcześniej.",
-       "help": "Pojawia się komunikat o źródle albo nic się nie maluje? Najpierw kliknij z klawiszem Alt. Widać łatę? Cofnij i pobierz kolor bliżej plamki."
+       "help": "Pojawia się komunikat o źródle albo nic się nie maluje? Najpierw kliknij z klawiszem Alt. Widać łatę? Cofnij i z klawiszem Alt kliknij czystą podłogę bliżej plamki."
       },
       {
        "title": "Popraw jasność i kontrast",
@@ -198,7 +198,7 @@ const referencedLesson = {
     "title": "Czym różnią się PNG i JPEG",
     "paragraphs": [
      "PNG zapisuje każdy piksel bez strat. JPEG (plik .jpg) zmniejsza wagę, upraszczając drobne szczegóły. Przy niskiej jakości wokół krawędzi pojawiają się kwadraciki i poświata.",
-     "Zdjęcia zwykle ważą mniej jako JPEG. Rysunki z gładkimi kolorami bywają lżejsze w PNG, dlatego trzeba sprawdzić oba pliki. Szerokość 1200 px przy 300 PPI da wydruk około 10,2 × 6,8 cm."
+     "Zdjęcia zwykle ważą mniej jako JPEG. Rysunki z gładkimi kolorami bywają lżejsze w PNG, dlatego trzeba sprawdzić oba pliki. Wydruk liczysz tak: piksele dzielisz przez PPI i masz cale, a cal to 2,54 cm. Obraz szeroki na 600 px przy 300 PPI ma 2 cale, czyli około 5 cm."
     ]
    },
    "activities": [
@@ -215,8 +215,8 @@ const referencedLesson = {
       },
       {
        "title": "Zapisz większy plik do druku",
-       "instruction": "Jeszcze raz otwórz okno eksportu z projektu. Wybierz PNG, w polu Szerokość wpisz 1200 i zapisz lesson-101-druk.png. Zanotuj, ile centymetrów będzie miał wydruk przy 300 PPI.",
-       "check": "Plik ma około 1200 × 800 px i jest większy od wersji na stronę. W notatce jest około 10,2 × 6,8 cm.",
+       "instruction": "Jeszcze raz otwórz okno eksportu z projektu. Wybierz PNG, w polu Szerokość wpisz 1200 i zapisz lesson-101-druk.png. Policz na kartce, ile centymetrów szerokości i wysokości będzie miał wydruk przy 300 PPI.",
+       "check": "Plik ma około 1200 × 800 px i jest większy od wersji na stronę. Na kartce masz około 10,2 × 6,8 cm.",
        "help": "Eksportuj z projektu .pcraft, a nie z pliku 900 px. Obliczenie szerokości: 1200 : 300 = 4 cale, a 4 × 2,54 = 10,16 cm."
       },
       {

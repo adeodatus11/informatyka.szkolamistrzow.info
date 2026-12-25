@@ -181,7 +181,7 @@ const referencedLesson = {
     {
      "type": "choice",
      "id": "r105-transfer",
-     "question": "Pod całym ciągiem kolega dopisał: if odleglosc <= 20: lewy, prawy = 0, 30. Ktoś wcisnął STOP, a przeszkoda jest 10 cm od robota. Jaką moc dostaną silniki?",
+     "question": "Pod całym ciągiem kolega dopisał: if read(\"odleglosc\") <= 20: lewy, prawy = 0, 30. Ktoś wcisnął STOP, a przeszkoda jest 10 cm od robota. Jaką moc dostaną silniki?",
      "options": [
       "Lewy 0, prawy 0",
       "Lewy 30, prawy 30",

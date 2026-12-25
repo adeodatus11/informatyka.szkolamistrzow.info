@@ -213,7 +213,7 @@ const referencedLesson = {
      "steps": [
       {
        "title": "Popraw istniejący napis",
-       "instruction": "Naciśnij T, kliknij w litery napisu i zaznacz wszystko przez Ctrl+A. Wpisz GRAMY PO LEKCJACH w dwóch wierszach, rozdzielonych klawiszem Enter. Zmniejsz rozmiar tekstu, aż zmieści się po lewej stronie. Naciśnij Ctrl+S.",
+       "instruction": "Naciśnij T, kliknij w litery napisu i zaznacz wszystko przez Ctrl+A. Wpisz GRAMY PO LEKCJACH w dwóch wierszach, rozdzielonych klawiszem Enter. Zmniejsz rozmiar tekstu, aż zmieści się po lewej stronie. Żeby zakończyć pisanie, kliknij inne narzędzie na pasku. Potem naciśnij Ctrl+S.",
        "check": "W panelu nadal są trzy warstwy, a nowy napis nie zachodzi na pada.",
        "help": "Pojawiła się czwarta warstwa z tekstem? Usuń ją i kliknij dokładnie w stare litery. Napis schował się pod padem? Przeciągnij warstwę Tytuł na samą górę panelu."
       },
