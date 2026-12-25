@@ -71,7 +71,7 @@ const referencedLesson = {
    intro:'Gra miała wypisać jedno słowo. Pod spodem pojawia się jednak None i gracze pytają, co to znaczy. Znajdź linię, która je wypisuje.',
    reading:{title:'Skąd się bierze None',paragraphs:[
     'Funkcja bez return oddaje None, czyli „nic”. Zwykle tego nie widać. Spróbuj w myślach: x = print("Hej"). Na ekranie jest Hej, a w zmiennej x zostaje None.',
-    'None samo w sobie nie jest błędem. Na ekran trafia wtedy, gdy ktoś poprosi Pythona o wypisanie tego, co taka funkcja oddała.'
+    'None samo w sobie nie jest błędem. Zobaczysz je na ekranie, gdy wywołanie takiej funkcji ktoś wstawi do nawiasu innego polecenia print.'
    ]},
    ...note(10,'Najpierw „Uruchom” i odczytanie konsoli. Poproś, żeby uczeń pokazał, która część linii 3 wypisała pierwszą linię, a która drugą. Nie podawaj poprawki, zanim ktoś tego nie nazwie.','Ile razy ten program coś wypisuje i dlaczego?','Dwa razy. Raz robi to print wewnątrz start, a drugi raz print z linii 3, który wypisuje oddane None.','Usunięcie print z wnętrza funkcji. Na ekranie zostaje wtedy samo None.','Zamień funkcję tak, żeby używała return "Gra". Sprawdź, która wersja linii 3 działa teraz poprawnie.'),
    activities:[
@@ -86,7 +86,7 @@ const referencedLesson = {
    intro:'Po każdej rundzie gra pokazuje nick i punkty. Napisz funkcję, która zrobi to dla dowolnego gracza.',
    reading:{title:'Plan funkcji komunikat',paragraphs:[
     'Funkcja dostaje dwie dane: nick i punkty. Ma wypisać jedną linię, w której wartości stoją w ustalonym miejscu: nick, dwukropek, spacja, punkty i skrót pkt.',
-    'Najwygodniej zrobić to f-stringiem. f"{miasto}, {stopnie} st." dla miasta Gdynia i 18 stopni daje tekst: Gdynia, 18 st.'
+    'Najwygodniej zrobić to f-stringiem: przed cudzysłowem stawiasz literę f, a w klamrach wpisujesz nazwy zmiennych. f"{miasto}, {stopnie} st." dla miasta Gdynia i 18 stopni daje tekst: Gdynia, 18 st.'
    ]},
    ...note(11,'Dwa wywołania są już w kodzie, uczeń pisze tylko wnętrze funkcji. Przy czerwonym teście każ porównać konsolę z wzorem znak po znaku, zwłaszcza spację przed dwukropkiem.','Dlaczego ta funkcja nie potrzebuje return?','Jej zadaniem jest pokazać tekst. Nikt nie używa jej wyniku w dalszych obliczeniach.','Wypisanie z przecinkami, np. print(nick, ":", punkty). Python dodaje wtedy spację przed dwukropkiem.','Dopisz trzecie wywołanie dla siebie. Zadanie zostaje zaliczone, więc zrób to po zielonym teście.'),
    activities:[

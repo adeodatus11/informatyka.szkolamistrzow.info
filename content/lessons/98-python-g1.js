@@ -28,7 +28,7 @@ const referencedLesson = {
    intro:'Na poprzednich lekcjach zapisy liczb zamienialiśmy na kartce. Dziś zrobi to Twój program. Najpierw jedno krótkie przeliczenie.',
    reading:{title:'Wartość zostaje, zmienia się zapis',paragraphs:[
     'Dwanaście cukierków to dwanaście cukierków, niezależnie od zapisu. Dziesiętnie napiszesz 12, dwójkowo 1100, a szesnastkowo C.',
-    'Podstawa systemu mówi, ile jest różnych cyfr i ile razy rośnie waga kolejnej pozycji. W dwójkowym jest to 2, w dziesiętnym 10, w szesnastkowym 16.'
+    'Podstawa systemu mówi, ile jest różnych cyfr i ile razy więcej jest warta każda następna pozycja w lewo. W dwójkowym jest to 2, w dziesiętnym 10, w szesnastkowym 16.'
    ]},
    ...note(2,'Zapisz na tablicy 12, 1100 i C obok siebie i zapytaj, która liczba jest największa. Krótka dyskusja, potem powtórka z hex bez notatek. Osobom z odpowiedzią 210 przypomnij o wadze lewej cyfry.','Która liczba jest największa: dziesiętne 12, dwójkowe 1100 czy szesnastkowe C?','Żadna, to ta sama wartość w trzech zapisach.','Sklejanie wartości cyfr: 2 i 10 daje „210”, bez mnożenia przez wagę.','Niech uczeń zapisze swój wiek w trzech systemach.'),
    activities:[
@@ -48,7 +48,7 @@ const referencedLesson = {
      code:'print(int("FF", 16))\nprint(format(10, "b"))\nprint(format(10, "X"))\n',predictRows:3,
      explain:'Linia 1 czyta FF szesnastkowo: 15 · 16 + 15 = 255. Linia 2 zapisuje dziesiątkę dwójkowo: 8 + 2, czyli 1010. Linia 3 zapisuje ją szesnastkowo. Tam 10 ma własną cyfrę: A.'},
     {type:'pythonLab',id:'98-change',mode:'code',points:3,file:'98-change.py',title:'Odczytaj zapis o podstawie 2, 10 lub 16',
-     prompt:'Funkcja dostaje zapis liczby jako tekst `s` i podstawę `p`. Ma oddać zwykłą liczbę dziesiętną. Gdy zapis jest pusty, podstawa inna niż 2, 10 i 16 albo cyfra nie pasuje do systemu, ma oddać `None`. Uzupełnij kroki z komentarzy i klikaj „Sprawdź” po każdym z nich.',
+     prompt:'Funkcja dostaje zapis liczby jako tekst `s` i podstawę `p`. Ma oddać zwykłą liczbę dziesiętną. W trzech przypadkach ma oddać `None`: zapis jest pusty, podstawa to nie 2, 10 ani 16 albo któraś cyfra nie pasuje do systemu. Zacznij od kroków 2 i 4. Po każdym klikaj „Sprawdź”.',
      starter:'def odczyt(s, p):\n    cyfry = "0123456789ABCDEF"\n    wynik = 0\n    # 1. Zła podstawa albo pusty zapis: oddaj None\n    # 2. Weź po kolei każdy znak z s.upper()\n    # 3. Znajdź wartość znaku: cyfry.find(znak)\n    #    Gdy to -1 albo za dużo jak na podstawę p: oddaj None\n    # 4. Pomnóż wynik przez p i dodaj wartość znaku\n    return wynik\n',
      solution:'def odczyt(s, p):\n    cyfry = "0123456789ABCDEF"\n    wynik = 0\n    if p not in [2, 10, 16] or s == "":\n        return None\n    for znak in s.upper():\n        cyfra = cyfry.find(znak)\n        if cyfra < 0 or cyfra >= p:\n            return None\n        wynik = wynik * p + cyfra\n    return wynik\n',
      tests:[{call:'odczyt("FF", 16)',expected:'255',label:'Szesnastkowe FF'},{call:'odczyt("101", 2)',expected:'5',label:'Dwójkowe 101'},{call:'odczyt("25", 10)',expected:'25',label:'Dziesiętne 25'},{call:'odczyt("2", 2)',expected:'None',label:'Cyfra 2 nie istnieje w systemie dwójkowym'},{call:'odczyt("", 2)',expected:'None',label:'Pusty zapis'}],
@@ -95,7 +95,7 @@ const referencedLesson = {
    activities:[
     {type:'pythonLab',id:'98-own',mode:'code',points:3,file:'98-own.py',title:'Zapisz liczbę w wybranym systemie',
      prompt:'Funkcja dostaje liczbę `n` i podstawę `p`, a oddaje zapis jako tekst. Dla liczby ujemnej i dla podstawy innej niż 2, 10 i 16 ma oddać `None`. Dla zera oddaje tekst `0`. Uzupełnij kroki z komentarzy, aż wszystkie sześć testów będzie zielonych.',
-     starter:'def zapis(n, p):\n    cyfry = "0123456789ABCDEF"\n    # 1. Zła podstawa albo liczba ujemna: oddaj None\n    # 2. Zero: oddaj tekst "0"\n    # 3. Dopóki n jest większe od zera:\n    #    doklej cyfrę z lewej strony i podziel n przez p\n    # 4. Za pętlą oddaj gotowy zapis\n',
+     starter:'def zapis(n, p):\n    cyfry = "0123456789ABCDEF"\n    # 1. Zła podstawa albo liczba ujemna: oddaj None\n    # 2. Zero: oddaj tekst "0"\n    # 3. Przygotuj pusty tekst na wynik\n    # 4. Dopóki n jest większe od zera:\n    #    doklej cyfrę z lewej strony i podziel n przez p\n    # 5. Za pętlą oddaj gotowy zapis\n',
      solution:'def zapis(n, p):\n    cyfry = "0123456789ABCDEF"\n    if p not in [2, 10, 16] or n < 0:\n        return None\n    if n == 0:\n        return "0"\n    wynik = ""\n    while n > 0:\n        wynik = cyfry[n % p] + wynik\n        n = n // p\n    return wynik\n',
      tests:[{call:'zapis(255, 16)',expected:'"FF"',label:'255 szesnastkowo'},{call:'zapis(5, 2)',expected:'"101"',label:'5 dwójkowo'},{call:'zapis(25, 10)',expected:'"25"',label:'25 dziesiętnie'},{call:'zapis(0, 16)',expected:'"0"',label:'Zero'},{call:'zapis(-1, 2)',expected:'None',label:'Liczba ujemna'},{call:'zapis(1, 3)',expected:'None',label:'Podstawa 3: nieobsługiwana'}],
      hints:['Otwórz etap „Napraw błąd” i przyjrzyj się pętli w funkcji `bity`. Które miejsca zależą od tego, że podstawa to 2?','Dziel przez `p`. Cyfrę weź z tekstu: `cyfry[n % p]`, żeby zamiast reszty 15 pojawiła się litera F.','W pętli: `wynik = cyfry[n % p] + wynik`, potem `n = n // p`. Nad pętlą `wynik = ""` oraz warunki: `if p not in [2, 10, 16] or n < 0:` i `if n == 0:`.']}

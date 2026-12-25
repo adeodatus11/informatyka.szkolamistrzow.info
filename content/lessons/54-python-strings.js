@@ -59,7 +59,7 @@ const referencedLesson = {
   {id:'slices',label:'Indeksy',title:'Indeksy i wycinki: „**** 1234”',grouping:'solo',
    intro:'Bank, sklep i operator pokazują tylko końcówkę numeru. To jeden wycinek napisu. Najpierw przewidź wyniki, potem napisz maskowanie numeru karty.',
    reading:{title:'Indeks i wycinek',paragraphs:[
-    'napis[i] to znak o indeksie i. Indeksy ujemne liczą od końca: napis[-1] to ostatni znak, napis[-4:] — cztery ostatnie. Indeks spoza napisu, np. napis[len(napis)], kończy się błędem IndexError.',
+    'napis[i] to znak o indeksie i. Indeksy ujemne liczą od końca: napis[-1] to ostatni znak, a napis[-2:] to dwa ostatnie. Indeks spoza napisu, np. napis[len(napis)], kończy się błędem IndexError.',
     'Wycinek napis[a:b] to znaki od a do b − 1 (koniec nie wchodzi). Brak liczby oznacza „od początku” albo „do końca”, a napis[::-1] czyta napis od tyłu. Napisy skleja się znakiem +, a "*" * 4 daje "****".',
     'W zadaniu uzupełniasz funkcję. def maskuj(numer): nadaje jej nazwę, a numer to parametr, czyli miejsce na dane. Numer karty wpisany w nawias przy wywołaniu to argument. return oddaje gotowy wynik i to jego sprawdzają testy.'
    ],example:{question:'Przykład rozwiązany: numer = "48600123456". Jak pokazać tylko 3 ostatnie cyfry?',answer:'numer[-3:] daje "456". "*" * (len(numer) - 3) + numer[-3:] daje "********456".'}},
@@ -144,7 +144,7 @@ const referencedLesson = {
      hints:['Ten sam licznik widzisz w przykładzie „krok po kroku”. Które trzy linie robiły tam całą pracę?','Pętla to `for znak in haslo:`. W środku, z wcięciem, postaw warunek z cyframi "0" i "9" w cudzysłowie.','Warunek: `if "0" <= znak <= "9":`, a pod nim `licznik = licznik + 1`. `return` zostaje poza pętlą.']}
    ]},
   {id:'nick',label:'Walidator',title:'Napisz strażnika nicków',grouping:'solo',
-   intro:'Na koniec połącz wszystko: funkcja nick_ok(nick) sprawdza reguły serwera gry. Zwraca True, gdy nick jest dobry, i False, gdy łamie którąś regułę. Sześć testów sprawdzi przypadki brzegowe.',
+   intro:'Na koniec połącz wszystko: funkcja nick_ok(nick) sprawdza reguły serwera gry. Zwraca True, gdy nick jest dobry, i False, gdy łamie którąś regułę. Taki strażnik to walidator: program, który sprawdza dane. Sześć testów podsunie mu też podchwytliwe nicki.',
    reading:{title:'Funkcja, która mówi tak albo nie',paragraphs:[
     'Reguły: od 3 do 16 znaków, bez spacji, bez słowa „admin” pisanego jakkolwiek (Admin, ADMIN). Każdą regułę sprawdza osobny if. Pierwsza złamana reguła kończy funkcję i oddaje False. Dopiero nick, który przeszedł wszystkie, zasługuje na True.',
     'Operator in sprawdza, czy fragment jest w napisie: "@" in adres daje True dla każdego adresu e-mail. Gdy wielkość liter nie ma znaczenia, sprawdzaj wersję zapisaną małymi literami, np. miasto.lower(). Uwaga: filtr na słowo „admin” odrzuci też niewinny nick „badminton”.'
@@ -153,7 +153,7 @@ const referencedLesson = {
    activities:[
     {type:'pythonLab',id:'ps-nick',mode:'code',points:4,file:'nick_ok.py',title:'Walidator nicku: nick_ok(nick)',
      prompt:'Uzupełnij funkcję. Reguły: długość od 3 do 16 znaków, bez spacji, bez słowa „admin” (bez względu na wielkość liter). Pierwsza reguła jest już napisana.',
-     starter:'def nick_ok(nick):\n    if len(nick) < 3 or len(nick) > 16:\n        return False\n    # reguła 2: spacja w nicku → False\n\n    # reguła 3: słowo admin (bez względu na wielkość liter) → False\n\n    return False\n\n\nprint(nick_ok("Kot_Filemon"), nick_ok("Admin123"))\n',
+     starter:'def nick_ok(nick):\n    if len(nick) < 3 or len(nick) > 16:\n        return False\n    # reguła 2: spacja w nicku → False\n\n    # reguła 3: słowo admin (bez względu na wielkość liter) → False\n\n    # tu dochodzi tylko dobry nick: co ma oddać funkcja?\n    return False\n\n\nprint(nick_ok("Kot_Filemon"), nick_ok("Admin123"))\n',
      solution:'def nick_ok(nick):\n    if len(nick) < 3 or len(nick) > 16:\n        return False\n    if " " in nick:\n        return False\n    if "admin" in nick.lower():\n        return False\n    return True\n\n\nprint(nick_ok("Kot_Filemon"), nick_ok("Admin123"))\n',
      tests:[
       {call:'nick_ok("Kot_Filemon")',expected:'True'},
