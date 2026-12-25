@@ -5,12 +5,15 @@ const adapt = value => typeof value === 'string' ? value.replace(/klas(?:a|ie|y)
 const lesson=adapt(base);
 const start=lesson.sections[0];
 const oldIds=start.activities.filter(a=>a.type==='choice').map(a=>a.id);
-const recall=choice('95-recall',"Z lekcji 94: Ile okien dla tekstu 4-znakowego i wzorca 2-znakowego?",["2","4","3"],[2],"4 − 2 + 1 = 3. Przesuwamy wzorzec o jedną pozycję.");
+const recall=choice('95-recall','Powtórka: tekst ma 4 znaki, a wzorzec 2. Ile okien sprawdzisz?',['2','4','3'],[2],'4 − 2 + 1 = 3 okna: 0, 1 i 2. Wzorzec przesuwasz zawsze o jedną pozycję.','Od długości tekstu odejmij długość wzorca. Nie zapomnij o oknie 0.');
 start.activities=[recall,...start.activities.filter(a=>a.type!=='choice')];
-start.teacherNotes='Powtórka bez notatek z lekcji 94. Po błędzie uczeń czyta wyjaśnienie i poprawia odpowiedź. '+start.teacherNotes;
+start.intro=start.intro.replace('Najpierw dwa pytania z poprzedniej lekcji','Najpierw jedno pytanie z poprzedniej lekcji');
+start.teacherNotes='Zapytaj, kto szukał kiedyś starej wiadomości w czacie i jak długo to trwało. Potem powtórka o oknach bez notatek: po błędzie uczeń rysuje kratki, czyta wyjaśnienie i poprawia odpowiedź. Wszyscy otwierają etap 2, żeby Python zaczął się ładować.';
+const end=lesson.sections.at(-1);
+end.teacherNotes='Pytanie na wyjście: "aaaa".count("aa") daje 2, a znajdz_wszystkie znajduje 3 wystąpienia. Która odpowiedź jest dobra? Zbierz dwie lub trzy opinie. Zapowiedz, że na następnej lekcji klasa zacznie zapisywać liczby zerami i jedynkami.';
 for(const s of lesson.sections) for(const a of s.activities) if(a.type==='resultCard') a.sources=[...a.sources.filter(x=>!oldIds.includes(x)),recall.id];
 
-lesson.teacherGuide.summary='Karta wyniku obejmuje powtórkę z klasy 1 i zadania wymienione na karcie; bonus pozostaje opcjonalny. '+lesson.objectives.join(' ');
+lesson.teacherGuide.summary='Uczeń śledzi algorytm naiwny, układa funkcję znajdz_wszystkie, liczy porównania, porównuje wyniki z find i count i buduje wyszukiwarkę czatu. Karta wyniku obejmuje powtórkę o oknach i te zadania, bez bonusu. Pytanie na wyjście: dlaczego count i Twoja funkcja podają różne liczby dla „aaaa” i „aa”? Następna lekcja: system dwójkowy.';
 import {normalizeLessonReferences} from '../lesson-references.js';
 const referencedLesson = {...lesson,id:'95',grade:1,order:57,title:"Programowanie algorytmu wyszukiwania wzorca w tekście metodą naiwną"};
 export default normalizeLessonReferences(referencedLesson);
