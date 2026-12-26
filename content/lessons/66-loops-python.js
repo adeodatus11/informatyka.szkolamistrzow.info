@@ -87,7 +87,7 @@ const referencedLesson = {
   name:'Zobacz → prześledź → ułóż → napraw → napisz',
   student:'Najpierw zgadujesz, co wypisze krótka pętla, i oglądasz ją krok po kroku. Potem układasz plan treningu z rozsypanych linii, naprawiasz kalkulator średniej i piszesz dwa własne programy: odliczanie do wakacji i licznik rund MVP.',
   teacher:'Nauczanie jawne: na projektorze modelujesz jedną pętlę i mówisz na głos, co dzieje się w każdym obrocie („runda = 1, punkty = 10, suma = 0 + 10…”). Potem uczniowie śledzą ten sam program sami i odpowiadają na pytania. Przy przewidywaniu zaznaczają pewność — po porównaniu zapytaj, kto był pewny i się pomylił (metapoznanie: co mnie zmyliło?). Dalej wsparcie maleje: układanka (linie gotowe), poprawka jednej linii, a na końcu pisanie z komentarzem w kodzie. Feedback daje Python: testy pokazują, dla jakich ocen średnia wychodzi źle.',
-  grouping:'Samodzielnie, każdy przy swoim komputerze. Opcjonalnie para przy śledzeniu (etap 2): wspólnie przewidujecie, ale odpowiedzi każdy wpisuje u siebie.',
+  grouping:'Samodzielnie, każdy przy swoim komputerze.',
   methods:[
    {name:'Nauczanie jawne',url:'https://metodyka.covepolska.pl/metoda-nauczanie-jawne.html'},
    {name:'Metapoznanie',url:'https://metodyka.covepolska.pl/metoda-metapoznanie.html'},
@@ -103,20 +103,20 @@ const referencedLesson = {
  },
  sections:[
   {id:'start',label:'Start',title:'Sto pompek, sto linii kodu?',grouping:'class',
-   intro:'Plan treningu: 7 dni, codziennie o 5 pompek więcej. Można napisać 7 linii z print. A plan na 100 dni? Komputer jest od tego, żeby powtarzać. Najpierw dwa pytania z lekcji o elif, bez notatek.',
-   reading:{title:'Pętla = powtarzanie',paragraphs:['Pętla for powtarza linie z wcięciem tyle razy, ile wartości daje range. range(1, 4) daje 1, 2, 3 — bez 4. range(3) daje 0, 1, 2.','Zmienna za słowem for (np. seria, dzien) w każdym obrocie ma kolejną wartość. Dzięki temu jedna linia print wypisze „Seria 1”, „Seria 2”, „Seria 3”.']},
+   intro:'Plan treningu: 7 dni, codziennie o 5 pompek więcej. Da się to zrobić w 7 liniach z print. A plan na 100 dni? Powtarzanie zostaw komputerowi. Najpierw dwa pytania z lekcji o elif, bez notatek.',
+   reading:{title:'for powtarza, range mówi ile razy',paragraphs:['Pętla to powtarzanie tych samych linii. W Pythonie zaczyna się od słowa for, np. „for odcinek in range(1, 6):”. Pod spodem, z wcięciem, stoją linie do powtórzenia. Jedno powtórzenie nazywamy obrotem pętli.','range daje kolejne liczby, ale bez ostatniej. range(1, 6) to 1, 2, 3, 4, 5. Gdy podasz jedną liczbę, liczenie rusza od zera: range(5) to 0, 1, 2, 3, 4. Zmienna za słowem for dostaje w każdym obrocie następną z tych liczb.']},
    ...note(5,'Hak: zapytaj, kto prowadzi plan treningu albo liczy średnią przed końcem semestru. Dwa pytania powtórkowe z lekcji o elif (temat 27) — samodzielnie. Omów to, które sprawiło więcej kłopotu.','Co zrobiłby program z samymi if dla 92 punktów, a co program z elif?','Z samymi if — wypisze 3 oceny, bo trzy warunki są prawdziwe. Z elif — tylko pierwszą prawdziwą (5).','Uczniowie myślą, że range(1, 4) daje też 4.','Zapytaj: ile liczb daje range(1, 101)? (100).'),
    activities:[
-    choice('lp-r1','Powtórka z lekcji o elif: punkty = 80; if punkty >= 90: print("5") elif punkty >= 75: print("4") elif punkty >= 50: print("3"). Co pojawi się na ekranie?',['Tylko 4','4 i 3','5, 4 i 3','Nic'],[0],'80 ≥ 90? Nie. 80 ≥ 75? Tak → „4”. elif zatrzymuje się na pierwszym prawdziwym warunku, więc 3 już się nie wypisze.','Python idzie od góry i staje na pierwszym prawdziwym warunku.'),
-    choice('lp-r2','Powtórka: dlaczego if kod = "LATO10": daje błąd?',['W warunku porównujemy przez ==, a = oznacza wpisanie wartości','Kod rabatowy musi być liczbą','Brakuje else','Tekst musi być bez cudzysłowów'],[0],'Pojedyncze = wpisuje wartość do zmiennej. W warunku porównujesz: if kod == "LATO10":.','Czym różni się wpisanie wartości od sprawdzenia?')
+    choice('lp-r1','Powtórka z lekcji o elif: punkty = 80; if punkty >= 90: print("5") elif punkty >= 75: print("4") elif punkty >= 50: print("3"). Co pojawi się na ekranie?',['Tylko 4','4 i 3','5, 4 i 3','Nic'],[0],'80 ≥ 90? Nie. 80 ≥ 75? Tak → „4”. elif zatrzymuje się na pierwszym prawdziwym warunku, więc 3 już się nie wypisze.','Sprawdzaj po kolei: czy 80 >= 90? A następny próg? Co robi elif, gdy warunek nad nim był prawdziwy?'),
+    choice('lp-r2','Powtórka: dlaczego if kod = "LATO10": daje błąd?',['Bo znak = wpisuje, a nie porównuje','Bo kod rabatowy musi być liczbą','Bo na końcu brakuje linii z else','Bo tekst musi być bez cudzysłowów'],[0],'Pojedyncze = wpisuje wartość do zmiennej. W warunku porównujesz dwoma znakami: kod == "LATO10".','Porównaj z linią kod = "LATO10" poza warunkiem. Co ona robi ze zmienną kod?')
    ]},
   {id:'trace',label:'Zobacz pętlę',title:'Przewiduj i prześledź: serie i rundy',grouping:'solo',
-   intro:'Dwa krótkie programy. W pierwszym wpisz, co wypisze, i zaznacz, jak jesteś pewna/pewny. W drugim przejdź pętlę krok po kroku — tak samo jak nauczyciel na projektorze.',
-   reading:{title:'Suma w pętli: zaczynasz od 0',paragraphs:['Żeby zsumować punkty z rund, potrzebujesz zmiennej suma. Przed pętlą ustawiasz suma = 0, a w pętli dokładasz: suma = suma + punkty.','Linie z wcięciem pod for wykonują się w każdym obrocie. Linia bez wcięcia (print po pętli) wykona się raz, na końcu.'],example:{question:'Przykład rozwiązany: suma = 0, potem trzy obroty, w których dodajesz 10, 20 i 30. Ile wynosi suma?',answer:'Obrót 1: 0 + 10 = 10. Obrót 2: 10 + 20 = 30. Obrót 3: 30 + 30 = 60. Suma = 60.'}},
+   intro:'Dwa krótkie programy. W pierwszym wpisz, co pojawi się na ekranie, i zaznacz, na ile masz pewność. W drugim przejdź pętlę krok po kroku i odpowiedz na trzy pytania.',
+   reading:{title:'Suma w pętli: zaczynasz od 0',paragraphs:['Żeby zsumować punkty z rund, potrzebujesz zmiennej suma. Przed pętlą ustawiasz suma = 0, a w pętli dokładasz: suma = suma + punkty.','Linie z wcięciem pod for wykonują się w każdym obrocie. Linia bez wcięcia (print po pętli) wykona się raz, na końcu.'],example:{question:'Przykład rozwiązany: suma = 0, potem trzy obroty, w których dodajesz 5, 8 i 2. Ile wynosi suma?',answer:'Obrót 1: 0 + 5 = 5. Obrót 2: 5 + 8 = 13. Obrót 3: 13 + 2 = 15. Po pętli suma = 15.'}},
    ...note(10,'Modelowanie (nauczanie jawne): pokaż na projektorze pierwsze dwa obroty pętli z rundami i mów na głos: „runda = 1, punkty = 10, suma = 0 + 10 = 10”. Potem uczniowie przechodzą sami i odpowiadają na pytania. Przy przewidywaniu zapytaj, kto był „Na pewno” i się pomylił — co go zmyliło?','Ile razy wykona się print w pętli for seria in range(1, 4)?','3 razy — dla seria = 1, 2, 3. print po pętli (bez wcięcia) — raz.','Przewidywanie „Seria 4” albo wypisanie „Koniec treningu!” po każdej serii.','W śledzeniu kliknij „Zmień kod” i zmień range(1, 5) na range(1, 11). Ile wynosi wynik końcowy?'),
    activities:[
     {type:'pythonLab',id:'lp-predict',mode:'predict',points:2,file:'serie.py',title:'Trzy serie pompek',
-     prompt:'Co wypisze ten program? `print` z przecinkami wstawia spacje między elementami.',
+     prompt:'Co wypisze ten program? Wpisz wszystkie linie po kolei. Przecinek w `print` wstawia spację.',
      code:SERIE,predictRows:4,
      explain:'`range(1, 4)` daje 1, 2, 3 — bez 4! print z wcięciem wykona się 3 razy. „Koniec treningu!” nie ma wcięcia, więc wypisze się raz, po pętli.'},
     {type:'pythonLab',id:'lp-trace',mode:'trace',points:0,file:'rundy.py',title:'Suma punktów krok po kroku',
@@ -125,21 +125,21 @@ const referencedLesson = {
      questions:[
       {q:'Ile wynosi suma po rundzie 3?',answer:'60',inputLabel:'suma =',explain:'10 + 20 + 30 = 60. W rundzie 4 dojdzie 40 i wynik końcowy to 100.',hint:'Idź krokami, aż konsola pokaże „Runda 3”, i odczytaj sumę.'},
       {q:'Ile razy wykona się linia suma = suma + punkty?',answer:'4',inputLabel:'Liczba obrotów',explain:'range(1, 5) to 1, 2, 3, 4 — cztery obroty, cztery dodawania.',hint:'Policz liczby, które daje range(1, 5).'},
-      {q:'Co by się stało, gdyby suma = 0 stało w pętli (z wcięciem, pod for)?',options:['Wynik końcowy byłby 40 — suma zerowałaby się w każdym obrocie','Wynik byłby taki sam: 100','Program zgłosiłby błąd','Wynik byłby 0'],correct:[0],explain:'W każdym obrocie suma wracałaby do 0, więc na końcu zostałyby tylko punkty z ostatniej rundy: 40. Dlatego start sumy stoi PRZED pętlą.',hint:'Możesz to sprawdzić: „Zmień kod”, przenieś suma = 0 pod for i prześledź.'}
+      {q:'Co by się stało, gdyby suma = 0 stało w pętli (z wcięciem, pod for)?',options:['Wynik końcowy: 40','Wynik końcowy: 100','Program zgłosiłby błąd','Wynik końcowy: 0'],correct:[0],explain:'W każdym obrocie suma wracałaby do 0, więc na końcu zostałyby tylko punkty z ostatniej rundy: 40. Dlatego start sumy stoi PRZED pętlą.',hint:'Sprawdź to. Kliknij „Zmień kod i sprawdź, co się stanie”, przenieś suma = 0 pod for, dodaj wcięcie i uruchom.'}
      ]}
    ]},
   {id:'build',label:'Ułóż i napraw',title:'Ułóż plan treningu, napraw średnią',grouping:'solo',
-   intro:'Najpierw ułożysz z rozsypanych linii plan treningu na tydzień. Potem dostaniesz kalkulator średniej ocen z jednym błędem — testy pokażą, gdzie szukać.',
-   reading:{title:'Trzy części każdej pętli z sumą',paragraphs:['1. Start PRZED pętlą: suma = 0. 2. Zmiana W pętli (z wcięciem): suma = suma + coś. 3. Wynik PO pętli (bez wcięcia): print albo średnia.','Średnia = suma ocen podzielona przez ich liczbę. Oceny 5, 4 i 3: suma 12, średnia 12 / 3 = 4.']},
+   intro:'Najpierw ułożysz z rozsypanych linii plan treningu na tydzień. Potem naprawisz kalkulator średniej ocen, w którym jest jeden błąd.',
+   reading:{title:'Trzy części każdej pętli z sumą',paragraphs:['1. Start PRZED pętlą: suma = 0. 2. Zmiana W pętli (z wcięciem): suma = suma + coś. 3. Wynik PO pętli (bez wcięcia): print albo średnia.','Średnia = suma ocen podzielona przez ich liczbę. Dla ocen 3 i 4 suma to 7, a średnia 7 / 2 = 3.5.']},
    ...note(11,'Samodzielnie. W układance dwie linie to pułapki: range(1, 7) (6 dni zamiast 7) i suma = pompki (nadpisanie zamiast dodawania). Przy średniej nie mów, gdzie jest błąd — niech uruchomią testy i porównają „oczekiwano” z wynikiem. Po 5 minutach zapytaj: który test was naprowadził?','Dlaczego kalkulator dawał średnią 1.00 dla ocen 5, 4, 3?','Bo suma = 0 stało w pętli. Przed ostatnią oceną suma się zerowała, więc zostawała tylko ostatnia ocena (3): 3 / 3 = 1.','Przesunięcie suma = 0 za pętlę (wtedy średnia zawsze 0) albo dzielenie przez 3 zamiast przez ile.','W układance zmień „+ 5” na „+ 10”. Ile pompek będzie razem?'),
    activities:[
     {type:'pythonLab',id:'lp-parsons',mode:'parsons',points:4,file:'trening.py',title:'Układanka: plan treningu na 7 dni',
-     prompt:'Ułóż program: dzień 1 — 10 pompek, każdego dnia o 5 więcej, na końcu suma z całego tygodnia. ↑ ↓ zmieniają kolejność, ← → wcięcie. Dwie linie to pułapki.',
+     prompt:'Ułóż program. Pierwszego dnia robisz 10 pompek, a każdego następnego o 5 więcej. Na końcu program podaje sumę z całego tygodnia. Strzałki ↑ ↓ zmieniają kolejność, ← → wcięcie. Dwie linie to pułapki, zostaw je.',
      solution:TRENING,distractors:['for dzien in range(1, 7):','suma = pompki'],
      tests:[{output:TRENING_OUT,label:'Plan na 7 dni i suma 175 pompek'}],
-     hints:['Na górze dwie linie bez wcięcia: `pompki = 10` i `suma = 0`. Potem `for dzien in range(1, 8):` — 7 dni.','W pętli (1 poziom wcięcia) trzy linie: najpierw print, potem dodanie do sumy, potem `pompki = pompki + 5`.','Ostatni print (suma) nie ma wcięcia — wykona się raz, po pętli.']},
+     hints:['Podziel linie na trzy grupy: co ustawiasz raz na początku, co powtarza się każdego dnia, co wypisujesz raz na końcu.','Tydzień ma 7 dni, a range nie obejmuje ostatniej liczby. W pętli najpierw wypisz dzień, potem dodaj pompki do sumy, a na końcu zwiększ pompki.','Bez wcięcia: `pompki = 10`, `suma = 0`, `for dzien in range(1, 8):` i ostatni print. Pozostałe trzy linie mają jedno wcięcie.']},
     {type:'pythonLab',id:'lp-fix-avg',mode:'code',points:3,file:'srednia.py',title:'Napraw: średnia ocen wychodzi za niska',input:true,stdin:['3','5','4','3'],requires:'lp-parsons',requiresTitle:'Układanka: plan treningu',
-     prompt:'Kalkulator pyta, ile masz ocen, a potem o każdą ocenę. Dla 5, 4, 3 średnia to 4.00, a program pokazuje 1.00. Jedna linia jest w złym miejscu. Przenieś ją i kliknij „Sprawdź”.',
+     prompt:'Kalkulator pyta, ile masz ocen, a potem o każdą ocenę. W polu „Dane wejściowe” pierwsza liczba mówi, ile jest ocen, a pod nią stoją oceny. Dla 5, 4, 3 średnia to 4.00, a program pokazuje 1.00. Jedna linia jest w złym miejscu. Przenieś ją i kliknij „Sprawdź”.',
      starter:SREDNIA_BUG,solution:SREDNIA_OK,
      tests:[
       {stdin:['3','5','4','3'],contains:['Średnia: 4.00'],label:'Oceny 5, 4, 3'},
@@ -147,29 +147,29 @@ const referencedLesson = {
       {stdin:['2','6','5'],contains:['Średnia: 5.50'],label:'Oceny 6, 5'},
       {stdin:['1','4'],contains:['Średnia: 4.00'],label:'Jedna ocena'}
      ],
-     hints:['Prześledź w głowie: co się dzieje z sumą na początku każdego obrotu pętli?','Linia `suma = 0` musi stać PRZED pętlą (bez wcięcia, nad `for`). Wytnij ją z pętli i wklej nad `for`.'],
+     hints:['Prześledź w głowie: co się dzieje z sumą na początku każdego obrotu pętli?','Z trzech ocen w sumie zostaje tylko ostatnia. Która linia kasuje poprzednie?','Linia `suma = 0` musi stać PRZED pętlą (bez wcięcia, nad `for`). Wytnij ją z pętli i wklej nad `for`.'],
      questions:[
       {q:'Masz oceny 4, 4, 5, 3. Jaka jest średnia? (wpisz z kropką, np. 4.25)',answer:'4.00',accept:['4','4.0','4,00'],inputLabel:'Średnia',explain:'4 + 4 + 5 + 3 = 16, a 16 / 4 = 4.00.',hint:'W polu „Dane wejściowe” wpisz w osobnych liniach: 4, 4, 4, 5, 3 (najpierw liczba ocen!) i uruchom.'}
      ],
      successText:'Średnia liczy się poprawnie dla dowolnej liczby ocen.'}
    ]},
   {id:'write',label:'Napisz',title:'Twoje pętle: odliczanie i rundy MVP',grouping:'solo',
-   intro:'Dwa programy do napisania. Pierwszy: odliczanie dni do wakacji. Drugi (odblokuje się po pierwszym): suma punktów z rund i licznik rund, w których zdobyłeś co najmniej 100 punktów.',
-   reading:{title:'Odliczanie i licznik',paragraphs:['range może liczyć w dół: range(3, 0, -1) daje 3, 2, 1. Trzecia liczba to krok: −1 znaczy „o jeden mniej”. Stop (0) nie wchodzi do wyniku.','Licznik to zmienna, która zaczyna od 0 i rośnie o 1, gdy coś się zdarzy: if pkt >= 100: mvp = mvp + 1. To ten sam if co na poprzedniej lekcji — tylko w środku pętli.']},
+   intro:'Dwa programy do napisania. Pierwszy: odliczanie dni do wakacji. Drugi (odblokuje się po pierwszym): suma punktów z gry i liczba rund MVP, czyli takich z wynikiem co najmniej 100 punktów.',
+   reading:{title:'range liczy też w dół, a licznik liczy zdarzenia',paragraphs:['range może mieć trzy liczby: start, stop i krok. range(10, 6, -1) daje 10, 9, 8, 7. Krok -1 znaczy „za każdym razem o jeden mniej”. Liczba stop nie wchodzi do wyniku.','Licznik to zmienna, która zaczyna od 0 i rośnie o 1, gdy coś się zdarzy. Chcesz policzyć piątki? W pętli piszesz if ocena == 5:, a pod nim, z drugim wcięciem, piatki = piatki + 1.']},
    ...note(14,'Samodzielnie, w swoim tempie. Pierwsze zadanie jest krótkie (szybki sukces). Drugie łączy pętlę z if z poprzedniej lekcji — zwróć uwagę na wcięcia: if ma 4 spacje, mvp = mvp + 1 — 8. Kto skończy wcześniej: w odliczaniu dopisuje osobny komunikat dla ostatniego dnia („Jutro wakacje!”).','Co daje range(5, 0, -1)?','5, 4, 3, 2, 1 — od 5 w dół, bez 0.','range(dni, 0) bez -1 — pętla nie wykona się ani razu; licznik mvp zwiększany bez if (liczy wszystkie rundy).','Dopisz do programu MVP średnią punktów na rundę (suma / rundy).'),
    activities:[
     {type:'pythonLab',id:'lp-countdown',mode:'code',points:3,file:'wakacje.py',title:'Odliczanie do wakacji',input:true,stdin:['3'],
-     prompt:'Dopisz pętlę `for`, która wypisze `Do wakacji: 3`, `Do wakacji: 2`, `Do wakacji: 1` (dla 3 dni), a potem program wypisze „Wakacje!”.',
+     prompt:'Pod komentarzem dopisz pętlę `for`. Dla 3 dni ma wypisać `Do wakacji: 3`, `Do wakacji: 2`, `Do wakacji: 1`. Linia z „Wakacje!” jest już gotowa. Program ma działać dla każdej liczby dni.',
      starter:ODLICZ_START,solution:ODLICZ,
      tests:[
       {stdin:['3'],output:'Ile dni do wakacji? 3\nDo wakacji: 3\nDo wakacji: 2\nDo wakacji: 1\nWakacje!',label:'3 dni'},
       {stdin:['5'],contains:['Do wakacji: 5\nDo wakacji: 4\nDo wakacji: 3\nDo wakacji: 2\nDo wakacji: 1\nWakacje!'],label:'5 dni'},
       {stdin:['1'],output:'Ile dni do wakacji? 1\nDo wakacji: 1\nWakacje!',label:'1 dzień'}
      ],
-     hints:['Pętla w dół: `for d in range(dni, 0, -1):` — od dni do 1.','W pętli (wcięcie 4 spacje): `print("Do wakacji:", d)`.'],
+     hints:['Potrzebujesz dwóch linii: for z range, które liczy w dół, i print z wcięciem. Startem jest liczba podana przez użytkownika.','Ostatnia wypisana liczba to 1, a stop nie wchodzi do wyniku. Jaką liczbę dasz więc jako stop?','Pierwsza linia: `for d in range(dni, 0, -1):`. Pod nią, z wcięciem, print z tekstem „Do wakacji:” i zmienną d po przecinku.'],
      successText:'Odliczanie działa dla każdej liczby dni.'},
     {type:'pythonLab',id:'lp-mvp',mode:'code',points:4,file:'rundy_mvp.py',title:'Suma punktów i rundy MVP',input:true,stdin:['4','120','80','100','30'],requires:'lp-countdown',requiresTitle:'Odliczanie do wakacji',
-     prompt:'Program pyta o liczbę rund, a potem o punkty z każdej rundy. Dopisz w pętli dwie rzeczy: dodaj punkty do sumy i — jeśli w rundzie było co najmniej 100 punktów — zwiększ licznik `mvp` o 1.',
+     prompt:'Program pyta o liczbę rund, a potem o punkty z każdej rundy. W miejsce dwóch komentarzy wpisz brakujące linie. 1) Dodaj punkty z rundy do sumy. 2) Jeśli w rundzie było co najmniej 100 punktów, zwiększ licznik `mvp` o 1.',
      starter:MVP_START,solution:MVP,
      tests:[
       {stdin:['4','120','80','100','30'],contains:['Suma punktów: 330','Rundy MVP (100+): 2'],label:'120, 80, 100, 30'},
@@ -177,9 +177,9 @@ const referencedLesson = {
       {stdin:['2','150','99'],contains:['Suma punktów: 249','Rundy MVP (100+): 1'],label:'Granica: 99 to jeszcze nie MVP'},
       {stdin:['0'],contains:['Suma punktów: 0','Rundy MVP (100+): 0'],label:'0 rund'}
      ],
-     hints:['Suma: `suma = suma + pkt` (wcięcie 4 spacje, pod input).','Licznik: `if pkt >= 100:`, a pod nim (8 spacji) `mvp = mvp + 1`.'],
+     hints:['Sumę liczysz tak samo jak w kalkulatorze średniej, tylko zmienna z punktami nazywa się pkt. Linia ma stać w pętli, z wcięciem 4 spacje.','Licznik rośnie tylko czasem, więc potrzebuje if. „Co najmniej 100” obejmuje też samo 100. Linia pod if ma 8 spacji.','Trzy linie: `suma = suma + pkt`, potem `if pkt >= 100:`, a pod nim z wcięciem 8 spacji `mvp = mvp + 1`.'],
      questions:[
-      {q:'Zagrałeś 5 rund: 100, 100, 50, 200, 0. Ile rund MVP?',answer:'3',inputLabel:'Rundy MVP',explain:'100, 100 i 200 — trzy rundy z wynikiem ≥ 100. Suma: 450.',hint:'Wpisz w „Dane wejściowe”: 5, a pod spodem pięć wyników — i uruchom.'}
+      {q:'Wyniki z 5 rund to: 100, 100, 50, 200, 0. Ile z nich to rundy MVP?',answer:'3',inputLabel:'Rundy MVP',explain:'100, 100 i 200 — trzy rundy z wynikiem ≥ 100. Suma: 450.',hint:'Wpisz w „Dane wejściowe”: 5, a pod spodem pięć wyników — i uruchom.'}
      ],
      summary:'Pętle z sumą i licznikiem: {passed}/{total} testów',successText:'Twój licznik MVP działa — także na granicy 99/100.'}
    ]},
@@ -187,7 +187,7 @@ const referencedLesson = {
    intro:'Odpowiedz na ostatnie pytanie, zaznacz samoocenę i pokaż kartę nauczycielowi.',
    ...note(5,'Pytanie końcowe: gdzie stoi suma = 0. Zbierz od uczniów 2–3 przykłady powtarzania z życia (serie na siłowni, raty, odcinki serialu). Zapowiedz: na następnej lekcji pętla w pętli — tabliczka i wzorki z gwiazdek.','Gdzie stawiasz suma = 0 i dlaczego?','Przed pętlą — raz, na początku. W pętli zerowałaby się w każdym obrocie.','„Wszystko, co dotyczy sumy, wkładam do pętli”.','Napisz program, który liczy, ile ocen z podanych jest niedostatecznych (1).'),
    activities:[
-    choice('lp-exit','Chcesz policzyć łączny czas 10 odcinków serialu. Który układ jest dobry?',['czas = 0 przed pętlą, w pętli czas = czas + dlugosc, print po pętli','czas = 0 w pętli, print w pętli','print przed pętlą, czas = 0 po pętli','czas = dlugosc w pętli, bez startu'],[0],'Start przed pętlą, dodawanie w pętli, wynik po pętli — trzy części każdej pętli z sumą.','Przypomnij sobie kalkulator średniej: gdzie była zła linia?'),
+    choice('lp-exit','Chcesz policzyć łączny czas 10 odcinków serialu. Który układ jest dobry?',['czas = 0 nad pętlą, dodawanie w pętli, print pod nią','czas = 0 i dodawanie w pętli, print pod nią','czas = 0 nad pętlą, print w pętli, dodawanie pod nią','print nad pętlą, czas = 0 i dodawanie w pętli'],[0],'Start przed pętlą, dodawanie w pętli, wynik po pętli — trzy części każdej pętli z sumą.','Przypomnij sobie zepsuty kalkulator średniej. Co się dzieje, gdy zerowanie powtarza się w każdym obrocie?'),
     {type:'resultCard',id:'result',title:'Pętla for — wynik',sources:['lp-r1','lp-r2','lp-predict','lp-trace','lp-parsons','lp-fix-avg','lp-countdown','lp-mvp','lp-exit'],badges:[
      {min:0,name:'Pierwszy obrót',text:'Pętla jeszcze się rozkręca. Wróć do śledzenia rund — tam widać każdy obrót.'},
      {min:0.5,name:'Trener pętli',text:'Serie, średnia i odliczanie działają. Jeszcze kilka zielonych testów i pętla zrobi za Ciebie każdą nudną robotę.'},

@@ -338,6 +338,7 @@ export const SPECS = {
       if (!valid) return {valid, result: 'BŁĄD', category: 'bledne', why: 'Te dane łamią specyfikację (zakres albo liczba całkowita), więc program ma pokazać „Błędne dane”.'};
       const ok = d <= o;
       return {valid, result: ok ? 'TAK' : 'NIE', category: d === o ? 'rowne' : ok ? 'tak' : 'nie',
+        ask: `Idziesz ${d} min, a do odjazdu zostało ${o} min. Czy ${d} ≤ ${o}?`,
         why: `Porównaj: dojście ${d} min i do odjazdu ${o} min. Czy ${d} ≤ ${o}? ${ok ? 'Tak' : 'Nie'}.`};
     }
   },
@@ -363,6 +364,7 @@ export const SPECS = {
       const m = Math.ceil(c / k);
       const exact = c % k === 0;
       return {valid, result: m, category: k >= c ? 'jeden' : exact ? 'rowno' : 'reszta',
+        ask: `Policz ${c} : ${k}. ${exact ? 'Ta liczba dzieli się bez reszty.' : 'Zostaje reszta, a niepełny miesiąc liczy się jako cały.'}`,
         why: exact ? `${c} : ${k} = ${c / k} — dzieli się bez reszty.` : `${c} : ${k} ≈ ${(Math.round(c / k * 100) / 100).toString().replace('.', ',')} — zaokrąglij w górę do pełnych miesięcy.`};
     }
   }
@@ -389,12 +391,12 @@ export function judgeCase(specId, raw, exp, have = []) {
   const ev = spec.evaluate(raw);
   const cat = spec.categories.find(c => c.id === ev.category);
   if (mine !== ev.result) {
-    const msg = ev.result === 'BŁĄD' ? 'Według specyfikacji te dane są błędne — program nie może dla nich liczyć wyniku. Sprawdź zakresy przy danych wejściowych.'
-      : mine === 'BŁĄD' ? 'Te dane mieszczą się w specyfikacji, więc program ma podać wynik, a nie błąd.'
-      : `Według specyfikacji wynik jest inny. ${ev.why}`;
+    const msg = ev.result === 'BŁĄD' ? 'Porównaj swoje dane z zakresami w specyfikacji. Program ma liczyć tylko wtedy, gdy obie liczby się w nich mieszczą.'
+      : mine === 'BŁĄD' ? 'Obie liczby mieszczą się w zakresach ze specyfikacji, więc program ma podać wynik, a nie błąd.'
+      : `Według specyfikacji wynik jest inny. ${ev.ask}`;
     return {status: 'wrong', category: ev.category, correct: ev.result, why: ev.why, message: msg};
   }
-  if (have.includes(ev.category)) return {status: 'dup', category: ev.category, correct: ev.result, message: `Dobrze policzone, ale taki rodzaj przypadku już masz (${cat.label}). Dobry zestaw testów sprawdza różne sytuacje — wybierz dane z innej grupy.`};
+  if (have.includes(ev.category)) return {status: 'dup', category: ev.category, correct: ev.result, message: `Dobrze policzone, ale taki rodzaj przypadku już masz (${cat.label}). Wybierz dane z grupy, przy której nie ma jeszcze ✓.`};
   return {status: 'new', category: ev.category, correct: ev.result, message: `Dobrze! Nowy rodzaj przypadku: ${cat.label}.`};
 }
 

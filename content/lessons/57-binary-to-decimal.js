@@ -40,8 +40,8 @@ const referencedLesson = {
    ],example:{question:'Ile to 11000000₂?',answer:'Jedynki przy wagach 128 i 64: 128 + 64 = 192 — początek domowych adresów 192.168…'}},
    ...note(4,'Hak: pokaż ustawienia sieci w Windows (ipconfig) albo zdjęcie panelu routera z maską 255.255.255.0. Zapytaj, dlaczego nigdy nie ma tam 256. Pytania powtórkowe bez notatek — jedno z lekcji o szyfrze (ord/chr), drugie z lekcji o bitach (powtórka rozłożona w czasie). Wszyscy przechodzą do etapu 2.','Dlaczego w adresie IP nie spotkasz liczby 256?','Bo każda część to jeden bajt — 8 bitów, a największa liczba na 8 bitach to 11111111₂ = 255.','Uczniowie liczą wagi od lewej od 1. Mylą liczbę możliwych wartości (256) z największą wartością (255).','Zapytaj, kto zna swój adres IP w domu i od czego się zaczyna (często 192.168).'),
    activities:[
-    choice('pb-r1','Powtórka z szyfru w Pythonie: co wypisze print(chr(ord("A") + 2))?',['C','B','A2','67'],[0],'ord("A") = 65, 65 + 2 = 67, chr(67) = „C”. Tak przesuwał litery szyfr Cezara.','ord zamienia literę na liczbę, chr — liczbę na literę.'),
-    choice('pb-r2','Z lekcji o systemie dwójkowym: ile wynosi 1011₂?',['11','1011','13','7'],[0],'Wagi od prawej 1, 2, 4, 8: 8 + 0 + 2 + 1 = 11.','Podpisz wagi od prawej strony.')
+    choice('pb-r1','Powtórka z szyfru w Pythonie: co wypisze print(chr(ord("A") + 2))?',['C','B','A2','67'],[0],'ord("A") = 65, 65 + 2 = 67, chr(67) = „C”. Tak przesuwał litery szyfr Cezara.','ord daje numer znaku, a chr zamienia numer z powrotem na znak. Która litera stoi dwa miejsca za A?'),
+    choice('pb-r2','Z lekcji o systemie dwójkowym: ile wynosi 1011₂?',['11','1011','13','7'],[0],'Wagi od prawej 1, 2, 4, 8: 8 + 0 + 2 + 1 = 11.','Podpisz cyfry wagami od prawej: 1, 2, 4, 8. Dodaj tylko te, przy których stoi jedynka.')
    ]},
   {id:'weights',label:'Wagi',title:'Metoda 1: suma wag w kodzie',grouping:'solo',
    intro:'Ta sama metoda co na kartce, tylko zapisana w Pythonie. Prześledź program dla 1101, a potem uzupełnij jedną linię funkcji.',
@@ -76,9 +76,9 @@ const referencedLesson = {
    ]},
   {id:'horner',label:'Horner',title:'Metoda 2: schemat Hornera',grouping:'solo',
    intro:'Wpisujesz w kalkulator 1, 2, 5: na ekranie 1 → 12 → 125. Każda nowa cyfra mnoży dotychczasowy wynik przez 10 i dodaje się na końcu. W systemie dwójkowym mnożysz przez 2. Najpierw znajdź błąd w cudzym kodzie, potem ułóż poprawny.',
-   reading:{title:'wynik = wynik · 2 + cyfra',paragraphs:[
-    'Schemat Hornera czyta cyfry od lewej i nie potrzebuje potęg: przy każdej cyfrze wynik = wynik * 2 + int(cyfra). Dla 1101: 0 → 1 → 3 → 6 → 13. Mnożenie przez 2 „przesuwa” wszystkie dotychczasowe bity o jedno miejsce w lewo — jak dopisanie zera.',
-    'To samo działa dla każdego systemu: dla dziesiętnego · 10, dla szesnastkowego · 16. Python w int("1101", 2) robi właśnie to. Metoda jest szybsza od sumy wag, bo nie liczy potęg.'
+   reading:{title:'Pomnóż wynik i dopiero wtedy dodaj cyfrę',paragraphs:[
+    'Schemat Hornera czyta cyfry od lewej i nie potrzebuje potęg. Zaczynasz od zera. Przy każdej cyfrze mnożysz dotychczasowy wynik przez 2 i dodajesz tę cyfrę. Dla 1010₂ masz kolejno: 0 → 1 → 2 → 5 → 10.','Mnożenie przez 2 przesuwa wszystkie wcześniejsze bity o jedno miejsce w lewo, tak jak dopisanie zera na końcu.',
+    'Ta metoda działa w każdym systemie: w dziesiętnym mnożysz przez 10, w szesnastkowym przez 16. Wynik porównasz z gotową funkcją Pythona: int("1010", 2) też daje 10.'
    ],example:{question:'Przykład rozwiązany: Horner dla „1011”',answer:'0 · 2 + 1 = 1; 1 · 2 + 0 = 2; 2 · 2 + 1 = 5; 5 · 2 + 1 = 11. Wynik 11.'}},
    ...note(9,'Pokaż kalkulator: 12 · 10 + 5 = 125. Potem przewidywanie z błędnym kodem — większość wpisze 5 i 7. Po uruchomieniu zapytaj, co jest źle (cyfra mnożona przez 2 zamiast wyniku). Układanka jest krótka — szybki sukces po błędzie.','Dlaczego wynik + cyfra · 2 daje złe wyniki?','Bo podwaja cyfrę, a nie dotychczasowy wynik — wcześniejsze bity nie przesuwają się w lewo. Dla „101”: 2 + 0 + 2 = 4.','Pomylenie kolejności działań (wynik * (2 + cyfra)), brak int(cyfra) — TypeError, start od wynik = 1.','Zapytaj: jak zmienić horner, żeby zamieniał liczby szesnastkowe? (· 16 i wartość cyfry z "0123456789ABCDEF".index(cyfra)) — temat kolejnych lekcji.'),
    activities:[
@@ -95,15 +95,15 @@ const referencedLesson = {
       {call:'horner("11111111")',expected:'255'},
       {call:'all(horner(s) == int(s, 2) for s in ["0", "1", "10", "1011", "00101", "10000000"])',expected:'True',label:'Te same wyniki co int(s, 2)'}
      ],
-     hints:['Kolejność: def, wynik = 0, for, linia z * 2, return.','W pętli: `wynik = wynik * 2 + int(cyfra)` — mnożysz WYNIK, nie cyfrę.']}
+     hints:['Zacznij od `def` i od wyniku równego 0. W pętli jest tylko jedna linia, a `return` stoi już za pętlą.','Dwie linie z `* 2` są podobne. W dobrej mnożysz dotychczasowy wynik, w złej samą cyfrę.','W pętli ma stać: `wynik = wynik * 2 + int(cyfra)`.']}
    ]},
   {id:'validate',label:'Kontrola',title:'Kontrola danych: tylko 0 i 1',grouping:'solo',
    intro:'Użytkownik wpisze „102”, „1 0” albo nic. Funkcja zamieniająca nie może wtedy udawać, że wszystko gra. Napisz strażnika czy_dwojkowa(s) — zanim wyślesz dane do zamiany.',
    reading:{title:'Najpierw sprawdź, potem licz',paragraphs:[
-    'Twój horner dla „102” zwróci 10 — liczbę, która nic nie znaczy. To gorsze niż błąd, bo nikt nie zauważy problemu. Dlatego przed zamianą sprawdzasz dane: napis nie może być pusty, a każdy znak musi być „0” albo „1”.',
-    'Wbudowane int("102", 2) zgłasza błąd ValueError — Python odmawia. Twoja funkcja kontrolna zwraca False, a program może wtedy wypisać czytelny komunikat dla użytkownika.'
+    'Twój horner dla „120” zwróci 8 (0 → 1 → 4 → 8). Ta liczba nic nie znaczy, a program nie zgłosi problemu. To gorsze niż błąd, bo nikt niczego nie zauważy.',
+    'Dlatego przed zamianą sprawdzasz dane: napis nie może być pusty, a każdy znak musi być „0” albo „1”. Twoja funkcja odpowie True albo False. Program z odpowiedzią False może wypisać czytelny komunikat, zanim cokolwiek policzy.'
    ],example:{question:'Czy „” (pusty napis) to poprawna liczba dwójkowa?',answer:'Nie. Pętla po pustym napisie nic nie sprawdzi, więc trzeba to obsłużyć osobnym if na początku funkcji.'}},
-   ...note(9,'Zanim uczniowie zaczną, zapytaj: jakie dane wywrócą program? Zapisz propozycje na tablicy (pusty napis, 2, spacja, litery) i porównaj z testami. Uczniowie piszą funkcję samodzielnie; po zaliczeniu pytania o int(x, 2).','Dlaczego cicha zła odpowiedź (horner("102") = 10) jest groźniejsza niż błąd programu?','Bo nikt jej nie zauważy — błędny wynik trafi dalej (np. do konfiguracji sieci). Błąd przynajmniej zatrzymuje program.','Return True wewnątrz pętli (sprawdza tylko pierwszy znak), warunek znak != "0" or znak != "1" (zawsze prawdziwy), brak obsługi pustego napisu.','Dla szybkich: funkcja zamien(s), która zwraca horner(s) albo None, gdy czy_dwojkowa(s) jest False.'),
+   ...note(9,'Zanim uczniowie zaczną, zapytaj: jakie dane wywrócą program? Zapisz propozycje na tablicy (pusty napis, 2, spacja, litery) i porównaj z testami. Uczniowie piszą funkcję samodzielnie; po zaliczeniu pytania o int(x, 2).','Dlaczego cicha zła odpowiedź (horner("120") = 8) jest groźniejsza niż błąd programu?','Bo nikt jej nie zauważy — błędny wynik trafi dalej (np. do konfiguracji sieci). Błąd przynajmniej zatrzymuje program.','Return True wewnątrz pętli (sprawdza tylko pierwszy znak), warunek znak != "0" or znak != "1" (zawsze prawdziwy), brak obsługi pustego napisu.','Dla szybkich: funkcja zamien(s), która zwraca horner(s) albo None, gdy czy_dwojkowa(s) jest False.'),
    activities:[
     {type:'pythonLab',id:'pb-valid',mode:'code',points:4,file:'kontrola.py',title:'czy_dwojkowa(s)',
      prompt:'Uzupełnij funkcję: pusty napis → `False`; jeśli jakikolwiek znak nie jest „0” ani „1” → `False`; w przeciwnym razie `True`.',
@@ -119,16 +119,16 @@ const referencedLesson = {
      ],
      hints:['Pusty: `if s == "":` i `return False`.','Pętla: `for znak in s:`, a w niej `if znak != "0" and znak != "1":` — uwaga: and, nie or.','`return True` zostaje na końcu, poza pętlą.'],
      questions:[
-      {q:'Co zrobi wbudowane int("102", 2)?',options:['Zgłosi błąd ValueError','Zwróci 102','Zwróci 6','Zwróci 10'],correct:[0],explain:'Python odmawia: „2” nie jest cyfrą w systemie dwójkowym. Twoja funkcja kontrolna robi to łagodniej — zwraca False.',hint:'Czy „2” to cyfra dwójkowa?'},
-      {q:'Ile zwróci int("11111111", 2)?',answer:'255',inputLabel:'Wynik',explain:'8 jedynek = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255 — tak samo jak Twoje funkcje.',hint:'Suma wag pełnego bajtu.'}
+      {q:'Dopisz na końcu programu linię print(int("102", 2)) i kliknij „Uruchom”. Funkcja int(napis, 2) czyta napis jako liczbę dwójkową. Co zrobi?',options:['Zgłosi błąd ValueError','Zwróci 102','Zwróci 6','Zwróci 10'],correct:[0],explain:'Python odmawia: „2” nie jest cyfrą w systemie dwójkowym. Twoja funkcja kontrolna robi to łagodniej — zwraca False.',hint:'Spójrz na ostatnią linię wydruku pod programem. Potem pomyśl, czy cyfra 2 istnieje w systemie dwójkowym.'},
+      {q:'Ile zwróci int("11111111", 2)?',answer:'255',inputLabel:'Wynik',explain:'8 jedynek = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255 — tak samo jak Twoje funkcje.',hint:'Osiem jedynek to pełny bajt. Dodaj wszystkie wagi od 1 do 128.'}
      ]}
    ]},
   {id:'apply',label:'IP i chmod',title:'Do roboty: adres IP i uprawnienia plików',grouping:'solo',
    intro:'Dwa prawdziwe zastosowania. Najpierw zamienisz adres IP zapisany bitami na zwykły zapis z kropkami. Potem odczytasz uprawnienia pliku na serwerze — to, co admin wpisuje jako chmod 755.',
    reading:{title:'Oktety i trójki bitów',paragraphs:[
     'Adres IPv4 to 32 bity podzielone na 4 oktety po 8 bitów: 11000000.10101000.00000001.00001010 to 192.168.1.10. Maska 255.255.255.0 to 24 jedynki i 8 zer — mówi, które bity adresu oznaczają sieć.',
-    'W systemach Linux (serwery, Android) uprawnienia pliku to trzy trójki bitów: właściciel, grupa, inni. Każda trójka to r (czytanie), w (zapis), x (uruchamianie): rwx = 111 = 7, r-x = 101 = 5, r-- = 100 = 4. Stąd chmod 755 i 644.'
-   ],example:{question:'Jaką liczbą zapiszesz uprawnienia rw-?',answer:'rw- = 110₂ = 4 + 2 = 6. Dlatego „rw-r--r--” to 644 — typowe uprawnienia zwykłego pliku.'}},
+    'W systemach Linux (serwery, Android) uprawnienia pliku to trzy trójki bitów: właściciel, grupa, inni. Każda trójka to r (czytanie), w (zapis), x (uruchamianie). Jedynka znaczy „wolno”, a kreska to zero, czyli „nie wolno”. Na przykład -wx to 011, czyli 3. Numer chmod to trzy takie liczby zapisane obok siebie.'
+   ],example:{question:'Jaką liczbą zapiszesz uprawnienia -w-?',answer:'-w- to bity 010, czyli 2. Taki plik można zmieniać, ale nie da się go ani przeczytać, ani uruchomić.'}},
    ...note(11,'Zadanie z IP: uczeń dopisuje jedną linię — zwróć uwagę na str(), bo join łączy tylko napisy. Potem program z uprawnieniami: uruchomić, odczytać, zmienić listę i odczytać jeszcze raz. Tu wraca replace z lekcji o napisach.','Co oznacza chmod 777 i dlaczego admini go nie lubią?','Wszyscy (także „inni”) mogą czytać, zmieniać i uruchamiać plik — to ryzyko bezpieczeństwa.','Brak str() przy append (join zgłasza TypeError), zamiana horner(zapis) zamiast horner(oktet), mylenie kolejności rwx.','Dla szybkich: zamień kolor #FF8800 na RGB — ale to już system szesnastkowy: int("FF", 16).'),
    activities:[
     {type:'pythonLab',id:'pb-ip',mode:'code',points:4,file:'adres_ip.py',title:'Adres IP z bitów: adres_ip(zapis)',

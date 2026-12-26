@@ -402,7 +402,7 @@ function PredictMode({data, v, save}) {
     {!p.checked ? <div className="pl-predict-form">
       <label htmlFor={id} className="pl-predict-label">Co pojawi się na ekranie? Wpisz dokładnie, linia po linii.</label>
       <textarea id={id} rows={data.predictRows || 3} spellCheck={false} value={p.text || ''} onChange={e => save({predict: {...p, text: e.target.value}})} placeholder="Twoje przewidywanie…"/>
-      <fieldset className="pl-confidence"><legend>Jak bardzo jesteś pewna/pewny?</legend>
+      <fieldset className="pl-confidence"><legend>Na ile masz pewność?</legend>
         {CONFIDENCE.map(([k, l]) => <button type="button" key={k} aria-pressed={p.confidence === k} className={p.confidence === k ? 'is-on' : ''} onClick={() => save({predict: {...p, confidence: k}})}>{l}</button>)}
       </fieldset>
       <button type="button" className="btn" disabled={!p.text?.trim() || busy} onClick={runAndCompare}><Icon name="play" size={18}/>{busy ? 'Uruchamiam…' : 'Uruchom i porównaj'}</button>

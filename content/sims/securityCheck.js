@@ -140,11 +140,11 @@ export function checkPhrase(input) {
  if (a.level < PHRASE_MIN_LEVEL) return {ok: false, a, text: `Długie, ale przewidywalne (${a.label}). Unikaj popularnych słów, imion, lat i wzorów z klawiatury — weź 4 słowa, które do siebie nie pasują.`};
  return {ok: true, a, text: `Cel osiągnięty: ${a.length} ${znaki(a.length)}, ${a.label}, w modelu ${a.time}. Nie używaj tej frazy nigdzie — to był trening.`};
 }
-export const kanonQuiz = {id: 'kanon', question: 'Sprawdzasz w serwisie z wyciekami, czy hasło „Kocham12” wyciekło. Co dostaje serwis od Twojego komputera?',
- options: ['Całe hasło, ale szyfrowanym połączeniem', 'Cały skrót SHA-1 hasła', 'Tylko 5 pierwszych znaków skrótu — pasują do setek różnych haseł', 'Login i hasło do konta'],
+export const kanonQuiz = {id: 'kanon', question: 'Serwis dostaje tylko początek skrótu. Dlaczego nie pozna po nim Twojego hasła?',
+ options: ['Bo początek skrótu leci szyfrowanym połączeniem', 'Bo serwis od razu kasuje każde zapytanie', 'Bo te 5 pierwszych znaków pasuje do setek haseł', 'Bo skrót zmienia się przy każdym sprawdzeniu'],
  correct: 2,
- explain: 'Komputer liczy skrót hasła i wysyła tylko jego początek. Serwis odsyła setki pasujących końcówek, a porównanie robi Twój komputer. Serwis nie wie, które hasło sprawdzałeś. Tak działa sprawdzanie haseł np. w Have I Been Pwned (k-anonimowość).',
- hint: 'Spójrz na krok 2 — co dokładnie wychodzi z komputera?'};
+ explain: 'Komputer liczy skrót hasła i wysyła tylko jego początek. Serwis odsyła setki pasujących końcówek, a porównanie robi Twój komputer. Tak działa np. serwis Have I Been Pwned. Ta metoda nazywa się k-anonimowość.',
+ hint: 'Popatrz na krok 3. Ile różnych końcówek odsyła serwis i która z nich jest Twoja?'};
 
 // SHA-1 (do demonstracji kroku 1 — liczone lokalnie, nic nie jest wysyłane).
 export function sha1(str) {
@@ -205,60 +205,61 @@ export const devices = [
 export const rows = [
  {id: 'lock', device: 'phone', label: 'Blokada ekranu', options: [
   {id: 'none', text: 'Brak — przesunięcie palcem', verdict: 'bad', risk: 12, fb: 'Bez blokady każdy, kto weźmie telefon, ma Twoje czaty, zdjęcia i zalogowane konta.'},
-  {id: 'pattern', text: 'Wzór: litera L', verdict: 'weak', risk: 7, fb: 'Lepiej niż nic, ale wzór L odgadnie każdy, kto zerknął Ci przez ramię albo widzi smugę na ekranie.'},
-  {id: 'pin', text: 'PIN z 6 cyfr + odcisk palca albo twarz', verdict: 'best', risk: 0, fb: 'Dobrze. Blokada ekranu włącza też pełną ochronę szyfrowania danych w telefonie: złodziej nie odczyta zdjęć ani czatów.'}]},
+  {id: 'pattern', text: 'Wzór w kształcie litery L', verdict: 'weak', risk: 7, fb: 'Lepiej niż nic, ale wzór L odgadnie każdy, kto zerknął Ci przez ramię albo widzi smugę na ekranie.'},
+  {id: 'pin', text: 'PIN z 6 cyfr i odcisk palca', verdict: 'best', risk: 0, fb: 'Dobrze. Blokada ekranu włącza też pełną ochronę szyfrowania danych w telefonie: złodziej nie odczyta zdjęć ani czatów.'}]},
  {id: 'osupdate', device: 'phone', label: 'Aktualizacje systemu', options: [
   {id: 'paused', text: 'Wstrzymane — ostatnia 14 miesięcy temu', verdict: 'bad', risk: 9, fb: 'Stary system ma dziury, które przestępcy już znają — opisy są publiczne, a narzędzia gotowe.'},
-  {id: 'skip', text: 'Zostaw — telefon działa, a aktualizacja zabiera miejsce', verdict: 'trap', risk: 9, fb: 'Pułapka. „Działa” nie znaczy „bezpieczny”. Aktualizacja łata dziury, zanim ktoś ich użyje.'},
-  {id: 'auto', text: 'Zainstaluj teraz i włącz automatyczne aktualizacje przez Wi-Fi', verdict: 'best', risk: 0, fb: 'Dobrze. Aktualizacje zamykają dziury, zanim ktoś ich użyje. Automatyczne — bo nikt nie pamięta.'}]},
- {id: 'apk', device: 'phone', label: 'Aplikacja „Darmowe Skiny PRO” (plik APK spoza sklepu). Uprawnienia: SMS, ułatwienia dostępu, wyświetlanie nad innymi aplikacjami', options: [
+  {id: 'skip', text: 'Zostaw, bo telefon działa, a aktualizacja zajmuje miejsce', verdict: 'trap', risk: 9, fb: 'Pułapka. „Działa” nie znaczy „bezpieczny”. Aktualizacja łata dziury, zanim ktoś ich użyje.'},
+  {id: 'auto', text: 'Zainstaluj teraz i włącz automatyczne przez Wi-Fi', verdict: 'best', risk: 0, fb: 'Dobrze. Aktualizacje zamykają dziury, zanim ktoś ich użyje. Automatyczne — bo nikt nie pamięta.'}]},
+ {id: 'apk', device: 'phone', label: 'Aplikacja „Darmowe Skiny PRO” (plik APK, czyli instalator spoza sklepu). Uprawnienia: SMS, ułatwienia dostępu, wyświetlanie nad innymi aplikacjami', options: [
   {id: 'keep', text: 'Zostaw — skiny jeszcze nie przyszły', verdict: 'bad', risk: 12, fb: 'Takie uprawnienia pozwalają czytać kody z SMS-ów i klikać za Ciebie. Skinów nie będzie.'},
-  {id: 'mute', text: 'Zostaw, tylko wyłącz jej powiadomienia', verdict: 'trap', risk: 12, fb: 'Pułapka. Powiadomienia to nie problem. Aplikacja dalej czyta SMS-y z kodami i może klikać za Ciebie.'},
-  {id: 'remove', text: 'Odinstaluj ją i zmień hasła do kont, na które logowałeś się w tym czasie', verdict: 'best', risk: 0, fb: 'Dobrze. „Darmowe skiny” to klasyczna przynęta na malware. Zmiana haseł zamyka drzwi, jeśli coś już wyciekło.'}]},
+  {id: 'mute', text: 'Zostaw, ale wyłącz jej wszystkie powiadomienia', verdict: 'trap', risk: 12, fb: 'Pułapka. Powiadomienia to nie problem. Aplikacja dalej czyta SMS-y z kodami i może klikać za Ciebie.'},
+  {id: 'remove', text: 'Odinstaluj ją i zmień hasła do swoich kont', verdict: 'best', risk: 0, fb: 'Dobrze. „Darmowe skiny” to klasyczna przynęta na malware. Zmiana haseł zamyka drzwi, jeśli coś już wyciekło.'}]},
  {id: 'sources', device: 'phone', label: 'Instalowanie aplikacji z nieznanych źródeł', options: [
   {id: 'on', text: 'Dozwolone dla przeglądarki i komunikatora', verdict: 'bad', risk: 5, fb: 'Każdy link z czatu może zainstalować aplikację spoza sklepu.'},
   {id: 'chat', text: 'Dozwolone tylko dla komunikatora — pliki od znajomych są OK', verdict: 'trap', risk: 5, fb: 'Pułapka. Przejęte konto znajomego wysyła właśnie takie pliki — „zobacz, to Ty na filmiku?”.'},
   {id: 'off', text: 'Wyłączone — aplikacje tylko z oficjalnego sklepu', verdict: 'best', risk: 0, fb: 'Dobrze. Oficjalny sklep też nie jest idealny, ale sprawdza aplikacje i szybciej je usuwa.'}]},
  {id: 'backup', device: 'phone', label: 'Kopia zdjęć', options: [
   {id: 'off', text: 'Wyłączona — zdjęcia są tylko w telefonie', verdict: 'bad', risk: 8, fb: 'Zgubiony, zalany albo zablokowany telefon = 4 200 zdjęć znika na zawsze.'},
-  {id: 'yearly', text: 'Raz w roku zgram część zdjęć na pendrive', verdict: 'weak', risk: 5, fb: 'Lepiej niż nic, ale zdjęcia z ostatnich miesięcy przepadną. Kopia ma się robić sama.'},
-  {id: 'auto', text: 'Automatyczna kopia w chmurze przez Wi-Fi (konto z logowaniem dwuetapowym)', verdict: 'best', risk: 0, fb: 'Dobrze. Kopia robi się sama. Ważne zdjęcia możesz mieć dodatkowo na komputerze — wtedy są w dwóch miejscach.'}]},
+  {id: 'yearly', text: 'Raz w roku zgram najważniejsze zdjęcia na pendrive', verdict: 'weak', risk: 5, fb: 'Lepiej niż nic, ale zdjęcia z ostatnich miesięcy przepadną. Kopia ma się robić sama.'},
+  {id: 'auto', text: 'Automatyczna, do chmury, przez Wi-Fi', verdict: 'best', risk: 0, fb: 'Dobrze. Kopia robi się sama. Na koncie z chmurą włącz logowanie dwuetapowe. Ważne zdjęcia możesz mieć dodatkowo na komputerze — wtedy są w dwóch miejscach.'}]},
  {id: 'reuse', device: 'accounts', label: 'Hasła do maila, gry i Instagrama', options: [
   {id: 'same', text: 'To samo wszędzie: Kuba2009!', verdict: 'bad', risk: 11, fb: 'Wyciek z jednego serwisu (np. forum gry) otwiera wszystkie konta — atakujący próbują tej samej pary e-mail + hasło wszędzie.'},
   {id: 'suffix', text: 'To samo, tylko z nazwą serwisu na końcu: Kuba2009!insta', verdict: 'trap', risk: 10, fb: 'Pułapka. Po pierwszym wycieku wzór jest widoczny i resztę haseł łatwo zgadnąć.'},
   {id: 'note', text: 'Różne, zapisane w notatce „hasla” w telefonie', verdict: 'weak', risk: 6, fb: 'Różne hasła — dobrze. Ale zwykła notatka nie jest zaszyfrowana, a złośliwa aplikacja albo ktoś z telefonem w ręku przeczyta ją w sekundę.'},
-  {id: 'manager', text: 'Różne, długie hasła w menedżerze haseł; pamiętam tylko jedno mocne hasło główne', verdict: 'best', risk: 0, fb: 'Dobrze. Menedżer haseł generuje i pamięta różne hasła. Wybierz wbudowany w system lub przeglądarkę albo znany, z oficjalnego sklepu — nigdy z reklamy.'}]},
+  {id: 'manager', text: 'Różne i długie, zapisane w menedżerze haseł', verdict: 'best', risk: 0, fb: 'Dobrze. Menedżer haseł generuje i pamięta różne hasła, a Kuba pamięta tylko jedno hasło główne. Wybierz wbudowany w system lub przeglądarkę albo znany, z oficjalnego sklepu — nigdy z reklamy.'}]},
  {id: 'mfa', device: 'accounts', label: 'Logowanie dwuetapowe na mailu', options: [
   {id: 'off', text: 'Wyłączone', verdict: 'bad', risk: 8, fb: 'Mail to klucz do resetu haseł wszystkich innych kont. Samo hasło to za mało.'},
+  {id: 'game', text: 'Zostaw wyłączone tu, a włącz tylko w grze', verdict: 'trap', risk: 8, fb: 'Pułapka. Kto wejdzie na maila, zresetuje też hasło do gry. Od maila trzeba zacząć.'},
   {id: 'on', text: 'Włączone: kod z aplikacji albo SMS', verdict: 'best', risk: 0, fb: 'Dobrze (lekcja o e-usługach). Nawet gdy hasło wycieknie, bez drugiego składnika nikt nie wejdzie.'}]},
- {id: 'crack', device: 'laptop', label: 'Gra z „crackiem” z forum; antywirus wyłączony, bo „crack nie działał”', options: [
-  {id: 'keep', text: 'Zostaw — gra działa', verdict: 'bad', risk: 12, fb: 'Crack, który wymaga wyłączenia antywirusa, to idealne opakowanie na koparkę kryptowalut albo złodzieja haseł z przeglądarki.'},
-  {id: 'exclude', text: 'Dodaj folder z crackiem do wyjątków i włącz antywirusa', verdict: 'trap', risk: 12, fb: 'Pułapka. Wyjątek znaczy: antywirus celowo nie patrzy tam, gdzie siedzi zagrożenie.'},
-  {id: 'clean', text: 'Usuń cracka, włącz antywirusa, zrób pełne skanowanie i zmień hasła', verdict: 'best', risk: 0, fb: 'Dobrze. Zmień hasła z innego, czystego urządzenia — złodziej haseł mógł je już wysłać.'}]},
+ {id: 'crack', device: 'laptop', label: 'Gra z crackiem z forum (crack omija zabezpieczenia płatnej gry). Antywirus wyłączony, bo „crack nie działał”', options: [
+  {id: 'keep', text: 'Zostaw — gra działa', verdict: 'bad', risk: 12, fb: 'Crack, który wymaga wyłączenia antywirusa, to idealne opakowanie na program, który kradnie hasła albo po cichu zarabia na Twoim prądzie (koparka kryptowalut).'},
+  {id: 'exclude', text: 'Włącz antywirusa, a folder z crackiem dodaj do wyjątków', verdict: 'trap', risk: 12, fb: 'Pułapka. Wyjątek znaczy: antywirus celowo nie patrzy tam, gdzie siedzi zagrożenie.'},
+  {id: 'clean', text: 'Usuń cracka, włącz antywirusa i przeskanuj cały laptop', verdict: 'best', risk: 0, fb: 'Dobrze. Zmień jeszcze hasła, ale na innym, czystym urządzeniu: złośliwy program mógł je już wysłać.'}]},
  {id: 'winupdate', device: 'laptop', label: 'Windows Update', options: [
   {id: 'paused', text: 'Wstrzymany na 5 tygodni', verdict: 'bad', risk: 6, fb: 'Wstrzymane aktualizacje to otwarte dziury przez ponad miesiąc.'},
-  {id: 'disable', text: 'Wyłącz na stałe, bo restartuje komputer w trakcie gry', verdict: 'trap', risk: 8, fb: 'Pułapka. Lepiej ustawić godziny aktywne — Windows nie zrestartuje się wtedy, gdy grasz.'},
-  {id: 'active', text: 'Wznów aktualizacje i ustaw godziny aktywne (bez restartów w trakcie gry)', verdict: 'best', risk: 0, fb: 'Dobrze. Aktualizacje są, a restart przyjdzie wtedy, kiedy Ci nie przeszkadza.'}]},
+  {id: 'disable', text: 'Wyłącz na stałe, bo restartuje komputer w trakcie gry', verdict: 'trap', risk: 8, fb: 'Pułapka. Windows pozwala wybrać godziny, w których nie robi restartu. Dziury bez aktualizacji zostają otwarte na zawsze.'},
+  {id: 'active', text: 'Wznów i ustaw godziny bez restartu, np. 15–23', verdict: 'best', risk: 0, fb: 'Dobrze. Ta opcja nazywa się godziny aktywności. Aktualizacje się instalują, a restart przychodzi poza tym czasem.'}]},
  {id: 'disk', device: 'laptop', label: 'Szyfrowanie dysku', options: [
   {id: 'off', text: 'Wyłączone', verdict: 'bad', risk: 6, fb: 'Skradziony laptop = wszystkie pliki do odczytu po podłączeniu dysku do innego komputera.'},
-  {id: 'pass', text: 'Wystarczy hasło do Windowsa', verdict: 'weak', risk: 6, fb: 'Hasło do konta nie chroni dysku: po wyjęciu dysku pliki da się odczytać na innym komputerze.'},
-  {id: 'on', text: 'Włącz szyfrowanie urządzenia (BitLocker) i zapisz klucz odzyskiwania w bezpiecznym miejscu', verdict: 'best', risk: 0, fb: 'Dobrze. Bez hasła dysk to szum. Klucz odzyskiwania przechowuj poza laptopem — bez niego możesz stracić dostęp sam.'}]},
+  {id: 'pass', text: 'Zostaw wyłączone, wystarczy hasło do Windowsa', verdict: 'weak', risk: 6, fb: 'Hasło do konta nie chroni dysku: po wyjęciu dysku pliki da się odczytać na innym komputerze.'},
+  {id: 'on', text: 'Włącz i zapisz klucz odzyskiwania poza laptopem', verdict: 'best', risk: 0, fb: 'Dobrze. W Windows ta funkcja nazywa się BitLocker albo „Szyfrowanie urządzenia”. Złodziej nie odczyta plików. Klucz odzyskiwania ratuje, gdy sam stracisz dostęp.'}]},
  {id: 'wifi', device: 'router', label: 'Zabezpieczenie Wi-Fi', options: [
   {id: 'old', text: 'WPA2, hasło 12345678 od 2019 r.', verdict: 'bad', risk: 8, fb: 'Hasło z listy najpopularniejszych. Ktoś pod blokiem jest w Twojej sieci lokalnej — obok Twoich urządzeń.'},
   {id: 'open', text: 'Otwarta sieć — sąsiedzi i tak nie umieją się włamać', verdict: 'trap', risk: 12, fb: 'Pułapka. Otwarta sieć to zaproszenie dla każdego. Działania z Twojego publicznego adresu IP idą „na Ciebie”.'},
-  {id: 'wep', text: 'WEP z nowym hasłem', verdict: 'trap', risk: 10, fb: 'Pułapka. WEP to przestarzałe szyfrowanie — łamie się je w kilka minut.'},
-  {id: 'wpa2', text: 'WPA2 z nowym, długim hasłem (frazą)', verdict: 'ok', risk: 1, fb: 'Dobrze. Jeśli router i urządzenia obsługują WPA3 (albo tryb WPA2/WPA3) — to jeszcze lepszy wybór.'},
-  {id: 'wpa3', text: 'WPA3 (albo tryb WPA2/WPA3) z nowym, długim hasłem (frazą)', verdict: 'best', risk: 0, fb: 'Dobrze. WPA3 to najnowszy standard szyfrowania Wi-Fi. Długa fraza chroni przed zgadywaniem hasła.'}]},
- {id: 'admin', device: 'router', label: 'Hasło do panelu routera', options: [
+  {id: 'wep', text: 'WEP z nowym, długim hasłem', verdict: 'trap', risk: 10, fb: 'Pułapka. WEP to przestarzałe szyfrowanie — łamie się je w kilka minut.'},
+  {id: 'wpa2', text: 'WPA2 z nowym, długim hasłem', verdict: 'ok', risk: 1, fb: 'Dobrze. Jeśli router i urządzenia obsługują WPA3 (albo tryb WPA2/WPA3) — to jeszcze lepszy wybór.'},
+  {id: 'wpa3', text: 'WPA3 z nowym, długim hasłem', verdict: 'best', risk: 0, fb: 'Dobrze. WPA3 to najnowszy standard szyfrowania Wi-Fi. Jeśli starsze urządzenie się nie łączy, wybierz tryb WPA2/WPA3.'}]},
+ {id: 'admin', device: 'router', label: 'Hasło do panelu routera (strony z jego ustawieniami)', options: [
   {id: 'default', text: 'admin / admin (fabryczne)', verdict: 'bad', risk: 7, fb: 'Fabryczne hasła są w instrukcjach w internecie. Kto je zna, zmieni ustawienia całej sieci.'},
-  {id: 'hide', text: 'Zostaw admin/admin, ale ukryj nazwę sieci (SSID)', verdict: 'trap', risk: 7, fb: 'Pułapka. Ukrytą sieć i tak widać w programach do skanowania, a fabryczne hasło zna każdy.'},
-  {id: 'own', text: 'Zmień na własne, długie hasło (inne niż do Wi-Fi) i zaktualizuj oprogramowanie routera', verdict: 'best', risk: 0, fb: 'Dobrze. Router to brama całego domu do internetu — panel i oprogramowanie muszą być zabezpieczone.'}]}
+  {id: 'hide', text: 'Zostaw admin / admin, ale ukryj nazwę sieci Wi-Fi', verdict: 'trap', risk: 7, fb: 'Pułapka. Ukrytą sieć i tak widać w programach do skanowania, a fabryczne hasło zna każdy.'},
+  {id: 'own', text: 'Ustaw własne, długie hasło, inne niż do Wi-Fi', verdict: 'best', risk: 0, fb: 'Dobrze. Router to brama całego domu do internetu. Przy okazji zaktualizuj jego oprogramowanie.'}]}
 ];
 // Ustawienia, które są w porządku (nie są luką) — zmiana na gorsze zwiększa ryzyko.
 export const fineRows = [
  {id: 'bt', device: 'phone', label: 'Bluetooth', options: [
   {id: 'on', text: 'Włączony — słuchawki', verdict: 'fine', risk: 0, fb: 'To nie jest luka. Bluetooth z aktualnym systemem jest w porządku.'},
-  {id: 'off', text: 'Wyłącz na zawsze — hakerzy!', verdict: 'fine', risk: 0, fb: 'Niepotrzebne. Bluetooth sam w sobie nie jest dziurą — ważne są aktualizacje. Słuchawki będą działać, jak wcześniej.'}]},
+  {id: 'off', text: 'Wyłącz na stałe dla bezpieczeństwa', verdict: 'fine', risk: 0, fb: 'Niepotrzebne. Gdy system jest aktualny, Bluetooth nie jest luką. Po wyłączeniu nie zadziałają słuchawki Kuby.'}]},
  {id: 'firewall', device: 'laptop', label: 'Zapora sieciowa Windows', options: [
   {id: 'on', text: 'Włączona', verdict: 'fine', risk: 0, fb: 'To jest w porządku — zapora blokuje niechciane połączenia z sieci.'},
   {id: 'off', text: 'Wyłącz, bo gra wolniej się łączy', verdict: 'trap', risk: 6, fb: 'Pułapka. Zapora nie spowalnia gry. Jeśli gra potrzebuje dostępu, Windows zapyta o zgodę dla tej jednej gry.'}]}
@@ -299,17 +300,17 @@ export function auditResult(st = {}) {
 // ---------- Plan „5 rzeczy na dziś” (samoocena, bez punktów) ----------
 export const PLAN_SIZE = 5;
 export const planItems = [
- {id: 'lock', text: 'Blokada ekranu: PIN z 6 cyfr + odcisk palca lub twarz', where: 'Telefon: Ustawienia → Zabezpieczenia (lub Face ID i kod) → Blokada ekranu'},
- {id: 'osupdate', text: 'Aktualizacje telefonu: zainstalowane i automatyczne', where: 'Telefon: Ustawienia → System → Aktualizacja oprogramowania'},
+ {id: 'lock', text: 'Blokada ekranu: PIN z 6 cyfr + odcisk palca lub twarz', where: 'Android: Ustawienia → Zabezpieczenia → Blokada ekranu. iPhone: Ustawienia → Face ID i kod'},
+ {id: 'osupdate', text: 'Aktualizacje telefonu: zainstalowane i automatyczne', where: 'Android: Ustawienia → System → Aktualizacja oprogramowania. iPhone: Ustawienia → Ogólne → Uaktualnienia'},
  {id: 'backup', text: 'Automatyczna kopia zdjęć', where: 'Telefon: aplikacja Zdjęcia/Galeria → Kopia zapasowa (przez Wi-Fi)'},
  {id: 'mfa', text: 'Logowanie dwuetapowe na mailu, Instagramie, TikToku', where: 'W każdej aplikacji: Ustawienia → Bezpieczeństwo → Weryfikacja dwuetapowa'},
  {id: 'manager', text: 'Menedżer haseł i różne hasła do ważnych kont', where: 'Wbudowany w telefon lub przeglądarkę: Ustawienia → Hasła'},
- {id: 'phrase', text: 'Nowe hasło-fraza do maila (najważniejsze konto)', where: 'Ustawienia konta pocztowego → Hasło'},
+ {id: 'phrase', text: 'Nowe, długie hasło z kilku słów do maila (najważniejsze konto)', where: 'Ustawienia konta pocztowego → Hasło'},
  {id: 'apps', text: 'Przegląd aplikacji: usunąć te spoza sklepu i z dziwnymi uprawnieniami', where: 'Telefon: Ustawienia → Aplikacje → Uprawnienia (SMS, ułatwienia dostępu)'},
  {id: 'sources', text: 'Wyłączone instalowanie z nieznanych źródeł', where: 'Android: Ustawienia → Aplikacje → Specjalny dostęp → Instalowanie nieznanych aplikacji'},
  {id: 'find', text: 'Włączone lokalizowanie zgubionego telefonu', where: 'Telefon: Ustawienia → Zabezpieczenia → Znajdź urządzenie (Znajdź mój)'},
  {id: 'wifi', text: 'Wi-Fi w domu: WPA2/WPA3 i hasło inne niż 12345678 (z osobą, która zarządza routerem)', where: 'Naklejka na routerze albo panel routera — zawsze za zgodą właściciela'},
- {id: 'winupdate', text: 'Windows Update włączony + godziny aktywne', where: 'Windows: Ustawienia → Windows Update → Opcje zaawansowane → Godziny aktywne'},
+ {id: 'winupdate', text: 'Windows Update włączony i ustawione godziny aktywności', where: 'Windows: Ustawienia → Windows Update → Opcje zaawansowane → Godziny aktywności (albo „Godziny aktywnego użytkowania”)'},
  {id: 'disk', text: 'Szyfrowanie dysku w laptopie', where: 'Windows: Ustawienia → Prywatność i zabezpieczenia → Szyfrowanie urządzenia'}
 ];
 export function setPlan(st = {}, id, status) {
