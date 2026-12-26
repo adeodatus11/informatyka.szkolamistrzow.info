@@ -15,13 +15,13 @@ export const tickets = [
     ],
     solutions: [
       {text: 'Przeinstaluj sterownik karty graficznej w laptopie.', why: 'To potrwa kilkanaście minut i nic nie da: laptop wyświetla obraz, a projektor „słucha” innego wejścia.'},
-      {text: 'Przełącz źródło w projektorze na HDMI 2 (przycisk Source/Input), a w razie potrzeby na laptopie Win+P → Duplikuj.', ok: true, why: 'Projektor czekał na sygnał z HDMI 1, a kabel jest w HDMI 2. Wybór źródła i Win+P (Tylko ekran komputera / Duplikuj / Rozszerz / Tylko drugi ekran) rozwiązują większość przypadków „brak sygnału”.'},
+      {text: 'Przełącz źródło obrazu w projektorze na HDMI 2.', ok: true, why: 'Projektor czekał na sygnał z HDMI 1, a kabel jest w HDMI 2. Zmienisz to przyciskiem Source lub Input. Gdy obrazu dalej nie ma, naciśnij na laptopie Win+P i wybierz „Duplikuj”.'},
       {text: 'Wymień projektor na zapasowy z magazynu.', why: 'Projektor działa — przecież wyświetla komunikat. Wymiana to strata czasu.'},
       {text: 'Zrestartuj szkolny router.', why: 'Obraz z laptopa idzie do projektora kablem HDMI, nie przez sieć. Restart routera odetnie internet całej szkole.'},
     ],
     replies: [
       {text: 'Źródło sygnału miało niezgodny kanał wejściowy, a EDID nie wynegocjował trybu.', why: 'Żargon. Pani Ewa nie wie, co zrobić następnym razem.'},
-      {text: 'Projektor był ustawiony na inne wejście. Przełączyłem na HDMI 2 — gdyby znów był brak sygnału, przycisk Source na pilocie.', ok: true, why: 'Konkretnie: co było źle, co zrobiłeś i co zrobić następnym razem.'},
+      {text: 'Projektor czekał na innym wejściu. Teraz jest na HDMI 2. Następnym razem wystarczy przycisk Source na pilocie.', ok: true, why: 'Konkretnie: co było źle, co zrobiłeś i co zrobić następnym razem.'},
       {text: 'Serio? To podstawa, każdy powinien to umieć.', why: 'Protekcjonalnie. Następnym razem ktoś będzie się bał poprosić o pomoc — i problem urośnie.'},
     ]},
   {id: '102', icon: 'board', title: 'Film na monitorze interaktywnym bez dźwięku', from: 'Pan Tomek, biologia', urgency: 'Trwa lekcja',
@@ -36,13 +36,13 @@ export const tickets = [
       {q: 'Czy monitor nie jest wyciszony i jaką ma głośność?', a: 'Głośność monitora 40%, bez wyciszenia.', key: true},
     ],
     solutions: [
-      {text: 'Podkręć głośność laptopa do 100%.', why: 'Dźwięk dalej leci do głośników laptopa — będzie tylko głośniej przy biurku.'},
+      {text: 'Podkręć głośność w laptopie do stu procent.', why: 'Dźwięk dalej leci do głośników laptopa — będzie tylko głośniej przy biurku.'},
       {text: 'Wymień kabel HDMI na nowy.', why: 'Obraz przechodzi, więc kabel działa. HDMI przesyła też dźwięk — problem jest w wyborze urządzenia wyjściowego.'},
       {text: 'Podłącz głośnik Bluetooth z telefonu ucznia.', why: 'Obejście, nie naprawa — i cudzy sprzęt. Jutro problem wróci.'},
-      {text: 'W ustawieniach dźwięku Windows zmień urządzenie wyjściowe na monitor (HDMI).', ok: true, why: 'Windows wysyłał dźwięk do wbudowanych głośników. Wyjście „monitor (HDMI)” kieruje dźwięk tam, gdzie jest obraz.'},
+      {text: 'Ustaw w Windows monitor (HDMI) jako wyjście dźwięku.', ok: true, why: 'Windows wysyłał dźwięk do wbudowanych głośników. Wyjście „monitor (HDMI)” kieruje dźwięk tam, gdzie jest obraz.'},
     ],
     replies: [
-      {text: 'Dźwięk szedł do głośników laptopa. Przestawiłem wyjście na monitor — to się wybiera po kliknięciu ikony głośnika na pasku.', ok: true, why: 'Jasno i z instrukcją na przyszłość.'},
+      {text: 'Dźwięk szedł do laptopa, teraz idzie do monitora. Wybiera się to po kliknięciu ikony głośnika na pasku.', ok: true, why: 'Jasno i z instrukcją na przyszłość.'},
       {text: 'Trzeba było ogarnąć endpoint audio w mikserze, bo sink był na Realteku.', why: 'Żargon. Pan Tomek nic z tego nie wyniesie.'},
       {text: 'Nie moja wina, że nikt tu nie umie obsługiwać sprzętu.', why: 'Obraźliwie. Kompetencja bez kultury = nikt nie chce z Tobą pracować.'},
     ]},
@@ -59,14 +59,14 @@ export const tickets = [
     ],
     solutions: [
       {text: 'Kliknij „Drukuj” jeszcze kilka razy — w końcu przejdzie.', why: 'Każde kliknięcie dokłada zadanie do zablokowanej kolejki. Stąd te 14 dokumentów.'},
-      {text: 'Wyczyść kolejkę: zatrzymaj usługę „Bufor wydruku”, usuń zablokowane zadania, uruchom usługę i wydrukuj raz jeszcze.', ok: true, why: 'Pierwsze zadanie zablokowało kolejkę. Po wyczyszczeniu bufora drukarka od razu rusza — i drukujesz jeden egzemplarz, nie 14.'},
+      {text: 'Wyczyść kolejkę wydruku i wyślij sprawdzian jeszcze raz.', ok: true, why: 'Pierwsze zadanie zablokowało pozostałe. Gdy nie da się go usunąć zwyczajnie, administrator zatrzymuje w Windows usługę „Bufor wydruku”, czyści kolejkę i uruchamia usługę ponownie.'},
       {text: 'Wyłącz drukarkę i zostaw do jutra — samo przejdzie.', why: 'Zablokowana kolejka jest w komputerze, nie w drukarce. Jutro dalej będzie stać, a sprawdzian jest dziś.'},
       {text: 'Odinstaluj pakiet biurowy.', why: 'Problem jest w kolejce wydruku systemu, a nie w programie, z którego drukujesz.'},
     ],
     replies: [
       {text: 'Kto klikał 14 razy? No właśnie.', why: 'Szukanie winnego nie drukuje sprawdzianu. Zostaje tylko zły klimat.'},
       {text: 'Spooler się wysypał, zrestartowałem serwis przez services.msc.', why: 'Żargon. Dla Ciebie jasne, dla pani Kasi — szyfr.'},
-      {text: 'Zablokował się pierwszy wydruk i trzymał resztę. Wyczyściłem kolejkę — sprawdzian już się drukuje. Jak coś utknie, proszę nie klikać „Drukuj” kilka razy, tylko dać znać.', ok: true, why: 'Wyjaśnia przyczynę i daje prostą zasadę na przyszłość.'},
+      {text: 'Pierwszy wydruk zablokował resztę. Kolejka jest czysta, sprawdzian już się drukuje. Gdy coś utknie, lepiej dać znać niż klikać jeszcze raz.', ok: true, why: 'Wyjaśnia przyczynę i daje prostą zasadę na przyszłość.'},
     ]},
   {id: '104', icon: 'wifi', title: 'Gość nie może połączyć się z Wi-Fi', from: 'Sekretariat — prelegent z firmy', urgency: 'Prezentacja za 15 min',
     symptom: '„Nasz gość, prelegent z firmy, nie może połączyć się z Wi-Fi. Prezentacja ma być online za kwadrans.”',
@@ -82,7 +82,7 @@ export const tickets = [
     solutions: [
       {text: 'Podaj gościowi hasło do sieci „Szkoła-Uczniowie”.', why: 'Goście mają osobną sieć celowo: nie widzą szkolnych drukarek, NAS ani komputerów. Haseł do sieci wewnętrznej się nie rozdaje.'},
       {text: 'Zrestartuj główny router szkoły.', why: 'Cała szkoła straci internet na kilka minut, a problem dotyczy logowania jednego laptopa.'},
-      {text: 'Otwórz przeglądarkę, żeby pojawił się portal logowania sieci gości, i wpisz kod z kartki.', ok: true, why: 'Sieć gości ma portal logowania. Dopóki nie wpiszesz kodu, widzisz „połączono, brak internetu”. Portal zwykle wyskakuje sam, a gdy nie — wystarczy otworzyć przeglądarkę.'},
+      {text: 'Otwórz przeglądarkę i wpisz kod z kartki na stronie logowania.', ok: true, why: 'Sieć gości ma portal logowania. Dopóki nie wpiszesz kodu, widzisz „połączono, brak internetu”. Portal zwykle wyskakuje sam, a gdy nie — wystarczy otworzyć przeglądarkę.'},
       {text: 'Udostępnij gościowi hotspot ze swojego telefonu.', why: 'Obejście na Twój pakiet danych i Twoją odpowiedzialność. Szkoła ma sieć dla gości — trzeba ją tylko poprawnie uruchomić.'},
     ],
     replies: [
@@ -105,10 +105,10 @@ export const tickets = [
       {text: 'Zainstaluj darmowy VPN, żeby ominąć filtr.', why: 'Łamie regulamin sieci szkoły, a darmowy VPN z reklamy potrafi zbierać dane. Technik nie obchodzi zabezpieczeń — nawet „na chwilę”.'},
       {text: 'Wyłącz zaporę Windows na tym komputerze.', why: 'Filtr OSE działa w sieci, nie w komputerze. Wyłączona zapora niczego nie odblokuje, za to osłabi ochronę.'},
       {text: 'Zmień serwer DNS w ustawieniach karty sieciowej na publiczny.', why: 'To też obchodzenie zabezpieczeń szkoły. Potrzebną stronę odblokowuje się oficjalnie.'},
-      {text: 'Zgłoś adres strony administratorowi (przez nauczyciela) z uzasadnieniem i poproś o odblokowanie; na teraz skorzystaj z materiału zapasowego.', ok: true, why: 'Filtr blokuje całe kategorie i czasem trafia w strony edukacyjne. Administrator może dodać wyjątek. Bezpieczna sieć działa przez zgłoszenia, nie obejścia.'},
+      {text: 'Zgłoś adres strony administratorowi i poproś o odblokowanie.', ok: true, why: 'Filtr blokuje całe kategorie i czasem trafia w strony edukacyjne. Administrator może dodać wyjątek. Do tego czasu Kuba pracuje na materiale zapasowym od nauczyciela.'},
     ],
     replies: [
-      {text: 'Filtr treści wrzucił stronę do kategorii „gry”. Zgłosiłem adres administratorowi z opisem projektu — do czasu odblokowania masz samouczek w PDF od nauczyciela.', ok: true, why: 'Wyjaśnia, dlaczego zablokowało, co zrobiłeś i jak pracować do czasu odblokowania.'},
+      {text: 'Filtr uznał samouczek za grę. Strona jest zgłoszona do odblokowania, a na razie masz go w PDF od nauczyciela.', ok: true, why: 'Wyjaśnia, dlaczego zablokowało, co zrobiłeś i jak pracować do czasu odblokowania.'},
       {text: 'Filtr kategoryzuje po adresie i reputacji domeny, a wyjątki dodaje admin w panelu.', why: 'Żargon i brak odpowiedzi na najważniejsze: co Kuba ma teraz zrobić.'},
       {text: 'Pewnie i tak chciałeś grać, a nie się uczyć.', why: 'Oskarżenie bez podstaw. Zgłaszający przestanie zgłaszać — i zainstaluje VPN.'},
     ]},
@@ -125,13 +125,13 @@ export const tickets = [
     ],
     solutions: [
       {text: 'Sprawdź pendrive na innym komputerze — może tam się nie instaluje.', why: 'Tak roznosi się złośliwe oprogramowanie. Podejrzany nośnik nie trafia do kolejnego komputera.'},
-      {text: 'Odłącz komputer od sieci (kabel), nie klikaj nic więcej, odłóż pendrive i od razu zgłoś administratorowi.', ok: true, why: 'Odcięcie od sieci zatrzymuje rozprzestrzenianie. Administrator sprawdzi ten komputer i pozostałe. Zgłoszenie to nie donos — to ochrona całej szkoły.'},
+      {text: 'Odłącz komputer od sieci i od razu zgłoś to administratorowi.', ok: true, why: 'Wyjęcie kabla sieciowego zatrzymuje rozprzestrzenianie. Nic więcej nie klikaj i odłóż pendrive. Administrator sprawdzi ten komputer i pozostałe.'},
       {text: 'Wyjmij pendrive i pracuj dalej, jakby nic się nie stało.', why: 'Program mógł już się zainstalować i działać w tle. Bez zgłoszenia nikt tego nie sprawdzi.'},
       {text: 'Uruchom skanowanie antywirusem i nikomu nie mów.', why: 'Antywirus nie wykrywa wszystkiego, a komputer jest w sieci szkoły. Incydent zawsze się zgłasza.'},
     ],
     replies: [
       {text: 'No brawo. Kto podłącza znalezione pendrive’y?', why: 'Ola już wie, że to był błąd. Po takiej odpowiedzi następnym razem nic nie powie — a to najgorszy scenariusz.'},
-      {text: 'Dobrze, że od razu powiedziałaś. Odłączyłem komputer od sieci, administrator go sprawdzi. Znalezione pendrive’y oddajemy w sekretariacie, nie podłączamy.', ok: true, why: 'Docenia zgłoszenie, mówi, co się dzieje, i daje zasadę na przyszłość.'},
+      {text: 'Dobrze, że mówisz od razu. Komputer jest odłączony, administrator go sprawdzi. Znalezione pendrive’y oddajemy w sekretariacie.', ok: true, why: 'Docenia zgłoszenie, mówi, co się dzieje, i daje zasadę na przyszłość.'},
       {text: 'Pewnie złapałaś trojana z autorunem, trzeba będzie zrobić reimage stacji.', why: 'Żargon i straszenie. Zgłaszający ma wiedzieć, co dalej, a nie się bać.'},
     ]},
 ];
@@ -145,7 +145,7 @@ export function questionFeedback(t, asked = []) {
   const weak = asked.filter(i => !t.questions[i].key).map(i => `„${t.questions[i].q}”`);
   const good = k >= 2;
   return {ok: good, points: good ? 1 : 0,
-    message: `Kluczowe pytania: ${k}/3.${weak.length ? ` Mało przydatne: ${weak.join(', ')} — nie przybliża do przyczyny.` : ''}${good ? ' Dobra diagnoza zaczyna się od dobrych pytań.' : ' Pytaj o objawy, połączenia i to, co widać na ekranie.'}`};
+    message: `Kluczowe pytania: ${k}/3.${weak.length ? ` Mało przydatne: ${weak.join(', ')}. Odpowiedź nie przybliża do przyczyny.` : ''}${good ? ' Dobra diagnoza zaczyna się od dobrych pytań.' : ' Pytaj o objawy, połączenia i to, co widać na ekranie.'}`};
 }
 export function checkSolution(t, i) { const s = t.solutions[i]; return {ok: !!s?.ok, message: s ? (s.ok ? `Dobrze. ${s.why}` : `Nie tędy. ${s.why}`) : 'Wybierz rozwiązanie.'}; }
 export function checkReply(t, i) { const r = t.replies[i]; return {ok: !!r?.ok, message: r ? (r.ok ? `Tak. ${r.why}` : `Spróbuj inaczej. ${r.why}`) : 'Wybierz odpowiedź.'}; }

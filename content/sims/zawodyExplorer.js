@@ -44,7 +44,7 @@ export const problemTasks=[
   answer:['3:2','8:2'],
   hintMissing:'Lena ma więcej niż jeden start. Każdy jej wiersz ma własną kopię klasy.',
   hintExtra:'Zmienia się tylko klasa — imię, nazwisko i czasy zostają.',
-  lesson:'Jedna zmiana = poprawki w każdym wierszu tej osoby. Przy 120 wynikach łatwo coś pominąć — i mamy kolejną sprzeczność.'}
+  lesson:'Jedna zmiana = poprawki w każdym wierszu tej osoby. Przy 61 wynikach łatwo coś pominąć i mamy kolejną sprzeczność.'}
 ];
 export function checkProblem(taskId,selected=[]){
  const t=problemTasks.find(x=>x.id===taskId);
@@ -52,7 +52,7 @@ export function checkProblem(taskId,selected=[]){
  const missing=t.answer.filter(a=>!sel.has(a)),extra=[...sel].filter(a=>!ans.has(a));
  if(!sel.size)return {ok:false,msg:'Nie zaznaczono żadnej komórki.',hint:'Kliknij komórkę w arkuszu — zaznaczy się na niebiesko. Kliknij ponownie, aby odznaczyć.'};
  if(!missing.length&&!extra.length)return {ok:true,msg:`Trafione: ${t.answer.map(cellName).join(' i ')}. To ${t.kind.toLowerCase()}.`,hint:t.lesson};
- if(extra.length&&!missing.length)return {ok:false,msg:`Za dużo: ${extra.length} ${extra.length===1?'komórka nie pasuje':'komórki nie pasują'}.`,hint:t.hintExtra};
+ if(extra.length&&!missing.length)return {ok:false,msg:`Za dużo: ${extra.length} ${extra.length===1?'komórka nie pasuje':extra.length<5?'komórki nie pasują':'komórek nie pasuje'}.`,hint:t.hintExtra};
  return {ok:false,msg:`Brakuje ${missing.length} z ${t.answer.length} komórek${extra.length?`, a ${extra.length} zaznaczono niepotrzebnie`:''}.`,hint:t.hintMissing};
 }
 export function problemResult(p={}){
@@ -77,9 +77,9 @@ export const relEnds=[
 ];
 export const cycleEnd=v=>v==='1'?'∞':v==='∞'?'?':'1';
 export const exploreTasks=[
- {id:'pk',title:'Klucze główne',text:'W każdej tabeli kliknij pole, które jest kluczem głównym (jednoznacznie wskazuje rekord). Ikony kluczy są ukryte — to Twoje zadanie.'},
- {id:'fk',title:'Klucze obce',text:'Kliknij pola, które są kluczami obcymi — wskazują rekord w innej tabeli.'},
- {id:'rel',title:'Relacje 1–∞',text:'Kliknij końce obu linii relacji i ustaw na każdym „1” albo „∞” (wiele). Podpowiedź: ile startów może mieć jeden zawodnik?'},
+ {id:'pk',title:'Klucze główne',text:'W każdej tabeli kliknij pole, które jest kluczem głównym, czyli ma inną wartość w każdym rekordzie.'},
+ {id:'fk',title:'Klucze obce',text:'Kliknij pola, które są kluczami obcymi, czyli wskazują rekord w innej tabeli.'},
+ {id:'rel',title:'Relacje 1–∞',text:'Kliknij końce obu linii relacji i ustaw na każdym „1” albo „∞” (wiele). Zastanów się: ile startów może mieć jeden zawodnik, a ilu zawodników ma jeden start?'},
  {id:'winner',title:'Kto wygrał?',text:'Znajdź zwyciężczynię 50 m stylem dowolnym dziewcząt, idąc po relacjach: Konkurencje → Wyniki → Zawodnicy. Zaznacz ją w tabeli Zawodnicy i kliknij „Zgłoś zwyciężczynię”.'}
 ];
 const tableOf=f=>f.split('.')[0];
@@ -97,9 +97,9 @@ export function checkPK(sel=[]){
 export function checkFK(sel=[]){
  const s=new Set(sel);
  const pk=[...s].filter(f=>PK.includes(f));
- if(pk.length)return {ok:false,msg:`${pk[0]} to klucz główny, a nie obcy.`,hint:'Klucz główny jest wskazywany. Klucz obcy wskazuje — stoi w tabeli, która „łączy” pozostałe.'};
+ if(pk.length)return {ok:false,msg:`${pk[0]} to klucz główny, a nie obcy.`,hint:'Klucz obcy to numer z innej tabeli. Która tabela korzysta z numerów zapisanych w dwóch pozostałych?'};
  const other=[...s].filter(f=>!FK.includes(f));
- if(other.length)return {ok:false,msg:`${other[0]} nie wskazuje innej tabeli.`,hint:'Klucze obce to pola id_… w tabeli Wyniki, które nie są jej kluczem głównym.'};
+ if(other.length)return {ok:false,msg:`${other[0]} nie wskazuje innej tabeli.`,hint:'To pole przechowuje zwykłą cechę, np. czas albo nazwisko. Szukaj pola z numerem, który prowadzi do innej tabeli.'};
  if(s.size<FK.length)return {ok:false,msg:`Znaleziono ${s.size} z ${FK.length} kluczy obcych.`,hint:'Wynik mówi, KTO płynął i W CZYM. Każda z tych informacji to osobny klucz obcy.'};
  return {ok:true,msg:'Wyniki.id_zawodnika wskazuje zawodnika, a Wyniki.id_konkurencji — konkurencję. Dlatego wynik nie przechowuje nazwiska ani stylu.'};
 }
@@ -108,17 +108,17 @@ export function checkRel(ends={}){
  if(!bad.length)return {ok:true,msg:'Zawodnicy 1–∞ Wyniki i Konkurencje 1–∞ Wyniki. Jeden zawodnik ma wiele startów, ale każdy start należy do jednego zawodnika.'};
  if(bad.some(e=>ends[e.id]==null||ends[e.id]==='?'))return {ok:false,msg:'Nie wszystkie końce linii są ustawione.',hint:'Kliknij każdy koniec obu linii, aż pokaże „1” albo „∞”.'};
  const e=bad[0];
- return {ok:false,msg:`Sprawdź koniec linii przy tabeli ${e.table}.`,hint:e.table==='Wyniki'?'Emilia Pietrzak ma 3 rekordy w Wyniki, a konkurencja nr 1 — 8. Po stronie Wyniki jest „wiele” (∞).':'Jeden wynik dotyczy dokładnie jednego zawodnika i jednej konkurencji — po tej stronie jest „1”.'};
+ return {ok:false,msg:`Sprawdź koniec linii przy tabeli ${e.table}.`,hint:e.table==='Wyniki'?'Emilia Pietrzak płynęła trzy razy. Ile jej rekordów jest w tabeli Wyniki: jeden czy wiele?':`Weź jeden rekord z tabeli Wyniki. Ile rekordów tabeli ${e.table} może wskazywać: jeden czy wiele?`};
 }
 export const WINNER_EVENT=1;
 export function checkWinner(id){
  if(id==null)return {ok:false,msg:'Najpierw zaznacz zawodniczkę w tabeli Zawodnicy.',hint:'Kliknij wiersz w arkuszu Zawodnicy, a potem „Zgłoś zwyciężczynię”.'};
  const w=D.winner(WINNER_EVENT);const z=D.swimmerById(id);
- if(Number(id)===w.id_zawodnika)return {ok:true,msg:`Tak! ${D.fullName(z)} (${z.klasa}), czas ${D.fmtTime(w.czas)} s. Przeszedłeś/-aś tę samą drogę co kwerenda: Konkurencje → Wyniki → Zawodnicy.`};
+ if(Number(id)===w.id_zawodnika)return {ok:true,msg:`Tak! ${D.fullName(z)} (${z.klasa}), czas ${D.fmtTime(w.czas)} s. Kwerenda idzie tą samą drogą: Konkurencje → Wyniki → Zawodnicy.`};
  const starts=D.wyniki.filter(r=>r.id_konkurencji===WINNER_EVENT&&r.id_zawodnika===Number(id));
- if(!starts.length)return {ok:false,msg:`${D.fullName(z)} nie startował(a) w 50 m dowolnym dziewcząt.`,hint:'W Konkurencje sprawdź id tej konkurencji, a w Wyniki szukaj rekordów z tym id_konkurencji.'};
- if(starts.some(r=>r.dyskwalifikacja==='tak'))return {ok:false,msg:`${D.fullName(z)} ma najlepszy czas (${D.fmtTime(starts[0].czas)}), ale dyskwalifikacja = tak.`,hint:'Zdyskwalifikowana zawodniczka nie jest klasyfikowana. Szukaj najlepszego czasu z dyskwalifikacja = nie.'};
- return {ok:false,msg:`${D.fullName(z)} startowała, ale to nie najlepszy czas.`,hint:'Porównaj czasy wszystkich wyników z id_konkurencji = 1. Najmniejszy czas wygrywa.'};
+ if(!starts.length)return {ok:false,msg:`${D.fullName(z)} nie startował${z.plec==='K'?'a':''} w 50 m dowolnym dziewcząt.`,hint:'W tabeli Konkurencje sprawdź numer tej konkurencji. Potem w tabeli Wyniki szukaj rekordów z tym numerem.'};
+ if(starts.some(r=>r.dyskwalifikacja==='tak'))return {ok:false,msg:`${D.fullName(z)} ma najlepszy czas (${D.fmtTime(starts[0].czas)}), ale dyskwalifikacja = tak.`,hint:'Taki start się nie liczy. Szukaj najlepszego czasu wśród rekordów, w których dyskwalifikacja = nie.'};
+ return {ok:false,msg:`${D.fullName(z)} startowała, ale to nie najlepszy czas.`,hint:'Zaznacz tę konkurencję w tabeli Konkurencje i posortuj powiązane wyniki po czasie. Sprawdź też kolumnę z dyskwalifikacją.'};
 }
 const exploreCheckers={pk:s=>checkPK(s.pk),fk:s=>checkFK(s.fk),rel:s=>checkRel(s.ends),winner:s=>checkWinner(s.pick)};
 export function applyExploreCheck(e={},taskId){
@@ -146,8 +146,8 @@ export const LENA={id_zawodnika:2,klasa:'1A'};
 export const NEW_SWIMMER={imie:'Tomasz',nazwisko:'Lis',plec:'M',klasa:'1C',rocznik:2011,id_konkurencji:2,czas:35.2};
 export const boardTasks=[
  {id:'add',title:'Spóźniony wynik',text:'Kartka od sędziego: Julia Wieczorek (3A), 50 m grzbietowym dziewcząt, 38,41 s. Dopisz ją w formularzu „Nowy wynik” i patrz na tablicę.'},
- {id:'edit',title:'Zmiana klasy',text:'Lena Wójcik przeszła do 1A (pamiętasz arkusz?). Popraw klasę raz — w formularzu Zawodnicy — i sprawdź tablicę.'},
- {id:'fk',title:'Zawodnik-widmo',text:'Tomasz Lis (M, 1C, rocznik 2011): 50 m dowolnym, 35,20 s — ale nie ma go w Zawodnicy. 1) Wpisz wynik w arkuszu Wyniki z id_zawodnika = 31. 2) Gdy baza odmówi: dodaj Tomka i zapisz wynik ponownie.'}
+ {id:'edit',title:'Zmiana klasy',text:'Lena Wójcik przeszła do 1A (pamiętasz arkusz?). Popraw klasę raz, w formularzu „Zawodnicy”, i sprawdź tablicę.'},
+ {id:'fk',title:'Zawodnik-widmo',text:'Tomasz Lis (M, 1C, rocznik 2011): 50 m dowolnym, 35,20 s. Nie ma go w tabeli Zawodnicy. 1) Wpisz jego wynik w arkuszu danych Wyniki z id_zawodnika = 31. Numer konkurencji stoi na przyciskach tablicy wyników. 2) Zobacz, co zrobi baza. Potem dodaj Tomasza w formularzu „Zawodnicy” i zapisz wynik jeszcze raz.'}
 ];
 export const ACCESS_FK_ERROR='Nie można dodać lub zmienić rekordu, ponieważ w tabeli „Zawodnicy” wymagany jest rekord pokrewny.';
 export function boardData(b={}){
@@ -155,7 +155,8 @@ export function boardData(b={}){
  const results=D.wyniki.concat(b.added||[]);
  return {swimmers,results};
 }
-export const nextResultId=b=>D.wyniki.length+(b.added?.length||0)+1;
+// Jak Autonumerowanie w Accessie: numer usuniętego rekordu nie wraca, więc id_wyniku nigdy się nie powtórzy.
+export const nextResultId=b=>Math.max(D.wyniki.length,...(b.added||[]).map(r=>r.id_wyniku),...(b.log||[]).filter(l=>l.type==='add').map(l=>l.id_wyniku))+1;
 export const nextSwimmerId=b=>D.zawodnicy.length+(b.newSwimmers?.length||0)+1;
 export const normClass=s=>String(s||'').trim().toUpperCase().replace(/\s+/g,'');
 // Próba zapisu wyniku. Zwraca {ok, state, msg, hint, error} — error = komunikat Accessa przy naruszeniu relacji.
@@ -166,9 +167,9 @@ export function addResult(b={},{id_zawodnika,id_konkurencji,czas,dq},source='for
  if(!String(id_zawodnika??'').trim()||!Number.isInteger(zid))return {ok:false,state:b,msg:'Podaj id_zawodnika (liczba całkowita).',hint:'Pole id_zawodnika jest typu Liczba.'};
  if(!Number.isInteger(kid)||!D.eventById(kid))return {ok:false,state:b,msg:'Nie można dodać lub zmienić rekordu, ponieważ w tabeli „Konkurencje” wymagany jest rekord pokrewny.',hint:'id_konkurencji musi wskazywać istniejącą konkurencję (1–8).',error:true};
  const t=D.parseTime(czas);
- if(t==null)return {ok:false,state:b,msg:'Wprowadzona wartość nie jest zgodna z typem danych Liczba w tej kolumnie.',hint:'Czas wpisz w sekundach z setnymi, np. 38,41.',error:true};
+ if(t==null)return {ok:false,state:b,msg:'Wprowadzona wartość nie jest zgodna z typem danych Liczba w tej kolumnie.',hint:'Czas wpisz w sekundach z setnymi, bez jednostki, np. 40,05.',error:true};
  if(!swimmers.some(z=>z.id_zawodnika===zid)){
-  return {ok:false,state:{...b,log:[...log,{type:'reject',id_zawodnika:zid,source}],rejected:[...(b.rejected||[]),zid]},msg:ACCESS_FK_ERROR,hint:`W tabeli Zawodnicy nie ma rekordu o id_zawodnika = ${zid}. Klucz obcy musi wskazywać istniejący rekord — tak działają więzy integralności.`,error:true};
+  return {ok:false,state:{...b,log:[...log,{type:'reject',id_zawodnika:zid,source}],rejected:[...(b.rejected||[]),zid]},msg:ACCESS_FK_ERROR,hint:`W tabeli Zawodnicy nie ma rekordu o id_zawodnika = ${zid}. Klucz obcy musi wskazywać istniejący rekord. To właśnie więzy integralności.`,error:true};
  }
  const rec={id_wyniku:nextResultId(b),id_zawodnika:zid,id_konkurencji:kid,czas:t,dyskwalifikacja:dq?'tak':'nie'};
  const next={...b,added:[...(b.added||[]),rec],log:[...log,{type:'add',id_wyniku:rec.id_wyniku,source,rec}]};
@@ -193,6 +194,12 @@ export function addSwimmer(b={},{imie,nazwisko,plec,klasa,rocznik}){
 }
 export function removeAdded(b={},id){return {...b,added:(b.added||[]).filter(r=>r.id_wyniku!==id),removedAny:true};}
 const same=(r,t)=>r.id_zawodnika===t.id_zawodnika&&r.id_konkurencji===t.id_konkurencji&&Math.abs(r.czas-t.czas)<0.001&&r.dyskwalifikacja==='nie';
+/** Uwaga po zapisie, który baza przyjęła, ale który nie zgadza się z kartką sędziego (null = wszystko w porządku). */
+export function boardNote(b={},rec){
+ if(rec?.id_zawodnika===JULIA.id_zawodnika&&!same(rec,JULIA))return 'Baza przyjęła rekord, ale nie zgadza się on z kartką sędziego. Usuń go w Dzienniku bazy (✕), porównaj konkurencję, czas i dyskwalifikację, a potem wpisz wynik jeszcze raz.';
+ if(!rec&&normClass(b.edits?.[LENA.id_zawodnika]?.klasa)!==LENA.klasa)return 'Zmiana jest zapisana, ale Lena Wójcik nadal nie jest w klasie 1A. Sprawdź wybraną osobę i klasę.';
+ return null;
+}
 export function boardTaskStatus(b={}){
  const added=b.added||[];
  const add=added.some(r=>same(r,JULIA));

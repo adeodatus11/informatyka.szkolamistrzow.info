@@ -162,28 +162,30 @@ function Board({sub,save}){
  const board=D.ranking(event,results,swimmers);
  const sorted=[...swimmers].sort((a,c)=>a.nazwisko.localeCompare(c.nazwisko,'pl')||a.imie.localeCompare(c.imie,'pl'));
  function apply(r,okText){
-  if(r.ok){save(r.state);if(r.rec?.id_konkurencji)setEvent(r.rec.id_konkurencji);setMsg({ok:true,text:r.msg,hint:okText});}
+  const note=r.ok&&Z.boardNote(r.state,r.rec);
+  if(note){save(r.state);setEvent(r.rec.id_konkurencji);setMsg({ok:false,text:r.msg,hint:note});}
+  else if(r.ok){save(r.state);if(r.rec?.id_konkurencji)setEvent(r.rec.id_konkurencji);setMsg({ok:true,text:r.msg,hint:okText});}
   else{if(r.state!==b)save(r.state);setMsg({ok:false,text:r.msg,hint:r.hint,access:r.error});}
  }
  function saveForm(ev){ev.preventDefault();if(!form.z||!form.k){setMsg({ok:false,text:'Wybierz zawodnika i konkurencję z list.'});return;}
   const r=Z.addResult(b,{id_zawodnika:form.z,id_konkurencji:form.k,czas:form.czas,dq:form.dq},'form');
-  if(r.ok){const place=D.ranking(r.rec.id_konkurencji,Z.boardData(r.state).results,Z.boardData(r.state).swimmers).find(x=>x.id_wyniku===r.rec.id_wyniku);apply(r,`Tablica przeliczyła się sama: ${place?.miejsce?`${place.miejsce}. miejsce`:'DSQ'}. Nazwiska nie przepisywałeś/-aś — wynik wskazuje zawodnika numerem ${r.rec.id_zawodnika}.`);setForm({z:'',k:'',czas:'',dq:false});}
+  if(r.ok){const place=D.ranking(r.rec.id_konkurencji,Z.boardData(r.state).results,Z.boardData(r.state).swimmers).find(x=>x.id_wyniku===r.rec.id_wyniku);apply(r,`Tablica przeliczyła się sama: ${place?.miejsce?`${place.miejsce}. miejsce`:'DSQ'}. Nazwiska nie trzeba było przepisywać, bo wynik wskazuje zawodnika numerem ${r.rec.id_zawodnika}.`);setForm({z:'',k:'',czas:'',dq:false});}
   else apply(r);}
  function saveRaw(ev){ev.preventDefault();const r=Z.addResult(b,{id_zawodnika:raw.z,id_konkurencji:raw.k,czas:raw.czas,dq:raw.dq},'sheet');if(r.ok){apply(r,'Rekord zapisany wprost w tabeli Wyniki. Tablica pokazuje go od razu.');setRaw({z:'',k:'',czas:'',dq:false});}else apply(r);}
- function saveEdit(ev){ev.preventDefault();const r=Z.editClass(b,edit.id,edit.klasa);if(r.ok){save(r.state);setMsg({ok:true,text:r.msg,hint:'Sprawdź tablicę w konkurencjach tej osoby — klasa zmieniła się wszędzie naraz.'});}else setMsg({ok:false,text:r.msg});}
+ function saveEdit(ev){ev.preventDefault();const r=Z.editClass(b,edit.id,edit.klasa);if(r.ok){const note=Z.boardNote(r.state);save(r.state);setMsg({ok:!note,text:r.msg,hint:note||'Sprawdź tablicę w konkurencjach tej osoby. Klasa zmieniła się wszędzie naraz.'});}else setMsg({ok:false,text:r.msg});}
  function saveNew(ev){ev.preventDefault();const r=Z.addSwimmer(b,nz);if(r.ok){save(r.state);setMsg({ok:true,text:r.msg,hint:`Teraz rekord Wyniki może wskazywać id_zawodnika = ${r.rec.id_zawodnika}. Dopisz wynik jeszcze raz.`});setNz({imie:'',nazwisko:'',plec:'',klasa:'',rocznik:''});}else setMsg({ok:false,text:r.msg});}
  const cur=edit.id?swimmers.find(z=>z.id_zawodnika===Number(edit.id)):null;
  const status=k=>st[k].passed;
  return <section className="zx" aria-label="Tablica wyników zawodów liczona z bazy">
   <Points score={res.score} max={res.max}>Zadania: <b>{['add','edit','fk'].filter(status).length}/3</b> · wynik Julii i klasa Leny: 2 pkt za pierwszym razem · zawodnik-widmo: 1 pkt za odrzucony zapis + 1 pkt za naprawę</Points>
-  <ol className="zx-btasks">{Z.boardTasks.map((t,i)=><li key={t.id} className={status(t.id)?'is-ok':''}><span className="zx-tnum" aria-hidden="true">{status(t.id)?'✓':i+1}</span><div><b>{t.title}</b>{status(t.id)&&<span className="sr-only"> — zaliczone</span>}<p>{t.text}</p>{t.id==='fk'&&st.fk.rejected&&!st.fk.fixed&&<p className="zx-step">Krok 1 ✓ — baza odmówiła. Teraz krok 2: dodaj zawodnika.</p>}</div></li>)}</ol>
+  <ol className="zx-btasks">{Z.boardTasks.map((t,i)=><li key={t.id} className={status(t.id)?'is-ok':''}><span className="zx-tnum" aria-hidden="true">{status(t.id)?'✓':i+1}</span><div><b>{t.title}</b>{status(t.id)&&<span className="sr-only"> — zaliczone</span>}<p>{t.text}</p>{t.id==='fk'&&st.fk.rejected&&!st.fk.fixed&&<p className="zx-step">Krok 1 ✓ Baza odmówiła. Teraz krok 2: dodaj zawodnika i wpisz jego wynik jeszcze raz.</p>}{t.id==='fk'&&!st.fk.rejected&&(b.newSwimmers||[]).length>0&&<p className="zx-step">Ten zawodnik jest już na liście, więc baza przyjmie jego wynik. Do zaliczenia brakuje jeszcze odmowy: wpisz w arkuszu danych Wyniki rekord z id_zawodnika = {Z.nextSwimmerId(b)}, którego nie ma.</p>}</div></li>)}</ol>
   <div className="zx-boardgrid">
    <div className="zx-forms">
     <form className="zx-form" onSubmit={saveForm} aria-labelledby="zx-f1"><div className="zx-ftitle" id="zx-f1"><Icon name="file" size={16}/>Formularz: Nowy wynik</div>
      <div className="zx-fbody">
       <label>Zawodnik<select value={form.z} onChange={e=>setForm({...form,z:e.target.value})}><option value="">(wybierz z listy)</option>{sorted.map(z=><option key={z.id_zawodnika} value={z.id_zawodnika}>{z.nazwisko} {z.imie} ({z.klasa})</option>)}</select></label>
       <label>Konkurencja<select value={form.k} onChange={e=>setForm({...form,k:e.target.value})}><option value="">(wybierz z listy)</option>{D.konkurencje.map(k=><option key={k.id_konkurencji} value={k.id_konkurencji}>{D.eventLabel(k)}</option>)}</select></label>
-      <label>Czas (s)<input inputMode="decimal" placeholder="np. 38,41" value={form.czas} onChange={e=>setForm({...form,czas:e.target.value.slice(0,8)})}/></label>
+      <label>Czas (s)<input inputMode="decimal" placeholder="np. 40,05" value={form.czas} onChange={e=>setForm({...form,czas:e.target.value.slice(0,8)})}/></label>
       <label className="zx-check"><input type="checkbox" checked={form.dq} onChange={e=>setForm({...form,dq:e.target.checked})}/>Dyskwalifikacja</label>
      </div>
      <div className="zx-fnav"><span aria-hidden="true">Rekord: ◂ {results.length+1} z {results.length+1} ▸</span><button type="submit" className="zx-btn is-default">Zapisz rekord</button></div>
@@ -215,16 +217,16 @@ function Board({sub,save}){
    <div className="zx-boardcol">
     <div className="zx-board"><div className="zx-bhead"><span>TABLICA WYNIKÓW</span><span className="zx-sim">symulacja</span></div>
      <p className="zx-bevent">{D.eventLabel(D.eventById(event))}</p>
-     <div className="zx-bevents" role="group" aria-label="Wybierz konkurencję">{D.konkurencje.map(k=><button key={k.id_konkurencji} type="button" aria-pressed={event===k.id_konkurencji} onClick={()=>setEvent(k.id_konkurencji)} aria-label={D.eventLabel(k)}>{evShort(k)}</button>)}</div>
+     <div className="zx-bevents" role="group" aria-label="Wybierz konkurencję">{D.konkurencje.map(k=><button key={k.id_konkurencji} type="button" aria-pressed={event===k.id_konkurencji} onClick={()=>setEvent(k.id_konkurencji)} aria-label={`${k.id_konkurencji}. ${D.eventLabel(k)}`}>{k.id_konkurencji}. {evShort(k)}</button>)}</div>
      <table className="zx-btable"><caption className="sr-only">Ranking: {D.eventLabel(D.eventById(event))}</caption><thead><tr><th scope="col">M.</th><th scope="col">Zawodnik</th><th scope="col">Klasa</th><th scope="col">Czas</th></tr></thead>
       <tbody>{board.map(r=><tr key={r.id_wyniku} className={`${addedIds.has(r.id_wyniku)?'is-new':''} ${r.miejsce&&r.miejsce<=3?'is-podium':''}`}><td>{r.miejsce?`${r.miejsce}.`:'DSQ'}</td><td>{r.imie} {r.nazwisko}{addedIds.has(r.id_wyniku)&&<em className="zx-tag">NOWY</em>}</td><td>{r.klasa}{editedIds.has(r.id_zawodnika)&&<em className="zx-tag is-edit">ZMIENIONO</em>}</td><td className="zx-num">{D.fmtTime(r.czas)}</td></tr>)}</tbody></table>
-     <p className="zx-bsrc">Źródło: kwerenda Ranking (Wyniki + Zawodnicy + Konkurencje), czas rosnąco, DSQ bez miejsca.</p>
+     <p className="zx-bsrc">Źródło: kwerenda Ranking (Wyniki + Zawodnicy + Konkurencje), czas rosnąco. DSQ to dyskwalifikacja, czyli start bez miejsca.</p>
     </div>
     <div role="status" className="zx-status" ref={statusRef}>{msg&&(msg.access?<div className="zx-msgbox"><div className="zx-mtitle">Access (symulacja)</div><div className="zx-mbody"><Icon name="warning" size={28}/><div><p>{msg.text}</p>{msg.hint&&<p className="zx-hint"><b>Co to znaczy:</b> {msg.hint}</p>}</div></div><div className="zx-mbtns"><button type="button" className="zx-btn is-default" onClick={()=>setMsg(null)}>OK</button></div></div>
     :<div className={`feedback ${msg.ok?'':'retry'}`}><Icon name={msg.ok?'check':'warning'}/><div><strong>{msg.text}</strong>{msg.hint&&<p className="zx-hint">{msg.hint}</p>}</div></div>)}</div>
    </div>
   </div>
-  {res.done&&<div className="zx-diagnosis is-ok"><h4><Icon name="check" size={20}/> Jedna zmiana — jedno miejsce</h4><p>Dopisałeś/-aś wynik bez przepisywania nazwiska, zmieniłeś/-aś klasę w jednej komórce, a baza nie wpuściła wyniku zawodnika-widma. Tak działają wyniki na zawodach, ligi e-sportowe i dziennik elektroniczny.</p></div>}
+  {res.done&&<div className="zx-diagnosis is-ok"><h4><Icon name="check" size={20}/> Jedna zmiana — jedno miejsce</h4><p>Nowy wynik nie wymagał przepisywania nazwiska, a klasa zmieniła się po poprawce w jednej komórce. Baza nie wpuściła też wyniku zawodnika-widma. Tak działają wyniki na zawodach, ligi e-sportowe i dziennik elektroniczny.</p></div>}
  </section>;
 }
 

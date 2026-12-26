@@ -7,13 +7,13 @@ import {orderOptions,optionKey} from './optionOrder.js';
 const fmt=n=>String(n).replace('.',',');
 const typeLabel={pdf:'PDF',docx:'DOCX',xlsx:'XLSX'};
 export const cheatSheet=[
- ['"dokładna fraza"','Tylko strony z dokładnie tym zdaniem, w tej kolejności.','"praca sezonowa"'],
- ['-słowo','Wyklucza strony z tym słowem.','słuchawki -sklep -cena'],
- ['site:','Szuka tylko na jednej stronie lub w domenie.','site:gov.pl · site:zs-przyklad.edu.pl'],
+ ['"dokładna fraza"','Tylko strony z dokładnie tym zdaniem, w tej kolejności.','"nie można odczytać dysku"'],
+ ['-słowo','Wyklucza strony z tym słowem.','jaguar zwierzę -samochód'],
+ ['site:','Szuka tylko na jednej stronie lub w domenie.','site:wikipedia.org · site:edu.pl'],
  ['filetype:','Tylko pliki danego typu.','filetype:pdf'],
- ['OR','Jedno albo drugie (wielkimi literami!).','"praca wakacyjna" OR "praca sezonowa"'],
+ ['OR','Jedno albo drugie (wielkimi literami!).','rower OR hulajnoga'],
  ['intitle:','Słowo musi być w tytule strony.','intitle:regulamin'],
- ['after: / before:','Strony nowsze / starsze niż data.','after:2026-09-01']
+ ['after: / before:','Strony nowsze / starsze niż data.','after:2026-01-31']
 ];
 
 export function CheatSheet(){return <details className="sl-cheat"><summary><Icon name="list" size={20}/>Ściąga operatorów</summary><table><thead><tr><th scope="col">Operator</th><th scope="col">Co robi</th><th scope="col">Przykład</th></tr></thead><tbody>{cheatSheet.map(([o,t,e])=><tr key={o}><th scope="row"><code>{o}</code></th><td>{t}</td><td><code>{e}</code></td></tr>)}</tbody></table><p className="small"><b>Nie działają już:</b> <code>+słowo</code> (od 2011 r. — zamiast tego użyj cudzysłowu), <code>~słowo</code> (od 2013 r.), <code>cache:</code> (od 2024 r.).</p></details>;}
@@ -64,20 +64,20 @@ function Missions({data,value={},onChange,answers={},lesson}){
  const trap=lastQuery&&missionTrap(m,lastQuery);const done=missionComplete(st,m);
  return <div className="sl-sim">
   <div className="sl-top"><span className="sl-logo" aria-hidden="true">Szukajka</span><span className="sl-score" aria-live="polite">Punkty: <b>{fmt(res.score)}</b>/{res.max} · misje: {res.completed}/{list.length}</span></div>
-  {boss&&<p className="sl-pair"><Icon name="group" size={20}/>Para: każdy wybiera inną misję (A lub B). Do zaliczenia wystarczy jedna — druga to bonus +1 pkt. Na koniec wyjaśnij partnerowi swoje zapytanie.</p>}
-  <nav className="sl-missions" aria-label="Misje">{list.map(x=>{const s=ms[x.id];const ok=missionComplete(s,x);return <button key={x.id} className={`${x.id===active?'current':''} ${ok?'solved':''}`} aria-current={x.id===active?'step':undefined} onClick={()=>{setActive(x.id);setText((ms[x.id]?.queries||[]).at(-1)||'');setOpen(null);setMsg(null);}}><span className="sl-mnum">{ok?<Icon name="check" size={16}/>:<Icon name="search" size={16}/>}</span><span><b>{x.title}</b><small>{ok?`${missionScore(s,x)} pkt · ${s.foundAfter} zap.`:`par: ${x.par} ${x.par===1?'zapytanie':'zapytania'}`}</small></span></button>;})}</nav>
+  {boss&&<p className="sl-pair"><Icon name="trophy" size={20}/>Wybierz misję A albo B. Do zaliczenia etapu wystarczy jedna, a druga daje dodatkowy punkt, jeśli brakuje Ci do trzech. Na koniec wyjaśnij niżej swoje zapytanie.</p>}
+  <nav className="sl-missions" aria-label="Misje">{list.map(x=>{const s=ms[x.id];const ok=missionComplete(s,x);return <button key={x.id} className={`${x.id===active?'current':''} ${ok?'solved':''}`} aria-current={x.id===active?'step':undefined} onClick={()=>{setActive(x.id);setText((ms[x.id]?.queries||[]).at(-1)||'');setOpen(null);setMsg(null);}}><span className="sl-mnum">{ok?<Icon name="check" size={16}/>:<Icon name="search" size={16}/>}</span><span><b>{x.title}</b><small>{ok?`${missionScore(s,x)} pkt · ${s.foundAfter} zap.`:`cel: ${x.par} ${x.par===1?'zapytanie':'zapytania'}`}</small></span></button>;})}</nav>
   <div className="sl-mission"><p className="sl-prompt"><Icon name="book" size={20}/>{m.prompt}</p>
    <details className="sl-hint"><summary>Podpowiedź (bez utraty punktów)</summary><p>{m.hint}</p>{st.queries.length>=3&&!done&&<p>Przykładowe zapytanie: <code>{m.operatorHint}</code></p>}</details>
   </div>
   <Chrome query={lastQuery}>
-   <form className="sl-form" onSubmit={submit} role="search"><label htmlFor={`${data.id}-q`} className="sr-only">Zapytanie do wyszukiwarki</label><input id={`${data.id}-q`} type="search" autoComplete="off" spellCheck="false" value={text} onChange={e=>setText(e.target.value)} placeholder="Wpisz zapytanie, np. słuchawki -sklep"/><button className="btn" type="submit"><Icon name="search" size={18}/>Szukaj</button></form>
-   <p className="sl-counter">Zapytania w tej misji: <b>{st.queries.length}</b> · par: {m.par} (≤ par = 3 pkt, ≤ par+2 = 2 pkt, więcej = 1 pkt)</p>
+   <form className="sl-form" onSubmit={submit} role="search"><label htmlFor={`${data.id}-q`} className="sr-only">Zapytanie do wyszukiwarki</label><input id={`${data.id}-q`} type="search" autoComplete="off" spellCheck="false" value={text} onChange={e=>setText(e.target.value)} placeholder="Wpisz zapytanie i naciśnij Enter"/><button className="btn" type="submit"><Icon name="search" size={18}/>Szukaj</button></form>
+   <p className="sl-counter">Zapytania w tej misji: <b>{st.queries.length}</b> · do {m.par} = 3 pkt, do {m.par+2} = 2 pkt, więcej = 1 pkt</p>
    {trap&&<p className="sl-warning"><Icon name="warning" size={18}/>{trap.text}</p>}
    {open?<Preview doc={docs.find(d=>d.id===open)} onBack={()=>{setOpen(null);setMsg(null);}} onChoose={()=>choose(open)} chosenFeedback={msg&&<div className={`sl-feedback ${msg.ok?'ok':'retry'}`} role="status"><Icon name={msg.ok?'check':'warning'} size={20}/><p>{msg.text}</p></div>}/>
     :<Results result={result} clicked={st.clicks||[]} onOpen={id=>{setOpen(id);setMsg(null);}}/>}
    {!lastQuery&&<p className="muted">Wpisz pierwsze zapytanie. Wynik = kliknięcie właściwej strony.</p>}
   </Chrome>
-  {st.found&&m.check&&<fieldset className="sl-check"><legend>{m.check.question}</legend><div className="choices">{orderOptions(optionKey('searchLab',`${m.id}:check`,m.check.options),m.check.options).map(([i,o],pos)=><button key={o} data-option={i} className={`choice ${st.checkChoice===i?'selected':''}`} aria-pressed={st.checkChoice===i} disabled={st.checked&&i!==m.check.correct} onClick={()=>answerCheck(i)}><span className="choice-letter">{String.fromCharCode(65+pos)}</span><span>{o}</span></button>)}</div>{st.checkChoice!==undefined&&<div className={`sl-feedback ${st.checked?'ok':'retry'}`} role="status"><Icon name={st.checked?'check':'warning'} size={20}/><p>{st.checked?`${m.check.explanation} Misja zaliczona: +${missionScore(st,m)} pkt.`:'Nie — sprawdź dokładnie tekst źródła, nie odpowiedź AI ani forum. (−1 pkt, min. 1)'}</p></div>}</fieldset>}
+  {st.found&&m.check&&<fieldset className="sl-check"><legend>{m.check.question}</legend><div className="choices">{orderOptions(optionKey('searchLab',`${m.id}:check`,m.check.options),m.check.options).map(([i,o],pos)=><button key={o} data-option={i} className={`choice ${st.checkChoice===i?'selected':''}`} aria-pressed={st.checkChoice===i} disabled={st.checked&&i!==m.check.correct} onClick={()=>answerCheck(i)}><span className="choice-letter">{String.fromCharCode(65+pos)}</span><span>{o}</span></button>)}</div>{st.checkChoice!==undefined&&<div className={`sl-feedback ${st.checked?'ok':'retry'}`} role="status"><Icon name={st.checked?'check':'warning'} size={20}/><p>{st.checked?`${m.check.explanation} Misja zaliczona: +${missionScore(st,m)} pkt.`:'Jeszcze nie. Otwórz ponownie znalezioną stronę i poszukaj w jej tekście dokładnie tego, o co pytamy. (−1 pkt, najmniej 1)'}</p></div>}</fieldset>}
   {st.queries.length>0&&<section className="sl-history" aria-label="Historia zapytań"><h4>Twoje zapytania — co zmieniałeś?</h4><ol>{st.queries.map((q,i)=>{const d=i?diff(st.queries[i-1],q):null;return <li key={i}><code>{q}</code>{d&&(d.added.length||d.removed.length)?<small>{d.added.length?`dodano: ${d.added.join(' ')}`:''}{d.added.length&&d.removed.length?' · ':''}{d.removed.length?`usunięto: ${d.removed.join(' ')}`:''}</small>:null}</li>;})}</ol></section>}
   {done&&!open&&<div className="sl-feedback ok" role="status"><Icon name="trophy" size={20}/><p>Misja „{m.title}” zaliczona: {missionScore(st,m)} pkt. {list.some(x=>!missionComplete(ms[x.id],x))?'Wybierz kolejną misję powyżej.':'Wszystkie misje tego poziomu zaliczone!'}</p></div>}
   <CheatSheet/>
@@ -100,7 +100,7 @@ function Demo({data,value={},onChange}){
   {e.gap&&<fieldset className="sl-check"><legend>Uzupełnij lukę w zapytaniu</legend>
    <p className="sl-gap"><code>{e.gap.before}<span className="sl-blank">{gap.ok?e.gap.options[e.gap.correct]:'____'}</span>{e.gap.after}</code></p>
    <div className="sl-gap-options" role="group" aria-label="Brakujący operator">{orderOptions(optionKey('searchLab',`${e.id}:gap`,e.gap.options),e.gap.options).map(([i,o])=><button key={o} data-option={i} className={`choice ${gap.choice===i?'selected':''}`} aria-pressed={gap.choice===i} disabled={gap.ok&&i!==e.gap.correct} onClick={()=>{if(gap.ok)return;save({...value,gap:{choice:i,tries:(gap.tries||0)+1,ok:i===e.gap.correct}});}}><code>{o}</code></button>)}</div>
-   {gap.choice!==undefined&&<div className={`sl-feedback ${gap.ok?'ok':'retry'}`} role="status"><Icon name={gap.ok?'check':'warning'} size={20}/><p>{gap.ok?e.gap.explanation:'Nie ten. Szukasz operatora, który wybiera typ pliku.'}</p></div>}
+   {gap.choice!==undefined&&<div className={`sl-feedback ${gap.ok?'ok':'retry'}`} role="status"><Icon name={gap.ok?'check':'warning'} size={20}/><p>{gap.ok?e.gap.explanation:'Nie ten. Szukasz operatora, który zostawia tylko pliki danego rodzaju.'}</p></div>}
    {gap.ok&&<Chrome query={e.gap.before+e.gap.options[e.gap.correct]+e.gap.after}><Results result={search(e.gap.before+e.gap.options[e.gap.correct]+e.gap.after)}/></Chrome>}
   </fieldset>}
  </div>;

@@ -30,7 +30,7 @@ export const cases=[
   explain:'Klasyczna manipulacja: prawdziwa informacja (lokalny zakaz parkowania) przekręcona w sensację o zakazie jazdy. Emocje („PILNE”, „zanim usuną”) mają sprawić, że udostępnisz bez sprawdzania.',
   action:'Nie udostępniaj. Jeśli znajomi już to wrzucili — podeślij im link do oryginału. Post możesz zgłosić jako fałszywą informację.'},
  {id:'parcel',kind:'sms',title:'SMS o dopłacie',
-  frame:{app:'Wiadomości',author:'+48 732 118 904',time:'dziś, 14:12',text:'PaczkoPunkt: Twoja przesylka zostala wstrzymana. Brak doplaty 1,99 zl. Oplac w ciagu 24h, inaczej paczka wroci do nadawcy: https://paczkopunkt-dopłata.xyz/p/48213'},
+  frame:{app:'Wiadomości',author:'+48 732 118 904',time:'dziś, 14:12',text:'PaczkoPunkt: Twoja przesylka zostala wstrzymana. Brak doplaty 1,99 zl. Oplac w ciagu 24h, inaczej paczka wroci do nadawcy: https://paczkopunkt-doplata.xyz/p/48213'},
   clues:{
    who:'Nadawca to zwykły numer telefonu, nie nazwa firmy. A Ty… nic ostatnio nie zamawiałeś.',
    lateral:'CERT Polska regularnie ostrzega przed SMS-ami o „dopłacie do przesyłki”. To jeden z najczęstszych przekrętów w Polsce — zmienia się tylko nazwa firmy.',
@@ -43,9 +43,9 @@ export const cases=[
    {text:'W SMS-ie brakuje polskich znaków.',why:'To tylko poszlaka — prawdziwe SMS-y też często nie mają polskich znaków. Kluczowy jest adres linku i to, czego chce strona.'}],
   verdictHint:'Zadaj sobie pytanie: czy ta wiadomość chce ode mnie pieniędzy albo danych?',
   explain:'Oszustwo „na dopłatę”. Mała kwota, presja czasu (24h) i link do podobnie brzmiącej domeny. Po wpisaniu danych karty oszuści robią przelewy lub zakupy.',
-  action:'Nie klikaj. Przekaż SMS na numer 8080 (bezpłatnie) — CERT Polska zablokuje stronę. Potem usuń wiadomość. Jeśli już podałeś dane karty: od razu zadzwoń do banku i zastrzeż kartę.'},
+  action:'Nie klikaj. Przekaż SMS na numer 8080 (bezpłatnie) — CERT Polska sprawdzi stronę i może ją zablokować. Potem usuń wiadomość. Jeśli już podałeś dane karty: od razu zadzwoń do banku i zastrzeż kartę.'},
  {id:'deepfake',kind:'ad',title:'Reklama z youtuberem',
-  frame:{app:'Społecznościówka',author:'Finanse-Szybko-2931',handle:'Sponsorowane',time:'',text:'„Siema, tu Kuba Tech! Wpłaciłem 800 zł na platformę AI i po miesiącu wypłaciłem 12 000 zł. Gwarancja zysku, zostały ostatnie miejsca!”',media:'Nagranie wideo: Kuba Tech w swoim pokoju, mówi do kamery',stats:'Link: inwestuj-kuba-ai.top'},
+  frame:{app:'Społecznościówka',author:'Finanse-Szybko-2931',handle:'Sponsorowane',time:'',text:'„Siema, tu Kuba Tech! Wpłaciłem 800 zł na platformę AI i po miesiącu wypłaciłem 12 000 zł. Gwarancja zysku, zostały ostatnie miejsca!”',media:'Nagranie wideo: Kuba Tech w swoim pokoju, mówi do kamery',stats:'3,1 tys. polubień · Link: inwestuj-kuba-ai.top'},
   clues:{
    who:'Reklamę wykupił profil „Finanse-Szybko-2931”, a nie kanał Kuby Tech. Sam Kuba w najnowszym filmie ostrzega: „nie reklamuję żadnych inwestycji, to fejk”.',
    lateral:'NASK wykrył ok. 13 200 takich reklam z wizerunkiem 380 znanych osób. CSIRT KNF w 2025 r. zgłosił do blokady ponad 41 tys. fałszywych domen — 96% udawało „inwestycje”.',
@@ -90,7 +90,7 @@ export const cases=[
   explain:'Fałszywa oferta pracy. Nierealna stawka za nic, opłata wstępna i prośba o logowanie do banku. Czasem stawką są też Twoje konto i dane — możesz zostać „słupem”, a to przestępstwo.',
   action:'Nie płać, nie podawaj loginu do banku ani zdjęcia dowodu. Zablokuj i zgłoś profil, ostrzeż grupę i powiedz dorosłemu.'},
  {id:'rail',kind:'post',title:'Zniżka, która brzmi za dobrze',
-  frame:{app:'Społecznościówka',author:'Samorząd Uczniowski ZS Przykład',handle:'@su.zs.przyklad',time:'3 dni',text:'SERIO?! Uczniowie do 24. roku życia płacą za jednorazowy bilet na pociąg o 37% mniej. Wystarczy legitymacja albo mLegitymacja. Mało kto o tym wie!',stats:'Link: przejazdy-info.gov.pl/ulgi'},
+  frame:{app:'Społecznościówka',author:'Samorząd Uczniowski ZS Przykład',handle:'@su.zs.przyklad',time:'3 dni',text:'SERIO?! Uczniowie do 24. roku życia płacą za jednorazowy bilet na pociąg o 37% mniej. Wystarczy legitymacja albo mLegitymacja. Mało kto o tym wie!',stats:'212 komentarzy · Link: przejazdy-info.gov.pl/ulgi'},
   clues:{
    who:'Profil samorządu uczniowskiego szkoły, działa od 6 lat, podpisany przez opiekuna. W poście jest link do źródła.',
    lateral:'To samo mówią oficjalne cenniki przewoźników i strona rządowa o ulgach: uczniowie szkół ponadpodstawowych do 24 lat — 37% na bilety jednorazowe, 49% na miesięczne imienne.',
@@ -128,12 +128,12 @@ export function addTool(st={},tool){const used=st.tools||[];return used.includes
 export function verdictFeedback(caseData,choice){
  if(choice===caseData.answer)return 'Dobrze! Teraz wskaż najmocniejszy dowód.';
  const hints={
-  'scam>fake':'To nie jest zwykły fałsz — ktoś chce od Ciebie pieniędzy lub danych. Takie przypadki oznaczamy jako oszustwo.',
-  'fake>scam':'Czy ktoś tu prosi o pieniądze lub dane? Nie. To przekręcona informacja, a nie próba wyłudzenia.',
+  'scam>fake':'Ta wiadomość nie tylko przekręca fakty. Ktoś chce od Ciebie pieniędzy lub danych.',
+  'fake>scam':'Poszukaj miejsca, w którym ktoś prosi Cię o pieniądze albo dane. Nie ma go?',
   'true>fake':'Sprawdziłeś, co piszą inni? Niezależne źródła potwierdzają tę informację.',
   'true>scam':'Nikt nie prosi tu o pieniądze ani dane. Sprawdź, co mówią oficjalne źródła.',
-  'fake>true':'Porównaj post z oryginałem — mówią o tym samym?',
-  'scam>true':'Uważaj: wiadomość chce Twoich pieniędzy lub danych. Użyj narzędzia „Sprawdź adres i datę”.'
+  'fake>true':'Porównaj post z oryginałem. Czy mówią o tym samym?',
+  'scam>true':'Użyj narzędzia „Sprawdź adres i datę” i przeczytaj, dokąd prowadzi link i o co Cię proszą.'
  };
  return `${hints[`${caseData.answer}>${choice}`]||''} ${caseData.verdictHint}`.trim();
 }
