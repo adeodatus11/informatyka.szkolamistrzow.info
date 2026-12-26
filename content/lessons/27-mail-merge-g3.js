@@ -5,7 +5,7 @@ import base from './12-mail-merge.js';
 
 const fix=s=>typeof s==='string'?s.replace('Dwa pytania powtórkowe z lekcji 11','Dwa pytania powtórkowe z poprzednich lekcji (kwerendy w bazie Stomatolog i Zawody)').replace('Powtórka z lekcji 11:','Powtórka z poprzedniej lekcji:'):s;
 
-const sections=base.sections.map(s=>({...s,teacherNotes:fix(s.teacherNotes),activities:s.activities.map(a=>a.id==='m-crit'?{...a,question:fix(a.question)}:a.id==='m-param'?{...a,question:'Powtórka z kwerend (baza Zawody: [Podaj klasę:]): co robi kwerenda parametryczna?'}:a)}));
+const sections=base.sections.map(s=>({...s,teacherNotes:fix(s.teacherNotes),activities:s.activities.map(a=>a.id==='m-crit'?{...a,question:fix(a.question)}:a.id==='m-param'?{...a,question:'Powtórka z bazy Zawody: co robi kwerenda parametryczna?'}:a)}));
 
 import {normalizeLessonReferences} from '../lesson-references.js';
 const referencedLesson = {...base,id:'27',grade:3,order:10,sections};

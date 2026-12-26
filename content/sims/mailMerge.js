@@ -137,45 +137,58 @@ export function qualityChecks(project,state){
  const bad=docs.find(d=>leftovers.test(d.text)||d.issues.some(i=>i.type==='unknown'||i.type==='rule'));
  const out=[];
  const add=(id,label,ok,hint)=>out.push({id,label,ok,hint:ok?'':hint});
+ const badHint=d=>{const left=/\[[^\]\n]*\]/.exec(d.text)?.[0],un=d.issues.find(i=>i.type==='unknown');
+  if(left==='[powitanie]')return 'W tekście zostało [powitanie]. Zależy ono od osoby, więc zaznacz je razem z nawiasem i wstaw przez „Reguły”.';
+  if(left)return `W tekście zostało miejsce do uzupełnienia: ${left}. Zaznacz je razem z nawiasem i wybierz pole z menu „Wstaw pole scalania” albo wpisz własny tekst.`;
+  if(un)return `Pola „${un.field}” nie ma na liście adresatów. Usuń je z szablonu i wstaw właściwe z menu „Wstaw pole scalania”.`;
+  if(d.issues.some(i=>i.type==='rule'))return 'Reguła jest niepełna: brakuje warunku albo jednego z tekstów. Usuń ją i wstaw jeszcze raz przez „Reguły”.';
+  return 'W dokumencie został pojedynczy znak «, », [ albo ]. Usuń go z szablonu.';};
+ const salutationHint=(field,good)=>{const d=docs.find(x=>!good(x));
+  if(!docs.length)return 'Nie ma jeszcze dokumentów do sprawdzenia. Zacznij od wyboru adresatów.';
+  if(!d)return 'Zwrot do adresata ma wybierać reguła. Usuń wpisany ręcznie i wstaw „Reguły”, potem „Jeżeli…To…Inaczej…”.';
+  if(!templateRules(tpl).some(r=>r.kind==='JEŻELI'))return 'W szablonie nie ma reguły, która wybiera zwrot. Zaznacz [powitanie] i kliknij „Reguły”, potem „Jeżeli…To…Inaczej…”. Zastanów się, które pole z listy mówi, czy piszesz do kobiety.';
+  return `Zwrot nie pasuje w dokumencie dla: ${wrongFor(d)}. Reguła powinna sprawdzać pole ${field}. Zobacz na liście adresatów, jaką literą oznaczono tam kobiety, i porównaj ją z literą w regule.`;};
+ const wrongFor=d=>[d.rec.imie,d.rec.nazwisko].filter(Boolean).join(' ')||d.rec.osoba_kontaktowa;
  const minFields=project==='B'?3:2;
- add('fields',project==='B'?'Wszystkie pola podstawione (brak «», [ ], błędów) i co najmniej 3 różne pola':'Wszystkie pola podstawione — brak «», [ ] i błędów pól',
+ add('fields',project==='B'?'Każde miejsce uzupełnione (bez «», [ ] i błędów), a w liście co najmniej 3 różne pola':'Każde miejsce uzupełnione: bez «», [ ] i błędów',
   docs.length>0&&!bad&&fieldsUsed.size>=minFields,
-  !docs.length?'Brak dokumentów — sprawdź listę adresatów.':bad?(/\[/.test(bad.text)?'W tekście zostały miejsca w nawiasach [ ]. Zaznacz każde i wstaw w to miejsce pole scalania (lub wpisz własny tekst).':'Któreś pole ma błąd — nazwa pola musi istnieć w źródle danych. Wstawiaj pola przyciskiem „Wstaw pole scalania”.'):`Użyj co najmniej ${minFields} różnych pól scalania (teraz: ${fieldsUsed.size}).`);
+  !docs.length?'Nie powstał żaden dokument. Sprawdź, czy źródło danych jest wybrane i czy filtr nie usuwa wszystkich osób.':bad?badHint(bad):`Użyj co najmniej ${minFields} różnych pól scalania (teraz: ${fieldsUsed.size}).`);
  if(project==='A'){
-  const why=!state.source||state.source.table!=='Przypomnienia_jutro'&&state.source.table!=='Wizyty_z_pacjentami'?'Wybierz adresatów z bazy Stomatolog.accdb — najprościej kwerendę Przypomnienia_jutro (zrobiłeś ją na poprzedniej lekcji).':
-   state.docType!=='email'?'Rozpocznij korespondencję seryjną → Wiadomości e-mail. Przypomnienia idą e-mailem.':
-   ids.length>TARGET_A.length&&ids.some(id=>!TARGET_A.includes(id))&&docs.some(d=>!d.rec.email)?'Na liście są osoby bez e-maila — e-mail do nich nie dojdzie. Edytuj listę adresatów → Filtruj: email „Nie jest puste” albo Reguły → Pomiń rekord jeżeli… email jest puste.':
-   ids.some(id=>!TARGET_A.includes(id))?'Na liście są wizyty z innych dni. Tylko 7.10.2026 — użyj kwerendy Przypomnienia_jutro albo filtru.':
-   'Brakuje kogoś z jutrzejszych pacjentów z e-mailem. Sprawdź pola wyboru w Edytuj listę adresatów.';
+  const why=!state.source||state.source.table!=='Przypomnienia_jutro'&&state.source.table!=='Wizyty_z_pacjentami'?'Potrzebna jest lista wizyt z jednego dnia. Kliknij „Wybierz adresatów”, otwórz bazę Stomatolog.accdb i poszukaj kwerendy, której nazwa mówi o jutrze.':
+   state.docType!=='email'?'Lista jest wybrana, ale typ dokumentu się nie zgadza. Przypomnienia mają iść pocztą elektroniczną. Zmień typ w menu „Rozpocznij korespondencję seryjną”.':
+   ids.length>TARGET_A.length&&ids.some(id=>!TARGET_A.includes(id))&&docs.some(d=>!d.rec.email)?`Na liście są osoby bez e-maila: ${docs.filter(d=>!d.rec.email).slice(0,3).map(wrongFor).join(', ')}. Otwórz „Edytuj listę adresatów”, potem „Filtruj…” i wybierz pole email. Które porównanie zostawi tylko wypełnione pola?`:
+   ids.some(id=>!TARGET_A.includes(id))?'Na liście są wizyty z innych dni. Wróć do „Wybierz adresatów” i poszukaj kwerendy tylko z jutrzejszymi wizytami.':
+   'Brakuje kogoś z jutrzejszych pacjentów, którzy mają e-mail. Otwórz „Edytuj listę adresatów” i sprawdź pola wyboru oraz filtr.';
   add('recipients','Wiadomości e-mail tylko do 4 osób z wizytą 7.10.2026, które mają e-mail',state.docType==='email'&&sameSet(ids,TARGET_A),why);
   add('salutation','Zwrot zgodny z płcią: Pani / Pan',docs.length>0&&docs.every(d=>d.rec.plec==='K'?FEM.test(d.text)&&!MASC.test(d.text):MASC.test(d.text)&&!FEM.test(d.text)),
-   'Reguły → Jeżeli…To…Inaczej…: plec równa się K → „Szanowna Pani”, w przeciwnym razie „Szanowny Panie”. Sprawdź wielką literę K.');
+   salutationHint('plec',d=>d.rec.plec==='K'?FEM.test(d.text)&&!MASC.test(d.text):MASC.test(d.text)&&!FEM.test(d.text)));
   add('dates','Data jako dd.MM.yyyy i godzina jako HH:mm',docs.length>0&&docs.every(d=>{const [day,time]=d.rec.termin.split(' ');return d.text.includes(formatPicture(d.rec.termin,'datetime','dd.MM.yyyy'))&&d.text.includes(time)&&!d.text.includes(day);}),
-   'Wstaw pole termin z formatem dd.MM.yyyy (data) i drugi raz z formatem HH:mm (godzina). Bez formatu Word pokaże „2026-10-07 09:30”.');
+   fieldsUsed.has('termin')?'Pole termin zawiera datę razem z godziną. Wstaw je dwa razy: raz w wersji z formatem daty, raz z formatem godziny. Wersję „bez formatu” usuń.':'W treści nie ma jeszcze pola termin. Zaznacz [data] i wybierz to pole w wersji z formatem daty. Z godziną zrób tak samo.');
  }else{
-  const why=!state.source||state.source.file!=='firmy_praktyki.xlsx'?'Wybierz adresatów → Użyj istniejącej listy… → firmy_praktyki.xlsx.':
-   ids.some(id=>!TARGET_B.includes(id))?'Na liście jest firma spoza branży informatyka. Filtruj: branza „Równa się” informatyka (albo odznacz ją).':'Brakuje którejś firmy z branży informatyka — sprawdź pola wyboru i filtr.';
+  const why=!state.source||state.source.file!=='firmy_praktyki.xlsx'?'Listę firm znajdziesz w arkuszu Excela. Kliknij „Wybierz adresatów”, a potem „Użyj istniejącej listy…”.':
+   ids.some(id=>!TARGET_B.includes(id))?`Na liście jest firma z innej branży: ${docs.find(d=>!TARGET_B.includes(d.rec._id))?.rec.nazwa}. Otwórz „Edytuj listę adresatów” i odznacz ją albo użyj filtru na polu branza.`:'Brakuje którejś firmy z branży informatyka. Otwórz „Edytuj listę adresatów” i sprawdź pola wyboru oraz filtr.';
   add('recipients','Tylko 5 firm z branży informatyka',sameSet(ids,TARGET_B),why);
   add('salutation','Powitanie z regułą: Szanowna Pani / Szanowny Panie',docs.length>0&&templateRules(tpl).some(r=>r.kind==='JEŻELI')&&docs.every(d=>d.rec.plec_osoby==='K'?d.text.includes('Szanowna Pani')&&!d.text.includes('Szanowny Pan'):d.text.includes('Szanowny Panie')&&!d.text.includes('Szanowna Pani')),
-   'Reguły → Jeżeli…To…Inaczej…: plec_osoby równa się K → „Szanowna Pani”, inaczej „Szanowny Panie”.');
+   salutationHint('plec_osoby',d=>d.rec.plec_osoby==='K'?d.text.includes('Szanowna Pani')&&!d.text.includes('Szanowny Pan'):d.text.includes('Szanowny Panie')&&!d.text.includes('Szanowna Pani')));
   add('dates','Data wysłania w formacie dd.MM.yyyy',docs.length>0&&fieldsUsed.has('data_wyslania')&&docs.every(d=>d.text.includes(formatPicture(d.rec.data_wyslania,'exceldate','dd.MM.yyyy'))&&!d.text.includes(rawValue(d.rec.data_wyslania,'exceldate'))),
-   fieldsUsed.has('data_wyslania')?'Excel przekazał datę jako 10/7/2026 (format amerykański). Wstaw pole data_wyslania z formatem dd.MM.yyyy.':'Wstaw pole data_wyslania (z formatem dd.MM.yyyy) w miejsce [data wysłania].');
+   fieldsUsed.has('data_wyslania')?'Data przyszła z Excela w zapisie amerykańskim: miesiąc, dzień, rok. Usuń to pole i wstaw je jeszcze raz w wersji z formatem.':'W liście nie ma jeszcze daty z arkusza. Zaznacz [data wysłania] i wybierz pole z datą w wersji z formatem.');
  }
  const glued=/»«|»\{|\}«/.test(tpl),anyField=fieldsUsed.size>0;
  const empty=docs.find(d=>d.issues.some(i=>i.type==='empty'));
- const gluedHint='Dwa pola stoją obok siebie bez spacji (np. «imie»«nazwisko» → „AdaTestowa”). Wstaw spację między nimi.';
- const emptyHint=empty?`Pole ${empty.issues.find(i=>i.type==='empty').field} jest puste u adresata ${[empty.rec.imie||empty.rec.nazwa,empty.rec.nazwisko].filter(Boolean).join(' ')}. Usuń to pole z treści albo odfiltruj takie rekordy.`:'Brak dokumentów do sprawdzenia.';
+ const gluedHint='Dwa pola stoją w szablonie jedno za drugim i wyrazy się zlepiają. Kliknij między znakami » i « i wpisz spację.';
+ const emptyHint=empty?`Pole ${empty.issues.find(i=>i.type==='empty').field} jest puste w dokumencie dla: ${[empty.rec.imie||empty.rec.nazwa,empty.rec.nazwisko].filter(Boolean).join(' ')}. Usuń to pole z treści albo odfiltruj takie rekordy.`:'Brak dokumentów do sprawdzenia.';
  if(project==='A'){
-  add('spaces','Spacje między polami (bez „AdaTestowa”)',docs.length>0&&anyField&&!glued,glued?gluedHint:anyField?'Brak dokumentów do sprawdzenia.':'W szablonie nie ma jeszcze żadnego pola scalania.');
+  add('spaces','Spacje między polami',docs.length>0&&anyField&&!glued,glued?gluedHint:anyField?'Brak dokumentów do sprawdzenia.':'W szablonie nie ma jeszcze żadnego pola scalania.');
   add('empty','Brak pustych wartości w treści',docs.length>0&&anyField&&!empty,anyField?emptyHint:'W szablonie nie ma jeszcze żadnego pola scalania.');
  }else add('clean','Spacje między polami i brak pustych wartości',docs.length>0&&anyField&&!glued&&!empty,glued?gluedHint:anyField?emptyHint:'W szablonie nie ma jeszcze żadnego pola scalania.');
  if(project==='B'){
   const lines=tpl.split('\n').map(l=>l.trim()).filter(Boolean),last=lines[lines.length-1]||'';
   const ok=last.length>=3&&!/[«»{}\[\]]/.test(last)&&!/^z poważaniem/i.test(last);
-  add('signature','Podpis ucznia pod listem',ok,'W ostatniej linii wpisz swoje imię i nazwisko (zamiast [Twoje imię i nazwisko]).');
+  add('signature','Podpis ucznia pod listem',ok,'List kończy się podpisem. W ostatniej linii zamień nawias na swoje imię i nazwisko.');
  }
  return out;
 }
+export const countWord=(n,one,few,many)=>`${n} ${n===1?one:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?few:many}`;
 export function mergeResult(project,state){
  const checks=qualityChecks(project,state),score=checks.filter(c=>c.ok).length,docs=mergeDocs(state);
  const n=docs.length,few=n%10>=2&&n%10<=4&&(n%100<12||n%100>14);

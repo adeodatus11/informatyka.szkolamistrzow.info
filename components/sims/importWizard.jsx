@@ -5,11 +5,14 @@ import * as W from '../../content/sims/importWizard.js';
 import './importWizard.css';
 
 const ITEMS={
- guided:[['source','Źródło: dołącz do tabeli Pacjenci'],['format','Format rozdzielany i ogranicznik'],['header','Nagłówki i kwalifikator tekstu'],['fields','Nazwy pól i „Pomiń”'],['dates','Kolejność dat DMR']],
+ guided:[['source','Dokąd trafią dane'],['format','Format i ogranicznik'],['header','Nagłówki i kwalifikator tekstu'],['fields','Nazwy pól i „Pomiń”'],['dates','Zapis dat']],
  demo:[['source','Luka 1: co zrobić z danymi'],['format','Luka 2: ogranicznik']]
 };
 const pts=it=>it?.ok?(it.first?1:0.5):0;
 const fmt=n=>String(n).replace('.',',');
+/** 1 rekord, 2 rekordy, 5 rekordów. */
+const count=(n,one,few,many)=>`${n} ${n===1?one:n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?few:many}`;
+const records=n=>count(n,'rekord','rekordy','rekordów');
 function mark(items={},key,ok){const p=items[key]||{attempts:0};if(p.ok)return items;return {...items,[key]:{attempts:p.attempts+1,ok,first:ok&&p.attempts===0}};}
 
 // ---------- Wspólne elementy okna Accessa ----------
@@ -59,7 +62,7 @@ function Wizard({data,value,onChange}){
 
  function pickMenu(kind){setMenu(false);
   if(kind==='text'){save({step:'source'},demo?{ok:true,text:'Otworzyło się okno „Pobieranie danych zewnętrznych — Plik tekstowy”.'}:null);return;}
-  setMsg({ok:false,text:kind==='excel'?`Plik ${file.name} ma rozszerzenie .csv — to plik tekstowy (wartości oddzielone znakami), a nie skoroszyt Excela. Wybierz „Plik tekstowy”.`:'To nie ten rodzaj pliku. Plik .csv to plik tekstowy.'});
+  setMsg({ok:false,text:kind==='excel'?`Plik ${file.name} da się otworzyć w Excelu, ale to nie jest skoroszyt Excela. Końcówka .csv oznacza zwykły tekst z wartościami rozdzielonymi znakiem.`:`Sprawdź końcówkę nazwy: ${file.name}. To zwykły tekst, a nie ${kind==='xml'?'plik XML':'strona internetowa'}.`});
  }
  function okSource(){const r=W.checkSource(mode,s);save({items:mark(v.items,'source',r.ok),...(r.ok?{step:'format'}:{})},{ok:r.ok,title:r.ok?'Dobrze.':'Jeszcze nie.',text:r.msg});}
  function nextFormat(){const r=W.checkFormat(s);if(!r.ok){save({items:mark(v.items,'format',false)},{ok:false,text:r.msg});return;}save({step:'delimiter'},null);}
@@ -68,17 +71,17 @@ function Wizard({data,value,onChange}){
   if(!d.ok){save({items},{ok:false,title:'Ogranicznik:',text:d.msg});return;}
   const h=W.checkHeader(mode,s);if(!demo)items=mark(items,'header',h.ok);
   if(!h.ok){save({items},{ok:false,text:h.msg});return;}
-  save({items,step:'finish'},{ok:true,text:demo?'Średnik pasuje — każda wartość jest w swojej kolumnie.':'Podgląd wygląda dobrze: osobne kolumny, bez cudzysłowów, nagłówki jako nazwy pól.'});
+  save({items,step:'finish'},{ok:true,text:demo?'Średnik pasuje: każda wartość jest w swojej kolumnie.':'Podgląd wygląda dobrze: osobne kolumny, bez cudzysłowów, nagłówki jako nazwy pól.'});
  }
  function finish(){
   const f=W.checkFields(mode,s);
   if(!f.ok){save({items:demo?v.items:mark(v.items,'fields',false)},{ok:false,title:'Import przerwany.',text:f.msg});if(f.access)setBox(f.access);return;}
   let items=demo?v.items:mark(v.items,'fields',true);
   if(!demo){const d=W.checkDates(s);
-   if(!d.ok){items=mark(items,'dates',false);const bad=W.runImport(mode,s);save({items,step:'dateFail',result:bad},{ok:false,title:`${bad.errors.length} błędów konwersji.`,text:d.msg});return;}
+   if(!d.ok){items=mark(items,'dates',false);const bad=W.runImport(mode,s);save({items,step:'dateFail',result:bad},{ok:false,title:`${count(bad.errors.length,'błąd','błędy','błędów')} konwersji.`,text:d.msg});return;}
    items=mark(items,'dates',true);}
   const result=W.runImport(mode,s);
-  save({items,step:'saved',result},{ok:true,title:'Import zakończony.',text:demo?'Access dołączył 2 rekordy do tabeli Lekarze.':`Access dołączył ${result.records.length} wierszy do tabeli Pacjenci. ${result.errors.length} ${result.errors.length===1?'wiersz miał błąd':'wiersze miały błędy'} — szczegóły w tabeli Pacjenci_ImportErrors.`});
+  save({items,step:'saved',result},{ok:true,title:'Import zakończony.',text:demo?'Access dołączył 2 rekordy do tabeli Lekarze.':`Access dołączył ${result.records.length} wierszy do tabeli Pacjenci. W jednym wierszu nie odczytał daty. Szczegóły są w tabeli Pacjenci_ImportErrors.`});
   if(result.errors.length)setBox(`Nie wszystkie dane zostały zaimportowane. Błędy zostały zapisane w tabeli „Pacjenci_ImportErrors” (${result.errors.length}).`);
  }
  const wizardButtons=(stepKey)=><>
@@ -103,7 +106,7 @@ function Wizard({data,value,onChange}){
   </fieldset>
  </Dialog>;
  if(v.step==='format')dialog=<Dialog dref={dref} title="Kreator importu tekstu" buttons={wizardButtons('format')}>
-  <p>Kreator stwierdził, że dane są w formacie rozdzielanym. Jeśli nie jest to prawidłowe, wybierz format, który lepiej opisuje dane.</p>
+  <p>Kreator stwierdził, że dane są w formacie rozdzielanym. Jeśli tak nie jest, wybierz format, który lepiej opisuje dane.</p>
   <fieldset className="iw-options" disabled={lock('format')}><legend className="sr-only">Format danych</legend>{[['delimited','Rozdzielany','Znaki, takie jak przecinek lub tabulator, rozdzielają poszczególne pola'],['fixed','Stała szerokość','Pola są wyrównane w kolumnach, a między nimi są spacje']].map(([k,l,d])=><label key={k} className="iw-option-inline"><input type="radio" name={`${data.id}-fmt`} checked={s.format===k} onChange={()=>set({format:k})}/><span><b>{l}</b> — {d}</span></label>)}</fieldset>
   <p className="iw-caption">Przykładowe dane z pliku: {file.path}</p>
   <pre className="iw-raw" tabIndex={0} aria-label="Surowa zawartość pliku">{file.text.split(/\r?\n/).filter(Boolean).map((l,i)=>`${i+1}  ${l}`).join('\n')}</pre>
@@ -122,7 +125,7 @@ function Wizard({data,value,onChange}){
   <label className="iw-inline iw-target">Importuj do tabeli:<input readOnly value={target}/></label>
   <label className="iw-check"><input type="checkbox" disabled/>Chcę, aby kreator przeanalizował tabelę po zaimportowaniu danych.</label>
   <p>Kreator zakończył analizę danych. Kliknij <b>Zakończ</b>, aby zaimportować dane.</p>
-  <p className="iw-caption">Pole {Object.keys(fieldTypes[target])[0]} ma typ Autonumerowanie — Access sam nada kolejne numery.</p>
+  <p className="iw-caption">Pole {Object.keys(fieldTypes[target])[0]} ma typ Autonumerowanie, więc Access sam nada kolejne numery.</p>
   {!demo&&<div className="iw-map"><p className="iw-caption">Nazwy pól, które odczyta Access (z nagłówka pliku lub z „Zaawansowane…”):</p><ul>{specs.map((f,i)=><li key={i} className={f.skip?'is-skip':Object.keys(fieldTypes[target]).includes(f.name)?'is-ok':'is-bad'}>{preview.header[i]} → <b>{f.skip?'(pomiń)':f.name}</b></li>)}</ul></div>}
  </Dialog>;
  if(v.step==='saved')dialog=<Dialog dref={dref} title="Pobieranie danych zewnętrznych — Plik tekstowy" buttons={<><B primary onClick={()=>save({step:'done'},{ok:true,title:demo?'Koniec pokazu.':'Import gotowy.',text:demo?'Teraz Twoja kolej: 13 zgłoszeń z formularza w następnym etapie.':'Zobacz poniżej tabelę Pacjenci i raport. Czy wszystko jest w porządku?'})}>{s.saveSteps?'Zapisz import':'Zamknij'}</B></>}>
@@ -132,8 +135,8 @@ function Wizard({data,value,onChange}){
   <label className="iw-check"><input type="checkbox" checked={s.saveSteps} onChange={e=>set({saveSteps:e.target.checked})}/>Zapisz kroki importu</label>
   {s.saveSteps&&<label className="iw-inline">Zapisz jako:<input value={s.stepsName} onChange={e=>set({stepsName:e.target.value.slice(0,40)})}/></label>}
  </Dialog>;
- if(v.step==='dateFail')dialog=<Dialog dref={dref} title="Pacjenci_ImportErrors : Tabela" buttons={<B primary onClick={()=>save({step:'finish',result:null},{ok:false,text:'Zaimportowane rekordy usunięto. Otwórz „Zaawansowane…” i ustaw Kolejność dat: DMR oraz Ogranicznik daty: „.”. Potem Zakończ.'})}>Usuń zaimportowane rekordy i popraw ustawienia</B>}>
-  <p>Access dołączył wiersze, ale <b>żadnej daty urodzenia</b> nie umiał odczytać — pole zostało puste. Tak wygląda tabela błędów:</p>
+ if(v.step==='dateFail')dialog=<Dialog dref={dref} title="Pacjenci_ImportErrors : Tabela" buttons={<B primary onClick={()=>save({step:'finish',result:null},{ok:false,text:'Zaimportowane rekordy usunięto. Kliknij „Zaawansowane…” i dopasuj „Kolejność dat” oraz „Ogranicznik daty” do zapisu 14.05.2007. Potem kliknij „OK” i „Zakończ”.'})}>Usuń zaimportowane rekordy i popraw ustawienia</B>}>
+  <p>{v.result.errors.length===12?<>Access dołączył wiersze, ale <b>żadnej daty urodzenia</b> nie umiał odczytać i zostawił te pola puste.</>:<>Access dołączył wiersze, ale <b>nie odczytał {count(v.result.errors.length,'daty','dat','dat')} urodzenia</b>, a w pozostałych zamienił dzień z miesiącem.</>} Tak wygląda tabela błędów:</p>
   <ErrorsTable errors={v.result.errors} max={180}/>
  </Dialog>;
 
@@ -158,12 +161,12 @@ function Wizard({data,value,onChange}){
      {!dialog&&!adv&&<Datasheet caption={`${target} : Tabela`} columns={tableCols} rows={[...(target==='Lekarze'?lekarze.filter(()=>done):targetRows),...(done&&!demo?imported:[])].map(r=>r)} highlightFrom={done&&!demo?targetRows.length:null} max={done?320:220}/>}
     </div>
    </div>
-   <p className="iw-statusbar">{v.step==='ribbon'?'Gotowy':'Kreator importu'} · {target}: {done?(demo?2:targetRows.length+imported.length):targetRows.length} rekordów</p>
+   <p className="iw-statusbar">{v.step==='ribbon'?'Gotowy':'Kreator importu'} · {target}: {records(done?(demo?2:targetRows.length+imported.length):targetRows.length)}</p>
   </div>
   {comment&&<aside className="iw-comment" aria-label="Komentarz do kroku"><strong>{comment[0]}</strong><p>{comment[1]}</p></aside>}
   <Feedback msg={msg}/>
-  {done&&!demo&&<div className="iw-report"><h4>Raport z importu</h4><p>Zaimportowano <b>{imported.length}</b> wierszy (Pacjenci: 20 → {20+imported.length}). Błędy importu: <b>{v.result.errors.length}</b> — tabela <b>Pacjenci_ImportErrors</b>:</p><ErrorsTable errors={v.result.errors}/>
-   <p><b>Ale to nie wszystko.</b> Kontroler danych (człowiek!) znalazł jeszcze {problems.length} problemy, których import <b>nie sprawdza</b> — Access przyjmie każdy tekst, nawet bez sensu:</p><ul className="iw-problems">{problems.map((p,i)=><li key={i}><Icon name="warning" size={18}/>{p.msg}</li>)}</ul><p className="small muted">Poprawisz to w następnym etapie.</p></div>}
+  {done&&!demo&&<div className="iw-report"><h4>Raport z importu</h4><p>Zaimportowano <b>{imported.length}</b> wierszy (Pacjenci: 20 → {20+imported.length}). Błędy importu: <b>{v.result.errors.length}</b>, zapisane w tabeli <b>Pacjenci_ImportErrors</b>:</p><ErrorsTable errors={v.result.errors}/>
+   <p><b>To nie wszystko.</b> Kontroler danych, czyli człowiek, znalazł jeszcze {count(problems.length,'problem','problemy','problemów')}. Import ich <b>nie sprawdza</b>, bo w pole tekstowe Access przyjmie każdy tekst:</p><ul className="iw-problems">{problems.map((p,i)=><li key={i}><Icon name="warning" size={18}/>{p.msg}</li>)}</ul><p className="small muted">Poprawisz to w następnym etapie.</p></div>}
  </div>;
 }
 function ErrorsTable({errors,max=240}){return <div className="iw-sheet-scroll" role="region" aria-label="Tabela Pacjenci_ImportErrors" tabIndex={0} style={{maxHeight:max}}><table className="iw-errors"><thead><tr><th scope="col">Błąd</th><th scope="col">Pole</th><th scope="col">Wiersz</th></tr></thead><tbody>{errors.length?errors.map((e,i)=><tr key={i}><td>{e.blad}</td><td>{e.pole}</td><td>{e.wiersz}</td></tr>):<tr><td colSpan={3}>(brak błędów)</td></tr>}</tbody></table></div>;}
@@ -184,18 +187,18 @@ function Advanced({file,s,onChange,onOk,revert}){
   </div>
   <p className="iw-h">Informacje o polach:</p>
   <div className="iw-sheet-scroll" role="region" aria-label="Informacje o polach" tabIndex={0}><table className="iw-fields"><thead><tr><th scope="col">Kolumna w pliku</th><th scope="col">Nazwa pola</th><th scope="col">Typ danych</th><th scope="col">Indeksowane</th><th scope="col">Pomiń</th></tr></thead><tbody>{specs.map((f,i)=><tr key={i}><td>{header[i]}</td><td><select aria-label={`Nazwa pola dla kolumny ${header[i]}`} value={f.name} disabled={f.skip} onChange={e=>setField(i,{name:e.target.value})}>{[...new Set([header[i],...targetFields])].map(n=><option key={n}>{n}</option>)}</select></td><td>{typeLabels[fieldTypes[file.table][f.name]]||'Krótki tekst'}</td><td>Nie</td><td><input type="checkbox" aria-label={`Pomiń kolumnę ${header[i]}`} checked={f.skip} onChange={e=>setField(i,{skip:e.target.checked})}/></td></tr>)}</tbody></table></div>
-  <p className="iw-caption">W prawdziwym Accessie nazwę pola wpisujesz z klawiatury — tu wybierasz ją z listy, żeby uniknąć literówek.</p>
+  <p className="iw-caption">W prawdziwym Accessie nazwę pola wpisujesz z klawiatury. Tu wybierasz ją z listy, żeby uniknąć literówek.</p>
  </div><div className="iw-dialog-buttons"><button type="button" className="iw-btn is-default" onClick={onOk}>OK</button><button type="button" className="iw-btn" onClick={revert}>Anuluj</button></div></div>;
 }
 
 const DEMO_NOTES={
  ribbon:['Krok 1. Skąd dane?','Karta „Dane zewnętrzne” → „Nowe źródło danych” → „Z pliku” → „Plik tekstowy”. Plik .csv to zwykły tekst: wartości oddzielone znakiem. Kliknij podświetlony przycisk.'],
- source:['Krok 2 — LUKA: Twoja decyzja','Tabela Lekarze już istnieje: ma pola, typy i relację z Wizytami, ale jest pusta. Co zrobić z danymi z pliku? Wybierz opcję i kliknij OK.'],
- format:['Krok 3. Format','Kreator sam rozpoznał format „Rozdzielany”: między wartościami stoją średniki. „Stała szerokość” jest dla plików, w których kolumny wyrównano spacjami (np. wydruki ze starych systemów). Kliknij „Dalej”.'],
- delimiter:['Krok 4 — LUKA: ogranicznik','Wybierz znak, który rozdziela pola — dobry ogranicznik daje równe kolumny w podglądzie. Podpowiedź: polski Excel zapisuje CSV ze średnikiem, bo przecinek jest u nas w liczbach (350,50 zł). „Pierwszy wiersz zawiera nazwy pól” jest zaznaczone, bo w wierszu 1 są nazwy: imie, nazwisko, specjalizacja — takie same jak w tabeli.'],
- finish:['Krok 5. Gdzie trafią dane?','Importuj do tabeli: Lekarze. Pole id_lekarza ma typ Autonumerowanie — Access sam nada numery 1 i 2. Kliknij „Zakończ”.'],
+ source:['Krok 2. Twoja decyzja','Tabela Lekarze już istnieje: ma pola, typy i relację z Wizytami, ale jest pusta. Co zrobić z danymi z pliku? Wybierz opcję i kliknij OK.'],
+ format:['Krok 3. Format','Kreator sam rozpoznał format „Rozdzielany”: wartości w wierszu oddziela stale ten sam znak. Znajdź go w podglądzie pliku, przyda się za chwilę. „Stała szerokość” jest dla plików, w których kolumny wyrównano spacjami. Kliknij „Dalej”.'],
+ delimiter:['Krok 4. Twoja decyzja: ogranicznik','Wybierz znak, który w pliku stoi między wartościami. Dobry ogranicznik daje w podglądzie trzy równe kolumny. W polskich plikach rzadko jest nim przecinek, bo używamy go w liczbach (350,50 zł). „Pierwszy wiersz zawiera nazwy pól” jest zaznaczone, bo w wierszu 1 stoją nazwy: imie, nazwisko, specjalizacja.'],
+ finish:['Krok 5. Gdzie trafią dane?','Importuj do tabeli: Lekarze. Pole id_lekarza ma typ Autonumerowanie, więc Access sam nada numery 1 i 2. Kliknij „Zakończ”.'],
  saved:['Krok 6. Zapisz kroki importu','Zaznacz, gdy ten sam plik będzie wracał co tydzień (np. zapisy z formularza). Potem import to jedno kliknięcie w „Zapisane importy”.'],
- done:['Gotowe','2 rekordy w tabeli Lekarze, 0 błędów, 30 sekund. Ręcznie: 6 pól do przepisania i ryzyko literówki w nazwisku.']
+ done:['Gotowe','W tabeli Lekarze są 2 rekordy, bez błędów. Przy ręcznym wpisywaniu to 6 pól i ryzyko literówki w nazwisku.']
 };
 
 // ---------- Etap poprawy ----------
@@ -211,17 +214,17 @@ function Fix({data,value,onChange,answers}){
  function save(patch){onChange({...v,...patch});}
  function edit(n,c,val){save({edits:{...v.edits,[`${n}:${c}`]:val}});}
  function toggle(n){const d=v.deleted.includes(n)?v.deleted.filter(x=>x!==n):[...v.deleted,n];save({deleted:d});}
- function run(){const r=W.evaluateFix(v);
-  const lastR={score:r.score,resolved:r.resolved,errors:r.errors,problems:r.problems.map(p=>p.msg),collateral:r.collateral,count:r.count,records:r.records};
+ function run(){const r=W.evaluateFix(v);const left=[...r.collateral,...r.unnoted,...r.problems.map(p=>p.msg)];if(!left.length&&!r.done)left.push(`W pliku jest ${r.count} wierszy, a powinno zostać 11. Wiersze 3 i 6 trzeba usunąć, a nie zmieniać.`);
+  const lastR={score:r.score,resolved:r.resolved,errors:r.errors,problems:[...r.unnoted,...r.problems.map(p=>p.msg)],collateral:r.collateral,count:r.count,records:r.records};
   onChange({...v,runs:v.runs+1,last:lastR,done:r.done,score:r.score,max:5,summary:r.done?`Zaimportowano ${r.count} pacjentów, 0 błędów`:`Poprawiono ${r.score}/5 typów problemów`});
-  setMsg(r.done?{ok:true,title:'Czysto!',text:`Zaimportowano ${r.count} pacjentów, 0 błędów importu, kontroler nie ma uwag. Tabela Pacjenci: 20 → ${20+r.count}.`}:{ok:false,title:`Import: ${r.count} wierszy, błędy: ${r.errors.length}.`,text:[...r.collateral,...r.errors.map(e=>`Pacjenci_ImportErrors: ${e.blad} w polu ${e.pole}, wiersz ${e.wiersz}. Sprawdź zapis daty: DD.MM.RRRR.`),...r.problems.map(p=>p.msg)].slice(0,3).join(' ')||'Sprawdź listę problemów.'});}
+  setMsg(r.done?{ok:true,title:'Czysto!',text:`Zaimportowano ${r.count} pacjentów, 0 błędów importu, kontroler nie ma uwag. Tabela Pacjenci: 20 → ${20+r.count}.`}:{ok:false,title:`Zostało do poprawy: ${left.length}.`,text:left.slice(0,2).join(' ')+(left.length>2?' Pełna lista jest niżej.':'')});}
  const resolved=last?.resolved||{};
  const labels=base.labels;
  return <div className="iw-wrap">
   <div className="iw-score" aria-label="Postęp i punkty"><div className="iw-points"><Icon name="trophy" size={22}/><strong>{last?last.score:0}</strong><span>/ 5 pkt</span></div><ul>{Object.entries(labels).map(([k,l])=><li key={k} className={resolved[k]?'is-ok':''}><span aria-hidden="true">{resolved[k]?'✓':'○'}</span>{l}<span className="sr-only">{resolved[k]?' — gotowe':' — do zrobienia'}</span></li>)}</ul><p className="small">Cel: <b>11</b> nowych pacjentów, <b>0</b> błędów (20 → 31).</p></div>
   <div className="iw-fix-grid">
    <section className="iw-report" aria-labelledby={`${data.id}-rep`}><h4 id={`${data.id}-rep`}>{guided?.done?'Twój import z poprzedniego etapu':'Raport z wczorajszego importu'}</h4>
-    <p>Zaimportowano {report.records.length} wierszy, błędy: {report.errors.length}. Rekordy z tego importu usunięto — tabela Pacjenci ma znów 20 rekordów.</p>
+    <p>Zaimportowano {report.records.length} wierszy, błędy: {report.errors.length}. Rekordy z tego importu usunięto, więc tabela Pacjenci ma znów 20 rekordów.</p>
     <ErrorsTable errors={report.errors} max={120}/>
     <p className="iw-caption"><b>Kontroler danych</b> (tego import nie sprawdza):</p>
     <ul className="iw-problems">{problems.map((p,i)=><li key={i}><Icon name="warning" size={18}/>{p.msg}</li>)}</ul>
@@ -229,7 +232,7 @@ function Fix({data,value,onChange,answers}){
    <aside className="iw-note" aria-labelledby={`${data.id}-note`}><h4 id={`${data.id}-note`}>Notatka z recepcji</h4><ul>{W.receptionNote.map(n=><li key={n.row}><b>Wiersz {n.row}:</b> {n.text}</li>)}</ul></aside>
   </div>
   <div className="iw-window">
-   <div className="iw-titlebar"><span>zapisy_formularz.csv — edycja pliku źródłowego</span><span className="iw-sim">symulacja</span></div>
+   <div className="iw-titlebar"><span>zapisy_formularz.csv: edycja pliku źródłowego</span><span className="iw-sim">symulacja</span></div>
    <div className="iw-sheet-scroll iw-edit" role="region" aria-label="Edycja pliku zapisy_formularz.csv" tabIndex={0}><table><thead><tr><th scope="col">Wiersz</th>{W.zapisyHeader.slice(0,7).map(h=><th key={h} scope="col">{h}</th>)}<th scope="col">Działanie</th></tr></thead>
     <tbody>{rows.map(({n,orig})=>{const del=v.deleted.includes(n);return <tr key={n} className={del?'is-deleted':''}><th scope="row">{n}</th>{orig.slice(0,7).map((o,c)=>{const val=v.edits[`${n}:${c}`]??o;return <td key={c}><input aria-label={`Wiersz ${n}, ${W.zapisyHeader[c]}`} value={val} disabled={del} className={val!==o?'is-changed':''} onChange={e=>edit(n,c,e.target.value.slice(0,60))}/></td>;})}<td><button type="button" className="iw-btn" onClick={()=>toggle(n)}>{del?'Przywróć wiersz':'Usuń wiersz'}</button></td></tr>;})}</tbody></table></div>
    <div className="iw-actions"><button type="button" className="btn" onClick={run}><Icon name="download" size={20}/>Zapisane importy → Import-zapisy_formularz</button><button type="button" className="text-button" onClick={()=>{onChange({deleted:[],edits:{},runs:v.runs,last:v.last,done:v.done,score:v.score,max:5,summary:v.summary});setMsg({ok:true,text:'Przywrócono oryginalny plik.'});}}>Przywróć oryginalny plik</button></div>
@@ -239,7 +242,7 @@ function Fix({data,value,onChange,answers}){
    {last.collateral.length>0&&<ul className="iw-problems">{last.collateral.map((c,i)=><li key={i}><Icon name="warning" size={18}/>{c}</li>)}</ul>}
    {last.problems.length>0&&<ul className="iw-problems">{last.problems.map((c,i)=><li key={i}><Icon name="warning" size={18}/>{c}</li>)}</ul>}
    <Datasheet caption="Pacjenci : Tabela — nowe rekordy" columns={Object.keys(fieldTypes.Pacjenci)} rows={last.records} max={260}/>
-   <p className="iw-caption">Numery zaczynają się od 34: Autonumerowanie nie cofa się po usunięciu rekordów z pierwszego importu (21–33). To normalne — numer ma być unikalny, a nie „bez dziur”.</p></div>}
+   <p className="iw-caption">Numery zaczynają się od 34: Autonumerowanie nie cofa się po usunięciu rekordów z pierwszego importu (21–33). To normalne: numer ma się nie powtarzać, dziury w numeracji nie przeszkadzają.</p></div>}
  </div>;
 }
 

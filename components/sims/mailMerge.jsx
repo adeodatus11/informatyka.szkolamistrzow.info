@@ -5,7 +5,7 @@ import './mailMerge.css';
 import {orderOptions,optionKey} from './optionOrder.js';
 
 const PROJECT_DOC={projectA:'Przypomnienie.docx',projectB:'List_praktyki.docx',demo:'Przypomnienie_wzor.docx'};
-const DEMO_Q={q:'W rekordzie 2 (Michał Krawczyk) Word napisał „Szanowny Panie”, a w rekordzie 1 „Szanowna Pani”. Skąd to wie?',options:['Word zgaduje płeć po imieniu','Reguła JEŻELI sprawdza pole plec: dla „K” wstawia pierwszy tekst, dla innych wartości — drugi','Recepcja poprawiła każdy list ręcznie'],correct:1,explanation:'Tak. Reguła {JEŻELI plec = "K" "Szanowna Pani" "Szanowny Panie"} działa jak w Excelu JEŻELI: warunek → tekst 1, inaczej → tekst 2. Word niczego nie zgaduje — bierze dane z kolumny plec.',hint:'Spójrz na pierwszą linię szablonu (wyłącz Podgląd wyników): tam jest reguła, która czyta jedno z pól.'};
+const DEMO_Q={q:'W rekordzie 2 (Michał Krawczyk) Word napisał „Szanowny Panie”, a w rekordzie 1 „Szanowna Pani”. Skąd to wie?',options:['Word rozpoznaje płeć po imieniu pacjenta','Reguła JEŻELI sprawdza pole plec na liście','Recepcja poprawiła każde przypomnienie ręcznie'],correct:1,explanation:'Tak. Gdy w polu plec jest K, reguła wstawia pierwszy tekst, a w każdym innym przypadku drugi. Word niczego nie zgaduje.',hint:'Wyłącz „Podgląd wyników” i przeczytaj pierwszą linię szablonu. Co stoi zaraz po słowie JEŻELI?'};
 
 function initial(data){
  if(data.mode==='demo')return {docType:'letters',source:{file:'Stomatolog.accdb',table:'Przypomnienia_jutro'},template:M.demoTemplate,preview:true,rec:0,seen:[0]};
@@ -48,7 +48,7 @@ export default function MailMerge({data,value,onChange}){
   const r=M.mergeResult(project,st);const docs=M.mergeDocs(st).slice(0,40).map(d=>({text:d.text,to:kind==='email'?(d.rec[opts.to]||'(brak adresu)'):null,label:[d.rec.imie,d.rec.nazwisko].filter(Boolean).join(' ')||d.rec.nazwa}));
   save({merged:{kind,subject:opts.subject||'',checks:r.checks,score:r.score,summary:r.summary,docs,count:r.count},runs:(st.runs||0)+1});
   setDlg(null);setMenu(null);
-  setMsg(r.score===6?{ok:true,text:`Kontroler jakości: 6/6. ${r.summary}.`}:{ok:false,text:`Kontroler jakości: ${r.score}/6. Popraw punkty oznaczone ✗ i scal ponownie.`});
+  setMsg(r.score===6?{ok:true,text:`Kontroler jakości: 6/6. ${r.summary}.`}:{ok:false,text:`Kontroler jakości: ${r.score}/6. Przeczytaj podpowiedzi przy punktach oznaczonych ✗, popraw i scal ponownie.`});
  }
  const toggleMenu=m=>setMenu(menu===m?null:m);
  const disabledNoSrc=!src||demo;
@@ -61,7 +61,7 @@ export default function MailMerge({data,value,onChange}){
     <div className="mm-mwrap"><Rb icon="mail" label="Rozpocznij korespondencję seryjną" menu disabled={demo} onClick={()=>toggleMenu('start')} hint={!demo&&st.docType==='normal'}/>
      {menu==='start'&&<div className="mm-menu" role="menu">{M.docTypes.map(([k,l])=><button key={k} type="button" role="menuitemradio" aria-checked={st.docType===k} onClick={()=>{save({docType:k});setMenu(null);setMsg({ok:true,text:`Typ dokumentu: ${l}.`});}}>{st.docType===k?'● ':''}{l}</button>)}<button type="button" role="menuitem" disabled>Kreator korespondencji seryjnej krok po kroku…</button></div>}</div>
     <div className="mm-mwrap"><Rb icon="group" label="Wybierz adresatów" menu disabled={demo} onClick={()=>toggleMenu('recip')} hint={!demo&&st.docType!=='normal'&&!src}/>
-     {menu==='recip'&&<div className="mm-menu" role="menu"><button type="button" role="menuitem" onClick={()=>{setMenu(null);setMsg({ok:false,text:'„Wpisz nową listę” tworzy listę od zera. Nasze dane już są w bazie i w arkuszu — użyj istniejącej listy.'});}}>Wpisz nową listę…</button><button type="button" role="menuitem" onClick={()=>{setMenu(null);setDlg('file');}}>Użyj istniejącej listy…</button><button type="button" role="menuitem" disabled>Wybierz z kontaktów programu Outlook…</button></div>}</div>
+     {menu==='recip'&&<div className="mm-menu" role="menu"><button type="button" role="menuitem" onClick={()=>{setMenu(null);setMsg({ok:false,text:'„Wpisz nową listę” tworzy listę od zera. Nasze dane są już w bazie i w arkuszu, więc wybierz „Użyj istniejącej listy…”.'});}}>Wpisz nową listę…</button><button type="button" role="menuitem" onClick={()=>{setMenu(null);setDlg('file');}}>Użyj istniejącej listy…</button><button type="button" role="menuitem" disabled>Wybierz z kontaktów programu Outlook…</button></div>}</div>
     <Rb icon="list" label="Edytuj listę adresatów" disabled={disabledNoSrc} onClick={()=>setDlg('list')}/>
    </div><span>Rozpocznij korespondencję seryjną</span></div>
    <div className="mm-group"><div>
@@ -76,7 +76,7 @@ export default function MailMerge({data,value,onChange}){
    </div><span>Podgląd wyników</span></div>
    <div className="mm-group"><div>
     <div className="mm-mwrap"><Rb icon="check" label="Zakończ i scal" menu disabled={disabledNoSrc} onClick={()=>toggleMenu('finish')}/>
-     {menu==='finish'&&<div className="mm-menu is-right" role="menu"><button type="button" role="menuitem" onClick={()=>{setMenu(null);setDlg('edit');}}>Edytuj poszczególne dokumenty…</button><button type="button" role="menuitem" onClick={()=>{setMenu(null);setDlg('print');}}>Drukuj dokumenty…</button><button type="button" role="menuitem" disabled={st.docType!=='email'} onClick={()=>{setMenu(null);setDraft({to:'email',subject:project==='A'?'Przypomnienie o wizycie':'Praktyki zawodowe — prośba'});setDlg('email');}}>Wyślij wiadomości e-mail…</button></div>}</div>
+     {menu==='finish'&&<div className="mm-menu is-right" role="menu"><button type="button" role="menuitem" onClick={()=>{setMenu(null);setDlg('edit');}}>Edytuj poszczególne dokumenty…</button><button type="button" role="menuitem" onClick={()=>{setMenu(null);setDlg('print');}}>Drukuj dokumenty…</button><button type="button" role="menuitem" disabled={st.docType!=='email'} onClick={()=>{setMenu(null);setDraft({to:'email',subject:project==='A'?'Przypomnienie o wizycie':'Prośba o praktyki zawodowe'});setDlg('email');}}>Wyślij wiadomości e-mail…</button></div>}</div>
    </div><span>Zakończ</span></div>
   </div>
  </div>;
@@ -101,9 +101,9 @@ export default function MailMerge({data,value,onChange}){
   <label className="mm-block">W przeciwnym razie wstaw ten tekst:<textarea rows={2} value={draft.no} onChange={e=>setDraft({...draft,no:e.target.value.slice(0,80)})}/></label></Dlg>;
  if(dlg==='skip')dialog=<Dlg title="Wstawianie pola programu Word: Pomiń rekord jeżeli" onCancel={()=>setDlg(null)} okDisabled={!draft.field} onOk={()=>{insert(M.skipToken(draft.field,draft.op,draft.value));setDlg(null);setMsg({ok:true,text:'Reguła „Pomiń rekord jeżeli” wstawiona. Rekordy spełniające warunek nie dostaną dokumentu.'});}}>
   <div className="mm-frow"><label>Nazwa pola<select value={draft.field||''} onChange={e=>setDraft({...draft,field:e.target.value})}>{fields.map(([x])=><option key={x}>{x}</option>)}</select></label><label>Porównanie<select value={draft.op} onChange={e=>setDraft({...draft,op:e.target.value})}>{M.compareOps.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select></label><label>Porównaj z<input value={draft.value} disabled={!['=','<>'].includes(draft.op)} onChange={e=>setDraft({...draft,value:e.target.value.slice(0,40)})}/></label></div></Dlg>;
- if(dlg==='edit'||dlg==='print')dialog=<Dlg title={dlg==='edit'?'Scal do nowego dokumentu':'Scal do drukarki'} onCancel={()=>setDlg(null)} onOk={()=>merge(dlg==='edit'?'docs':'print')}><fieldset className="mm-radios"><legend>Scal rekordy</legend><label><input type="radio" checked readOnly name={`${data.id}-all`}/>Wszystkie ({recs.length})</label><label className="is-dim"><input type="radio" disabled name={`${data.id}-all`}/>Bieżący rekord</label></fieldset>{dlg==='print'&&<p className="mm-cap">W symulacji nic nie zostanie wydrukowane — zobaczysz dokumenty na ekranie.</p>}</Dlg>;
+ if(dlg==='edit'||dlg==='print')dialog=<Dlg title={dlg==='edit'?'Scal do nowego dokumentu':'Scal do drukarki'} onCancel={()=>setDlg(null)} onOk={()=>merge(dlg==='edit'?'docs':'print')}><fieldset className="mm-radios"><legend>Scal rekordy</legend><label><input type="radio" checked readOnly name={`${data.id}-all`}/>Wszystkie ({recs.length})</label><label className="is-dim"><input type="radio" disabled name={`${data.id}-all`}/>Bieżący rekord</label></fieldset>{dlg==='print'&&<p className="mm-cap">W symulacji nic nie zostanie wydrukowane. Dokumenty zobaczysz na ekranie.</p>}</Dlg>;
  if(dlg==='email')dialog=<Dlg title="Scalanie do wiadomości e-mail" onCancel={()=>setDlg(null)} okDisabled={!types[draft.to]} onOk={()=>{if(draft.to!=='email'){setMsg({ok:false,text:`Pole „${draft.to}” nie zawiera adresów e-mail. W polu „Do:” wybierz email.`});return;}merge('email',{to:draft.to,subject:draft.subject});}}>
-  <p className="mm-cap"><b>Opcje wiadomości</b></p><label className="mm-block">Do:<select value={draft.to} onChange={e=>setDraft({...draft,to:e.target.value})}>{fields.map(([x])=><option key={x}>{x}</option>)}</select></label><label className="mm-block">Wiersz tematu:<input value={draft.subject} onChange={e=>setDraft({...draft,subject:e.target.value.slice(0,80)})}/></label><label className="mm-block">Format poczty:<select disabled><option>HTML</option></select></label><p className="mm-cap">Symulacja: wiadomości trafią do „Skrzynki nadawczej” na ekranie — nic nie zostanie wysłane.</p></Dlg>;
+  <p className="mm-cap"><b>Opcje wiadomości</b></p><label className="mm-block">Do:<select value={draft.to} onChange={e=>setDraft({...draft,to:e.target.value})}>{fields.map(([x])=><option key={x}>{x}</option>)}</select></label><label className="mm-block">Wiersz tematu:<input value={draft.subject} onChange={e=>setDraft({...draft,subject:e.target.value.slice(0,80)})}/></label><label className="mm-block">Format poczty:<select disabled><option>HTML</option></select></label><p className="mm-cap">Symulacja: wiadomości trafią do „Skrzynki nadawczej” na ekranie. Nic nie zostanie wysłane.</p></Dlg>;
 
  // ---------- Dokument ----------
  const rendered=st.preview&&cur&&src?M.renderRecord(st.template,cur,fields).text:null;
@@ -112,8 +112,8 @@ export default function MailMerge({data,value,onChange}){
  const seen=(st.seen||[]).length;
 
  return <section className="mm" aria-label="Symulator korespondencji seryjnej w programie Word" onKeyDown={e=>{if(e.key==='Escape')setMenu(null);}}>
-  {!demo&&<div className="mm-top"><div className="mm-points"><Icon name="trophy" size={22}/><strong>{st.merged?.score||0}</strong><span>/ 6 pkt</span></div><div className="mm-roles"><span><b>A · Dane:</b> Rozpocznij, Wybierz adresatów, Edytuj listę</span><span><b>B · Szablon:</b> treść, pola, reguły</span></div></div>}
-  {!demo&&<div className="mm-criteria"><h4>Kryteria sukcesu {checks?`— kontroler: ${st.merged.score}/6`:'(sprawdzi je kontroler po scaleniu)'}</h4><ul>{allChecks.map(c=><li key={c.id} className={c.ok===true?'is-ok':c.ok===false?'is-bad':''}><span aria-hidden="true">{c.ok===true?'✓':c.ok===false?'✗':'○'}</span><span>{c.label}{c.ok===false&&<small>{c.hint}</small>}</span><span className="sr-only">{c.ok===true?' — spełnione':c.ok===false?' — niespełnione':''}</span></li>)}</ul></div>}
+  {!demo&&<div className="mm-top"><div className="mm-points"><Icon name="trophy" size={22}/><strong>{st.merged?.score||0}</strong><span>/ 6 pkt</span></div><div className="mm-roles"><span><b>1. Dane:</b> typ dokumentu, adresaci, filtr</span><span><b>2. Szablon:</b> pola, reguła, format daty</span></div></div>}
+  {!demo&&<div className="mm-criteria"><h4>{checks?`Kontroler jakości: ${st.merged.score}/6`:'Co sprawdzi kontroler jakości po scaleniu'}</h4><ul>{allChecks.map(c=><li key={c.id} className={c.ok===true?'is-ok':c.ok===false?'is-bad':''}><span aria-hidden="true">{c.ok===true?'✓':c.ok===false?'✗':'○'}</span><span>{c.label}{c.ok===false&&<small>{c.hint}</small>}</span><span className="sr-only">{c.ok===true?' — spełnione':c.ok===false?' — niespełnione':''}</span></li>)}</ul></div>}
   <div className="mm-window">
    <div className="mm-titlebar"><span>{PROJECT_DOC[mode]} — Word</span><span className="mm-sim">symulacja</span></div>
    {ribbon}
@@ -126,13 +126,13 @@ export default function MailMerge({data,value,onChange}){
    </div>
    <p className="mm-statusbar">{src?`Źródło: ${st.source.file} › ${st.source.table} · adresatów: ${recs.length}`:'Brak źródła danych'} · Typ: {M.docTypes.find(([k])=>k===st.docType)?.[1]}{st.preview?` · Podgląd: rekord ${recIdx+1}`:''}</p>
   </div>
-  {!demo&&<p className="small muted mm-tip">Tip: zaznacz myszką np. <code>[imię]</code> i kliknij pole we „Wstaw pole scalania” — pole zastąpi zaznaczenie. W prawdziwym Wordzie reguły wyglądają tak samo po naciśnięciu Alt+F9 (kody pól: IF, SKIPIF, MERGEFIELD).</p>}
+  {!demo&&<p className="small muted mm-tip">Wskazówka: zaznacz myszką np. <code>[lekarz]</code> i wybierz pole z menu „Wstaw pole scalania”. Pole zastąpi zaznaczony tekst.</p>}
   <div role="status">{msg&&<div className={`feedback ${msg.ok?'':'retry'}`}><Icon name={msg.ok?'check':'warning'}/><div>{msg.text}</div></div>}</div>
   {demo&&<div className="mm-demo-q" role="group" aria-labelledby={`${data.id}-dq`}><p id={`${data.id}-dq`} className="mm-dq">{seen<3?`Włącz Podgląd wyników i przejdź strzałką ▶ przez co najmniej 3 rekordy (obejrzane: ${Math.min(seen,3)}/3).`:DEMO_Q.q}</p>
    {seen>=3&&<div className="choices">{orderOptions(optionKey('mailMerge','demo',DEMO_Q.options),DEMO_Q.options).map(([i,o],pos)=><button key={o} type="button" data-option={i} aria-pressed={st.answer===i} className={`choice ${st.answer===i?'selected':''}`} onClick={()=>save({answer:i,first:st.first??i===DEMO_Q.correct})}><span className="choice-letter">{String.fromCharCode(65+pos)}</span><span>{o}</span></button>)}</div>}
    {st.answer!=null&&<div className={`feedback ${st.answer===DEMO_Q.correct?'':'retry'}`}><Icon name={st.answer===DEMO_Q.correct?'check':'book'}/><div>{st.answer===DEMO_Q.correct?DEMO_Q.explanation:`Spróbuj jeszcze raz. ${DEMO_Q.hint}`}</div></div>}
   </div>}
-  {st.merged&&!demo&&<div className="mm-out"><h4>{st.merged.kind==='email'?`Skrzynka nadawcza (symulacja) — ${st.merged.count} wiadomości`:`Listy1 — ${st.merged.count} ${st.merged.count===1?'dokument':'dokumentów'}`}</h4>{st.merged.count===0&&<p>Brak dokumentów — lista adresatów jest pusta.</p>}
+  {st.merged&&!demo&&<div className="mm-out"><h4>{st.merged.kind==='email'?`Skrzynka nadawcza (symulacja): ${M.countWord(st.merged.count,'wiadomość','wiadomości','wiadomości')}`:`Listy1: ${M.countWord(st.merged.count,'dokument','dokumenty','dokumentów')}`}</h4>{st.merged.count===0&&<p>Nie powstał żaden dokument, bo lista adresatów jest pusta.</p>}
    <div className="mm-docs" tabIndex={0} role="region" aria-label="Scalone dokumenty">{st.merged.docs.map((d,i)=><article key={i} className="mm-doc" aria-label={`Dokument ${i+1}: ${d.label}`}><header>{d.to?<><b>Do:</b> {d.to}<br/><b>Temat:</b> {st.merged.subject}</>:<b>Dokument {i+1} · {d.label}</b>}</header><p>{d.text}</p></article>)}</div></div>}
  </section>;
 }
