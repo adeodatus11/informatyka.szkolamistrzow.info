@@ -5,9 +5,9 @@ import './schemaDesigner.css';
 
 // Projektant bazy (lekcja 24). data.mode = 'z1' | 'z2' | 'z3' (wspólny stateKey, mastery ≥70%).
 const pts=n=>String(n).replace('.',',');
-const CHECKLIST=['Każda tabela opisuje jeden rodzaj rzeczy (osoby, przedmioty, zdarzenia).','Każda tabela ma 🔑 klucz główny id_…','Każde pole ze zlecenia jest w jednej, właściwej tabeli.','Typy: daty → Data/Godzina, pieniądze → Waluta, tak/nie → Tak/Nie, telefon → Krótki tekst.','Tabela „zdarzeń” ma klucze obce (Liczba) połączone relacją 1–∞.','Żadne dane się nie powtarzają, brak pól do policzenia i pól-pułapek.'];
+const CHECKLIST=['Każda tabela opisuje jeden rodzaj rzeczy: osoby, przedmioty albo zdarzenia.','Każda tabela ma klucz główny 🔑.','Każde potrzebne pole jest w tabeli, którą opisuje.','Typ pola pasuje do tego, co będzie w nim wpisane.','Klucze obce są połączone relacją z właściwą tabelą.','Żadne dane się nie powtarzają i nie ma pól, które da się policzyć.'];
 
-function Locked({o}){const i=S.orders.indexOf(o);return <section className="sd sd-locked" aria-label={`Zlecenie ${i+1} — zablokowane`}><Icon name="lock" size={40}/><div><h4>Zlecenie {i+1} jest jeszcze zamknięte</h4><p>Najpierw zalicz zlecenie {i} („{S.orders[i-1].title}”) na co najmniej <b>70%</b>. Tak działa „mastery”: pewny fundament, potem trudniejszy projekt.</p></div></section>;}
+function Locked({o}){const i=S.orders.indexOf(o);return <section className="sd sd-locked" aria-label={`Zlecenie ${i+1}, zablokowane`}><Icon name="lock" size={40}/><div><h4>Zlecenie {i+1} jest jeszcze zamknięte</h4><p>Najpierw zalicz zlecenie {i} („{S.orders[i-1].title}”) na co najmniej <b>70%</b>. To zlecenie jest trudniejsze i korzysta z tego samego sposobu pracy.</p></div></section>;}
 
 function Tryout({o,st,save}){
  const t=st.tryout||S.initTryout(o);
@@ -53,24 +53,24 @@ export default function SchemaDesigner({data,value,onChange}){
  function createRel(){const [table,field]=rel.field.split('.');const r=S.addRel(d,table,field,rel.ref);if(r.ok){setDesign(r.design);setRel({field:'',ref:''});}setRelMsg(r);}
  const perfect=!!st.perfectAt;
  const idx=S.orders.indexOf(o);
- return <section className="sd" aria-label={`Projektant bazy — zlecenie ${idx+1}`}>
+ return <section className="sd" aria-label={`Projektant bazy, zlecenie ${idx+1}`}>
   <div className="sd-top"><div className="sd-points"><Icon name="trophy" size={22}/><strong>{pts(res.score)}</strong><span>/ {res.max} pkt</span></div>
-   <p className="sd-pass">{res.done?<><Icon name="check" size={18}/> Zlecenie zaliczone ({Math.round((st.best||0)*100)}%){idx<2?' — następne odblokowane':''}</>:<>Zalicz na <b>70%</b> (każda grupa reguł co najmniej w połowie){idx<2?`, aby odblokować zlecenie ${idx+2}`:''}{st.checks?` · najlepszy wynik: ${Math.round((st.best||0)*100)}%`:''}</>}</p>
-   <p className="sd-rule small muted">100% za 1. razem: 3 pkt · za 2.–3.: 2 pkt · później: 1,5 · tylko ≥70%: 1 pkt · Wypróbuj: +1</p></div>
+   <p className="sd-pass">{res.done?<><Icon name="check" size={18}/> Zlecenie zaliczone ({Math.round((st.best||0)*100)}%){idx<2?'. Następne jest już otwarte.':''}</>:<>Zalicz na <b>70%</b> (każda grupa reguł co najmniej w połowie){idx<2?`, aby odblokować zlecenie ${idx+2}`:''}{st.checks?` · najlepszy wynik: ${Math.round((st.best||0)*100)}%`:''}</>}</p>
+   <p className="sd-rule small muted">100% za pierwszym razem: 3 pkt · za 2. lub 3. razem: 2 pkt · później: 1,5 pkt · od 70%: 1 pkt · „Wypróbuj”: +1 pkt</p></div>
   <div className="sd-brief"><p className="eyebrow">Zlecenie {idx+1} z 3 · {o.title}</p><p>{o.story}</p>
    <div className="sd-sample"><p className="sd-stitle"><Icon name="book" size={16}/>{o.sample.title} (dane od klienta)</p><div className="sd-sscroll" role="region" aria-label={o.sample.title} tabIndex={0}><table><thead><tr>{o.sample.columns.map(c=><th key={c} scope="col">{c}</th>)}</tr></thead><tbody>{o.sample.rows.map((r,i)=><tr key={i}>{r.map((c,j)=><td key={j}>{c}</td>)}</tr>)}</tbody></table></div></div>
-   {data.criteria&&<div className="sd-criteria"><b>Kryteria sukcesu:</b><ul>{data.criteria.map(c=><li key={c}>{c}</li>)}</ul></div>}</div>
-  <div className="sd-pool" role="group" aria-label="Pula pól"><p className="sd-plabel"><b>Pula pól</b> — kliknij pole, potem „+ Wstaw” w tabeli. Uwaga: nie wszystkie pola są potrzebne.</p>
+   {data.criteria&&<div className="sd-criteria"><b>Po czym poznasz dobry projekt:</b><ul>{data.criteria.map(c=><li key={c}>{c}</li>)}</ul></div>}</div>
+  <div className="sd-pool" role="group" aria-label="Pula pól"><p className="sd-plabel"><b>Pula pól.</b> Kliknij pole, a potem „+ Wstaw” w tabeli. Nie wszystkie pola są potrzebne.</p>
    <div className="sd-chips">{o.pool.map(f=><button key={f} type="button" className={`sd-chip ${used.has(f)?'is-used':''}`} aria-pressed={chip===f} onClick={()=>setChip(chip===f?null:f)}>{f}{used.has(f)&&<span aria-label=" (użyte)"> ✓</span>}</button>)}</div></div>
   <div className="sd-window">
    <div className="sd-titlebar"><span>{o.short}.accdb — Access — Projekt bazy</span><span className="sd-sim">symulacja</span></div>
    <div className="sd-ribbon"><div className="sd-rtabs" aria-hidden="true"><span>Plik</span><span>Narzędzia główne</span><span className="is-active">Tworzenie</span><span>Narzędzia bazy danych</span></div>
-    <div className="sd-groups"><button type="button" className="sd-rbtn" aria-expanded={newTable} onClick={()=>setNewTable(!newTable)}><Icon name="table" size={20}/>Utwórz tabelę</button>{chip&&<span className="sd-chipinfo">Wybrane pole: <b>{chip}</b> — kliknij „+ Wstaw” w tabeli</span>}</div></div>
+    <div className="sd-groups"><button type="button" className="sd-rbtn" aria-expanded={newTable} onClick={()=>setNewTable(!newTable)}><Icon name="table" size={20}/>Utwórz tabelę</button>{chip&&<span className="sd-chipinfo">Wybrane pole: <b>{chip}</b>. Teraz kliknij „+ Wstaw” w tabeli.</span>}</div></div>
    {newTable&&<div className="sd-newtable" role="group" aria-label="Nazwa nowej tabeli"><p className="small">Wybierz nazwę tabeli:</p><div className="sd-names">{S.allTableNames(o).slice().sort((a,b)=>a.localeCompare(b,'pl')).map(n=><button key={n} type="button" className="sd-btn" disabled={d.tables.some(t=>t.name===n)} onClick={()=>{setDesign(S.addTable(d,n));setNewTable(false);}}>{n}</button>)}<button type="button" className="sd-btn" onClick={()=>setNewTable(false)}>Anuluj</button></div></div>}
    <div className="sd-tables">{d.tables.length?d.tables.map(t=><div key={t.name} className="sd-table"><div className="sd-thead"><span>{t.name}</span><button type="button" className="sd-x" aria-label={`Usuń tabelę ${t.name}`} onClick={()=>setDesign(S.removeTable(d,t.name))}>✕</button></div>
      <table><thead><tr><th scope="col"><span className="sr-only">Klucz</span></th><th scope="col">Nazwa pola</th><th scope="col">Typ danych</th><th scope="col"><span className="sr-only">Usuń</span></th></tr></thead><tbody>
       {t.fields.map(f=>{const fk=d.rels.find(r=>r.table===t.name&&r.field===f.name);return <tr key={f.name}><td><button type="button" className={`sd-key ${f.pk?'is-on':''}`} aria-pressed={f.pk} aria-label={`Klucz główny: ${t.name}.${f.name}`} onClick={()=>setDesign(S.togglePK(d,t.name,f.name))}>{f.pk?'🔑':'·'}</button></td><td className="sd-fname">{f.name}{fk&&<small className="sd-fk">→ {fk.ref}</small>}</td><td><select aria-label={`Typ danych: ${t.name}.${f.name}`} value={f.type} onChange={e=>setDesign(S.setType(d,t.name,f.name,e.target.value))}>{S.TYPES.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select></td><td><button type="button" className="sd-x" aria-label={`Usuń pole ${t.name}.${f.name}`} onClick={()=>setDesign(S.removeField(d,t.name,f.name))}>✕</button></td></tr>;})}
-      {!t.fields.length&&<tr><td colSpan={4} className="sd-empty">Pusta tabela — wybierz pole z puli.</td></tr>}
+      {!t.fields.length&&<tr><td colSpan={4} className="sd-empty">Pusta tabela. Wybierz pole z puli.</td></tr>}
      </tbody></table>
      <button type="button" className="sd-insert" disabled={!chip||t.fields.some(f=>f.name===chip)} onClick={()=>setDesign(S.addField(d,t.name,chip))}>+ Wstaw {chip?`„${chip}”`:'pole'} do {t.name}</button></div>)
     :<p className="sd-cap">Brak tabel. Kliknij „Utwórz tabelę” na wstążce.</p>}</div>
@@ -82,12 +82,12 @@ export default function SchemaDesigner({data,value,onChange}){
     <div role="status" className="sd-relmsg">{relMsg&&<p className={relMsg.ok?'is-ok':'is-bad'}>{relMsg.ok?'✓ ':'✗ '}{relMsg.msg}</p>}</div>
    </div>
   </div>
-  <details className="sd-checklist"><summary>Lista kontrolna sprawdzającego (para: druga osoba czyta przed „Sprawdź”)</summary><ul>{CHECKLIST.map(c=><li key={c}><label><input type="checkbox"/>{c}</label></li>)}</ul></details>
+  <details className="sd-checklist"><summary>Lista do przejrzenia przed „Sprawdź projekt”</summary><ul>{CHECKLIST.map(c=><li key={c}><label><input type="checkbox"/>{c}</label></li>)}</ul></details>
   <div className="sd-actions"><button type="button" className="btn" onClick={check}><Icon name="check" size={20}/>Sprawdź projekt</button><span className="small muted">Sprawdzenia: {st.checks||0}</span></div>
   <div role="status" className="sd-status">{ev&&<div className={`sd-report ${ev.ratio===1?'is-perfect':ev.pass?'is-pass':''}`}>
-   <div className="sd-score"><strong>{Math.round(ev.ratio*100)}%</strong><span>{ev.passed}/{ev.total} kontroli · {ev.ratio===1?'projekt bez błędów!':ev.pass?'zaliczone — dopracuj resztę':ev.ratio>=S.PASS?`jeszcze nie zaliczone: grupa „${ev.weak[0].label}” musi być spełniona co najmniej w połowie`:'poniżej 70% — popraw i sprawdź ponownie'}</span>{gain&&<b className="sd-gain">{gain}</b>}<div className="sd-bar" aria-hidden="true"><i style={{width:`${Math.round(ev.ratio*100)}%`}}/></div></div>
-   {stale&&<p className="sd-stale small">Projekt zmieniony po sprawdzeniu — kliknij „Sprawdź projekt” ponownie.</p>}
-   <ul className="sd-groupsum">{ev.groups.map(g=><li key={g.id} className={g.ok?'is-ok':'is-bad'}><span className="sd-gicon" aria-hidden="true">{g.ok?'✓':'✗'}</span><div><b>{g.label}</b> <span className="small muted">{g.passed}/{g.total}</span><span className="sr-only">{g.ok?' — w porządku':' — do poprawy'}</span>{!g.ok&&<><p>{g.issues[0].msg}</p><p className="sd-hint">{g.issues[0].hint}</p>{g.issues.length>1&&<p className="small muted">…i jeszcze {g.issues.length-1} w tej grupie.</p>}</>}</div></li>)}</ul>
+   <div className="sd-score"><strong>{Math.round(ev.ratio*100)}%</strong><span>{ev.passed}/{ev.total} kontroli · {ev.ratio===1?'projekt bez błędów!':ev.pass?'zaliczone, popraw jeszcze resztę':ev.ratio>=S.PASS?`jeszcze nie zaliczone: grupa „${ev.weak[0].label}” musi być spełniona co najmniej w połowie`:'poniżej 70%, popraw i sprawdź ponownie'}</span>{gain&&<b className="sd-gain">{gain}</b>}<div className="sd-bar" aria-hidden="true"><i style={{width:`${Math.round(ev.ratio*100)}%`}}/></div></div>
+   {stale&&<p className="sd-stale small">Projekt zmienił się po sprawdzeniu. Kliknij „Sprawdź projekt” ponownie.</p>}
+   <ul className="sd-groupsum">{ev.groups.map(g=><li key={g.id} className={g.ok?'is-ok':'is-bad'}><span className="sd-gicon" aria-hidden="true">{g.ok?'✓':'✗'}</span><div><b>{g.label}</b> <span className="small muted">{g.passed}/{g.total}</span><span className="sr-only">{g.ok?' — w porządku':' — do poprawy'}</span>{!g.ok&&<><p>{g.issues[0].msg}</p><p className="sd-hint">{g.issues[0].hint}</p>{g.issues.length>1&&<p className="small muted">W tej grupie jest jeszcze {g.issues.length-1}.</p>}</>}</div></li>)}</ul>
    {ev.bonus&&<p className={`sd-bonus ${ev.bonus.ok?'is-ok':''}`}>{ev.bonus.msg}</p>}
   </div>}</div>
   {perfect&&<Tryout o={o} st={st} save={save}/>}

@@ -44,9 +44,11 @@ export default function QueryDesigner({data,value,onChange}){
  function setCol(i,patch){const cols=q.cols.map((c,j)=>j===i?{...c,...patch}:c);save({...q,cols});}
  function setCrit(i,r,val){setCol(i,{crit:q.cols[i].crit.map((x,j)=>j===r?val:x)});}
  function removeCol(i){save({...q,cols:q.cols.filter((_,j)=>j!==i)});}
+ // Kolumna i wiersz błędnego kryterium: samo podświetlenie komórki łatwo przeoczyć.
+ const located=e=>({message:e.message,hint:[Q.whereText(q,e.where),e.hint].filter(Boolean).join(': '),where:e.where});
  function execute(params){
   try{const r=Q.runQuery(q,params,ds);setResult(r);setError(null);}
-  catch(e){setResult(null);setError({message:e.message,hint:e.hint,where:e.where});}
+  catch(e){setResult(null);setError(located(e));}
  }
  function run(){
   setMsg(null);
@@ -61,9 +63,9 @@ export default function QueryDesigner({data,value,onChange}){
   const {state:next,result:r}=Q.recordCheck(state,task,q);
   onChange({...next,drafts:{...next.drafts,[task.id]:q}});
   const t=next.tasks[task.id];
-  setMsg(r.ok?{ok:true,text:`${r.msg} ${state.tasks[task.id]?.passed?'(już zaliczone wcześniej)':t.firstTry?'+2 pkt — za pierwszym razem!':'+1 pkt po poprawce.'}`}:{ok:false,text:r.msg,hint:r.hint});
+  setMsg(r.ok?{ok:true,text:`${r.msg} ${state.tasks[task.id]?.passed?'(już zaliczone wcześniej)':t.firstTry?'+2 pkt za pierwszym razem.':'+1 pkt po poprawce.'}`}:{ok:false,text:r.msg,diag:r.diag,hint:!r.diag||(t?.attempts||0)>1?r.hint:null});
   if(task.param){try{setResult(Q.runQuery(q,Object.fromEntries(Q.queryParams(q).map(p=>[p,task.param])),ds));setError(null);}catch(e){}}
-  else{try{setResult(Q.runQuery(q,{},ds));setError(null);}catch(e){setError({message:e.message,hint:e.hint,where:e.where});setResult(null);}}
+  else{try{setResult(Q.runQuery(q,{},ds));setError(null);}catch(e){setError(located(e));setResult(null);}}
  }
  const fieldsFor=q.tables.flatMap(t=>Object.keys(ds.fieldTypes[t]).map(f=>`${t}.${f}`));
  const relBetween=(a,b)=>ds.relations.find(r=>(r.one===a&&r.many===b)||(r.one===b&&r.many===a));
@@ -73,12 +75,12 @@ export default function QueryDesigner({data,value,onChange}){
  const cellErr=(i,r)=>error?.where&&error.where.col===i&&error.where.row===r;
 
  if(!unlocked){const prev=Q.levelResult(level-1,state,ds);
-  return <section className="qd qd-locked" aria-label={`Poziom ${level} — zablokowany`}><Icon name="shield" size={40}/><div><h4>Poziom {level} jest jeszcze zamknięty</h4><p>Zalicz co najmniej <b>2 z 3</b> zleceń na poziomie {level-1} (masz: {prev.passed}/3). Wróć do poprzedniego etapu — tak działa „mastery”: najpierw pewny fundament, potem trudniejsze kwerendy.</p></div></section>;}
+  return <section className="qd qd-locked" aria-label={`Poziom ${level} — zablokowany`}><Icon name="shield" size={40}/><div><h4>Poziom {level} jest jeszcze zamknięty</h4><p>Zalicz co najmniej <b>2 z 3</b> zleceń na poziomie {level-1} (masz: {prev.passed}/3). Wróć do poprzedniego etapu. Trudniejsze kwerendy korzystają z tego, co tam ćwiczysz.</p></div></section>;}
 
  return <section className="qd" aria-label={`Projektant kwerend — poziom ${level}`}>
   <div className="qd-top">
    <div className="qd-points"><Icon name="trophy" size={22}/><strong>{res.score}</strong><span>/ {res.max} pkt</span></div>
-   <p className="qd-pass">{res.passed>=2?<><Icon name="check" size={18}/> Poziom zaliczony ({res.passed}/3){level<maxLevel?' — następny poziom odblokowany':''}</>:<>Zalicz <b>2 z 3</b> zleceń, aby {level<maxLevel?'odblokować poziom '+(level+1):'zaliczyć poziom'} ({res.passed}/3)</>}</p>
+   <p className="qd-pass">{res.passed>=2?<><Icon name="check" size={18}/> Poziom zaliczony ({res.passed}/3){level<maxLevel?', następny poziom jest otwarty':''}</>:<>Zalicz <b>2 z 3</b> zleceń, aby {level<maxLevel?'odblokować poziom '+(level+1):'zaliczyć poziom'} ({res.passed}/3)</>}</p>
   </div>
   <div className="qd-tasks" role="group" aria-label={L.tasks}>{tasks.map((t,i)=>{const st=state.tasks[t.id];return <button type="button" key={t.id} aria-pressed={t.id===task.id} className={st?.passed?'is-ok':''} onClick={()=>selectTask(t.id)}><span className="qd-tnum">{st?.passed?'✓':String.fromCharCode(65+i)}</span><span>{t.title}{st?.passed&&<small>{st.firstTry?'2 pkt':'1 pkt'}</small>}{!st?.passed&&st?.attempts>0&&<small>próby: {st.attempts}</small>}</span></button>;})}</div>
   <div className="qd-brief"><p className="eyebrow">{L.brief}</p><p>{task.brief}</p><p className="qd-need">Kolumny w wyniku: {task.need.map(n=><span key={n.key}>{n.label}</span>)}{task.order&&<em>posortowane</em>}</p></div>
@@ -95,9 +97,9 @@ export default function QueryDesigner({data,value,onChange}){
    </div>
    {showTables&&<div className="qd-dialog" role="group" aria-label="Pokazywanie tabeli"><div className="qd-dtitle">Pokazywanie tabeli</div><div className="qd-dbody"><div className="qd-dtabs"><span className="is-active">Tabele</span><span>Kwerendy</span><span>Oba</span></div>
     <ul className="qd-tlist">{ORDER.map(t=><li key={t}><label><input type="checkbox" checked={pick.includes(t)||q.tables.includes(t)} disabled={q.tables.includes(t)} onChange={e=>setPick(e.target.checked?[...pick,t]:pick.filter(x=>x!==t))}/>{t}{q.tables.includes(t)&&<small> (już w projekcie)</small>}</label></li>)}</ul>
-    <p className="qd-cap">Zaznacz tabele, z których bierzesz pola{level>1?` — ${L.tablesHint}`:''}.</p></div>
+    <p className="qd-cap">Zaznacz tabele, z których bierzesz pola{level>1?` (${L.tablesHint})`:''}.</p></div>
     <div className="qd-dbtns"><button type="button" className="qd-btn is-default" disabled={!pick.length} onClick={()=>addTables(pick)}>Dodaj wybrane tabele</button><button type="button" className="qd-btn" onClick={()=>{setShowTables(false);setPick([]);}}>Zamknij</button></div></div>}
-   {sql?<div className="qd-sql"><label htmlFor={`${data.id}-sql`}>Widok SQL (tylko do odczytu — generowany z siatki; Access zapisuje SQL po angielsku):</label><textarea id={`${data.id}-sql`} readOnly value={Q.toSQL(q,ds)} rows={7}/></div>:<>
+   {sql?<div className="qd-sql"><label htmlFor={`${data.id}-sql`}>Widok SQL (tylko do odczytu). Access układa go z siatki i zapisuje po angielsku:</label><textarea id={`${data.id}-sql`} readOnly value={Q.toSQL(q,ds)} rows={7}/></div>:<>
     <div className="qd-tables" aria-label="Tabele w projekcie">{q.tables.length?q.tables.map((t,i)=><React.Fragment key={t}>{i>0&&(()=>{const r=relBetween(q.tables[i-1],t);return r?<Relation label={r.field} leftMany={r.many===q.tables[i-1]}/>:<div className="qd-norel">brak relacji</div>;})()}<TableBox name={t} fields={ds.fieldTypes[t]} onAdd={addField} onRemove={()=>removeTable(t)}/></React.Fragment>):<p className="qd-cap">Brak tabel. Kliknij „Pokaż tabelę”.</p>}</div>
     <p className="qd-cap qd-tip">Kliknij pole w okienku tabeli, aby dodać je do siatki (w Accessie: dwuklik).</p>
     <div className="qd-grid" role="region" aria-label="Siatka projektu kwerendy" tabIndex={0}><table><tbody>
@@ -110,13 +112,13 @@ export default function QueryDesigner({data,value,onChange}){
     </tbody></table></div></>}
    {param&&<form className="qd-dialog qd-param" onSubmit={paramOk} aria-label="Wprowadzanie wartości parametru"><div className="qd-dtitle">Wprowadzanie wartości parametru</div><div className="qd-dbody"><label>{param.names[param.i]}<input ref={paramRef} value={param.text} onChange={e=>setParam({...param,text:e.target.value.slice(0,40)})}/></label></div><div className="qd-dbtns"><button type="submit" className="qd-btn is-default">OK</button><button type="button" className="qd-btn" onClick={()=>setParam(null)}>Anuluj</button></div></form>}
    {error&&<div className="qd-msgbox" role="alert" ref={errRef}><div className="qd-dtitle">Microsoft Access (symulacja)</div><div className="qd-mbody"><Icon name="warning" size={28}/><div><p>{error.message}</p>{error.hint&&<p className="qd-hint"><b>Wskazówka:</b> {error.hint}</p>}</div></div><div className="qd-dbtns"><button type="button" className="qd-btn is-default" onClick={()=>setError(null)}>OK</button></div></div>}
-   {result&&<div className="qd-result"><div className="qd-rhead"><Icon name="table" size={18}/>Arkusz danych — wynik kwerendy</div>{result.warnings.map(w=><p key={w} className="qd-warn">{w}</p>)}
+   {result&&<div className="qd-result"><div className="qd-rhead"><Icon name="table" size={18}/>Arkusz danych: wynik kwerendy</div>{result.warnings.map(w=><p key={w} className="qd-warn">{w}</p>)}
     <div className="qd-sheet" role="region" aria-label="Wynik kwerendy" tabIndex={0}><table><thead><tr>{result.columns.map((c,i)=><th key={i} scope="col">{c.label}</th>)}</tr></thead><tbody>{result.rows.length?result.rows.slice(0,60).map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j} className={result.columns[j].type==='number'?'qd-num':''}>{fmtCell(result.columns[j].key,v)??''}</td>)}</tr>):<tr><td colSpan={result.columns.length} className="qd-empty">(brak rekordów spełniających kryteria)</td></tr>}</tbody></table></div>
     <p className="qd-recbar">Rekordy: {result.rows.length}</p></div>}
   </div>
   <div className="qd-actions"><button type="button" className="btn" onClick={check}><Icon name="check" size={20}/>Sprawdź zlecenie</button><span className="small muted">Pierwsze trafienie: 2 pkt · po poprawce: 1 pkt</span></div>
-  <div role="status">{msg&&<div className={`feedback ${msg.ok?'':'retry'}`}><Icon name={msg.ok?'check':'warning'}/><div><strong>{msg.text}</strong>{msg.hint&&<p className="qd-hint">{msg.hint}</p>}</div></div>}</div>
-  {data.criteria&&<div className="qd-criteria"><h4>Kryteria sukcesu (NaCoBeZu)</h4><ul>{data.criteria.map(c=><li key={c}>{c}</li>)}</ul></div>}
+  <div role="status">{msg&&<div className={`feedback ${msg.ok?'':'retry'}`}><Icon name={msg.ok?'check':'warning'}/><div><strong>{msg.text}</strong>{msg.diag&&<p className="qd-hint">{msg.diag}</p>}{msg.hint&&<p className="qd-hint">{msg.diag&&<b>Podpowiedź: </b>}{msg.hint}</p>}{msg.diag&&!msg.hint&&<p className="small muted">Po kolejnej próbie zobaczysz dokładniejszą podpowiedź.</p>}</div></div>}</div>
+  {data.criteria&&<div className="qd-criteria"><h4>Po czym poznasz dobrą kwerendę</h4><ul>{data.criteria.map(c=><li key={c}>{c}</li>)}</ul></div>}
   <details className="qd-cheat"><summary>Ściąga: kryteria w Accessie</summary><dl>
    {ds.cheat.map(([a,b])=><div key={a}><dt><code>{a}</code></dt><dd>{b}</dd></div>)}
   </dl>{ds.cheatNote&&<p className="small muted">{ds.cheatNote}</p>}</details>

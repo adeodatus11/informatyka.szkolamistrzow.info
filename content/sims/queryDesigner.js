@@ -8,7 +8,7 @@ import {addDays,isValidISODate} from './stomatolog-data.js';
 import {zawodyQueries} from './queryDesigner-zawody.js';
 
 export class QueryError extends Error{constructor(message,hint='',where=null){super(message);this.hint=hint;this.where=where;}}
-export const SYNTAX='Wyrażenie wpisane zawiera nieprawidłową składnię.';
+export const SYNTAX='Wprowadzone wyrażenie zawiera nieprawidłową składnię.';
 export const MISMATCH='Niezgodność typów danych w wyrażeniu kryterium.';
 export const CRIT_ROWS=3; // Kryteria + 2 × lub
 export const totalsOptions=[['group','Grupuj według'],['sum','Suma'],['avg','Średnia'],['min','Min'],['max','Maks'],['count','Policz'],['where','Gdzie']];
@@ -36,16 +36,16 @@ function tokenize(src){
   if(/\s/.test(c)){i++;continue;}
   if(c==='"'||c==='„'||c==='”'||c==='“'){
    let j=i+1,v='';while(j<src.length&&!'"”“'.includes(src[j]))v+=src[j++];
-   if(j>=src.length)throw new QueryError(SYNTAX,'Brakuje zamykającego cudzysłowu. Tekst wpisuj w parze cudzysłowów, np. "Wrocław".');
+   if(j>=src.length)throw new QueryError(SYNTAX,'Brakuje zamykającego cudzysłowu. Tekst wpisuj w parze cudzysłowów, np. "Oława".');
    out.push({k:'str',v});i=j+1;continue;
   }
   if(c==='#'){
-   const j=src.indexOf('#',i+1);if(j<0)throw new QueryError(SYNTAX,'Datę zamknij między dwoma znakami #, np. #2026-10-07#.');
-   const d=parseDateText(src.slice(i+1,j));if(!d)throw new QueryError(SYNTAX,`„${src.slice(i+1,j)}” to nie jest poprawna data. Użyj zapisu #RRRR-MM-DD#, np. #2026-10-07#.`);
+   const j=src.indexOf('#',i+1);if(j<0)throw new QueryError(SYNTAX,'Datę zamknij między dwoma znakami #, np. #2026-12-24#.');
+   const d=parseDateText(src.slice(i+1,j));if(!d)throw new QueryError(SYNTAX,`„${src.slice(i+1,j)}” to nie jest poprawna data. Użyj zapisu #RRRR-MM-DD#, np. #2026-12-24#.`);
    out.push({k:'date',v:d});i=j+1;continue;
   }
   if(c==='['){
-   const j=src.indexOf(']',i+1);if(j<0)throw new QueryError(SYNTAX,'Parametr zamknij nawiasem kwadratowym, np. [Podaj nazwisko pacjenta:].');
+   const j=src.indexOf(']',i+1);if(j<0)throw new QueryError(SYNTAX,'Parametr zamknij nawiasem kwadratowym, np. [Podaj miasto:].');
    const v=src.slice(i+1,j).trim();if(!v)throw new QueryError(SYNTAX,'W nawiasie kwadratowym wpisz pytanie, które zobaczy użytkownik, np. [Podaj datę:].');
    out.push({k:'param',v});i=j+1;continue;
   }
@@ -78,24 +78,24 @@ export function parseCriterion(src){
  }
  function atom(){
   const t=next();
-  if(!t)throw new QueryError(SYNTAX,'Po operatorze brakuje wartości, np. >300.');
+  if(!t)throw new QueryError(SYNTAX,'Po operatorze brakuje wartości, np. >50.');
   if(t.k==='str')return {t:'str',v:t.v};
   if(t.k==='num')return {t:'num',v:t.v};
   if(t.k==='date')return {t:'date',v:t.v};
   if(t.k==='param')return {t:'param',v:t.v};
   if(t.k==='op'&&t.v==='-'&&peek()?.k==='num')return {t:'num',v:-next().v};
   if(t.k==='word'&&/^date$/i.test(t.v)&&isOp('(')){
-   next();if(!isOp(')'))throw new QueryError(SYNTAX,'Funkcja Date() nie ma argumentów — wpisz Date().');next();
+   next();if(!isOp(')'))throw new QueryError(SYNTAX,'Nawias po Date zostaje pusty: Date().');next();
    let off=0;if(isOp('+')||isOp('-')){const sign=next().v==='+'?1:-1;const n=next();if(n?.k!=='num')throw new QueryError(SYNTAX,'Po Date()+ wpisz liczbę dni, np. Date()+1.');off=sign*n.v;}
    return {t:'today',off};
   }
   if(t.k==='word')return {t:'word',v:t.v};
-  if(t.k==='kw')throw new QueryError(SYNTAX,`Słowo „${t.raw}” stoi w złym miejscu. Przykłady: Między #2026-10-05# I #2026-10-09#, Jak "K*", Jest Null.`);
+  if(t.k==='kw')throw new QueryError(SYNTAX,`Słowo „${t.raw}” stoi w złym miejscu. Tak wyglądają poprawne zapisy: Między 10 I 20, Jak "Ma*", Jest Null.`);
   throw new QueryError(SYNTAX,`Nieoczekiwany znak „${t.v}”.`);
  }
  function pred(){
   if(isKw('is')){next();let neg=false;if(isKw('not')){next();neg=true;}if(!isKw('null'))throw new QueryError(SYNTAX,'Po „Jest” wpisz Null albo Nie Null, np. Jest Null.');next();return {t:'null',neg};}
-  if(isKw('between')){next();const lo=value();if(!isKw('and'))throw new QueryError(SYNTAX,'W „Między” brakuje „I”: Między #2026-10-05# I #2026-10-09#.');next();const hi=value();return {t:'between',lo,hi};}
+  if(isKw('between')){next();const lo=value();if(!isKw('and'))throw new QueryError(SYNTAX,'W zakresie brakuje słowa „I” i drugiej granicy. Wzór: Między początek I koniec.');next();const hi=value();return {t:'between',lo,hi};}
   if(isKw('like')){next();return {t:'like',v:value()};}
   if(peek()?.k==='op'&&['=','<>','<','>','<=','>='].includes(peek().v)){const op=next().v;return {t:'cmp',op,v:value()};}
   if(isKw('null')){next();return {t:'null',neg:false,eq:true};}
@@ -107,7 +107,7 @@ export function parseCriterion(src){
  function and(){let a=not();while(isKw('and')){next();a={t:'and',a,b:not()};}return a;}
  function or(){let a=and();while(isKw('or')){next();a={t:'or',a,b:and()};}return a;}
  const ast=or();
- if(p<tokens.length){const t=tokens[p];throw new QueryError(SYNTAX,t.k==='word'||t.k==='str'?'Za dużo wartości w jednym kryterium. Tekst ze spacją wpisz w cudzysłowie, a kilka warunków połącz słowem Lub albo I.':`Nieoczekiwane „${t.raw||t.v}”. Sprawdź kolejność: najpierw operator, potem wartość, np. >300.`);}
+ if(p<tokens.length){const t=tokens[p];throw new QueryError(SYNTAX,t.k==='word'||t.k==='str'?'Za dużo wartości w jednym kryterium. Tekst ze spacją wpisz w cudzysłowie, a kilka warunków połącz słowem Lub albo I.':`Nieoczekiwane „${t.raw||t.v}”. Sprawdź kolejność: najpierw operator, potem wartość, np. >50.`);}
  return ast;
 }
 export function criterionParams(ast,out=[]){
@@ -122,13 +122,13 @@ export function criterionParams(ast,out=[]){
 const likeRe=pat=>new RegExp('^'+pat.replace(/[.+^${}()|\\]/g,'\\$&').replace(/\*/g,'.*').replace(/\?/g,'.').replace(/#/g,'\\d')+'$','is');
 function mismatch(type,field,ctx){
  if(type==='number'&&ctx?.numberHint)return new QueryError(MISMATCH,ctx.numberHint(field));
- const hints={number:`Pole ${field} jest liczbą — wpisz samą liczbę, np. >300 (bez „zł” i bez cudzysłowu).`,date:`Pole ${field} przechowuje daty — wpisz datę w znakach #, np. #2026-10-07#.`,datetime:`Pole ${field} przechowuje datę i godzinę — wpisz datę w znakach #, np. #2026-10-07#, albo Jak "2026-10-07*".`,text:`Pole ${field} jest tekstem — wpisz tekst, np. "Wrocław".`};
+ const hints={number:`Pole ${field} jest liczbą. Wpisz samą liczbę, np. >50, bez „zł” i bez cudzysłowu.`,date:`Pole ${field} przechowuje daty. Wpisz datę w znakach #, np. #2026-12-24#.`,datetime:`Pole ${field} przechowuje datę i godzinę. Wpisz datę w znakach #, np. #2026-12-24#.`,text:`Pole ${field} jest tekstem. Wpisz tekst w cudzysłowie, np. "Oława".`};
  return new QueryError(MISMATCH,hints[type]||'');
 }
 function resolve(v,type,field,params,ctx){
  if(v.t==='concat')return v.parts.map(x=>String(resolve(x,'text',field,params,ctx)??'')).join('');
  if(v.t==='param'){
-  const raw=params?.[v.v];if(raw==null)throw new QueryError('Brak wartości parametru.',`Kwerenda pyta o „${v.v}” — uruchom ją i wpisz wartość.`);
+  const raw=params?.[v.v];if(raw==null)throw new QueryError('Brak wartości parametru.',`Kwerenda pyta o „${v.v}”. Uruchom ją i wpisz wartość.`);
   if(type==='number'){if(!/^-?\d+([.,]\d+)?$/.test(String(raw).trim()))throw mismatch(type,field,ctx);return Number(String(raw).replace(',','.'));}
   if(type==='date'||type==='datetime'){const d=parseDateText(String(raw));if(!d)throw mismatch(type,field,ctx);return d;}
   return String(raw);
@@ -194,6 +194,11 @@ function baseRows(tbls,ds){
   return plan.rest.reduce((acc,t)=>acc.flatMap(a=>rowsOf(t).map(r=>({...a,...r}))),rows);
  }
  return tbls.reduce((acc,t)=>acc.flatMap(a=>rowsOf(t).map(r=>({...a,...r}))),[{}]);
+}
+/** Gdzie w siatce stoi błędne kryterium: „Kolumna miasto, wiersz Kryteria”. */
+export function whereText(q,where){
+ const c=where&&q.cols[where.col];
+ return c?.field?`Kolumna „${c.field.split('.')[1]}”, wiersz „${['Kryteria','lub','lub (drugi)'][where.row]}”`:'';
 }
 export function queryParams(q){
  const out=[];
@@ -302,41 +307,41 @@ export function toSQL(q,ds){
 const col=(field,extra={})=>({...emptyColumn(),field,...extra});
 const crit=(first,...rest)=>[first,...rest,'',''].slice(0,CRIT_ROWS);
 export const tasks=[
- {id:'1a',level:1,title:'Telefony: pacjenci z Wrocławia',brief:'Recepcja dzwoni do pacjentów z Wrocławia w sprawie nowych godzin otwarcia. Potrzebuje: imie, nazwisko, telefon — alfabetycznie po nazwisku (A–Z).',
+ {id:'1a',level:1,title:'Telefony: pacjenci z Wrocławia',brief:'Recepcja dzwoni do pacjentów z Wrocławia w sprawie nowych godzin otwarcia. Potrzebuje kolumn: imie, nazwisko, telefon. Lista ma być alfabetyczna po nazwisku (A–Z).',
   need:[{key:'Pacjenci.imie',label:'imie'},{key:'Pacjenci.nazwisko',label:'nazwisko'},{key:'Pacjenci.telefon',label:'telefon'}],order:'Pacjenci.nazwisko',
-  hints:{tooMany:'Sprawdź kryterium miasta: w kolumnie miasto wpisz "Wrocław" (i odznacz tam Pokaż).',tooFew:'Za mało osób — czy kryterium nie jest w złej kolumnie albo z literówką?',wrong:'Kryterium powinno stać w kolumnie miasto.',order:'W kolumnie nazwisko ustaw Sortuj: Rosnąco.'},
+  hints:{tooMany:'Wybierz tylko jedno miasto. W którym polu jest zapisane? Tam wpisz kryterium: tekst w cudzysłowie. Tej kolumny nie ma w zleceniu, więc odznacz w niej „Pokaż”.',tooFew:'Porównaj pisownię miasta w kryterium z tabelą Pacjenci. Liczy się każda litera, także „ł”.',wrong:'Sprawdź, w której kolumnie stoi nazwa miasta. Warunek działa tylko na pole, pod którym go wpiszesz.',order:'Lista ma iść od A do Z. Kierunek ustawisz w wierszu „Sortuj” w kolumnie nazwisko.'},
   solution:{tables:['Pacjenci'],totals:false,cols:[col('Pacjenci.imie'),col('Pacjenci.nazwisko',{sort:'asc'}),col('Pacjenci.telefon'),col('Pacjenci.miasto',{show:false,crit:crit('"Wrocław"')})]}},
- {id:'1b',level:1,title:'Bez e-maila = telefon',brief:'Przypomnienia idą e-mailem. Kto NIE ma e-maila? Do tych osób recepcja zadzwoni. Potrzebne: imie, nazwisko, telefon.',
+ {id:'1b',level:1,title:'Bez e-maila = telefon',brief:'Przypomnienia idą e-mailem. Do osób, które go nie podały, recepcja zadzwoni. Znajdź pacjentów bez e-maila. Potrzebne kolumny: imie, nazwisko, telefon.',
   need:[{key:'Pacjenci.imie',label:'imie'},{key:'Pacjenci.nazwisko',label:'nazwisko'},{key:'Pacjenci.telefon',label:'telefon'}],
-  hints:{tooMany:'Puste pole to w bazie Null. W kolumnie email wpisz kryterium Jest Null.',tooFew:'Jest Null (nie „Nie jest Null”) wybiera osoby bez e-maila.',wrong:'Kryterium Jest Null wpisz w kolumnie email.'},
+  hints:{tooMany:'Szukasz osób, które mają puste pole email. Zajrzyj do ściągi: jest tam zapis dla pustego pola.',tooFew:'Sprawdź, czy nie szukasz odwrotnie. Słowo „Nie” w kryterium wybiera osoby, które e-mail podały.',wrong:'Pustego pola szukasz w e-mailu. Sprawdź, pod którym polem stoi Twoje kryterium.'},
   solution:{tables:['Pacjenci'],totals:false,cols:[col('Pacjenci.imie'),col('Pacjenci.nazwisko'),col('Pacjenci.telefon'),col('Pacjenci.email',{show:false,crit:crit('Jest Null')})]}},
- {id:'1c',level:1,title:'Segregator „K” do wymiany',brief:'Zalało segregator z kartami na literę K. Trzeba wydrukować karty od nowa: imie, nazwisko, data_urodzenia pacjentów, których nazwisko zaczyna się na K.',
+ {id:'1c',level:1,title:'Segregator „K” do wymiany',brief:'Zalało segregator z kartami na literę K. Trzeba od nowa wydrukować karty pacjentów, których nazwisko zaczyna się na K. Potrzebne kolumny: imie, nazwisko, data_urodzenia.',
   need:[{key:'Pacjenci.imie',label:'imie'},{key:'Pacjenci.nazwisko',label:'nazwisko'},{key:'Pacjenci.data_urodzenia',label:'data_urodzenia'}],
-  hints:{tooMany:'Użyj wzorca: Jak "K*" w kolumnie nazwisko. Gwiazdka = dowolne dalsze znaki.',tooFew:'Samo "K" szuka nazwiska „K”. Potrzebny wzorzec: Jak "K*".',wrong:'Wzorzec wpisz w kolumnie nazwisko: Jak "K*".'},
+  hints:{tooMany:'Znasz tylko pierwszą literę nazwiska. Użyj słowa Jak i gwiazdki, która zastępuje resztę liter. Przykład z inną literą jest w ściądze.',tooFew:'Sama litera w cudzysłowie szuka nazwiska, które składa się z jednej litery. Dopisz znak, który zastąpi pozostałe.',wrong:'Zlecenie mówi o pierwszej literze nazwiska, a nie imienia. Sprawdź, pod którym polem stoi kryterium.'},
   solution:{tables:['Pacjenci'],totals:false,cols:[col('Pacjenci.imie'),col('Pacjenci.nazwisko',{crit:crit('Jak "K*"')}),col('Pacjenci.data_urodzenia')]}},
- {id:'2a',level:2,title:'Przypomnienia SMS na jutro',brief:'Jutro (7 października) przychodzi 6 osób. Do SMS-ów potrzebne: imie, nazwisko, telefon i termin — od najwcześniejszej wizyty.',
+ {id:'2a',level:2,title:'Przypomnienia SMS na jutro',brief:'Jutro, 7 października 2026, przychodzi 6 osób. Do SMS-ów potrzebne są kolumny: imie, nazwisko, telefon i termin, od najwcześniejszej wizyty.',
   need:[{key:'Pacjenci.imie',label:'imie'},{key:'Pacjenci.nazwisko',label:'nazwisko'},{key:'Pacjenci.telefon',label:'telefon'},{key:'Wizyty.termin',label:'termin'}],order:'Wizyty.termin',
-  hints:{tooMany:'Ogranicz termin do jednego dnia: #2026-10-07# albo Jak "2026-10-07*" w kolumnie termin.',tooFew:'Sprawdź datę: 7 października 2026 to #2026-10-07#.',wrong:'Kryterium daty wpisz w kolumnie termin (tabela Wizyty).',order:'W kolumnie termin ustaw Sortuj: Rosnąco.'},
+  hints:{tooMany:'Na liście są wizyty z innych dni. Pod polem termin wpisz datę ze zlecenia w znakach #, w kolejności rok-miesiąc-dzień.',tooFew:'Porównaj datę w kryterium z datą w zleceniu: rok, miesiąc i dzień.',wrong:'Data wizyty jest w tabeli Wizyty. Sprawdź, pod którym polem stoi kryterium.',order:'Najwcześniejsza wizyta ma być pierwsza. Ustaw kierunek w wierszu „Sortuj” w kolumnie termin.'},
   solution:{tables:['Pacjenci','Wizyty'],totals:false,cols:[col('Pacjenci.imie'),col('Pacjenci.nazwisko'),col('Pacjenci.telefon'),col('Wizyty.termin',{sort:'asc',crit:crit('#2026-10-07#')})]}},
- {id:'2b',level:2,title:'Grafik dr. Korony',brief:'Dr Piotr Korona prosi o swoje wizyty od 5 do 9 października (włącznie): termin, imie i nazwisko pacjenta, cel.',
+ {id:'2b',level:2,title:'Grafik dr. Korony',brief:'Dr Piotr Korona prosi o swoje wizyty od 5 do 9 października 2026 (włącznie). Potrzebne kolumny: termin, imie i nazwisko pacjenta, cel.',
   need:[{key:'Wizyty.termin',label:'termin'},{key:'Pacjenci.imie',label:'imie'},{key:'Pacjenci.nazwisko',label:'nazwisko (pacjenta)'},{key:'Wizyty.cel',label:'cel'}],
-  hints:{tooMany:'Potrzebne są DWA warunki w tym samym wierszu Kryteria (czyli I): lekarz = Korona oraz termin Między #2026-10-05# I #2026-10-09#.',tooFew:'Warunki w różnych wierszach (Kryteria i lub) oznaczają LUB. Czy zakres dat obejmuje 9 października?',wrong:'Nazwisko lekarza jest w tabeli Lekarze — dodaj ją i wpisz "Korona" w kolumnie Lekarze.nazwisko (bez Pokaż).'},
+  hints:{tooMany:'Zlecenie ma dwa warunki: lekarz i zakres dni. Oba muszą stać w tym samym wierszu „Kryteria”, każdy pod swoim polem.',tooFew:'Sprawdź obie granice zakresu. „Włącznie” oznacza, że pierwszy i ostatni dzień też mają być na liście.',wrong:'Nazwisko lekarza nie jest w tabeli Pacjenci. Dodaj do projektu tabelę z lekarzami i tam wpisz warunek. Tej kolumny nie pokazuj.'},
   solution:{tables:['Pacjenci','Wizyty','Lekarze'],totals:false,cols:[col('Wizyty.termin',{crit:crit('Między #2026-10-05# I #2026-10-09#')}),col('Pacjenci.imie'),col('Pacjenci.nazwisko'),col('Wizyty.cel'),col('Lekarze.nazwisko',{show:false,crit:crit('"Korona"')})]}},
- {id:'2c',level:2,title:'Wizyty powyżej 300 zł',brief:'Kierowniczka sprawdza droższe wizyty (koszt powyżej 300 zł): nazwisko pacjenta, termin, koszt.',
+ {id:'2c',level:2,title:'Wizyty powyżej 300 zł',brief:'Kierowniczka sprawdza droższe wizyty, czyli o koszcie powyżej 300 zł. Potrzebne kolumny: nazwisko pacjenta, termin, koszt.',
   need:[{key:'Pacjenci.nazwisko',label:'nazwisko'},{key:'Wizyty.termin',label:'termin'},{key:'Wizyty.koszt',label:'koszt'}],
-  hints:{tooMany:'„Powyżej 300” to >300. Znak >= dołączyłby też wizyty za dokładnie 300 zł.',tooFew:'Sprawdź znak: >300 wybiera wizyty droższe niż 300 zł.',wrong:'Kryterium >300 wpisz w kolumnie koszt.'},
+  hints:{tooMany:'„Powyżej” oznacza więcej niż podana kwota. Który znak porównania pomija samą granicę?',tooFew:'Sprawdź znak porównania i liczbę. Szukasz wizyt droższych, nie tańszych.',wrong:'Warunek dotyczy ceny wizyty. Sprawdź, pod którym polem stoi kryterium.'},
   solution:{tables:['Pacjenci','Wizyty'],totals:false,cols:[col('Pacjenci.nazwisko'),col('Wizyty.termin'),col('Wizyty.koszt',{crit:crit('>300')})]}},
- {id:'3a',level:3,title:'Ile wizyt ma każdy lekarz?',brief:'Kierowniczka układa grafik na listopad. Chce wiedzieć, ile wizyt w bazie ma każdy lekarz: nazwisko lekarza i liczba wizyt.',
-  need:[{key:'Lekarze.nazwisko',label:'nazwisko lekarza (Grupuj według)'},{key:'count:Wizyty.*',label:'liczba wizyt (Policz)'}],
-  hints:{tooMany:'Grupuj tylko według nazwiska lekarza. Każda dodatkowa kolumna z „Grupuj według” dzieli grupy na mniejsze.',tooFew:'Usuń kryteria — liczymy wszystkie wizyty.',wrong:'Włącz Sumy (Σ). Lekarze.nazwisko: Grupuj według, Wizyty.id_wizyty: Policz.'},
+ {id:'3a',level:3,title:'Ile wizyt ma każdy lekarz?',brief:'Kierowniczka układa grafik na listopad. Chce wiedzieć, ile wizyt w bazie ma każdy lekarz. Potrzebne kolumny: nazwisko lekarza i liczba wizyt.',
+  need:[{key:'Lekarze.nazwisko',label:'nazwisko lekarza'},{key:'count:Wizyty.*',label:'liczba wizyt'}],
+  hints:{tooMany:'Grupuj tylko według nazwiska lekarza. Każda dodatkowa kolumna z „Grupuj według” dzieli grupy na mniejsze.',tooFew:'Usuń kryteria, bo liczymy wszystkie wizyty.',wrong:'Jedna kolumna tworzy grupy, a druga ma podać, ile wierszy jest w każdej z nich. Sprawdź wiersz „Podsumowanie” w obu kolumnach.'},
   solution:{tables:['Wizyty','Lekarze'],totals:true,cols:[col('Lekarze.nazwisko',{total:'group'}),col('Wizyty.id_wizyty',{total:'count'})]}},
- {id:'3b',level:3,title:'Utarg według celu wizyty',brief:'Ile gabinet zarobi na każdym rodzaju wizyty (przegląd, leczenie…)? Potrzebne: cel i suma kosztów.',
-  need:[{key:'Wizyty.cel',label:'cel (Grupuj według)'},{key:'sum:Wizyty.koszt',label:'suma kosztów (Suma)'}],
-  hints:{tooMany:'Grupuj tylko według celu. Pole koszt ma mieć w wierszu Podsumowanie: Suma.',tooFew:'Usuń kryteria — liczymy utarg ze wszystkich wizyt.',wrong:'Pole koszt: Suma (nie Policz — Policz liczy wizyty, a nie złotówki).'},
+ {id:'3b',level:3,title:'Utarg według celu wizyty',brief:'Ile gabinet zarobi na każdym rodzaju wizyty (przegląd, leczenie…)? Potrzebne kolumny: cel i suma kosztów.',
+  need:[{key:'Wizyty.cel',label:'cel'},{key:'sum:Wizyty.koszt',label:'suma kosztów'}],
+  hints:{tooMany:'Jeden rodzaj wizyty to jeden wiersz. Grupować ma tylko pole cel. Sprawdź, co jest wybrane w wierszu „Podsumowanie” pod polem koszt.',tooFew:'Usuń kryteria, bo liczymy utarg ze wszystkich wizyt.',wrong:'Utarg to złotówki dodane do siebie. Wybierz funkcję, która dodaje liczby, a nie liczy wiersze.'},
   solution:{tables:['Wizyty'],totals:true,cols:[col('Wizyty.cel',{total:'group'}),col('Wizyty.koszt',{total:'sum'})]}},
- {id:'3c',level:3,title:'Kwerenda z pytaniem',brief:'Recepcja chce jedną kwerendę na wszystkich: po uruchomieniu pyta „Podaj nazwisko pacjenta:” i pokazuje nazwisko, termin i cel wszystkich wizyt tej osoby. Sprawdzimy ją dla nazwiska Wiśniewska (i drugiego, tajnego).',
+ {id:'3c',level:3,title:'Kwerenda z pytaniem',brief:'Recepcja chce jednej kwerendy na każde nazwisko. Po uruchomieniu ma pytać „Podaj nazwisko pacjenta:” i pokazywać kolumny: nazwisko, termin, cel. Sprawdzimy ją dla nazwiska Wiśniewska i jeszcze jednego.',
   need:[{key:'Pacjenci.nazwisko',label:'nazwisko'},{key:'Wizyty.termin',label:'termin'},{key:'Wizyty.cel',label:'cel'}],param:'Wiśniewska',altParam:'Testowa',
-  hints:{tooMany:'Parametr wpisz jako kryterium w kolumnie nazwisko: [Podaj nazwisko pacjenta:].',tooFew:'Parametr musi stać w kolumnie nazwisko (Pacjenci), a nie w innej.',wrong:'Parametr wpisz jako kryterium w kolumnie nazwisko: [Podaj nazwisko pacjenta:].'},
+  hints:{tooMany:'Kwerenda ma zapytać o nazwisko. W kolumnie nazwisko, w wierszu „Kryteria”, wpisz pytanie ze zlecenia w nawiasie kwadratowym.',tooFew:'Pytanie w nawiasie ma być jedynym kryterium. Sprawdź, czy stoi pod nazwiskiem z tabeli Pacjenci.',wrong:'Sprawdź, pod którym polem stoi pytanie w nawiasie. Odpowiedź użytkownika trafia do tego pola.'},
   solution:{tables:['Pacjenci','Wizyty'],totals:false,cols:[col('Pacjenci.nazwisko',{crit:crit('[Podaj nazwisko pacjenta:]')}),col('Wizyty.termin'),col('Wizyty.cel')]}}
 ];
 
@@ -344,11 +349,11 @@ export const tasks=[
 const stomatolog={
  id:'stomatolog',title:'Stomatolog',tables:S.tables,fieldTypes:S.fieldTypes,order:['Pacjenci','Wizyty','Lekarze'],relations:S.relations,today:S.SIM_TODAY,tasks,levels:3,
  labels:{tasks:'Zlecenia recepcji',brief:'Zlecenie z recepcji',client:'recepcja',clientCap:'Recepcja',tablesHint:'przy danych pacjenta i wizyty potrzebne są obie tabele',
-  paramMissing:{msg:'To ma być kwerenda parametryczna — Access ma zapytać o nazwisko.',hint:'W kolumnie nazwisko, w wierszu Kryteria, wpisz pytanie w nawiasie kwadratowym: [Podaj nazwisko pacjenta:].'},
+  paramMissing:{msg:'To ma być kwerenda parametryczna: Access ma zapytać o nazwisko.',hint:'W kolumnie nazwisko, w wierszu Kryteria, zamiast nazwiska wpisz w nawiasie kwadratowym pytanie ze zlecenia.'},
   paramOne:'Zostaw jeden parametr w kolumnie nazwisko.',altWord:'nazwiska'},
- manyNotes:{Wizyty:' W projekcie jest tabela Wizyty — każdy pacjent pojawia się tyle razy, ile ma wizyt. Usuń zbędną tabelę (×).'},
- cheat:[['"Wrocław" lub Wrocław','równe tekstowi (wielkość liter bez znaczenia)'],['>300 · <=100 · <>0','porównania liczb'],['Między #2026-10-05# I #2026-10-09#','zakres (z końcami)'],['#2026-10-07# · Jak "2026-10-07*"','jeden dzień w polu termin'],['Jak "K*" · Jak "?a*"','wzorzec: * dowolne znaki, ? jeden znak'],['Jest Null · Nie jest Null','puste / niepuste pole'],['[Podaj nazwisko pacjenta:]','parametr — Access zapyta przy uruchomieniu'],['Date()+1','jutro (w symulacji „dziś” to 2026-10-06)']],
- cheatNote:'Uproszczenie symulacji: w polu termin porównywana jest sama data. W prawdziwym Accessie #2026-10-09# oznacza północ, więc wizyta 9.10 o 11:30 jest już „po” tej dacie — bezpieczniej wpisać >=#2026-10-05# I <#2026-10-10#.'
+ manyNotes:{Wizyty:' W projekcie jest tabela Wizyty, więc każdy pacjent pojawia się tyle razy, ile ma wizyt. Usuń zbędną tabelę (✕).'},
+ cheat:[['"Oława"','tekst równy Oława (wielkość liter bez znaczenia)'],['>50 · <=100 · <>0','więcej niż 50 · najwyżej 100 · różne od zera'],['Między #2026-11-02# I #2026-11-06#','od 2 do 6 listopada, razem z tymi dniami'],['#2026-12-24#','jeden dzień w polu z datą'],['Jak "Ma*" · Jak "?a*"','zaczyna się na Ma · druga litera to a (* to dowolne znaki, ? to jeden znak)'],['Jest Null · Nie jest Null','puste pole · pole z wartością'],['[Podaj miasto:]','parametr: Access zapyta przy uruchomieniu'],['Date() · Date()-7','dziś (w symulacji 2026-10-06) · tydzień temu']],
+ cheatNote:'Uproszczenie symulacji: w polu termin porównywana jest sama data. W prawdziwym Accessie sama data oznacza północ. Zakres do #2026-11-06# nie obejmie więc wizyty 6.11 o 11:30. Bezpieczniej wpisać <#2026-11-07#.'
 };
 const zawody={id:'zawody',...zawodyQueries};
 export const datasets={stomatolog,zawody};
@@ -369,36 +374,83 @@ function runWith(q,task,value){
  return runQuery(q,params,taskDs(task));
 }
 export function expectedRows(task,value=task.param){return project(runWith(task.solution,task,value),task.need);}
-const aggLabel={count:'Policz',sum:'Suma',min:'Min',max:'Maks',avg:'Średnia'};
+const aggTask={count:'mówi, ile jest wierszy w grupie',sum:'dodaje liczby w grupie',min:'znajduje najmniejszą wartość w grupie',max:'znajduje największą wartość w grupie',avg:'liczy średnią w grupie'};
 
-// Sprawdza kwerendę ucznia względem zlecenia. Zwraca {ok, msg, hint}.
+const filled=c=>c.crit.some(s=>s.trim());
+const inTable=key=>{const [t,f]=key.split('.');return `„${f}” (tabela ${t})`;};
+const and=list=>list.length<2?list.join(''):`${list.slice(0,-1).join(', ')} i ${list.at(-1)}`;
+/**
+ * Nazywa pole i rodzaj pomyłki, ale nie podaje kryterium. Pełną podpowiedź zlecenia (hint) uczeń
+ * widzi dopiero przy kolejnym nieudanym sprawdzeniu. null = nie udało się wskazać przyczyny.
+ */
+export function diagnose(task,q){
+ const ds=taskDs(task),sol=task.solution,cols=q.cols.filter(c=>c.field);
+ if(q.totals){
+  const groups=sol.cols.filter(c=>c.total==='group').map(c=>c.field);
+  const extra=cols.find(c=>(c.total||'group')==='group'&&!groups.includes(c.field));
+  if(extra)return `Kolumna ${inTable(extra.field)} ma w wierszu Podsumowanie „Grupuj według”, więc dzieli wynik na drobniejsze grupy. ${filled(extra)?'Służy tylko do warunku, więc wybierz „Gdzie”.':'Usuń ją z siatki.'}`;
+ }
+ const lack=sol.tables.filter(t=>!q.tables.includes(t)&&!sol.cols.some(c=>c.field.startsWith(`${t}.`)&&filled(c)));
+ if(lack.length)return `W projekcie nie ma tabeli ${and(lack)}. Bez niej kwerenda nie sięgnie po dane, o które pyta zlecenie.`;
+ // Warunek na numerze (np. id_lekarza) zastępuje warunki na polach wskazywanej tabeli.
+ const mine=cols.filter(filled),byId=new Set(mine.flatMap(m=>ds.relations.filter(r=>r.field===m.field.split('.')[1]).map(r=>r.one)));
+ const want=sol.cols.filter(c=>filled(c)&&!byId.has(c.field.split('.')[0]));
+ const lost=want.filter(w=>!mine.some(m=>m.field===w.field)),stray=mine.filter(m=>!want.some(w=>w.field===m.field)&&!/\.id_/.test(m.field));
+ if(lost.length&&stray.length)return `Kryterium stoi w kolumnie ${inTable(stray[0].field)}, a brakuje go dla pola ${and(lost.map(c=>inTable(c.field)))}. Sprawdź, czego dotyczy warunek ze zlecenia.`;
+ if(lost.length){
+  const empty=lost.every(l=>cols.some(c=>c.field===l.field));
+  return `Nie ma jeszcze warunku dla pola ${and(lost.map(c=>inTable(c.field)))}. ${empty?'Wpisz go w tej kolumnie, w wierszu Kryteria.':'Dodaj to pole do siatki i wpisz warunek w wierszu Kryteria.'}`;
+ }
+ if(stray.length)return `Zlecenie nie mówi nic o polu ${inTable(stray[0].field)}. Usuń z tej kolumny kryterium.`;
+ const conditions=mine.filter(m=>want.some(w=>w.field===m.field)||/\.id_/.test(m.field));
+ if(conditions.length>1&&[...Array(CRIT_ROWS).keys()].some(r=>{const n=conditions.filter(c=>c.crit[r].trim()).length;return n>0&&n<conditions.length;}))
+  return `Warunki dla pól ${and(conditions.map(c=>`„${c.field.split('.')[1]}”`))} stoją w różnych wierszach. Wiersz „lub” oznacza, że wystarczy spełnić jeden z nich. Zlecenie wymaga wszystkich naraz.`;
+ if(!task.param)for(const w of want){
+  const [t,f]=w.field.split('.'),type=fieldType(w.field,ds),mines=mine.filter(m=>m.field===w.field);
+  const passes=(c,v)=>c.crit.some(s=>s.trim()&&evalCriterion(parseCriterion(s),v,type,f,{},ds));
+  for(const v of new Set(ds.tables[t].map(r=>r[f]))){
+   const good=passes(w,v),is=mines.every(m=>passes(m,v));if(good===is)continue;
+   const shown=v==null?'puste pole':`wartość „${ds.format?ds.format(w.field,v):v}”`,text=mines.map(m=>m.crit.filter(s=>s.trim()).join(' lub ')).join(', ');
+   return is?`Kryterium ${text} w kolumnie ${inTable(w.field)} przepuszcza też ${shown}. Czy to pasuje do zlecenia?`:`Kryterium ${text} w kolumnie ${inTable(w.field)} odrzuca ${shown}, a zlecenie jej potrzebuje.`.replace(/puste pole, a zlecenie jej/,'puste pole, a zlecenie go');
+  }
+ }
+ return null;
+}
+function diagnoseOrder(task,q){
+ const sorted=q.cols.filter(c=>c.field&&c.sort);
+ if(!sorted.length)return 'Wiersz „Sortuj” jest pusty. Przeczytaj w zleceniu, według czego ułożyć listę.';
+ if(sorted[0].field!==task.order)return `Teraz listę układa pole ${inTable(sorted[0].field)}. Zlecenie mówi o innym polu.`;
+ return sorted[0].sort==='desc'?'Sortujesz po dobrym polu, ale w odwrotną stronę.':null;
+}
+// Sprawdza kwerendę ucznia względem zlecenia. Zwraca {ok, msg, diag, hint}:
+// diag nazywa pole i pomyłkę, hint to pełna podpowiedź do zlecenia.
 export function checkTask(task,q){
  let res;
  const ds=taskDs(task),L=ds.labels;
  const ps=queryParams(q);
  if(task.param&&!ps.length)return {ok:false,msg:L.paramMissing.msg,hint:L.paramMissing.hint};
  if(ps.length>1)return {ok:false,msg:`Kwerenda zadaje kilka pytań, a ${L.client} chce jedno.`,hint:L.paramOne};
- if(!task.param&&ps.length)return {ok:false,msg:`To zlecenie nie wymaga parametru — ${L.client} nie chce odpowiadać na pytania.`,hint:'Zamiast [ ... ] wpisz konkretną wartość kryterium.'};
- try{res=runWith(q,task,task.param);}catch(e){return {ok:false,msg:e.message,hint:e.hint};}
+ if(!task.param&&ps.length)return {ok:false,msg:`To zlecenie nie wymaga parametru: ${L.client} nie chce odpowiadać na pytania.`,hint:'Zamiast nawiasu [ ] wpisz konkretną wartość ze zlecenia.'};
+ try{res=runWith(q,task,task.param);}catch(e){return {ok:false,msg:e.message,hint:[whereText(q,e.where),e.hint].filter(Boolean).join(': ')};}
  const shown=res.columns;
  const missing=task.need.filter(n=>!shown.some(c=>matchKey(n.key,c.key)));
  if(missing.length){const m=missing[0];const agg=m.key.includes(':');
-  return {ok:false,msg:`Brakuje kolumny: ${missing.map(x=>x.label).join(', ')}.`,hint:agg?`Włącz „Sumy (Σ)” i w wierszu Podsumowanie wybierz ${aggLabel[m.key.split(':')[0]]||'Suma'}.`:q.cols.some(c=>c.field===m.key)?'Pole jest w siatce, ale ma odznaczone „Pokaż”.':`Dodaj pole ${m.key} do siatki (kliknij je w okienku tabeli).`};}
+  return {ok:false,msg:`Brakuje kolumny: ${missing.map(x=>x.label).join(', ')}.`,hint:agg?(q.totals?`W wierszu Podsumowanie wybierz funkcję, która ${aggTask[m.key.split(':')[0]]}.`:'Zlecenie pyta o wynik obliczenia dla każdej grupy, a nie o pojedyncze wiersze. Włącz przycisk „Sumy (Σ)”.'):q.cols.some(c=>c.field===m.key)?'Pole jest w siatce, ale ma odznaczone „Pokaż”.':`Dodaj pole ${m.key} do siatki (kliknij je w okienku tabeli).`};}
  const extra=shown.filter(c=>!task.need.some(n=>matchKey(n.key,c.key)));
- if(extra.length)return {ok:false,msg:`Zbędna kolumna w wyniku: ${extra.map(c=>c.label).join(', ')}.`,hint:`${L.clientCap} prosi tylko o wymienione kolumny. Pole z kryterium może zostać w siatce — odznacz w nim „Pokaż”.`};
+ if(extra.length)return {ok:false,msg:`Zbędna kolumna w wyniku: ${extra.map(c=>c.label).join(', ')}.`,hint:`${L.clientCap} prosi tylko o wymienione kolumny. Pole z kryterium może zostać w siatce, ale odznacz w nim „Pokaż”.`};
  const got=project(res,task.need),exp=expectedRows(task);
  const bag=rows=>rows.map(r=>JSON.stringify(r)).sort();
  const extraTables=q.tables.filter(t=>!task.solution.tables.includes(t)&&!(task.optionalTables||[]).includes(t));
  const tableNote=extraTables.map(t=>ds.manyNotes?.[t]).find(Boolean)||'';
  if(got.length!==exp.length){const d=got.length-exp.length;
-  return {ok:false,msg:d>0?`Masz ${d} ${plural(d,'wiersz','wiersze','wierszy')} za dużo (${got.length} zamiast ${exp.length}).`:`Brakuje ${-d} ${plural(-d,'wiersza','wierszy','wierszy')} (${got.length} zamiast ${exp.length}).`,hint:(d>0?task.hints.tooMany:task.hints.tooFew)+tableNote};}
+  return {ok:false,msg:d>0?`Masz ${d} ${plural(d,'wiersz','wiersze','wierszy')} za dużo (${got.length} zamiast ${exp.length}).`:`Brakuje ${-d} ${plural(-d,'wiersza','wierszy','wierszy')} (${got.length} zamiast ${exp.length}).`,diag:tableNote.trim()||diagnose(task,q),hint:(d>0?task.hints.tooMany:task.hints.tooFew)+tableNote};}
  const a=bag(got),b=bag(exp);
- if(a.some((x,i)=>x!==b[i]))return {ok:false,msg:`Liczba wierszy się zgadza (${got.length}), ale to nie te same rekordy.`,hint:task.hints.wrong};
+ if(a.some((x,i)=>x!==b[i]))return {ok:false,msg:`Liczba wierszy się zgadza (${got.length}), ale to nie te same rekordy.`,diag:diagnose(task,q),hint:task.hints.wrong};
  if(task.order){const i=task.need.findIndex(n=>n.key===task.order);
-  if(got.map(r=>JSON.stringify(r[i])).join()!==exp.map(r=>JSON.stringify(r[i])).join())return {ok:false,msg:'Wiersze są dobre, ale kolejność nie ta.',hint:task.hints.order};}
+  if(got.map(r=>JSON.stringify(r[i])).join()!==exp.map(r=>JSON.stringify(r[i])).join())return {ok:false,msg:'Wiersze są dobre, ale kolejność nie ta.',diag:diagnoseOrder(task,q),hint:task.hints.order};}
  if(task.altParam){
   try{const g2=project(runWith(q,task,task.altParam),task.need),e2=expectedRows(task,task.altParam);
-   if(bag(g2).join()!==bag(e2).join())return {ok:false,msg:`Dla „${task.param}” działa, ale dla innego ${L.altWord} — nie.`,hint:task.hints.wrong};
+   if(bag(g2).join()!==bag(e2).join())return {ok:false,msg:`Dla „${task.param}” działa, ale dla innego ${L.altWord} już nie.`,diag:diagnose(task,q),hint:task.hints.wrong};
   }catch(e){return {ok:false,msg:e.message,hint:e.hint};}
  }
  return {ok:true,msg:`Zlecenie wykonane: ${exp.length} ${plural(exp.length,'wiersz','wiersze','wierszy')}, właściwe kolumny${task.order?' i kolejność':''}.`};
