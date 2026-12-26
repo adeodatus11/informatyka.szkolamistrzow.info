@@ -207,7 +207,10 @@ function FillMode({data, v, save}) {
     const passed = r.filter(x => x.ok).length;
     if (passed === r.length) { save({passedAll: true, results: r}); setMsg({ok: true, text: `Schemat przechodzi wszystkie testy (${passed}/${r.length}).`}); return; }
     save({fails: (v.fails || 0) + 1, results: r});
-    setMsg({ok: false, text: `Zaliczone testy: ${passed}/${r.length}. Spójrz na wiersz z ✗: dla jakich danych schemat liczy źle? ${(v.fails || 0) >= 1 && data.hint ? data.hint : ''}`.trim()});
+    // Podpowiedź dotyczy pierwszego źle wypełnionego pola, a nie całego schematu.
+    const wrong = blanks.find(b => picks[b.id] !== b.blank.answer);
+    const hint = wrong?.blank.hints?.[picks[wrong.id]] || data.hint || 'Znajdź w tabeli wiersz z ✗ i sprawdź, dla jakich danych schemat liczy źle.';
+    setMsg({ok: false, text: `Zaliczone testy: ${passed}/${r.length}. ${hint}`});
   }
   return <div className="fl-fill">
     <div className="fl-trace-grid">
@@ -263,7 +266,7 @@ function TestsMode({data, v, save}) {
     if (j.status === 'empty' || j.status === 'incomplete') { setMsg({ok: false, text: j.message}); return; }
     if (j.status === 'wrong') {
       save({errors: {...errors, [j.category]: (errors[j.category] || 0) + 1}});
-      setMsg({ok: false, text: `${j.message} Popraw oczekiwany wynik i dodaj przypadek jeszcze raz.`});
+      setMsg({ok: false, text: `${j.message} Zmień oczekiwany wynik i dodaj przypadek jeszcze raz.`});
       return;
     }
     const row = {raw: {...raw}, result: j.correct, category: j.category, isNew: j.status === 'new'};

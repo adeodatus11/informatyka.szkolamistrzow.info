@@ -289,18 +289,20 @@ def lesson71():
 
 
 # ---------- 72: projekt z geografii (dane publiczne, wartości przybliżone — DO WERYFIKACJI w teacherGuide) ----------
-CLIMATE = [('styczeń', -1.8, 35), ('luty', -0.6, 31), ('marzec', 2.8, 34), ('kwiecień', 8.7, 34), ('maj', 14.0, 59), ('czerwiec', 17.5, 66),
-           ('lipiec', 19.4, 81), ('sierpień', 18.7, 61), ('wrzesień', 13.7, 50), ('październik', 8.3, 39), ('listopad', 3.6, 36), ('grudzień', -0.4, 38)]
-VOIVODESHIPS = [('dolnośląskie', 2880, 19947), ('kujawsko-pomorskie', 2010, 17971), ('lubelskie', 2030, 25123), ('lubuskie', 980, 13988),
-                ('łódzkie', 2390, 18219), ('małopolskie', 3430, 15183), ('mazowieckie', 5510, 35559), ('opolskie', 950, 9412),
-                ('podkarpackie', 2070, 17846), ('podlaskie', 1150, 20187), ('pomorskie', 2360, 18323), ('śląskie', 4350, 12333),
-                ('świętokrzyskie', 1180, 11711), ('warmińsko-mazurskie', 1370, 24173), ('wielkopolskie', 3490, 29826), ('zachodniopomorskie', 1640, 22905)]
+# Temperatury: klimat.imgw.pl, normy 1991-2020, stacja 12375 Warszawa (rok: 9,0). Opady: ta sama stacja i okres (rok: ok. 550 mm), zaokrąglone do 1 mm.
+CLIMATE = [('styczeń', -1.5, 31), ('luty', -0.4, 30), ('marzec', 3.2, 29), ('kwiecień', 9.2, 35), ('maj', 14.3, 56), ('czerwiec', 17.7, 64),
+           ('lipiec', 19.7, 82), ('sierpień', 19.1, 61), ('wrzesień', 14.0, 50), ('październik', 8.7, 40), ('listopad', 3.8, 36), ('grudzień', -0.1, 36)]
+# Ludność w tys. na 31.12.2023: GUS, „Sytuacja demograficzna Polski do 2023 r.”, tabl. 2.4 (suma 37 636,5 tys.).
+VOIVODESHIPS = [('dolnośląskie', 2879.3, 19947), ('kujawsko-pomorskie', 1996.0, 17971), ('lubelskie', 2011.0, 25123), ('lubuskie', 975.0, 13988),
+                ('łódzkie', 2362.5, 18219), ('małopolskie', 3429.6, 15183), ('mazowieckie', 5510.5, 35559), ('opolskie', 936.7, 9412),
+                ('podkarpackie', 2071.7, 17846), ('podlaskie', 1138.2, 20187), ('pomorskie', 2359.6, 18323), ('śląskie', 4320.1, 12333),
+                ('świętokrzyskie', 1168.5, 11711), ('warmińsko-mazurskie', 1357.9, 24173), ('wielkopolskie', 3488.0, 29826), ('zachodniopomorskie', 1631.8, 22905)]
 
 
 def lesson72():
     k = Sheet('Klimat', [44, 17, 13])
     k.put('A1', 'Klimat Warszawy — średnie miesięczne wartości (normy 1991–2020)', TITLE)
-    k.put('A2', 'Źródło: IMGW-PIB, normy klimatyczne 1991–2020, stacja Warszawa-Okęcie. Wartości zaokrąglone do celów ćwiczenia.', NOTE)
+    k.put('A2', 'Źródło: IMGW-PIB, normy klimatyczne 1991–2020, stacja Warszawa-Okęcie. Opady zaokrąglone do 1 mm.', NOTE)
     k.row('A4', ['Miesiąc', 'Temperatura [°C]', 'Opady [mm]'], HEAD)
     for i, (m, t, o) in enumerate(CLIMATE):
         k.row(f'A{5 + i}', [m, t, o], [TEXT, DEC1, NUM])
@@ -316,10 +318,10 @@ def lesson72():
         k.heights[r] = 32
     v = Sheet('Województwa', [24, 15, 18, 20])
     v.put('A1', 'Ludność i powierzchnia województw (wariant dla chętnych)', TITLE)
-    v.put('A2', 'Źródło: GUS, Bank Danych Lokalnych — ludność stan na 31.12.2023 (zaokrąglona do tys.), powierzchnia w km². Sprawdź aktualne dane w BDL.', NOTE)
+    v.put('A2', 'Źródło: GUS, Sytuacja demograficzna Polski do 2023 r. (ludność 31.12.2023) i Bank Danych Lokalnych (powierzchnia). Nowsze dane: bdl.stat.gov.pl.', NOTE)
     v.row('A4', ['Województwo', 'Ludność [tys.]', 'Powierzchnia [km²]', 'Gęstość [osób/km²]'], HEAD)
     for i, (n, p, a) in enumerate(VOIVODESHIPS):
-        v.row(f'A{5 + i}', [n, p, a, None], [TEXT, NUM, NUM, INPUT])
+        v.row(f'A{5 + i}', [n, p, a, None], [TEXT, DEC1, NUM, INPUT])
     v.put('A22', 'Gęstość = ludność [tys.] × 1000 / powierzchnia. Zaokrąglij do liczby całkowitej.', NOTE)
     return [k, v]
 

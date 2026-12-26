@@ -196,6 +196,13 @@ export function colorRound(game, round) {
 }
 export const COLOR_ROUNDS = 5;
 export const roundPointsFor = dist => (dist <= 96 ? 2 : dist <= 192 ? 1 : 0);
+/** Wskazówka po strzale: który kanał najbardziej się różni i w którą stronę go zmienić. */
+export function colorTip(guess, target) {
+  const diff = k => guess[k] - target[k];
+  const worst = ['r', 'g', 'b'].sort((a, b) => Math.abs(diff(b)) - Math.abs(diff(a)))[0];
+  if (!diff(worst)) return 'To dokładnie ten kolor.';
+  return `Najbardziej różni się kanał ${channelNames[worst]}: w celu jest ${decToHex(target[worst], 2)}, u Ciebie ${decToHex(guess[worst], 2)}. ${diff(worst) > 0 ? 'Było go za dużo.' : 'Było go za mało.'}`;
+}
 export function colorGameResult(state = {}) {
   const games = state.games || [];
   const totals = games.map(g => (g.rounds || []).reduce((s, r) => s + (r.points || 0), 0));

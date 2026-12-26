@@ -95,7 +95,7 @@
 .fl-spec dt{font-weight:700}
 .fl-spec dd{margin:0}
 .fl-spec ul{margin:0;padding-left:18px}
-.fl-tests-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.fl-tests-grid{display:grid;margin-top:14px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
 .fl-case-form{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--fl-line);border-radius:10px}
 .fl-field label{display:block;font-weight:600;font-size:.95rem}
 .fl-field input{margin:.3rem 0 0;font-family:var(--fl-mono);font-size:1rem;max-width:220px}
