@@ -14,7 +14,7 @@ export function organizeSolo(original){
  for(const s of l.sections){if(['pair','trio','group'].includes(s.grouping))s.grouping='solo';if(/wyjaśnij partnerowi/.test(s.optionalExtension||''))s.optionalExtension=selfReview;}
  if(id==='08'){
   l.format.student=l.format.student.replace('boss w parach','samodzielna misja finałowa');
-  setStage('boss',{title:'Boss: samodzielna misja',intro:'Wybierz jedną z dwóch misji. Zbuduj zapytanie, znajdź wynik i wyjaśnij znaczenie każdego użytego operatora. Druga misja jest rozszerzeniem.',teacherNotes:'Po zaliczeniu wymaganej misji poziomu 2 każdy wybiera własną misję finałową. Uczeń zapisuje zapytanie i uzasadnia operatory. Jeśli nie ma jeszcze dostępu, kończy poprzedni poziom; nie zastępuje tego pracą na komputerze kolegi.',optionalExtension:'Wymyśl własną misję z życia i zapisz zapytanie oraz sposób oceny źródła.'});
+  setStage('boss',{title:'Boss: samodzielna misja',intro:'Wybierz jedną z dwóch misji. Zbuduj zapytanie, znajdź wynik i wyjaśnij znaczenie każdego użytego operatora. Druga misja jest trudniejsza i dla chętnych.',teacherNotes:'Po zaliczeniu wymaganej misji poziomu 2 każdy wybiera własną misję finałową. Uczeń zapisuje zapytanie i uzasadnia operatory. Jeśli nie ma jeszcze dostępu, kończy poprzedni poziom; nie zastępuje tego pracą na komputerze kolegi.',optionalExtension:'Wymyśl własną misję z życia i zapisz zapytanie oraz sposób oceny źródła.'});
   act('boss-explain').question='Zapisz zapytanie, którym pokonałeś bossa, i wyjaśnij znaczenie każdego operatora:';
  }
  if(id==='09'){
@@ -61,19 +61,6 @@ export function organizeSolo(original){
   l.format.teacher='Pokaż jedną decyzję w kodzie, potem każdy wykonuje program na swoim komputerze. Po nieudanym teście uczeń najpierw odczytuje przypadek i wynik, następnie poprawia kod. Zapytaj o uzasadnienie jednej linii; bez przekazywania zadania drugiej osobie.';
   for(const s of l.sections){if(/kierowca|nawigator|ról w parach/i.test(s.teacherNotes))s.teacherNotes='Uczniowie pracują samodzielnie. Po błędzie odczytują test i przewidują poprawny wynik. Nauczyciel pyta o znaczenie jednej linii zamiast podawać cały program.';s.intro=s.intro.replace(/Zamiana ról w parze\. /g,'').replace(/Praca samodzielna w parach z zamienionymi rolami\./g,'Praca samodzielna.').replace(/Znowu zamiana ról\. Pierwsza para, która poda hasło,/g,'Pierwsza osoba, która poda hasło,');}
  }
- if(['32','33'].includes(id)){
-  l.format.student='Pracujesz na własnym dokumencie. Sprawdzasz go według karty wymagań, zapisujesz konkretną uwagę i przygotowujesz poprawioną wersję.';
-  l.format.teacher='Pokaż jedną kontrolę na przykładzie. Każdy wykonuje własny dokument, sprawdza go według wymagań i zapisuje wskazówkę do poprawy. Nauczyciel może dać jedną uwagę; uczeń sam wprowadza zmianę i pokazuje obie wersje.';
-  if(id==='32'){
-   setStage('feedback',{intro:'Przez pierwsze cztery minuty sprawdź dokument z kartą ustaleń i kryteriami. Zapisz jedno spełnione kryterium oraz jedną potrzebną poprawkę. Przez pozostałe dziewięć minut popraw dokument i przygotuj kopię do publikacji.'});
-   const st=stage('feedback').activities.find(a=>a.type==='wordSteps').steps[0];Object.assign(st,{title:'Własna wskazówka do poprawy',instruction:'Porównaj dokument z kartą ustaleń i sprawdź sens komentarzy. Dopisz komentarz „Po sprawdzeniu poprawię…” ze wskazaniem konkretnego miejsca. Popraw to miejsce przy włączonym śledzeniu i zapisz 32-recenzja.docx.',help:'Jeśli fakty są poprawne, doprecyzuj jedno niejasne zdanie bez zmiany uzgodnionych danych.'});
-   const a=stage('check').activities.find(a=>a.type==='text');if(a)a.question='Podaj jedną decyzję Akceptuj/Odrzuć z jej źródłem oraz jedną zmianę po własnej kontroli dokumentu.';
-  }else{
-   stage('reader').intro='Samodzielnie przetestuj nawigację poradnika: znajdź wskazane informacje przez spisy, sprawdź opisy i popraw jedno utrudnienie.';
-   const st=stage('reader').activities.find(a=>a.type==='wordSteps').steps[0];st.instruction='Przejdź do początku poradnika. Znajdź Zasady punktacji przez spis treści (Ctrl+klik), tabelę przez Spis tabel, następnie odczytaj opis wykresu. Zapisz jedno miejsce utrudniające znalezienie informacji i popraw je.';
-  }
-  for(const s of l.sections){if(/partner|rundy w parze/.test(s.teacherNotes))s.teacherNotes='Uczeń sam sprawdza dokument z listą wymagań, zapisuje jedną uwagę i wprowadza poprawkę. Nauczyciel weryfikuje zmianę w rzeczywistym pliku, nie na podstawie samej checklisty.';}
- }
  if(id==='35'){
   l.materials=l.materials.map(x=>x.replace('kartka do planu strony w parze','kartka do własnego planu strony'));
   const s=stage('hobby');s.teacherNotes='Uczeń zapisuje krótki plan strony: tytuł, rozdział, lista i ilustracja. Potem sam zmienia szablon. Nauczyciel daje jedną wskazówkę do kryterium i czas na poprawę. Szybsi dodają drugi rozdział i pobierają HTML.';
@@ -98,6 +85,5 @@ export function organizeSolo(original){
   l.curriculum=l.curriculum.replace(', opcjonalnie współpraca w parze','');l.teacherGuide.summary=l.teacherGuide.summary.replace(/ Przy pracy w parze[^.]*\./,'');
   stage('conclude').teacherNotes=stage('conclude').teacherNotes.replace(/ Przy pracy w parze[^.]*\./,'');
  }
- if(id==='76'){const a=stage('rehearse').activities.find(a=>a.type==='checklist');if(a)a.explanation='To Twoja deklaracja. Platforma nie słyszy próby; przeczytaj wystąpienie półgłosem w widoku prezentera i popraw jedną rzecz.';}
  return l;
 }

@@ -8,7 +8,7 @@ import './slideCritic.css';
 export default function SlideCritic(props){return props.data.mode==='layout'?<LayoutPicker {...props}/>:<ErrorHunt {...props}/>;}
 
 function Top({tag,children}){
- return <div className="slc-top"><div><span className="slc-tag">{tag}</span><small>symulacja — miniatury odtworzone, firmy i dane fikcyjne</small></div><div className="slc-counters" aria-live="polite">{children}</div></div>;
+ return <div className="slc-top"><div><span className="slc-tag">{tag}</span><small>ćwiczenie przed pracą w PowerPoincie</small></div><div className="slc-counters" aria-live="polite">{children}</div></div>;
 }
 function Feedback({ok,children}){return <div className={`slc-feedback ${ok?'ok':'retry'}`} role="status"><Icon name={ok?'check':'warning'} size={20}/><div>{children}</div></div>;}
 
@@ -24,7 +24,7 @@ function ErrorHunt({data,value={},onChange}){
  const fb=feedbackFor(slide,cur);
  return <div className="slc-sim">
   <Top tag="Krytyk slajdów"><span>Punkty: <b>{pts(res.score)}</b>/{res.max}</span><span>Slajdy: <b>{res.solved}</b>/{set.slides.length}</span></Top>
-  <p className="slc-instr">{set.title}. Zaznacz <b>wszystkie</b> problemy na slajdzie albo „w porządku”. 2 pkt za pierwszą próbę, 1 pkt po poprawce.</p>
+  <p className="slc-instr">{set.title}. Obejrzyj slajd i okienko animacji pod nim. Zaznacz <b>wszystkie</b> problemy albo „Ten slajd jest w porządku” i kliknij „Sprawdź slajd”. 2 pkt za pierwszą próbę, 1 pkt po poprawce.</p>
   <nav className="slc-tabs" aria-label="Slajdy do oceny">{set.slides.map((s,i)=><button key={s.id} className={`${i===idx?'current':''} ${st[s.id]?.ok?'solved':''}`} aria-current={i===idx?'step':undefined} onClick={()=>setIdx(i)}>{st[s.id]?.ok&&<Icon name="check" size={16}/>}{s.name}{st[s.id]?.ok&&<span className="sr-only"> — sprawdzony</span>}</button>)}</nav>
   <div className="slc-work">
    <figure className="slc-slide">
@@ -41,7 +41,7 @@ function ErrorHunt({data,value={},onChange}){
     <div className="inline-actions"><button className="btn" disabled={!sel.length||cur.ok} onClick={()=>save(checkSlide(cur,slide))}>Sprawdź slajd <Icon name="right" size={18}/></button></div>
    </fieldset>
   </div>
-  {cur.checked&&!cur.ok&&<Feedback ok={false}><p><b>Jeszcze nie.</b> Popraw zaznaczenie i sprawdź ponownie.</p><ul>{fb.map(t=><li key={t}>{t}</li>)}</ul></Feedback>}
+  {cur.checked&&!cur.ok&&<Feedback ok={false}><p><b>Zaznaczenie jeszcze się nie zgadza.</b></p><ul>{fb.map(t=><li key={t}>{t}</li>)}</ul></Feedback>}
   {cur.ok&&<Feedback ok><p><b>{slidePoints(cur)===2?'Trafione za pierwszym razem: +2 pkt.':'Poprawione: +1 pkt.'}</b></p>
    {slide.issues.length?<ul>{slide.issues.map(i=><li key={i}><b>{issues[i].label}:</b> {slide.why[i]}</li>)}</ul>:<p>Ten slajd nie ma błędów.</p>}
    <p className="slc-fix"><b>Jak to naprawić w PowerPoincie:</b> {slide.fix}</p></Feedback>}

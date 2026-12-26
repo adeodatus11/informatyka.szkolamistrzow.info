@@ -46,7 +46,9 @@ test('slideCritic: 2 pkt za pierwszą próbę, 1 po poprawce, podpowiedzi przy b
  const good = sc.checkSlide({sel: ['ok']}, pass);
  assert.equal(sc.slidePoints(good), 2);
  const bad = sc.checkSlide({sel: ['contrast']}, pass);
- assert.ok(sc.feedbackFor(pass, bad).some(t => t.includes('dobry')));
+ const msg = sc.feedbackFor(pass, bad).join(' ');
+ assert.match(msg, /odznacz/); assert.match(msg, /Słaby kontrast/); assert.doesNotMatch(msg, /w porządku/, 'komunikat nie podaje odpowiedzi');
+ for (const s of Object.values(sc.sets).flatMap(x => x.slides.map(y => [x, y]))) for (const i of s[0].offer.filter(i => i !== 'ok' && i !== 'anim' && !s[1].issues.includes(i))) assert.ok(s[1].fine?.[i], `${s[1].id}: opis dla ${i}`);
  // pełne rozwiązanie
  const slides = Object.fromEntries(set.slides.map(s => [s.id, sc.checkSlide({sel: s.issues.length ? s.issues : ['ok']}, s)]));
  const r = sc.errorsResult('basics', {slides});

@@ -4,7 +4,7 @@ const lessonForSolo = {
   "grade": 1,order:14,
   "title": "Praktyczny poradnik",
   "topic": "Praktyczny poradnik",
-  "subtitle": "Wydaj poradnik dla kolejnego zespołu organizatorów. Czy inna osoba znajdzie w nim informację i bezpiecznie go zaktualizuje?",
+  "subtitle": "Z gotowego tekstu zrób poradnik ze spisem treści, podpisami i poziomą tabelą. Pracujesz dwie lekcje.",
   "icon": "doc",
   "tags": [
     "Word na komputerze",
@@ -17,7 +17,7 @@ const lessonForSolo = {
   "materials": [
     "Komputer z Microsoft Word dla Windows 2019/2021/2024 lub Microsoft 365; polecenia mogą mieć nieco inne etykiety w poszczególnych wydaniach.",
     "Przeglądarka z tą lekcją oraz pobrany dokument DOCX. Internet służy pobraniu materiałów; edycja odbywa się w Wordzie na komputerze.",
-    "Własny folder roboczy. Zapisuj Ctrl+S; do oddania plików użyj kanału wskazanego przez nauczyciela. Platforma nie przesyła plików — sprawdza je lokalnie w Twojej przeglądarce."
+    "Własny folder roboczy. Zapisuj skrótem Ctrl+S. Strona sprawdza plik w Twojej przeglądarce i nigdzie go nie wysyła."
   ],
   "format": {
     "methods": [
@@ -35,273 +35,273 @@ const lessonForSolo = {
       }
     ],
     "name": "Miniprojekt redakcyjny na 2 godziny lekcyjne (2 × 45 min)",
-    "student": "Masz gotowy surowy tekst, ilustrację, tabelę i wykres. W ciągu 2 × 45 minut przygotujesz poradnik, którego spisy da się aktualizować. Po pierwszych 45 minutach zapisujesz wersję roboczą; po drugich oddajesz wersję z recenzją, finalny DOCX i PDF.",
-    "teacher": "UWAGA: to jedna lekcja na DWIE godziny lekcyjne (90 min = 2 × 45 min; blok albo dwie kolejne lekcje w planie). Sesja 1 (45 min): etapy „Plan wydania”, „Budowa” i „Punkt zapisu” — kończy się zapisem i zamknięciem pliku. Sesja 2 (45 min): etapy „Kontrola po przerwie”, „Test czytelnika” i oddanie plików. Między sesjami uczniowie zachowują DOCX w ustalonym miejscu. Przed projektem pokaż zależność: style → spis treści; podpisy → spisy obiektów; układ → aktualizacja numerów stron. Uczniowie zapisują własny plan i punkt kontroli. Po pierwszej sesji każdy zapisuje plik. Druga zaczyna się diagnozą, następnie rzeczywisty test czytelnika, konkretna uwaga i poprawa. Nie oceniaj dekoracyjności ani szybkości.",
-    "grouping": "Każdy tworzy własny poradnik. W drugiej sesji, w teście czytelnika, sąsiedzi wymieniają się dokumentami po 5 minut (poradnik ma sens tylko wtedy, gdy ktoś inny umie z niego skorzystać). Bez pary testuje nauczyciel lub uczeń wykonuje zadania czytelnika po krótkiej przerwie i oznacza samokontrolę."
+    "student": "Masz gotowy tekst, rysunek, tabelę i wykres. Na pierwszej lekcji budujesz poradnik i zapisujesz wersję roboczą. Na drugiej sprawdzasz go, poprawiasz i oddajesz trzy pliki: z recenzją, końcowy DOCX i PDF.",
+    "teacher": "UWAGA: to jedna lekcja na DWIE godziny lekcyjne (90 min = 2 × 45 min; blok albo dwie kolejne lekcje w planie). Sesja 1 (45 min): etapy „Plan wydania”, „Budowa” i „Punkt zapisu” — kończy się zapisem i zamknięciem pliku. Sesja 2 (45 min): etapy „Sesja 2”, „Test czytelnika” i „Wydanie”. Ustal, gdzie uczniowie trzymają plik między lekcjami. Na początku przypomnij: ze stylów powstaje spis treści, z podpisów spisy obiektów, a po zmianie układu trzeba zaktualizować numery stron. Nie oceniaj ozdób ani szybkości.",
+    "grouping": "Praca samodzielna: każdy tworzy własny poradnik i sam sprawdza go jak nowy czytelnik, korzystając tylko ze spisów."
   },
   "sections": [
     {
       "id": "plan",
       "label": "Sesja 1",
-      "title": "Sesja 1 — plan wydania",
+      "title": "Zaplanuj pracę nad poradnikiem",
       "duration": 7,
-      "intro": "Odbiorcą jest uczeń, który za miesiąc organizuje szkolne wydarzenie i nie zna Waszych ustaleń. Cel: szybko znaleźć dział, zobaczyć plan, zrozumieć ilustrację i zaktualizować poradnik bez ręcznego przepisywania spisów.",
+      "intro": "Z poradnika skorzysta uczeń, który pierwszy raz organizuje szkolne wydarzenie. Ma szybko znaleźć dział, tabelę i wykres. Pobierz tekst, przejrzyj go i ustal kolejność pracy.",
       "activities": [
         {
           "type": "download",
           "id": "w33-download-start.docx",
           "file": "materials/word/lesson-33-start.docx",
           "label": "Pobierz dokument startowy DOCX",
-          "description": "Materiał do pracy w zainstalowanym Wordzie. Zapisz kopię w swoim folderze lekcji."
+          "description": "Otwórz plik w Wordzie na komputerze. Jeśli widać żółty pasek, kliknij Włącz edytowanie. Potem Plik → Zapisz jako → Twój folder → nazwa 33-poradnik-roboczy.docx. Udało się, gdy ta nazwa jest na górze okna."
         },
         {
           "type": "text",
           "id": "w33-plan",
-          "question": "Zapisz plan trzech kroków: co przygotujesz najpierw, co z tego wynika i kiedy sprawdzisz działanie spisów?",
-          "placeholder": "Wpisz konkretny przykład ze swojego dokumentu…",
+          "question": "Zapisz plan w trzech krokach: co zrobisz najpierw, co potem i kiedy zaktualizujesz spisy.",
+          "placeholder": "1. … 2. … 3. …",
           "minLength": 12,
-          "explanation": "Przykład: najpierw struktura stylów i podpisy; potem sekcje i automatyczne spisy; na końcu test zmienionego nagłówka i aktualizacja. Plan zachowaj także w lokalnej notatce — odświeżenie platformy zeruje odpowiedzi."
+          "explanation": "Dobry plan zaczyna się od tego, z czego Word robi spisy. Zapisz go też na kartce, bo po odświeżeniu strony odpowiedź zniknie."
         },
         {
           "type": "choice",
           "id": "w33-q1",
-          "question": "Która kolejność ogranicza poprawianie tego samego spisu kilka razy?",
+          "question": "W poradniku trzeba zrobić style, podpisy, spisy i poziomą stronę. Która kolejność oszczędzi Ci poprawek?",
           "options": [
-            "Ręcznie wpiszę numery stron, potem tekst",
-            "Najpierw style i podpisy, potem spisy, na końcu aktualizacja po zmianie układu",
-            "Najpierw kolor wszystkich liter"
+            "Spisy, potem style i podpisy, na końcu pozioma strona",
+            "Style i podpisy, pozioma strona, na końcu spisy",
+            "Pozioma strona, potem spisy, na końcu style i podpisy"
           ],
           "correct": [
             1
           ],
-          "explanation": "Spisy korzystają ze struktury i podpisów, a numery stron zależą od układu. Kolejność wynika z tych zależności.",
-          "hint": "Z czego Word odczytuje wpisy i numery stron?"
+          "explanation": "Spisy zbierają tytuły ze stylów i podpisów, a numery stron zależą od układu. Gdy powstają na końcu, od razu są kompletne.",
+          "hint": "Zastanów się, skąd spis bierze tytuły, a skąd numery stron. Co musi być gotowe, zanim powstanie?"
         }
       ],
       "grouping": "solo",
-      "teacherNotes": "Przedstaw rubrykę. Modeluj 45 sekund planowania na głos, potem każdy pisze własny plan.",
-      "askStudents": "Co musi działać, żeby odbiorca mógł aktualizować poradnik?",
-      "expectedAnswers": "Style, podpisy i spisy jako pola, nie ręczne imitacje.",
-      "commonMistakes": "Zaczynanie od ozdób bez struktury.",
-      "optionalExtension": "Dla chętnych: wyjaśnij partnerowi przyczynę jednego błędu i pokaż bezpieczną korektę na kopii pliku.",
+      "teacherNotes": "Pokaż kryteria z końca lekcji i starter na rzutniku. Zwróć uwagę, że w tekście są zdania z poleceniami dla ucznia, które na końcu trzeba usunąć. Potem każdy pisze własny plan.",
+      "askStudents": "Co musi być w pliku, żeby ktoś za rok mógł dopisać do poradnika nowy dział?",
+      "expectedAnswers": "Style nagłówków i automatyczny spis. Wtedy wystarczy dopisać tytuł, nadać styl i zaktualizować spis.",
+      "commonMistakes": "Uczeń zaczyna od kolorów i czcionek, a spisy zostawia na ostatnie minuty.",
+      "optionalExtension": "Poproś o wskazanie w prawdziwej instrukcji obsługi trzech elementów, które będą też w poradniku.",
       "skipIfShortOnTime": false
     },
     {
       "id": "build",
       "label": "Budowa",
-      "title": "Budowa — tekst staje się poradnikiem",
+      "title": "Zbuduj poradnik w Wordzie",
       "duration": 28,
-      "intro": "Pracuj w zainstalowanym Wordzie. W połowie tego etapu zatrzymaj się na minutę: sprawdź panel Nawigacja oraz pierwszy podpis i zmień plan, jeśli któryś mechanizm nie działa.",
+      "intro": "Pracujesz w pliku 33-poradnik-roboczy.docx. Wykonaj pięć kroków po kolei i po każdym porównaj wynik z opisem.",
       "activities": [
         {
           "type": "wordSteps",
           "id": "w33-build",
-          "title": "Warsztat redakcyjny",
+          "title": "Praca w Wordzie — pięć kroków",
           "steps": [
             {
-              "title": "Własna kopia i hierarchia",
-              "instruction": "Zapisz starter jako 33-poradnik-roboczy.docx. Tytułowi dokumentu nadaj styl Tytuł. Główne działy „Cel wydarzenia”, „Przygotowanie sali”, „Podział zadań”, „Przebieg turnieju”, „Zasady punktacji”, „Podsumowanie i wnioski” oznacz Nagłówek 1. Dopisz dwa rzeczowe śródtytuły do wybranych działów i nadaj im Nagłówek 2. Tekst zwykły ma styl Normalny.",
-              "check": "Widok → Okienko nawigacji pokazuje sześć głównych działów i dwa zagnieżdżone pod nimi poddziały.",
-              "help": "Samo pogrubienie nie tworzy nagłówka. Tytuł dokumentu nie powinien przypadkowo stać się pierwszym rozdziałem. W razie potrzeby styl zmienisz w Narzędzia główne → Style."
+              "title": "Działy i śródtytuły",
+              "instruction": "Zaznacz Widok → Okienko nawigacji. Tytuły w pliku mają już style: jest osiem działów i dwa śródtytuły. Dopisz dwa własne śródtytuły w innych działach, np. „Lista zakupów” w „Przygotowaniu sali”. Nadaj im Narzędzia główne → Style → Nagłówek 2.",
+              "check": "W okienku nawigacji jest osiem działów i cztery śródtytuły wcięte pod nimi.",
+              "help": "Nie ma Twojego śródtytułu? Kliknij w niego w tekście i sprawdź styl. Jeśli nie jest wcięty, ma Nagłówek 1 zamiast Nagłówek 2."
             },
             {
-              "title": "Styl wspólny i nagłówek",
-              "instruction": "Prawym przyciskiem na stylu Nagłówek 1 → Modyfikuj ustaw czytelny wygląd wszystkich działów jednocześnie. Wstawianie → Nagłówek: PORADNIK ORGANIZATORA. Wstawianie → Numer strony → Dół strony: wstaw automatyczny numer. Zachowaj ciągłość numeracji całego dokumentu.",
-              "check": "Nagłówki działów mają jednolity wygląd, a numery stron są polami, nie wpisanymi cyframi.",
-              "help": "Numer strony umieść w stopce. Jeżeli nowa sekcja zaczyna numerację od 1, w Formatuj numery stron wybierz Kontynuuj z poprzedniej sekcji."
+              "title": "Wygląd działów, nagłówek i numery",
+              "instruction": "W grupie Style kliknij prawym przyciskiem Nagłówek 1 → Modyfikuj i ustaw rozmiar oraz kolor. Potem Wstawianie → Nagłówek → Pusty i wpisz „PORADNIK ORGANIZATORA”. Na koniec Wstawianie → Numer strony → Dół strony → Zwykły numer 2. Kliknij Zamknij nagłówek i stopkę.",
+              "check": "Wszystkie działy wyglądają tak samo. Na każdej stronie jest napis u góry i inny numer na dole.",
+              "help": "Numeracja w środku dokumentu zaczyna się od 1? Wybierz Wstawianie → Numer strony → Formatuj numery stron → Kontynuuj z poprzedniej sekcji."
             },
             {
               "title": "Trzy podpisy",
-              "instruction": "Zaznacz ilustrację „Model pracy zespołu” i wybierz Odwołania → Wstaw podpis, etykieta Ilustracja. Dodaj opis. Analogicznie podpisz tabelę jako Tabela, a wykres jako Wykres (Nowa etykieta, gdy brak takiej pozycji). Wstaw podpis tabeli nad nią, pozostałych obiektów pod nimi. Usuń zbędny zwykły podpis zastępowany polem.",
-              "check": "Każdy z trzech obiektów ma podpis z automatycznym numerem, np. Ilustracja 1. Model pracy zespołu.",
-              "help": "Nie wpisuj numerów ręcznie. Gdy numer jest kodem SEQ, Alt+F9 przełącza wyświetlanie kodów i wyników. Pozostaw obiekty w tekście, aby łatwiej kontrolować układ."
+              "instruction": "Kliknij rysunek w „Modelu pracy zespołu” i wybierz Odwołania → Wstaw podpis. Ustaw etykietę Ilustracja, położenie poniżej i dopisz opis. Tak samo podpisz wykres etykietą Wykres. Tabelę zaznacz kwadratem ze strzałkami i podpisz etykietą Tabela, ale powyżej.",
+              "check": "Pod rysunkiem jest „Ilustracja 1. …”, nad tabelą „Tabela 1. …”, a pod wykresem „Wykres 1. …”.",
+              "help": "Brakuje etykiety na liście? Kliknij Nowa etykieta i wpisz ją bez numeru. Zamiast numeru widzisz „SEQ” w nawiasach klamrowych? Naciśnij Alt+F9."
             },
             {
-              "title": "Harmonogram poziomo",
-              "instruction": "Przed nagłówkiem Harmonogram roboczy i za tabelą wraz z jej podpisem wstaw Układ → Znaki podziału → Podziały sekcji → Następna strona. Kliknij w tę sekcję i ustaw Orientacja → Pozioma. Następną sekcję pozostaw pionową.",
-              "check": "Harmonogram wraz z podpisem mieści się poziomo, pozostałe części są pionowe.",
-              "help": "Granice mają obejmować także podpis tabeli. Klikaj poza tabelą, w akapicie. W ustawieniach strony sprawdź zakres Ta sekcja."
+              "title": "Harmonogram na poziomej stronie",
+              "instruction": "Kliknij przed pierwszą literą tytułu „Harmonogram roboczy” i wybierz Układ → Znaki podziału → Następna strona. Drugi taki podział wstaw przed tytułem „Zasady punktacji”. Kliknij w tytuł „Harmonogram roboczy” i wybierz Układ → Orientacja → Pozioma.",
+              "check": "W podglądzie Plik → Drukuj pozioma jest tylko strona z harmonogramem, tabelą i jej podpisem.",
+              "help": "Poziome są też dalsze strony? Brakuje drugiego podziału. Włącz Narzędzia główne → ¶ i sprawdź, czy przed „Zasadami punktacji” jest „Podział sekcji (Następna strona)”."
             },
             {
               "title": "Spis treści i trzy spisy obiektów",
-              "instruction": "Na początku, po tytule, utwórz miejsce na spis treści. Wybierz Odwołania → Spis treści → Automatyczny. Na końcu przed źródłami przygotuj osobne akapity „Spis ilustracji”, „Spis tabel”, „Spis wykresów”. Pod każdym wybierz Odwołania → Wstaw spis ilustracji i odpowiednią Etykietę podpisu: Ilustracja, Tabela, Wykres. Każdy spis wstaw w pustym akapicie poza poprzednim polem.",
-              "check": "Są cztery działające spisy: jeden rozdziałów i trzy oddzielne listy obiektów, nawet jeśli każda ma jeden wpis.",
-              "help": "Komunikat o braku pozycji? Sprawdź styl nagłówka lub etykietę podpisu. Spis tabel również powstaje poleceniem Wstaw spis ilustracji. Nie zastępuj istniejącego spisu, gdy Word zapyta o zamianę."
+              "instruction": "Kliknij na końcu tytułu poradnika, naciśnij Enter i wybierz Odwołania → Spis treści → Spis automatyczny 1. Potem dodaj pusty wiersz nad działem „Źródła materiałów”, kliknij w niego i wybierz styl Normalny. Wpisz „Spis ilustracji”, naciśnij Enter i wybierz Odwołania → Wstaw spis ilustracji z etykietą Ilustracja. Pod nim zrób tak samo „Spis tabel” (Tabela) i „Spis wykresów” (Wykres).",
+              "check": "Na początku jest spis działów i śródtytułów. Przed źródłami są trzy spisy, każdy z jednym wpisem.",
+              "help": "Tytuł „Spis ilustracji” trafił do spisu treści? Ustaw mu styl Normalny i zaktualizuj spis. Spis jest pusty? Sprawdź etykietę w podpisie i w oknie spisu. Word pyta o zastąpienie spisu? Kliknij Anuluj i przejdź do pustego wiersza pod poprzednim spisem."
             }
           ]
         }
       ],
       "grouping": "solo",
-      "teacherNotes": "Po 14 minutach przerwij na kontrolę strategii: każdy wskazuje Nagłówek 2 i automatyczny numer podpisu. Uczniowie z trudnością dostają pomoc przy jednym mechanizmie, nie dodatkowe treści.",
+      "teacherNotes": "Po 14 minutach każdy pokazuje swój Nagłówek 2 i pierwszy podpis. Kto jest wolniejszy, robi najpierw trzy podpisy i spis treści, a wygląd działów poprawia na końcu.",
       "askStudents": "Co sprawdzisz, gdy spis obiektów jest pusty?",
       "expectedAnswers": "Czy jest podpis z właściwą etykietą, a nie zwykły tekst.",
-      "commonMistakes": "Wstawianie kolejnego spisu wewnątrz poprzedniego pola.",
-      "optionalExtension": "Dla chętnych: wyjaśnij partnerowi przyczynę jednego błędu i pokaż bezpieczną korektę na kopii pliku.",
+      "commonMistakes": "Uczeń wstawia drugi spis w środku pierwszego, bo nie wyszedł z niego kursorem.",
+      "optionalExtension": "Dodaj stronie z harmonogramem inny nagłówek: wyłącz „Połącz z poprzednim” w tej i w następnej sekcji.",
       "skipIfShortOnTime": false,
       "reading": {
-        "title": "Poradnik działa jako system",
+        "title": "Wszystko w poradniku jest ze sobą połączone",
         "paragraphs": [
-          "Style opisują strukturę, a nie tylko wygląd. Automatyczny spis treści korzysta z poziomów nagłówków; spisy obiektów korzystają z podpisów odpowiedniej kategorii. Zmiana fontu nie zastąpi tych mechanizmów.",
-          "Sekcje odpowiadają za różne ustawienia układu. Po zmianach rozmiaru tekstu i orientacji numery stron mogą się przesunąć. Spisy trzeba zaktualizować przed oddaniem.",
-          "Gotowe materiały mają fikcyjny kontekst szkolny i autorskie grafiki. Zachowaj końcowe źródła materiałów. Nie potrzebujesz obrazów z wyszukiwarki ani danych prawdziwych uczniów."
+          "Znasz już wszystkie potrzebne narzędzia. Style nagłówków tworzą spis treści. Podpisy z etykietami tworzą spisy ilustracji, tabel i wykresów. Podział sekcji pozwala obrócić jedną stronę.",
+          "Każda późniejsza zmiana może przesunąć tekst na inną stronę. Dlatego spisy aktualizuje się jeszcze raz przed oddaniem.",
+          "W tekście są też polecenia dla Ciebie, np. „Dodaj automatyczny podpis…”. Na razie je zostaw. Usuniesz je na drugiej lekcji."
         ]
       }
     },
     {
       "id": "save",
       "label": "Punkt zapisu",
-      "title": "Punkt zapisu — koniec pierwszych 45 minut",
+      "title": "Sprawdź spisy i zapisz plik przed przerwą",
       "duration": 10,
-      "intro": "Sprawdź mechanizmy przed przerwą. Nie musisz uzyskać konkretnej liczby stron — zależy ona od ustawień i wersji Worda.",
+      "intro": "Zmienisz jeden tytuł i jeden podpis, żeby sprawdzić, czy spisy działają. Potem zapiszesz plik na następną lekcję.",
       "activities": [
         {
           "type": "wordSteps",
           "id": "w33-save",
-          "title": "Test kontrolny i bezpieczna przerwa",
+          "title": "Praca w Wordzie — próba i zapis",
           "steps": [
             {
-              "title": "Sprawdź zależności",
-              "instruction": "Zmień jeden tytuł działu na „Podsumowanie wydarzenia i wnioski”. Kliknij spis treści prawym przyciskiem → Aktualizuj pole → Aktualizuj cały spis. Sprawdź nowy tytuł. Zmień opis jednego podpisu i zaktualizuj odpowiedni spis obiektów (F9 → cały spis).",
-              "check": "Nowe brzmienie pojawia się w odpowiednim spisie bez ręcznego przepisywania.",
-              "help": "Aktualizowanie tylko numerów stron nie wczytuje nowej treści tytułu. W razie potrzeby użyj Fn+F9 albo menu kontekstowego."
+              "title": "Zmień tytuł i podpis",
+              "instruction": "Tytuł działu „Podsumowanie i wnioski” zmień na „Podsumowanie wydarzenia i wnioski”. Zmień też opis pod rysunkiem. Kliknij prawym przyciskiem spis treści → Aktualizuj pole → „Aktualizuj cały spis”. To samo zrób ze spisem ilustracji.",
+              "check": "W spisie treści jest nowy tytuł, a w spisie ilustracji nowy opis.",
+              "help": "W spisie jest stary tytuł? Zaznaczone było „Aktualizuj tylko numery stron”. Powtórz i wybierz cały spis."
             },
             {
-              "title": "Zapisz i zamknij bez utraty pracy",
-              "instruction": "Ctrl+S. Zapisz lokalnie w krótkiej notatce: co działa, co wymaga poprawy i ścieżkę pliku. Zamknij i otwórz 33-poradnik-roboczy.docx, aby sprawdzić zapis. To koniec sesji 1 (7 + 28 + 10 = 45 min).",
-              "check": "Dokument otwiera się z zapisanymi zmianami, a plan dalszej pracy jest poza stroną internetową.",
-              "help": "Stan quizów i zaznaczeń na platformie znika po odświeżeniu. Nie jest kopią Twojego DOCX. Nie zaczynaj sesji 2 od ponownego pobrania startera."
+              "title": "Zapisz, zamknij i otwórz",
+              "instruction": "Naciśnij Ctrl+S i zamknij Worda. Otwórz folder i uruchom plik 33-poradnik-roboczy.docx jeszcze raz. Zapisz na kartce, w jakim folderze leży i co zostało do zrobienia. Tu kończy się pierwsza lekcja.",
+              "check": "Plik otwiera się ze wszystkimi zmianami. Na kartce masz nazwę folderu i listę spraw na następną lekcję.",
+              "help": "Nie widzisz swoich zmian? Otwiera się pewnie plik startowy z folderu Pobrane. Twój plik ma w nazwie słowo „roboczy”."
             }
           ]
         },
         {
           "type": "text",
           "id": "w33-monitor",
-          "question": "Punkt kontroli: który mechanizm sprawdziłeś, jaki był wynik i co zrobisz na początku następnej lekcji?",
-          "placeholder": "Wpisz konkretny przykład ze swojego dokumentu…",
+          "question": "Co już działa w Twoim poradniku, a co zrobisz na początku następnej lekcji?",
+          "placeholder": "Działa… Na początku następnej lekcji…",
           "minLength": 12,
-          "explanation": "Napisz wynik testu, np. po zmianie tytułu zaktualizowałem cały spis i tytuł się zmienił; następnie sprawdzę podpis wykresu. Skopiuj tę notatkę do własnego pliku, zanim zamkniesz przeglądarkę."
+          "explanation": "Przepisz to zdanie na kartkę. Strona nie zapamięta go do następnej lekcji."
         }
       ],
       "grouping": "solo",
-      "teacherNotes": "Daj całe ostatnie 3 minuty na zapis i ponowne otwarcie plików. Zanotuj uczniów wymagających wsparcia w sesji 2.",
+      "teacherNotes": "Ostatnie 3 minuty przeznacz na zapis i ponowne otwarcie pliku. Zanotuj, kto nie ma jeszcze spisów, i podejdź do tych osób na początku drugiej lekcji.",
       "askStudents": "Dlaczego aktualizacja tylko numerów nie wystarczy po zmianie tytułu?",
       "expectedAnswers": "Nie aktualizuje tekstu wpisów.",
-      "commonMistakes": "Brak lokalnego zapisu przed przerwą.",
-      "optionalExtension": "Dla chętnych: wyjaśnij partnerowi przyczynę jednego błędu i pokaż bezpieczną korektę na kopii pliku.",
+      "commonMistakes": "Uczeń zostawia plik w folderze Pobrane, a po przerwie pobiera starter od nowa.",
+      "optionalExtension": "Zmień styl spisu treści: Odwołania → Spis treści → Niestandardowy spis treści → Pokaż poziomy: 1.",
       "skipIfShortOnTime": false
     },
     {
       "id": "restart",
       "label": "Sesja 2",
-      "title": "Sesja 2 — kontrola po przerwie",
+      "title": "Wróć do pliku i dokończ braki",
       "duration": 6,
-      "intro": "Otwórz zapisany dokument roboczy. Przeczytaj własną notatkę i sprawdź pierwszy brakujący element. Ta sesja ma kolejne 45 minut.",
+      "intro": "Zaczyna się druga lekcja. Otwórz plik 33-poradnik-roboczy.docx i sprawdź, co zostało do zrobienia.",
       "activities": [
         {
           "type": "choice",
           "id": "w33-q2",
-          "question": "Po dopisaniu tekstu tytuł jest poprawny, ale numery stron w spisie są stare. Co robisz?",
+          "question": "Po dopisaniu kilku zdań na początku poradnika działy przesunęły się na dalsze strony. Spis treści pokazuje stare numery. Co zrobisz?",
           "options": [
-            "Aktualizuję pole spisu i sprawdzam strony",
-            "Ręcznie wpisuję nowe numery do spisu",
-            "Usuwam wszystkie style"
+            "Zaktualizuję spis i sprawdzę dwa numery",
+            "Wpiszę w spisie nowe numery z klawiatury",
+            "Usunę dopisane zdania, żeby numery pasowały"
           ],
           "correct": [
             0
           ],
-          "explanation": "Spis przechowuje wynik pola; aktualizacja pobiera bieżące strony. Ręczna poprawa ginie przy następnej aktualizacji.",
-          "hint": "Czy spis jest tekstem do ręcznego pisania czy polem korzystającym z dokumentu?"
+          "explanation": "Aktualizacja każe Wordowi jeszcze raz sprawdzić, na której stronie jest każdy dział. Numer wpisany z klawiatury zniknie przy następnej aktualizacji.",
+          "hint": "Spis wypełnia Word, nie Ty. Jak poprosić go o ponowne przejrzenie dokumentu?"
         },
         {
           "type": "wordSteps",
           "id": "w33-restart",
-          "title": "Odtwórz plan",
+          "title": "Praca w Wordzie — dokończ poradnik",
           "steps": [
             {
-              "title": "Napraw jeden mechanizm",
-              "instruction": "Sprawdź punkt z notatki. Jeśli wszystkie mechanizmy działają, znajdź za pomocą spisu dział Zasady punktacji i odczytaj go z perspektywy nowego organizatora.",
-              "check": "Wiesz, co pozostaje do poprawy przed testem czytelnika.",
-              "help": "Gdy zgubiłeś plik, sprawdź Plik → Otwórz → Ostatnie. Nie nadpisuj swojego dokumentu starterem."
+              "title": "Sprawdź, czego brakuje",
+              "instruction": "Przewiń poradnik od początku i odszukaj: spis treści, trzy podpisy, poziomą stronę z tabelą i trzy spisy przed źródłami. Czego nie ma, dorób według kroków z etapu „Budowa”. Zapisz plik (Ctrl+S).",
+              "check": "W pliku są wszystkie cztery rzeczy, a w spisie treści widać „Podsumowanie wydarzenia i wnioski”.",
+              "help": "Nie możesz znaleźć pliku? W Wordzie wybierz Plik → Otwórz i poszukaj na liście ostatnich plików nazwy 33-poradnik-roboczy.docx."
             }
           ]
         }
       ],
       "grouping": "solo",
-      "teacherNotes": "Zbierz krótki sygnał od wszystkich. Uczniom z niedokończonym spisem daj wsparcie przez pierwsze minuty, pozostali testują odbiorcę.",
-      "askStudents": "Który punkt kontroli pozwala Ci wrócić do pracy?",
-      "expectedAnswers": "Własna notatka ze sprawdzonym i brakującym mechanizmem.",
-      "commonMistakes": "Rozpoczęcie od nowego pustego pliku.",
-      "optionalExtension": "Dla chętnych: wyjaśnij partnerowi przyczynę jednego błędu i pokaż bezpieczną korektę na kopii pliku.",
+      "teacherNotes": "Zapytaj, komu brakuje spisów, i pomóż tym osobom od razu. Pozostali przechodzą do sprawdzania poradnika.",
+      "askStudents": "Od czego zaczynasz dziś i skąd to wiesz?",
+      "expectedAnswers": "Z kartki z poprzedniej lekcji: jest na niej to, czego jeszcze brakuje.",
+      "commonMistakes": "Uczeń otwiera plik startowy zamiast własnego i traci czas na robienie wszystkiego od nowa.",
+      "optionalExtension": "Zapytaj, które z czterech spisów trzeba zaktualizować po przesunięciu rysunku, i sprawdźcie to w pliku.",
       "skipIfShortOnTime": false
     },
     {
       "id": "reader",
       "label": "Test czytelnika",
-      "title": "Test czytelnika — feedback i poprawa",
+      "title": "Sprawdź poradnik jak nowy czytelnik",
       "duration": 22,
-      "intro": "Pierwsze 10 min: po 5 min na dokument każdej osoby. Czytelnik wykonuje trzy zadania, autor obserwuje. Następne 12 min: każdy wprowadza poprawę w swoim pliku. Bez pary: odłóż poradnik na chwilę, potem wykonaj zadania czytelnika sam albo poproś nauczyciela o test.",
+      "intro": "Najpierw znajdź trzy informacje, korzystając tylko ze spisów. Potem zapisz uwagi w komentarzach, wprowadź poprawki i przygotuj czystą wersję.",
       "activities": [
         {
           "type": "wordSteps",
           "id": "w33-reader",
-          "title": "Czy ktoś inny poradzi sobie z dokumentem?",
+          "title": "Praca w Wordzie — uwagi i poprawki",
           "steps": [
             {
-              "title": "Trzy zadania czytelnika",
-              "instruction": "Pokaż partnerowi poradnik. Poproś: 1) znajdź Zasady punktacji przez spis treści (Ctrl+klik), 2) znajdź tabelę przez Spis tabel, 3) odczytaj opis wykresu i powiedz jednym zdaniem, co pokazuje. Zapisz jedno miejsce, w którym partner się zatrzymał. Po 5 minutach zmieńcie role.",
-              "check": "Obie osoby były czytelnikiem i autorem; jest dowód problemu lub potwierdzenie działania.",
-              "help": "Nie prowadź palcem do rozwiązania. Jeśli hiperlinki nie działają, sprawdź ustawienia spisu; odnalezienie wpisu i numeru strony też pozwala zdiagnozować strukturę."
+              "title": "Znajdź trzy informacje",
+              "instruction": "Przejdź na początek poradnika i nie przewijaj go myszą. Z wciśniętym Ctrl kliknij w spisie treści „Zasady punktacji”. Potem tak samo przejdź ze spisu tabel do tabeli, a ze spisu wykresów do wykresu. Przeczytaj oba podpisy.",
+              "check": "Każde kliknięcie przeniosło Cię we właściwe miejsce, a z podpisu wiadomo, co pokazuje obiekt.",
+              "help": "Kliknięcie nie przenosi? Sprawdź, czy trzymasz klawisz Ctrl. Podpis nic nie mówi? Zapisz to, bo poprawisz go w następnym kroku."
             },
             {
-              "title": "Ślad recenzji",
-              "instruction": "Zapisz kopię jako 33-poradnik-recenzja.docx. Dodaj dwa konkretne komentarze przy fragmentach wymagających doprecyzowania: Recenzja → Nowy komentarz. Wpisz „Kryterium…, problem…, następny krok…”. Włącz Śledź zmiany i wykonaj co najmniej jedną merytoryczną lub strukturalną poprawę wynikającą z uwagi. Zapisz.",
-              "check": "W pliku są dwa konkretne komentarze i co najmniej jedna widoczna poprawa.",
-              "help": "Jeżeli test przeszedł bez trudności, doprecyzuj fragment, który kolejny organizator mógłby różnie rozumieć. Nie oceniaj samego koloru lub gustu."
+              "title": "Dwa komentarze i poprawki",
+              "instruction": "Zapisz plik jako 33-poradnik-recenzja.docx. Zaznacz dwa miejsca, w których nowemu organizatorowi czegoś brakuje, i przy każdym wybierz Recenzja → Nowy komentarz. Napisz, co dopisać, np. „Dopisać, ile stołów potrzeba”. Włącz Recenzja → Śledź zmiany, dopisz brakujące informacje i usuń zdania z poleceniami dla ucznia. Zapisz plik.",
+              "check": "Na marginesie są dwa komentarze. Dopisany tekst jest podkreślony, a zdania z poleceniami przekreślone.",
+              "help": "Zdania z poleceniami zaczynają się od: „Materiał startowy…”, „Uzupełnij własny tytuł…”, „Dodaj automatyczny podpis…”, „Tabela powinna…”, „Dodaj podpis…”, „Sprawdź hierarchię…”, „Poproś partnera…”."
             },
             {
               "title": "Wersja końcowa",
-              "instruction": "Zapisz kolejną kopię jako 33-poradnik.docx. Przejrzyj każdą propozycję w Recenzja i rozstrzygnij ją na podstawie sensu tekstu. Wykorzystane komentarze usuń. Wyłącz śledzenie. Ustaw Wszystkie adiustacje i sprawdź, że nie zostały nierozstrzygnięte zmiany.",
-              "check": "Kopia recenzencka zachowuje ślad, a końcowa przedstawia ustalone rozwiązanie.",
-              "help": "Bez adiustacji nie usuwa propozycji. Jeżeli zmieniłeś tytuł lub podpis, zaktualizuj całe odpowiednie spisy."
+              "instruction": "Zapisz plik jeszcze raz pod nazwą 33-poradnik.docx. Na karcie Recenzja kliknij strzałkę pod Zaakceptuj → Zaakceptuj wszystkie zmiany. Potem strzałkę pod Usuń → Usuń wszystkie komentarze w dokumencie. Kliknij Śledź zmiany, żeby wyłączyć śledzenie, i zapisz plik.",
+              "check": "W pliku 33-poradnik.docx nie ma przekreśleń ani dymków. W pliku 33-poradnik-recenzja.docx nadal są.",
+              "help": "Nie wiesz, czy wszystko zniknęło? Ustaw na karcie Recenzja widok Cała adiustacja. Widok „Bez adiustacji” tylko chowa zmiany."
             }
           ]
         }
       ],
-      "grouping": "pair",
-      "teacherNotes": "Pytaj „Które kryterium poprawiła uwaga?”. Dopilnuj 12 minut na wykonanie korekty. Recenzja bez drugiej wersji nie realizuje tej metody.",
-      "askStudents": "Jaki dowód pokazuje, że poradnik jest użyteczny?",
-      "expectedAnswers": "Czytelnik znajduje informację, a autor usuwa rozpoznaną przeszkodę.",
-      "commonMistakes": "Feedback ogólny „ładne”, bez konkretnego działania.",
-      "optionalExtension": "Dla chętnych: wyjaśnij partnerowi przyczynę jednego błędu i pokaż bezpieczną korektę na kopii pliku.",
+      "grouping": "solo",
+      "teacherNotes": "Około 5 minut na szukanie, 12 na komentarze i poprawki, 5 na czystą wersję. Dopilnuj, żeby komentarz mówił, co dopisać. Sprawdź, czy powstały dwa osobne pliki.",
+      "askStudents": "Co powinno być w komentarzu, żeby autor wiedział, co poprawić?",
+      "expectedAnswers": "Miejsce, brakująca informacja i propozycja, np. „dopisać, kto otwiera salę”.",
+      "commonMistakes": "Uczeń pisze „dobrze” albo „popraw” i nie wiadomo, co ma się zmienić.",
+      "optionalExtension": "Poproś osobę spoza klasy, żeby w minutę znalazła w poradniku zasady punktacji, i zapisz, gdzie się zawahała.",
       "skipIfShortOnTime": false
     },
     {
       "id": "publish",
       "label": "Wydanie",
-      "title": "Wydanie — kontrola jakości i ewaluacja",
+      "title": "Przygotuj końcowy plik i PDF",
       "duration": 17,
-      "intro": "Przez 7 minut sprawdź pola i eksport. Przez 7 minut zastosuj rubrykę i pokaż nauczycielowi dowody. Ostatnie 3 minuty to quiz i refleksja. Oddajesz trzy pliki: recenzję, końcowy DOCX i PDF.",
+      "intro": "Zaktualizuj spisy, zapisz PDF i wgraj poniżej oba pliki DOCX. Jeśli któryś punkt nie wyjdzie, popraw plik w Wordzie, zapisz go i wgraj jeszcze raz.",
       "activities": [
         {
           "type": "wordSteps",
           "id": "w33-publish",
-          "title": "Kontrola przed oddaniem",
+          "title": "Praca w Wordzie — ostatnia kontrola",
           "steps": [
             {
-              "title": "Zaktualizuj i obejrzyj",
-              "instruction": "Zaktualizuj spis treści oraz wszystkie trzy spisy obiektów przez prawy przycisk → Aktualizuj pole lub F9, wybierając całość po zmianie tytułów. Sprawdź nagłówek, ciągłe numery stron, orientację tabeli i czytelność podpisów w Plik → Drukuj. Zapisz DOCX.",
-              "check": "Każdy spis ma poprawny tytuł, kategorię i stronę; nie ma przypadkowo pustych stron.",
-              "help": "Gdy podpis został sam na stronie, ustaw dla jego akapitu „Razem z następnym”, jeśli podpis jest nad obiektem. Dla podpisu pod obrazem zadbaj, aby akapit obrazu pozostał z następnym podpisem."
+              "title": "Zaktualizuj spisy i obejrzyj strony",
+              "instruction": "W pliku 33-poradnik.docx naciśnij Ctrl+A, a potem F9 (na laptopie czasem Fn+F9). Przy każdym pytaniu zaznacz „Aktualizuj cały spis” i kliknij OK. Otwórz Plik → Drukuj, obejrzyj strony i zapisz plik (Ctrl+S).",
+              "check": "Numery w spisach zgadzają się ze stronami. Nie ma pustych stron, a pozioma jest tylko strona z tabelą.",
+              "help": "Rysunek jest na jednej stronie, a podpis na następnej? Kliknij rysunek prawym przyciskiem → Akapit → Podziały wiersza i strony i zaznacz „Razem z następnym”."
             },
             {
-              "title": "Eksport i kontrola pliku",
-              "instruction": "Plik → Eksportuj → Utwórz dokument PDF/XPS lub Zapisz jako → PDF. Nazwij 33-poradnik.pdf. W opcjach eksportu wybierz dokument bez adiustacji, ale wcześniej rzeczywiście rozstrzygnij zmiany. Otwórz powstały PDF i sprawdź wszystkie strony.",
-              "check": "DOCX jest edytowalny; PDF ma kompletną treść, widoczne obiekty i poprawny układ.",
-              "help": "Nie zakładaj, że udany eksport oznacza poprawny wygląd. PDF nie zastępuje DOCX przy sprawdzaniu stylów i pól."
+              "title": "Zapisz PDF",
+              "instruction": "Wybierz Plik → Zapisz jako → Przeglądaj. W polu „Zapisz jako typ” ustaw PDF, wpisz nazwę 33-poradnik i kliknij Zapisz. Otwórz plik PDF i przewiń do końca.",
+              "check": "W folderze są trzy pliki: 33-poradnik-recenzja.docx, 33-poradnik.docx i 33-poradnik.pdf. W PDF widać rysunek, tabelę i wykres.",
+              "help": "W PDF są przekreślenia albo dymki? Powstał z pliku z recenzją. Otwórz 33-poradnik.docx i zapisz PDF jeszcze raz."
             }
           ]
         },
-        {type:'docxCheck',id:'w33-docx-review',title:'Sprawdź kopię z recenzją (33-poradnik-recenzja.docx)',filename:'33-poradnik-recenzja.docx',expect:['Poradnik organizacji'],points:3,checks:[{id:'comments',label:'Dwa konkretne komentarze',points:2,kind:'comments',min:2},{id:'tracked',label:'Co najmniej jedna śledzona poprawa',points:1,kind:'trackedChanges',min:1}]},{type:'docxCheck',id:'w33-docx',title:'Sprawdź poradnik (33-poradnik.docx)',filename:'33-poradnik.docx',expect:['Poradnik organizacji'],points:20,checks:[{id:'title',label:'Nazwa poradnika w stylu Tytuł',points:1,kind:'styleCount',style:'title',min:1,max:1},{id:'h1',label:'Sześć działów w stylu Nagłówek 1 (z nowym tytułem podsumowania)',points:2,kind:'styleCount',style:'heading 1',min:6,texts:['Cel wydarzenia','Przygotowanie sali','Podział zadań','Przebieg turnieju','Zasady punktacji','Podsumowanie wydarzenia i wnioski']},{id:'h2',label:'Co najmniej 4 śródtytuły w stylu Nagłówek 2',points:1,kind:'styleCount',style:'heading 2',min:4},{id:'no-fake',label:'Bez „udawanych nagłówków”',points:1,kind:'noFakeHeadings'},{id:'header',label:'Nagłówek PORADNIK ORGANIZATORA na każdej stronie',points:1,kind:'headerText',text:'PORADNIK ORGANIZATORA'},{id:'footer',label:'Automatyczny numer strony w stopce',points:1,kind:'footerPage'},{id:'manual',label:'Bez ręcznie wpisanych numerów stron',points:1,kind:'noManualPageNumbers'},{id:'toc',label:'Automatyczny spis treści',points:1,kind:'toc',levels:[1,2]},{id:'toc-current',label:'Spis treści aktualny po zmianie tytułów',points:2,kind:'tocCurrent'},{id:'cap-ill',label:'Podpis „Ilustracja” pod ilustracją',points:1,kind:'captions',seq:'Ilustracja',min:1,position:'below'},{id:'cap-tab',label:'Podpis „Tabela” nad tabelą',points:1,kind:'captions',seq:'Tabela',min:1,position:'above'},{id:'cap-chart',label:'Podpis „Wykres” pod wykresem',points:1,kind:'captions',seq:'Wykres',min:1,position:'below'},{id:'list-ill',label:'Spis ilustracji zgodny z podpisami',points:1,kind:'figureList',seq:'Ilustracja',min:1},{id:'list-tab',label:'Spis tabel zgodny z podpisami',points:1,kind:'figureList',seq:'Tabela',min:1},{id:'list-chart',label:'Spis wykresów zgodny z podpisami',points:1,kind:'figureList',seq:'Wykres',min:1},{id:'landscape',label:'Harmonogram w sekcji poziomej, reszta pionowo',points:2,kind:'landscapeSection',name:'harmonogram roboczy',contains:'Harmonogram roboczy',only:true},{id:'clean',label:'Wersja końcowa bez komentarzy i zmian śledzonych',points:1,kind:'cleanCopy'}]},
+        {type:'docxCheck',id:'w33-docx-review',title:'Sprawdź kopię z recenzją (33-poradnik-recenzja.docx)',filename:'33-poradnik-recenzja.docx',expect:['Poradnik organizacji'],points:3,checks:[{id:'comments',label:'Co najmniej dwa komentarze',points:2,kind:'comments',min:2},{id:'tracked',label:'Co najmniej jedna śledzona poprawa',points:1,kind:'trackedChanges',min:1}]},{type:'docxCheck',id:'w33-docx',title:'Sprawdź poradnik (33-poradnik.docx)',filename:'33-poradnik.docx',expect:['Poradnik organizacji'],points:20,checks:[{id:'title',label:'Nazwa poradnika w stylu Tytuł',points:1,kind:'styleCount',style:'title',min:1,max:1},{id:'h1',label:'Działy poradnika w stylu Nagłówek 1, z nowym tytułem podsumowania',points:2,kind:'styleCount',style:'heading 1',min:6,texts:['Cel wydarzenia','Przygotowanie sali','Podział zadań','Przebieg turnieju','Zasady punktacji','Podsumowanie wydarzenia i wnioski'],hint:'Zmień tytuł „Podsumowanie i wnioski” na „Podsumowanie wydarzenia i wnioski”. Kliknij w niego i sprawdź, czy w Narzędzia główne → Style jest zaznaczony Nagłówek 1.'},{id:'h2',label:'Cztery śródtytuły w stylu Nagłówek 2 (dwa gotowe i dwa własne)',points:1,kind:'styleCount',style:'heading 2',min:4,hint:'W dwóch działach dopisz własny śródtytuł w osobnym akapicie. Kliknij w niego i wybierz Narzędzia główne → Style → Nagłówek 2.'},{id:'no-fake',label:'Bez „udawanych nagłówków”',points:1,kind:'noFakeHeadings'},{id:'header',label:'Nagłówek PORADNIK ORGANIZATORA na każdej stronie',points:1,kind:'headerText',text:'PORADNIK ORGANIZATORA'},{id:'footer',label:'Automatyczny numer strony w stopce',points:1,kind:'footerPage'},{id:'manual',label:'Bez ręcznie wpisanych numerów stron',points:1,kind:'noManualPageNumbers'},{id:'toc',label:'Automatyczny spis treści',points:1,kind:'toc',levels:[1,2]},{id:'toc-current',label:'Spis treści aktualny po zmianie tytułów',points:2,kind:'tocCurrent'},{id:'cap-ill',label:'Podpis „Ilustracja” pod ilustracją',points:1,kind:'captions',seq:'Ilustracja',min:1,position:'below'},{id:'cap-tab',label:'Podpis „Tabela” nad tabelą',points:1,kind:'captions',seq:'Tabela',min:1,position:'above'},{id:'cap-chart',label:'Podpis „Wykres” pod wykresem',points:1,kind:'captions',seq:'Wykres',min:1,position:'below'},{id:'list-ill',label:'Spis ilustracji zgodny z podpisami',points:1,kind:'figureList',seq:'Ilustracja',min:1},{id:'list-tab',label:'Spis tabel zgodny z podpisami',points:1,kind:'figureList',seq:'Tabela',min:1},{id:'list-chart',label:'Spis wykresów zgodny z podpisami',points:1,kind:'figureList',seq:'Wykres',min:1},{id:'landscape',label:'Harmonogram w sekcji poziomej, reszta pionowo',points:2,kind:'landscapeSection',name:'harmonogram roboczy',contains:'Harmonogram roboczy',only:true},{id:'clean',label:'Wersja końcowa bez komentarzy i zmian śledzonych',points:1,kind:'cleanCopy'}]},
         {
           "type": "wordRubric",
           "id": "w33-rubric",
@@ -311,7 +311,7 @@ const lessonForSolo = {
             {
               "label": "Struktura i style",
               "points": 3,
-              "description": "0: ręczne formatowanie bez stylów. 1: część działów ma style. 2: sześć działów Nagłówek 1, ale brak dwóch poprawnych Nagłówków 2 lub jednolitości. 3: pełna hierarchia sześciu działów i dwóch poddziałów, spójny styl, tytuł poza numeracją rozdziałów."
+              "description": "0: działy bez stylów. 1: część działów ma style. 2: osiem działów w Nagłówku 1, ale brakuje własnych śródtytułów albo działy wyglądają różnie. 3: osiem działów i cztery śródtytuły, wszystkie działy wyglądają tak samo."
             },
             {
               "label": "Nagłówek i numeracja",
@@ -321,12 +321,12 @@ const lessonForSolo = {
             {
               "label": "Automatyczny spis treści",
               "points": 3,
-              "description": "0: brak lub ręczna imitacja. 1: pole z brakami. 2: pełne wpisy, ale stare tytuły/strony. 3: aktualny spis z poprawnymi poziomami; uczeń pokazuje jego aktualizację po zmianie tytułu."
+              "description": "0: brak albo lista wpisana ręcznie. 1: w spisie brakuje działów. 2: są wszystkie działy, ale tytuły lub strony są stare. 3: spis jest aktualny i umiesz pokazać, jak się go aktualizuje."
             },
             {
               "label": "Podpisy i spisy obiektów",
               "points": 4,
-              "description": "0: brak mechanizmów. 1: jeden poprawny podpis i odpowiadający mu spis. 2: dwa poprawne podpisy i dwa spisy. 3: trzy podpisy i trzy spisy z drobnym błędem etykiety/opisu/aktualizacji. 4: ilustracja, tabela i wykres mają automatyczne podpisy i poprawne osobne spisy."
+              "description": "0: brak podpisów i spisów. 1: jeden podpis i jego spis. 2: dwa podpisy i dwa spisy. 3: trzy podpisy i trzy spisy, ale z jednym błędem w etykiecie, opisie lub aktualizacji. 4: trzy podpisy i trzy spisy bez błędów."
             },
             {
               "label": "Układ sekcji",
@@ -334,39 +334,39 @@ const lessonForSolo = {
               "description": "0: brak wydzielonego harmonogramu. 1: harmonogram poziomo, ale zmiana objęła też resztę lub podpis pozostał poza sekcją. 2: tabela i podpis w sekcji poziomej, reszta pionowo, bez przypadkowych pustych stron."
             },
             {
-              "label": "Recenzja prowadząca do poprawy",
+              "label": "Komentarze i poprawki",
               "points": 3,
-              "description": "0: brak dowodu. 1: jest komentarz, brak odpowiadającej mu poprawy. 2: jest poprawa, lecz brak zachowanej recenzji lub uzasadnienia. 3: zachowana recenzja, dwa konkretne komentarze względem kryteriów i odpowiadająca jej śledzona poprawa; wersja końcowa bez otwartych zmian i komentarzy."
+              "description": "0: brak pliku z recenzją. 1: są komentarze, ale tekst się nie zmienił. 2: są poprawki, ale komentarze nie mówią, co zmienić. 3: dwa konkretne komentarze, śledzone poprawki i czysta wersja końcowa."
             },
             {
-              "label": "Czytelność i komplet wydania",
+              "label": "Komplet plików",
               "points": 3,
-              "description": "0: brak końcowego pliku. 1: tylko DOCX lub tylko PDF. 2: oba formaty, lecz usterka czytelności lub brak źródeł. 3: czytelny DOCX i sprawdzony PDF, zachowane źródła oraz kompletna treść potrzebna odbiorcy."
+              "description": "0: brak końcowego pliku. 1: tylko DOCX albo tylko PDF. 2: są oba, ale zostały zdania z poleceniami albo brakuje działu ze źródłami. 3: DOCX i PDF są czytelne, bez poleceń dla ucznia, ze źródłami na końcu."
             }
           ]
         },
         {
           "type": "choice",
           "id": "w33-q3",
-          "question": "PDF wygląda dobrze. Co jeszcze trzeba pokazać nauczycielowi, aby dowieść automatyzacji?",
+          "question": "Nauczyciel ogląda Twój poradnik w PDF. Czego nie sprawdzi bez pliku DOCX?",
           "options": [
-            "Nic, wygląd wystarczy",
-            "Działające style, podpisy i aktualizację spisów w pliku DOCX",
-            "Tylko nazwę Worda"
+            "Czy tabela jest na poziomej stronie",
+            "Czy spis treści da się zaktualizować",
+            "Czy pod wykresem jest podpis z opisem"
           ],
           "correct": [
             1
           ],
-          "explanation": "PDF pokazuje wygląd. To w DOCX sprawdzamy mechanizmy aktualizacji i strukturę dokumentu.",
-          "hint": "Czy z wydruku zobaczysz, że numer podpisu jest polem?"
+          "explanation": "PDF pokazuje gotowe strony jak wydruk. Spis wpisany ręcznie i spis zrobiony przez Worda wyglądają w nim tak samo. Różnicę widać dopiero w DOCX.",
+          "hint": "Wyobraź sobie wydrukowany poradnik. Które z tych trzech rzeczy widać na kartce?"
         },
         {
           "type": "text",
           "id": "w33-exit",
-          "question": "Ewaluacja: co w Twoim planie zadziałało, co zmieniłeś po teście czytelnika i jaki jeden test wykonasz od razu przy kolejnym dokumencie? Dodaj: samodzielnie / ze wskazówką / do przećwiczenia.",
-          "placeholder": "Wpisz konkretny przykład ze swojego dokumentu…",
+          "question": "Co zmienisz w kolejności pracy przy następnym długim dokumencie i dlaczego?",
+          "placeholder": "Następnym razem najpierw…, bo dziś…",
           "minLength": 12,
-          "explanation": "Odwołaj się do widocznego mechanizmu i konkretnej korekty. Np. zacząłem od stylów; po teście zmieniłem niejasny tytuł; następnym razem wcześniej sprawdzę aktualizację całego spisu. Refleksja nie jest automatycznie oceniana."
+          "explanation": "Dobra odpowiedź odnosi się do czegoś, co się dziś zdarzyło, np. „najpierw obrócę stronę z tabelą, bo potem zmieniły się numery w spisie”."
         },
         {
           "type": "resultCard",
@@ -389,22 +389,22 @@ const lessonForSolo = {
             {
               "min": 0.6,
               "name": "Rozumiem narzędzia",
-              "text": "Pokaż w Wordzie dowód spełnienia kryteriów."
+              "text": "Pokaż nauczycielowi spisy i komentarze w swoich plikach."
             },
             {
               "min": 1,
-              "name": "Decyzje z uzasadnieniem",
-              "text": "Wynik dotyczy quizu. Dokument ocenia nauczyciel osobno."
+              "name": "Poradnik gotowy",
+              "text": "Wszystko zgadza się w plikach i w pytaniach."
             }
           ]
         }
       ],
       "grouping": "solo",
-      "teacherNotes": "Sprawdź próbkę działania pól w DOCX, a nie tylko PDF. Zbierz jeden zaplanowany test od każdej osoby i wykorzystaj go przy kolejnym dłuższym dokumencie.",
-      "askStudents": "Co zabierasz do następnego projektu?",
-      "expectedAnswers": "Konkretną strategię: strukturę przed spisem i test aktualizacji przed eksportem.",
-      "commonMistakes": "Przeliczanie deklaracji w rubryce na ocenę bez obejrzenia plików.",
-      "optionalExtension": "Dla chętnych: wyjaśnij partnerowi przyczynę jednego błędu i pokaż bezpieczną korektę na kopii pliku.",
+      "teacherNotes": "7 minut na spisy i PDF, 7 na wgranie plików i samoocenę, 3 na pytania. W kilku plikach DOCX zmień tytuł działu i zaktualizuj spis, bo z PDF tego nie zobaczysz.",
+      "askStudents": "Dlaczego oddajemy i DOCX, i PDF?",
+      "expectedAnswers": "PDF wygląda wszędzie tak samo i nadaje się do czytania. DOCX można dalej poprawiać i aktualizować.",
+      "commonMistakes": "Uczeń zapisuje PDF przed ostatnią aktualizacją spisów i oba pliki mają różne numery stron.",
+      "optionalExtension": "Otwórz PDF na telefonie i sprawdź, czy tabela na poziomej stronie jest czytelna.",
       "skipIfShortOnTime": false
     }
   ],
@@ -416,13 +416,13 @@ const lessonForSolo = {
     "Planuję dokument z myślą o odbiorcy i zależnościach między narzędziami Worda.",
     "Łączę style, nagłówek, numerację, spis treści, podpisy i spisy obiektów.",
     "Wydzielam sekcję poziomą dla harmonogramu i sprawdzam układ całego dokumentu.",
-    "Testuję dokument z czytelnikiem, wykorzystuję informację zwrotną i przygotowuję wersję DOCX oraz PDF."
+    "Sprawdzam dokument jak nowy czytelnik, zapisuję uwagi w komentarzach i przygotowuję wersję DOCX oraz PDF."
   ],
   "teacherGuide": {
-    "preparation": "Projekt wymaga dwóch lekcji po 45 min — zarezerwuj w planie dwie godziny lekcyjne (najlepiej blok lub dwie lekcje w jednym tygodniu); na platformie to jedna lekcja z przerwą po etapie „Punkt zapisu”. Starter 33 jest samodzielny: nie wymaga oddanych wcześniejszych prac. Sprawdź ilustrację Model pracy zespołu, tabelę Harmonogram roboczy, wykres Jak czytać zebrane opinie i końcowe źródła. Przygotuj miejsce bezpiecznego zachowania prac między lekcjami. Kryteria 20 pkt pokaż przed rozpoczęciem.",
-    "summary": "Wymagane: 33-poradnik-recenzja.docx (ślad feedbacku), 33-poradnik.docx (działające pola, uporządkowany tekst) i 33-poradnik.pdf (czytelny eksport). Rubryka 20 pkt dotyczy produktu po poprawie, nie quizu. Uczeń pokazuje działanie aktualizacji pola; PDF sam nie dowodzi automatyzacji. Z refleksji wybierz jedną umiejętność do powrotu za 2–4 tygodnie."
+    "preparation": "Projekt wymaga dwóch lekcji po 45 min — zarezerwuj w planie dwie godziny lekcyjne (najlepiej blok lub dwie lekcje w jednym tygodniu); na platformie to jedna lekcja z przerwą po etapie „Punkt zapisu”. Starter 33 jest samodzielny: nie wymaga oddanych wcześniejszych prac. Tytuł, osiem działów i dwa śródtytuły mają w nim już style. Między akapitami są polecenia dla ucznia, które na drugiej lekcji trzeba usunąć. Przygotuj miejsce bezpiecznego zachowania prac między lekcjami. Kryteria 20 pkt pokaż przed rozpoczęciem.",
+    "summary": "Wymagane: 33-poradnik-recenzja.docx (komentarze i śledzone zmiany), 33-poradnik.docx (działające spisy, czysty tekst) i 33-poradnik.pdf (czytelny eksport). Rubryka 20 pkt dotyczy produktu po poprawie, nie quizu. Uczeń pokazuje działanie aktualizacji pola; PDF sam nie dowodzi automatyzacji. Z refleksji wybierz jedną umiejętność do powrotu za 2–4 tygodnie."
   },
-  "exitTicket": "Wydanie gotowe, gdy ktoś znajdzie potrzebną informację, a Ty pokażesz działającą aktualizację. Zachowaj recenzję i oddaj końcowy DOCX oraz sprawdzony PDF."
+  "exitTicket": "Masz trzy pliki: 33-poradnik-recenzja.docx, 33-poradnik.docx i 33-poradnik.pdf. Pokaż je nauczycielowi, bo strona niczego nie wysyła."
 };
 import {normalizeLessonReferences} from '../lesson-references.js';
 const referencedLesson = organizeSolo(lessonForSolo);

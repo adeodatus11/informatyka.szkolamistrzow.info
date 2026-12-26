@@ -9,11 +9,11 @@ export const issues={
  wall:{label:'Ściana tekstu',short:'Za dużo zdań na jednym slajdzie',notHere:'Tu tekstu jest mało: kilka krótkich haseł. To nie jest ściana tekstu.'},
  small:{label:'Za mała czcionka',short:'Tekst poniżej ok. 24 pt',notHere:'Czcionka jest duża (ok. 28 pt i więcej). Z końca sali da się to przeczytać.'},
  contrast:{label:'Słaby kontrast',short:'Tekst zlewa się z tłem',notHere:'Ciemny tekst na jasnym tle: kontrast jest dobry.'},
- anim:{label:'Za dużo animacji',short:'Efekty odciągają uwagę',notHere:'Okienko animacji jest puste albo ma jeden prosty efekt — to w porządku.'},
- watermark:{label:'Zdjęcie ze znakiem wodnym',short:'Podgląd płatnego zdjęcia, brak licencji',notHere:'Na grafice nie ma napisów fotobanku ani znaku „podgląd”.'},
- nosource:{label:'Brak źródła grafiki lub danych',short:'Nie wiadomo, kto jest autorem',notHere:'Pod grafiką jest pełny podpis: autor, źródło i licencja (albo informacja, że to własna grafika).'},
+ anim:{label:'Za dużo animacji',short:'Efekty odciągają uwagę',notHere:'Okienko animacji pod slajdem jest puste.'},
+ watermark:{label:'Zdjęcie ze znakiem wodnym',short:'Podgląd płatnego zdjęcia, brak licencji',notHere:'Nie ma tu napisów fotobanku ani słowa „podgląd”.'},
+ nosource:{label:'Brak źródła grafiki lub danych',short:'Nie wiadomo, kto jest autorem',notHere:'Podpis na slajdzie mówi, skąd jest materiał.'},
  fact:{label:'Błąd w faktach',short:'Data lub fakt niezgodny ze źródłem',notHere:'Daty i fakty na tym slajdzie zgadzają się z teczką faktów.'},
- ailabel:{label:'Grafika z AI udaje prawdziwe zdjęcie',short:'Brak oznaczenia AI, fałszywy podpis',notHere:'Grafika jest prawdziwym dziełem z domeny publicznej albo jest uczciwie oznaczona.'},
+ ailabel:{label:'Grafika z AI udaje prawdziwe zdjęcie',short:'Brak oznaczenia AI, fałszywy podpis',notHere:'Na tym slajdzie nie ma grafiki, która udaje zdjęcie.'},
  ok:{label:'Ten slajd jest w porządku',short:'Nie widzę błędów',notHere:''}
 };
 
@@ -46,7 +46,7 @@ function portrait(x,y,w,h,ai){
 }
 function bars(x,y,w,h,vals,labels){
  const max=Math.max(...vals),bw=w/vals.length*.6;
- return `<line x1="${x}" y1="${y+h}" x2="${x+w}" y2="${y+h}" stroke="#55606e" stroke-width="2"/>`+vals.map((v,i)=>{const bh=v/max*(h-30),bx=x+i*w/vals.length+(w/vals.length-bw)/2;return `<rect x="${bx}" y="${y+h-bh}" width="${bw}" height="${bh}" fill="#2f6fdb"/><text x="${bx+bw/2}" y="${y+h-bh-8}" font-family="${SANS}" font-size="22" fill="#1d2433" text-anchor="middle">${v}</text><text x="${bx+bw/2}" y="${y+h+26}" font-family="${SANS}" font-size="20" fill="#1d2433" text-anchor="middle">${esc(labels[i])}</text>`;}).join('');
+ return `<line x1="${x}" y1="${y+h}" x2="${x+w}" y2="${y+h}" stroke="#55606e" stroke-width="2"/>`+vals.map((v,i)=>{const bh=v/max*(h-30),bx=x+i*w/vals.length+(w/vals.length-bw)/2;return `<rect x="${bx}" y="${y+h-bh}" width="${bw}" height="${bh}" fill="#2f6fdb"/><text x="${bx+bw/2}" y="${y+h-bh-8}" font-family="${SANS}" font-size="28" fill="#1d2433" text-anchor="middle">${v}</text><text x="${bx+bw/2}" y="${y+h+32}" font-family="${SANS}" font-size="26" fill="#1d2433" text-anchor="middle">${esc(labels[i])}</text>`;}).join('');
 }
 function lock(x,y){return `<rect x="${x}" y="${y+40}" width="110" height="90" rx="12" fill="#1f4fa3"/><path d="M${x+22} ${y+40} V${y+22} a33 33 0 0 1 66 0 V${y+40}" fill="none" stroke="#1f4fa3" stroke-width="14"/><circle cx="${x+55}" cy="${y+82}" r="12" fill="#fff"/>`;}
 function qr(x,y,s){
@@ -59,9 +59,10 @@ function qr(x,y,s){
 
 // ---------- zestawy slajdów ----------
 // el: lista funkcji rysujących; issues: poprawny zestaw problemów ([] = slajd dobry).
+// fine: dla każdego problemu, którego na slajdzie NIE ma — co uczeń ma zobaczyć na tym slajdzie.
 export const sets={
  basics:{
-  title:'Pięć slajdów z prawdziwych prezentacji szkolnych (odtworzonych, dane fikcyjne)',
+  title:'Pięć slajdów ze szkolnych prezentacji (dane fikcyjne)',
   offer:['wall','small','contrast','anim','watermark','nosource','ok'],
   slides:[
    {id:'wifi',name:'Slajd A',bg:'#ffffff',
@@ -78,20 +79,23 @@ export const sets={
      'Dlatego na przerwie internet może działać wolniej niż w czasie lekcji. Warto pobierać',
      'duże pliki w domu, a w szkole korzystać z sieci tylko do nauki.'],{y:112,size:15,gap:1.5,color:'#333'}),
     issues:['wall','small'],
+    fine:{contrast:'Ciemnoszary tekst na białym tle dobrze się odcina.',watermark:'Na tym slajdzie nie ma żadnego zdjęcia.',nosource:'Nie ma tu cudzej grafiki ani danych z badań. To opis własnej szkoły.'},
     alt:'Slajd A: tytuł „Jak działa Wi-Fi w naszej szkole” i pod nim 11 długich linii ciągłego tekstu, czcionka ok. 15 pt.',
-    why:{wall:'11 linii pełnych zdań. Słuchacz czyta zamiast słuchać, a Ty nie masz już nic do powiedzenia.',small:'Ok. 15 pt — z trzeciej ławki to szare paski. Treść slajdu: min. ok. 24 pt.'},
+    why:{wall:'11 linii pełnych zdań. Słuchacz czyta zamiast słuchać, a Ty nie masz już nic do powiedzenia.',small:'Tekst ma ok. 15 pt. Z trzeciej ławki wygląda jak szare paski. Treść slajdu powinna mieć co najmniej ok. 24 pt.'},
     fix:'Zostaw 3 hasła (np. „Punkty dostępowe → przełącznik → router”, „Dwie sieci: uczniowie / nauczyciele”, „Awaria? Zgłoś numer sali”), resztę przenieś do notatek prelegenta.'},
    {id:'bike',name:'Slajd B',bg:'#ffffff',anim:['Wirowanie: Tytuł 1','Wlatywanie: Symbol zastępczy 2','Odbijanie: Gwiazda 3','Zanikanie: Gwiazda 4','Wymazywanie: Strzałka 5'],
     draw:()=>lines(['Praktyki w serwisie rowerowym „Szprycha”'],{y:70,size:34,weight:700,color:'#f7e463'})+lines(['Naprawa przerzutek i hamulców','Kontakt z klientem przy ladzie','Zamawianie części w hurtowni'],{y:170,size:30,gap:1.6,bullet:true,color:'#f3e88c'})+
      `<polygon points="820,190 838,240 892,240 848,270 865,322 820,292 775,322 792,270 748,240 802,240" fill="#ff2020"/><polygon points="840,350 853,385 890,385 860,407 872,442 840,421 808,442 820,407 790,385 827,385" fill="#18b050"/>`+
      `<text x="60" y="470" font-family="${SANS}" font-size="16" fill="#9aa3ad">(firma fikcyjna)</text>`,
     issues:['contrast','anim'],
+    fine:{wall:'Są tu tylko trzy krótkie punkty.',small:'Punkty mają ok. 30 pt. Mały jest tylko dopisek pod spodem, którego sala nie musi czytać.',watermark:'Nie ma tu zdjęcia, są tylko gwiazdki narysowane w PowerPoincie.',nosource:'Nie ma tu cudzego zdjęcia ani danych z badań.'},
     alt:'Slajd B: jasnożółty tytuł i jasnożółte punkty na białym tle, dwie kolorowe gwiazdki. Okienko animacji pokazuje 5 efektów.',
     why:{contrast:'Jasnożółty na białym: na projektorze w jasnej sali tekst znika. Wybierz ciemny tekst na jasnym tle albo odwrotnie.',anim:'5 efektów na jednym slajdzie: wirujący tytuł i odbijające się gwiazdki zabierają uwagę słuchacza. Wystarczy 0–1 prosty efekt.'},
     fix:'Animacje → Okienko animacji → zaznacz efekty → Delete. Tekst: Resetuj slajd i kolor z motywu (ciemny na jasnym). Gwiazdki usuń.'},
    {id:'desk',name:'Slajd C',bg:'#ffffff',
     draw:()=>lines(['Moje stanowisko na praktykach'],{y:62,size:32,weight:700})+`<clipPath id="ph"><rect x="120" y="95" width="720" height="400"/></clipPath>`+desk(120,95,720,400)+wm(120,95,720,400),
     issues:['watermark','nosource'],
+    fine:{wall:'Na slajdzie jest tylko tytuł i zdjęcie.',small:'Tytuł ma ok. 32 pt. Przeczytaj za to drobne napisy na samym zdjęciu.',contrast:'Ciemny tytuł na białym tle dobrze widać.'},
     alt:'Slajd C: tytuł „Moje stanowisko na praktykach” i duże zdjęcie biurka z laptopem. Na zdjęciu ukośne napisy „FOTOBANK-X • PODGLĄD” i pasek „KUP LICENCJĘ”. Pod zdjęciem brak podpisu.',
     why:{watermark:'Napis „PODGLĄD — KUP LICENCJĘ” oznacza płatne zdjęcie, za które nikt nie zapłacił. Tego nie wolno wstawić do prezentacji.',nosource:'Pod zdjęciem nie ma podpisu: kto jest autorem, skąd jest i na jakiej licencji.'},
     fix:'Usuń zdjęcie. Wstaw własne zdjęcie albo grafikę z domeny publicznej / CC i podpisz ją: tytuł – autor – źródło – licencja.'},
@@ -99,6 +103,7 @@ export const sets={
     draw:()=>lines(['3 zasady silnego hasła'],{y:70,size:38,weight:700})+lines(['Minimum 12 znaków','Inne hasło do każdego konta','Włącz logowanie dwuetapowe'],{y:180,size:32,gap:1.7,bullet:true})+lock(760,170)+
      lines(['Ikona: własny rysunek autora prezentacji'],{x:60,y:500,size:16,color:'#4a5563'}),
     issues:[],
+    fine:{wall:'Są tu trzy krótkie hasła. Ile sekund zajmuje ich przeczytanie?',small:'Hasła mają ok. 32 pt. Mały jest tylko podpis ikony, a jego sala nie musi czytać.',contrast:'Ciemny tekst na białym tle widać z daleka.',watermark:'Kłódka to prosty rysunek bez żadnych napisów.',nosource:'Przeczytaj podpis na dole slajdu. Mówi, kto narysował ikonę.'},
     alt:'Slajd D: ciemny tytuł „3 zasady silnego hasła”, trzy krótkie punkty ok. 32 pt na białym tle, niebieska ikona kłódki i podpis „Ikona: własny rysunek autora prezentacji”. Brak animacji.',
     why:{},
     fix:'Nic nie zmieniaj. Ten slajd ma jedną myśl, 3 hasła, duży tekst, dobry kontrast i podpisaną grafikę.'},
@@ -106,19 +111,21 @@ export const sets={
     draw:()=>lines(['Ile godzin dziennie spędzamy w sieci?'],{y:62,size:32,weight:700})+bars(120,110,600,320,[2,4,6],['13 lat','15 lat','17 lat'])+
      lines(['Liczba godzin dziennie (średnio)'],{x:120,y:500,size:18,color:'#4a5563'})+lines(['Źródło: internet'],{x:760,y:500,size:18,color:'#4a5563'}),
     issues:['nosource'],
+    fine:{wall:'Jest tylko tytuł, trzy słupki i podpis.',small:'Liczby i opisy słupków mają ok. 26–28 pt. Mniejsze są tylko podpisy na dole.',contrast:'Niebieskie słupki i ciemne opisy odcinają się od białego tła.',watermark:'Wykres powstał w programie. Nie ma na nim napisów fotobanku.'},
     alt:'Slajd E: tytuł „Ile godzin dziennie spędzamy w sieci?”, czytelny wykres słupkowy z trzema wartościami 2, 4 i 6 godzin, podpis „Źródło: internet”.',
     why:{nosource:'„Źródło: internet” to nie jest źródło. Nie wiadomo, kto zbierał dane i kiedy. Podaj nazwę badania lub strony, autora i rok — albo napisz „dane fikcyjne”.'},
     fix:'Podpis pod wykresem: „Źródło: [nazwa badania], [autor/instytucja], [rok]”. Bez znanego źródła nie pokazuj liczb jako faktów.'}
   ]
  },
  chopin:{
-  title:'Szkic prezentacji Kuby (fikcyjny uczeń) — sprawdź, zanim cokolwiek skopiujesz',
+  title:'Szkic prezentacji Kuby (fikcyjny uczeń)',
   offer:['fact','ailabel','wall','small','nosource','contrast','ok'],
   slides:[
    {id:'title',name:'Slajd 1',bg:'#f7f2e8',
-    draw:()=>lines(['Fryderyk Chopin (1810–1894)'],{y:90,size:40,font:SERIF,color:'#1e2a4a'})+portrait(620,140,260,300,true)+lines(['Zdjęcie Chopina z 1835 roku'],{x:600,y:480,size:18,color:'#4a5563'}),
+    draw:()=>lines(['Fryderyk Chopin (1810–1894)'],{y:90,size:40,font:SERIF,color:'#1e2a4a'})+portrait(620,140,260,300,true)+lines(['Zdjęcie Chopina z 1835 roku','Źródło: Wikimedia Commons'],{x:620,y:470,size:18,color:'#4a5563'}),
     issues:['fact','ailabel'],
-    alt:'Slajd 1: tytuł „Fryderyk Chopin (1810–1894)” i gładka ilustracja postaci przy fortepianie z napisem „CHOPN 1835” i błędnie narysowanymi klawiszami, podpisana „Zdjęcie Chopina z 1835 roku”.',
+    fine:{wall:'Na slajdzie jest tylko tytuł, obraz i krótki podpis.',small:'Tytuł ma ok. 40 pt, a podpis pod obrazem może być mniejszy.',nosource:'Źródło jest podane. Zastanów się raczej, czy podpis mówi prawdę.',contrast:'Granatowy tekst na kremowym tle dobrze widać.'},
+    alt:'Slajd 1: tytuł „Fryderyk Chopin (1810–1894)” i gładka ilustracja postaci przy fortepianie z napisem „CHOPN 1835” i błędnie narysowanymi klawiszami, podpisana „Zdjęcie Chopina z 1835 roku. Źródło: Wikimedia Commons”.',
     why:{fact:'Chopin zmarł w 1849 r., nie w 1894. Sprawdź w teczce faktów — takie przestawienie cyfr zdarza się często.',ailabel:'To nie jest zdjęcie: zniekształcony napis i dziwne klawisze to typowe ślady grafiki z AI. Prawdziwe zdjęcie Chopina powstało dopiero pod koniec jego życia. Grafikę z AI podpisz „Grafika wygenerowana przez AI”, a portret weź z domeny publicznej.'},
     fix:'Popraw datę na 1810–1849. Wstaw portret z domeny publicznej (np. z Wikimedia Commons) z podpisem albo oznacz grafikę z AI i nie udawaj, że to zdjęcie.'},
    {id:'life',name:'Slajd 2',bg:'#f7f2e8',
@@ -129,15 +136,17 @@ export const sets={
      'komponować, a pierwszy utwór wydano, gdy miał 7 lat. Uczył się w Szkole Głównej Muzyki',
      'u Józefa Elsnera. W 1830 roku wyjechał z Polski i już nigdy do niej nie wrócił. Od 1831',
      'roku mieszkał w Paryżu, gdzie uczył gry na fortepianie i występował w salonach.',
-     'Zmarł w Paryżu w 1849 roku. Jego serce przewieziono do Warszawy.'],{y:120,size:16,gap:1.55,color:'#2a2f3a'}),
+     'Zmarł w Paryżu w 1849 roku. Jego serce przewieziono do Warszawy.'],{y:120,size:16,gap:1.55,color:'#2a2f3a'})+lines(['Źródła: na ostatnim slajdzie'],{y:480,size:18,color:'#4a5563'}),
     issues:['wall','small'],
-    alt:'Slajd 2: tytuł „Życie” i pod nim 7 długich linii ciągłego tekstu biografii, czcionka ok. 16 pt.',
-    why:{wall:'Cała biografia w jednym akapicie. Będziesz to czytać na głos, a klasa przeczyta szybciej od Ciebie.',small:'Ok. 16 pt — za mało do sali. Treść slajdu: min. ok. 24 pt.'},
+    fine:{fact:'Lata 1810, 1830, 1831 i 1849 zgadzają się z teczką faktów.',ailabel:'Na tym slajdzie nie ma żadnej grafiki.',nosource:'Na dole jest informacja, gdzie znajdują się źródła.',contrast:'Ciemny tekst na kremowym tle dobrze się odcina.'},
+    alt:'Slajd 2: tytuł „Życie” i pod nim 7 długich linii ciągłego tekstu biografii, czcionka ok. 16 pt. Na dole podpis „Źródła: na ostatnim slajdzie”.',
+    why:{wall:'Cała biografia w jednym akapicie. Będziesz to czytać na głos, a klasa przeczyta szybciej od Ciebie.',small:'Tekst ma ok. 16 pt i z końca sali nikt go nie przeczyta. Potrzeba co najmniej ok. 24 pt.'},
     fix:'Zostaw 3 fakty: „1810 — Żelazowa Wola”, „1830 — wyjazd, od 1831 Paryż”, „1849 — śmierć w Paryżu”. Resztę do notatek prelegenta.'},
    {id:'music',name:'Slajd 3',bg:'#f7f2e8',
     draw:()=>lines(['Posłuchaj 20 sekund'],{y:80,size:38,font:SERIF,color:'#1e2a4a'})+lines(['Nokturn Es-dur op. 9 nr 2','Zeskanuj kod telefonem'],{y:180,size:30,gap:1.6,bullet:true})+qr(650,140,220)+
      lines(['Kod QR: link do nagrania na Wikimedia Commons; licencja podana na stronie pliku'],{x:60,y:470,size:16,color:'#4a5563'}),
     issues:[],
+    fine:{fact:'Nokturn Es-dur op. 9 nr 2 to naprawdę utwór Chopina.',ailabel:'Nie ma tu obrazu, który udaje zdjęcie. Jest tylko kod QR.',wall:'Są tu dwa krótkie punkty.',small:'Punkty mają ok. 30 pt. Mniejszy jest tylko podpis pod spodem.',nosource:'Przeczytaj podpis na dole slajdu. Mówi, skąd jest nagranie.',contrast:'Granatowy tekst na kremowym tle dobrze widać.'},
     alt:'Slajd 3: tytuł „Posłuchaj 20 sekund”, dwa krótkie punkty ok. 30 pt, kod QR i podpis: link do nagrania na Wikimedia Commons, licencja podana na stronie pliku.',
     why:{},
     fix:'Nic nie zmieniaj. Link lub kod QR to nie kopia nagrania, a podpis mówi, skąd jest nagranie.'},
@@ -145,6 +154,7 @@ export const sets={
     draw:()=>lines(['Ciekawostka'],{y:80,size:38,font:SERIF,color:'#f7f2e8'})+lines(['Serce Chopina jest w Warszawie,','w kościele Świętego Krzyża'],{y:200,size:34,gap:1.5,color:'#f7f2e8'})+
      lines(['Źródło: Google'],{x:60,y:470,size:18,color:'#c9cfdb'}),
     issues:['nosource'],
+    fine:{fact:'To prawda: serce Chopina jest w kościele Świętego Krzyża w Warszawie.',ailabel:'Na tym slajdzie nie ma żadnej grafiki.',wall:'Jest tu jedno krótkie zdanie.',small:'Zdanie ma ok. 34 pt. Mniejszy jest tylko podpis na dole.',contrast:'Jasny tekst na granatowym tle dobrze widać.'},
     alt:'Slajd 4: jasny tekst na granatowym tle: „Ciekawostka. Serce Chopina jest w Warszawie, w kościele Świętego Krzyża”, podpis „Źródło: Google”.',
     why:{nosource:'Google to wyszukiwarka, nie źródło. Podaj stronę, na której to przeczytałeś (np. instytucji, encyklopedii).'},
     fix:'Podpis: „Źródło: [nazwa strony lub instytucji]”. Fakt jest prawdziwy, ale bez źródła nie da się go sprawdzić.'}
@@ -178,14 +188,23 @@ export const slidePoints=st=>st?.ok?(st.tries===1?2:1):0;
 export function feedbackFor(slide,st){
  if(!st?.checked||st.ok)return [];
  const out=[];
- if(st.missing.includes('ok'))out.push('Ten slajd jest dobry. Odznacz problemy, których nie ma, i wybierz „Ten slajd jest w porządku”.');
- for(const i of st.extra){if(i==='ok')out.push('Na tym slajdzie jest co najmniej jeden błąd. Przyjrzyj się tekstowi, kolorom i grafice.');else out.push(`„${issues[i].label}” — ${slide.fine?.[i]||issues[i].notHere}`);}
+ if(st.missing.includes('ok'))out.push('Poszukaj na slajdzie każdego zaznaczonego problemu. Czego nie umiesz pokazać palcem, to odznacz.');
+ for(const i of st.extra){if(i==='ok')out.push('Na tym slajdzie coś trzeba poprawić.');else out.push(`„${issues[i].label}”: ${slide.fine?.[i]||issues[i].notHere}`);}
  const miss=st.missing.filter(i=>i!=='ok');
- if(miss.length)out.push(`Brakuje jeszcze ${miss.length===1?'jednego problemu':`${miss.length} problemów`}. Podpowiedź: ${hint(miss[0])}`);
+ if(miss.length)out.push(`Brakuje jeszcze ${miss.length===1?'jednego problemu':miss.length===2?'dwóch problemów':`${miss.length} problemów`}. ${hint(miss[0])}`);
  return out;
 }
-const hints={wall:'policz zdania — ile musiałbyś przeczytać na głos?',small:'czy przeczytasz to z ostatniej ławki?',contrast:'czy tekst wyraźnie odcina się od tła?',anim:'zajrzyj do okienka animacji pod slajdem.',watermark:'przyjrzyj się napisom na samym zdjęciu.',nosource:'czy wiesz, kto jest autorem grafiki lub danych i skąd pochodzą?',fact:'porównaj daty z teczką faktów.',ailabel:'czy to naprawdę może być zdjęcie? Spójrz na napis i klawisze.'};
-const hint=i=>hints[i]||'obejrzyj slajd jeszcze raz.';
+const hints={
+ wall:'Policz zdania na slajdzie. Ile czasu trzeba, żeby je przeczytać?',
+ small:'Wyobraź sobie ten slajd z ostatniej ławki. Czy da się przeczytać cały tekst?',
+ contrast:'Porównaj kolor liter z kolorem tła.',
+ anim:'Zajrzyj do okienka animacji pod slajdem i policz pozycje.',
+ watermark:'Przeczytaj napisy na samym zdjęciu.',
+ nosource:'Sprawdź, czy ze slajdu wiadomo, kto zrobił grafikę i gdzie można sprawdzić podane informacje.',
+ fact:'Porównaj każdy rok na slajdzie z teczką faktów.',
+ ailabel:'Przyjrzyj się obrazowi: napisowi u góry i klawiszom. Czy podpis pod nim mówi prawdę?'
+};
+const hint=i=>hints[i]||'Obejrzyj slajd jeszcze raz.';
 
 export function errorsResult(setId,value={}){
  const set=sets[setId],st=value.slides||{};
@@ -205,12 +224,12 @@ export const layouts=[
  {id:'picTx',name:'Obraz z podpisem'}
 ];
 export const layoutTasks=[
- {id:'start',text:'Pierwszy slajd: „Praktyki bez stresu” i Twoje imię pod spodem.',answer:'title',why:'Slajd tytułowy ma duży tytuł i podtytuł na środku — dokładnie to, czego potrzebujesz na start.'},
- {id:'firms',text:'Dwie firmy praktyk obok siebie: nad każdą kolumną nazwa firmy, pod nią plusy.',answer:'comparison',why:'Porównanie ma dwie kolumny i nad każdą osobny nagłówek. „Dwie zawartości” nie mają nagłówków kolumn.'},
- {id:'photo',text:'Jedno zdjęcie stanowiska pracy i krótki opis z podpisem źródła.',answer:'picTx',why:'Obraz z podpisem ma duże miejsce na zdjęcie i obok pole na opis oraz źródło.'},
- {id:'part',text:'Przejście do nowej części: „Część 2. Pierwszy dzień”.',answer:'secHead',why:'Nagłówek sekcji oddziela części prezentacji. Słuchacz wie, że zaczyna się nowy temat.'},
- {id:'bring',text:'Trzy krótkie hasła: co zabrać pierwszego dnia.',answer:'obj',why:'Tytuł i zawartość to podstawowy układ na tytuł i kilka punktów.'},
- {id:'two',text:'Dwa zdjęcia obok siebie: stanowisko „przed” i „po” sprzątaniu, bez nagłówków.',answer:'twoObj',why:'Dwie zawartości to dwa równe pola obok siebie — bez osobnych nagłówków nad kolumnami.'}
+ {id:'start',text:'Pierwszy slajd: „Praktyki bez stresu” i Twoje imię pod spodem.',answer:'title',ask:'Treść to dwa napisy na sam początek prezentacji: duży i mniejszy pod nim.',why:'Slajd tytułowy ma duży tytuł i podtytuł. Na początek nic więcej nie trzeba.'},
+ {id:'firms',text:'Dwie firmy praktyk obok siebie: nad każdą kolumną nazwa firmy, pod nią plusy.',answer:'comparison',ask:'Policz potrzebne pola: tytuł slajdu, dwie nazwy firm i dwie listy plusów.',why:'Porównanie ma dwie kolumny i nad każdą osobny nagłówek. „Dwie zawartości” nie mają nagłówków kolumn.'},
+ {id:'photo',text:'Jedno zdjęcie stanowiska pracy i krótki opis z podpisem źródła.',answer:'picTx',ask:'Potrzebne jest duże miejsce na jedno zdjęcie i małe na tekst obok.',why:'Obraz z podpisem ma duże miejsce na zdjęcie i obok pole na opis oraz źródło.'},
+ {id:'part',text:'Przejście do nowej części: „Część 2. Pierwszy dzień”.',answer:'secHead',ask:'Prezentacja już trwa. Słuchacz ma tylko zobaczyć, że zaczyna się nowy temat.',why:'Nagłówek sekcji oddziela części prezentacji. Słuchacz wie, że zaczyna się nowy temat.'},
+ {id:'bring',text:'Trzy krótkie hasła: co zabrać pierwszego dnia.',answer:'obj',ask:'Potrzebny jest tytuł i jedno miejsce na krótką listę.',why:'Tytuł i zawartość to podstawowy układ na tytuł i kilka punktów.'},
+ {id:'two',text:'Dwa zdjęcia obok siebie: stanowisko „przed” i „po” sprzątaniu, bez nagłówków.',answer:'twoObj',ask:'Potrzebne są dwa równe pola. Nad zdjęciami nie ma osobnych napisów.',why:'Dwie zawartości to dwa równe pola obok siebie, bez osobnych nagłówków nad kolumnami.'}
 ];
 export function chooseLayout(value={},taskId,layoutId){
  const t=layoutTasks.find(x=>x.id===taskId),prev=(value.tasks||{})[taskId]||{};
@@ -227,6 +246,7 @@ export function layoutResult(value={}){
 export const layoutFeedback=(taskId,layoutId)=>{
  const t=layoutTasks.find(x=>x.id===taskId),l=layouts.find(x=>x.id===layoutId);
  if(t.answer===layoutId)return t.why;
- const tips={title:'Slajd tytułowy jest tylko na początek prezentacji.',obj:'Tytuł i zawartość ma jedno pole — zastanów się, czy treść nie potrzebuje dwóch kolumn albo miejsca na zdjęcie.',twoObj:'Dwie zawartości nie mają nagłówków nad kolumnami.',comparison:'Porównanie ma nagłówki nad dwiema kolumnami — tu nie są potrzebne.',secHead:'Nagłówek sekcji to tylko przejście między częściami, bez treści.',picTx:'Obraz z podpisem ma jedno miejsce na zdjęcie.'};
- return `„${l.name}” nie pasuje. ${tips[layoutId]}`;
+ // tips opisują wybrany układ, ask — potrzeby tego zadania. Porównanie zostaje dla ucznia.
+ const tips={title:'Ten układ ma duży tytuł i podtytuł, nic więcej.',obj:'Ten układ ma tytuł i jedno duże pole.',twoObj:'Ten układ ma tytuł i dwa równe pola bez nagłówków.',comparison:'Ten układ ma dwa pola, a nad każdym osobny nagłówek.',secHead:'Ten układ ma tytuł nowej części i krótki opis.',picTx:'Ten układ ma miejsce na jedno zdjęcie i tekst obok.'};
+ return `„${l.name}” nie pasuje. ${tips[layoutId]} ${t.ask}`;
 };
