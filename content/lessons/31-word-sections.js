@@ -4,7 +4,7 @@ const referencedLesson = {
   "grade": 1,order:12,
   "title": "Dzielenie dokumentu tekstowego",
   "topic": "Dzielenie dokumentu tekstowego",
-  "subtitle": "Jedna szeroka tabela nie musi przewracać całego dokumentu. Zostań diagnostą układu stron.",
+  "subtitle": "Ustaw poziomo tylko jedną stronę z tabelą, a resztę dokumentu zostaw pionowo.",
   "icon": "doc",
   "tags": [
     "Word na komputerze",
@@ -17,7 +17,7 @@ const referencedLesson = {
   "materials": [
     "Komputer z Microsoft Word dla Windows 2019/2021/2024 lub Microsoft 365; polecenia mogą mieć nieco inne etykiety w poszczególnych wydaniach.",
     "Przeglądarka z tą lekcją oraz pobrany dokument DOCX. Internet służy pobraniu materiałów; edycja odbywa się w Wordzie na komputerze.",
-    "Własny folder roboczy. Zapisuj Ctrl+S; do oddania plików użyj kanału wskazanego przez nauczyciela. Platforma nie przesyła plików — sprawdza je lokalnie w Twojej przeglądarce."
+    "Własny folder roboczy. Zapisuj skrótem Ctrl+S. Strona sprawdza plik w Twojej przeglądarce i nigdzie go nie wysyła."
   ],
   "format": {
     "methods": [
@@ -34,217 +34,219 @@ const referencedLesson = {
         "url": "https://metodyka.covepolska.pl/metoda-metapoznanie.html"
       }
     ],
-    "name": "Laboratorium usterek układu",
-    "student": "Po krótkim pokazie naprawisz plan wydarzenia we własnym pliku. Po każdym kroku sam szukasz dowodu w dokumencie (granice sekcji, podgląd stron). Na koniec samodzielny test.",
-    "teacher": "Pokaż decyzję: „zmieniam układ części dokumentu, potrzebuję granic sekcji po obu stronach”. Po praktyce kierowanej uczniowie samodzielnie wykonują pokazaną procedurę i odpowiadają sobie na pytania kontrolne z listy. Zatrzymaj klasę przy kontroli orientacji (wszyscy pokazują obie granice sekcji) — to moment decyzji, czy powtarzasz pokaz. Zakończ samodzielnym przypadkiem.",
-    "grouping": "Pokaz wspólny, potem praca samodzielna przy własnym komputerze. Pytania kontrolne uczeń zadaje sobie sam (są w instrukcji); sąsiedzi mogą się dopytywać, ale nikt nie przejmuje cudzej myszy."
+    "name": "Plan wydarzenia w Wordzie",
+    "student": "Podzielisz plan wydarzenia na sekcje. Szeroka tabela dostanie poziomą stronę, porady dwie kolumny, a harmonogram własny nagłówek. Pracujesz we własnym pliku.",
+    "teacher": "Pokaż decyzję: „zmieniam układ części dokumentu, potrzebuję granic sekcji po obu stronach”. Po praktyce kierowanej uczniowie samodzielnie wykonują pokazaną procedurę i sprawdzają wynik po każdym kroku. Zatrzymaj klasę po ustawieniu orientacji i poproś o pokazanie obu granic sekcji. Jeśli wiele osób ich nie znajduje, powtórz pokaz.",
+    "grouping": "Pokaz wspólny, potem praca samodzielna przy własnym komputerze. Po każdym kroku uczeń sam porównuje swój plik z opisem wyniku."
   },
   "sections": [
     {
       "id": "problem",
       "label": "Problem",
-      "title": "Problem — która granica?",
+      "title": "Jak obrócić tylko jedną stronę?",
       "duration": 5,
-      "intro": "Zlecenie: szeroki harmonogram ma zmieścić się na stronie poziomej, reszta dokumentu ma pozostać pionowa. Zanim klikniesz, przewidź rozwiązanie.",
+      "intro": "W planie wydarzenia jest szeroka tabela. Na pionowej stronie jej kolumny są bardzo wąskie. Strona z tabelą ma być pozioma, a reszta dokumentu pionowa.",
+      "reading": {"title": "Sekcja ma własne ustawienia strony", "paragraphs": ["Orientacja to ułożenie kartki: pionowo albo poziomo. Gdy ją zmienisz, Word zwykle obraca wszystkie strony, bo cały dokument jest jedną sekcją.", "Sekcja to część dokumentu z własnymi ustawieniami strony: orientacją, marginesami, liczbą kolumn i nagłówkiem. Granicę między sekcjami wstawia się w Wordzie i nazywa się ona podziałem sekcji.", "Podział strony działa prościej. Przenosi dalszy tekst na nową stronę, ale jej ustawienia zostają takie same."]},
       "activities": [
         {
           "type": "download",
           "id": "w31-download-start.docx",
           "file": "materials/word/lesson-31-start.docx",
           "label": "Pobierz dokument startowy DOCX",
-          "description": "Materiał do pracy w zainstalowanym Wordzie. Zapisz kopię w swoim folderze lekcji."
+          "description": "Otwórz plik w Wordzie na komputerze. Jeśli widać żółty pasek, kliknij Włącz edytowanie. Potem Plik → Zapisz jako → Twój folder → nazwa 31-sekcje.docx. Udało się, gdy ta nazwa jest na górze okna."
         },
         {
           "type": "choice",
           "id": "w31-q1",
-          "question": "Chcesz tylko zacząć rozdział na nowej stronie, bez zmiany marginesów, nagłówków ani orientacji. Co wybierasz?",
+          "question": "Rozdział „Regulamin” ma zaczynać się od nowej kartki. Kartka ma być pionowa, z tymi samymi marginesami i jedną kolumną. Czego użyjesz?",
           "options": [
-            "Kilka pustych akapitów Enter",
-            "Podział strony (Ctrl+Enter)",
-            "Zawsze nową sekcję"
+            "Kilku pustych wierszy (Enter)",
+            "Podziału strony",
+            "Podziału sekcji"
           ],
           "correct": [
             1
           ],
-          "explanation": "Podział strony przenosi tekst na nową stronę. Sekcja jest potrzebna do niezależnego układu, a puste akapity rozsypują się po dopisaniu tekstu.",
-          "hint": "Czy zmieniasz ustawienia układu czy tylko miejsce początku tekstu?"
+          "explanation": "Ustawienia strony się nie zmieniają, więc nowa sekcja jest niepotrzebna. Puste wiersze przesuną tytuł w przypadkowe miejsce, gdy ktoś dopisze tekst wyżej.",
+          "hint": "Wypisz, co ma się zmienić: ustawienia kartki czy tylko miejsce, w którym zaczyna się tekst."
         }
       ],
       "grouping": "solo",
-      "teacherNotes": "Zbierz indywidualne przewidywania, potem wskaż różnicę między nową stroną a nowymi ustawieniami. Uczniowie zapisują kopię jako 31-sekcje.docx.",
-      "askStudents": "Dlaczego Enter nie jest narzędziem do dzielenia stron?",
-      "expectedAnswers": "Puste akapity przesuwają się po zmianie tekstu; podział strony zachowuje intencję autora.",
-      "commonMistakes": "Uczniowie szukają sekcji w Wstawianie zamiast Układ.",
-      "optionalExtension": "Dla chętnych: wyjaśnij sąsiadowi lub nauczycielowi przyczynę jednego błędu i pokaż bezpieczną korektę na kopii pliku.",
+      "teacherNotes": "Pokaż starter na rzutniku i zmień orientację: obrócą się wszystkie strony. Zapytaj, czego brakuje, i cofnij zmianę. Uczniowie zapisują kopię jako 31-sekcje.docx.",
+      "askStudents": "Co się stanie z rozdziałem przesuniętym Enterami, gdy dopiszesz dwa zdania na początku dokumentu?",
+      "expectedAnswers": "Tytuł przesunie się niżej i przestanie być na górze strony. Podział strony temu zapobiega.",
+      "commonMistakes": "Uczniowie szukają podziału sekcji na karcie Wstawianie, a jest on na karcie Układ.",
+      "optionalExtension": "Poproś o przykład dokumentu z domu albo ze sklepu, w którym jedna strona jest pozioma, i o powód.",
       "skipIfShortOnTime": false
     },
     {
       "id": "model",
       "label": "Model",
-      "title": "Model — strona, sekcja, kolumna",
+      "title": "Znajdź podziały stron i sekcji",
       "duration": 8,
-      "intro": "Obserwuj pokaz i przewiduj wynik przed każdym kliknięciem. Potem znajdź te same narzędzia u siebie.",
+      "intro": "Zobacz, jak wyglądają granice w dokumencie i gdzie Word ma polecenia do ich wstawiania. Na razie niczego nie zmieniasz na stałe.",
       "activities": [
         {
           "type": "wordSteps",
           "id": "w31-model",
-          "title": "Zobacz granice dokumentu",
+          "title": "Praca w Wordzie — granice w dokumencie",
           "steps": [
             {
               "title": "Znaki niedrukowane",
-              "instruction": "Włącz Narzędzia główne → ¶ albo Ctrl+Shift+8. W pustym akapicie przed nowym fragmentem wstaw Ctrl+Enter, obejrzyj napis „Podział strony”, potem cofnij Ctrl+Z.",
-              "check": "Widzisz różnicę między ¶ i podziałem strony.",
-              "help": "Znaki ¶ są pomocą w edycji; nie drukują się."
+              "instruction": "Włącz Narzędzia główne → ¶ (Pokaż wszystko). Word pokaże znaki, których zwykle nie widać: końce akapitów i podziały. Kliknij na końcu dowolnego akapitu, naciśnij Ctrl+Enter, obejrzyj wynik i cofnij go skrótem Ctrl+Z.",
+              "check": "Przy każdym końcu akapitu jest znak ¶. Po Ctrl+Enter pojawiła się linia z napisem „Podział strony”, a po Ctrl+Z zniknęła.",
+              "help": "Te znaki widać tylko na ekranie, nie na wydruku. Zostaw je włączone do końca lekcji."
             },
             {
               "title": "Dwa rodzaje sekcji",
-              "instruction": "Otwórz Układ → Znaki podziału (w niektórych wersjach: Podziały). Znajdź Podziały sekcji: Następna strona i Ciągły. Nie wybieraj pozycji Strona z grupy Podziały stron.",
-              "check": "Potrafisz wskazać oba polecenia sekcji.",
-              "help": "Następna strona rozpoczyna sekcję na kolejnej stronie. Ciągły zmienia sekcję bez wymuszania nowej strony; przy zmianie orientacji Word potrzebuje nowej strony."
+              "instruction": "Otwórz Układ → Znaki podziału (w niektórych wersjach: Podziały). Znajdź w menu część „Podziały sekcji”, a w niej „Następna strona” i „Ciągły”. Zamknij menu klawiszem Esc.",
+              "check": "Pokazujesz palcem dwa polecenia z części „Podziały sekcji”, a nie „Strona” z części „Podziały stron”.",
+              "help": "Nie ma karty Układ? Kliknij w zwykły tekst dokumentu. Gdy zaznaczona jest tabela, obok pojawia się druga karta układu, tylko dla tabeli."
             }
           ]
         }
       ],
       "grouping": "class",
-      "teacherNotes": "Modeluj jeden podział strony oraz dwie granice sekcji przy tabeli. Pytaj wszystkich, co zmieni się po ustawieniu orientacji.",
-      "askStudents": "Ile granic trzeba, by środkowy fragment miał inny układ?",
-      "expectedAnswers": "Zwykle dwie: przed fragmentem i za nim.",
-      "commonMistakes": "Mylenie podziału strony z podziałem sekcji.",
-      "optionalExtension": "Dla chętnych: wyjaśnij sąsiadowi lub nauczycielowi przyczynę jednego błędu i pokaż bezpieczną korektę na kopii pliku.",
+      "teacherNotes": "Wstaw na rzutniku tylko pierwszą granicę przed harmonogramem i ustaw orientację poziomą. Klasa zobaczy, że poziome są też dalsze strony. Zapytaj, czego brakuje, i dodaj drugą granicę.",
+      "askStudents": "Ile granic trzeba, żeby obrócić stronę w środku dokumentu? A ile, gdy to ostatnia strona?",
+      "expectedAnswers": "W środku dwie: przed stroną i za nią. Na końcu wystarczy jedna, przed nią.",
+      "commonMistakes": "Uczeń wybiera „Strona” z górnej części menu i dziwi się, że obracają się wszystkie strony.",
+      "optionalExtension": "Zapytaj, co stanie się z układem po usunięciu podziału sekcji. Sprawdźcie na kopii pliku i cofnijcie zmianę.",
       "skipIfShortOnTime": false,
       "reading": {
-        "title": "Granica to ustawienie, nie ozdoba",
+        "title": "Dwa rodzaje podziału sekcji",
         "paragraphs": [
-          "Dokument składa się z akapitów i może zawierać sekcje. Podział strony steruje miejscem rozpoczęcia tekstu, lecz nie tworzy oddzielnych ustawień układu. Sekcja może mieć własną orientację, marginesy, kolumny i nagłówki.",
-          "Do pojedynczej strony poziomej użyj sekcji „Następna strona” przed nią i za nią. Do dwóch kolumn na części tej samej strony użyj sekcji ciągłych. Usunięcie granicy sekcji łączy części dokumentu i może zmienić ich układ — przed eksperymentem zapisz kopię.",
-          "Nagłówek i stopka mogą być połączone z poprzednią sekcją. Rozłącza się je osobno. Przy włączonych opcjach innej pierwszej strony lub stron parzystych każdy typ nagłówka i stopki ma własne połączenie."
+          "Podział „Następna strona” zaczyna nową sekcję od nowej kartki. Jest potrzebny, gdy zmienia się orientacja, bo jedna kartka nie może być jednocześnie pionowa i pozioma.",
+          "Podział „Ciągły” zaczyna nową sekcję na tej samej kartce. Przydaje się, gdy pod zwykłym tekstem ma się zacząć fragment w kolumnach.",
+          "Nowe ustawienia obowiązują do następnej granicy. Jeśli jej nie ma, obejmą cały tekst aż do końca dokumentu."
         ]
       }
     },
     {
       "id": "work",
       "label": "Warsztat",
-      "title": "Warsztat — plan, który się mieści",
+      "title": "Obróć stronę z tabelą i zrób dwie kolumny",
       "duration": 17,
-      "intro": "Pracujesz w swoim pliku. Najpierw (ok. 12 min) granice sekcji i pozioma orientacja harmonogramu, potem (5 min) dwie kolumny na fragmencie. Po każdym kroku sprawdź dowód w dokumencie.",
+      "intro": "Pracujesz w pliku 31-sekcje.docx. Najpierw oddziel i obróć stronę z harmonogramem, potem ustaw porady w dwóch kolumnach.",
       "activities": [
         {
           "type": "wordSteps",
           "id": "w31-work",
-          "title": "Ustaw układ w Wordzie",
+          "title": "Praca w Wordzie — sekcje i kolumny",
           "steps": [
             {
-              "title": "Kopia i granice tabeli",
-              "instruction": "Zapisz starter jako 31-sekcje.docx. Ustaw kursor przed nagłówkiem szerokiego harmonogramu. Wstaw Układ → Znaki podziału → Podziały sekcji → Następna strona. Za tabelą, w akapicie przed następnym tekstem, wstaw drugi taki podział.",
-              "check": "W ¶ widzisz granicę przed harmonogramem i granicę za tabelą.",
-              "help": "Nie wstawiaj podziału wewnątrz komórki. Kliknij w akapit za tabelą; jeśli go nie ma, przejdź na koniec ostatniej komórki klawiszami kierunkowymi i utwórz akapit poza tabelą."
+              "title": "Dwie granice wokół harmonogramu",
+              "instruction": "Kliknij tuż przed pierwszą literą tytułu „Harmonogram do sekcji poziomej”. Wybierz Układ → Znaki podziału → Następna strona. Potem kliknij tuż przed pierwszą literą tytułu „Porady dla organizatorów”, pod tabelą, i wstaw drugi taki sam podział.",
+              "check": "Przed harmonogramem i pod tabelą jest linia z napisem „Podział sekcji (Następna strona)”. Oba tytuły zaczynają się od nowej strony.",
+              "help": "Nie widzisz linii? Włącz Narzędzia główne → ¶. Jeśli napis brzmi tylko „Podział strony”, naciśnij Ctrl+Z i wybierz polecenie z części „Podziały sekcji”."
             },
             {
               "title": "Tylko harmonogram poziomo",
-              "instruction": "Kliknij wewnątrz sekcji harmonogramu, bez zaznaczania całego tekstu. Wybierz Układ → Orientacja → Pozioma. W razie potrzeby otwórz okno Ustawienia strony i ustaw „Zastosuj do: Ta sekcja”. Sprawdź poprzednią i następną sekcję; mają być pionowe.",
-              "check": "Podgląd Plik → Drukuj pokazuje pion–poziom–pion.",
-              "help": "Jeśli reszta też jest pozioma, sprawdź drugą granicę i ustaw sekcję za tabelą na Pionowa. Nie poprawiaj rozmiaru czcionki zamiast orientacji."
+              "instruction": "Kliknij w tytuł „Harmonogram do sekcji poziomej”, niczego nie zaznaczaj. Wybierz Układ → Orientacja → Pozioma. Otwórz Plik → Drukuj i obejrzyj strony strzałkami pod podglądem. Do dokumentu wrócisz strzałką w lewym górnym rogu.",
+              "check": "Strona z tabelą leży poziomo. Strona przed nią i strona za nią stoją pionowo.",
+              "help": "Poziome są też strony z poradami? Brakuje granicy pod tabelą. Naciśnij Ctrl+Z, wstaw ją i powtórz. Jeśli tabela nie sięga prawego marginesu, kliknij ją i wybierz na karcie układu tabeli Autodopasowanie → do okna."
             },
             {
               "title": "Dwie kolumny na fragmencie",
-              "instruction": "W części „Porady dla organizatorów” po tabeli wybierz wszystkie sześć akapitów wskazówek. Wstaw Ciągły podział sekcji przed pierwszym i po szóstym akapicie, przed „Zamknięcie dokumentu”. Kliknij między granicami, wybierz Układ → Kolumny → Dwie. W sekcji za nimi ustaw Jedna. Nagłówek tej części pozostaw poza kolumnami.",
-              "check": "Tylko sześć akapitów porad są w kolumnach; dalszy tekst ma pełną szerokość.",
-              "help": "W Układ → Kolumny → Więcej kolumn sprawdź „Zastosuj do: Ta sekcja”. Nie buduj kolumn spacjami lub tabelą."
+              "instruction": "Kliknij przed pierwszą literą akapitu „Cel wydarzenia. Turniej ma umożliwić…” i wybierz Układ → Znaki podziału → Ciągły. Drugi podział Ciągły wstaw przed tytułem „Zamknięcie dokumentu”. Kliknij w dowolną z sześciu porad i wybierz Układ → Kolumny → Dwie.",
+              "check": "W dwóch kolumnach jest tylko sześć porad. Tytuł nad nimi i „Zamknięcie dokumentu” mają pełną szerokość.",
+              "help": "Kolumny objęły za dużo tekstu? Naciśnij Ctrl+Z i sprawdź, czy są oba podziały „Ciągły”. Przy wstawianiu podziału nic nie może być zaznaczone, bo Word zastąpi zaznaczony tekst."
             },
             {
-              "title": "Przystanek kontrolny",
-              "instruction": "Odpowiedz sobie, pokazując miejsce w dokumencie: „Gdzie są obie granice?”, „Co potwierdza, że reszta pozostała pionowa?”, „Jaki zakres dotyczy dwóch kolumn?”.",
-              "check": "Potrafisz wskazać dowód we własnym pliku.",
-              "help": "Nie umiesz wskazać granicy? Włącz ¶ i przewiń do harmonogramu. Jeśli dalej nie widzisz — podnieś rękę, nauczyciel pokaże to na Twoim pliku."
+              "title": "Policz granice",
+              "instruction": "Przewiń dokument od początku i policz linie z napisem „Podział sekcji”. Przy każdej sprawdź, czy jest „Następna strona”, czy „Ciągły”. Zapisz plik (Ctrl+S).",
+              "check": "Są cztery linie: dwie „Następna strona” wokół harmonogramu i dwie „Ciągły” wokół porad.",
+              "help": "Kliknij prawym przyciskiem pasek na dole okna Worda i zaznacz Sekcja. Word pokaże numer sekcji, w której stoi kursor. Powinno ich być pięć."
             }
           ]
         }
       ],
       "grouping": "solo",
-      "teacherNotes": "Obejdź kilka stanowisk w trakcie pracy. Zatrzymaj wszystkich przed kolumnami: niech pokażą obie granice sekcji z tabelą. Jeśli brak drugiej granicy, krótki ponowny pokaz.",
+      "teacherNotes": "Około 12 minut na granice i orientację, 5 na kolumny. Przed kolumnami poproś wszystkich o pokazanie dwóch granic wokół tabeli. Komu brakuje drugiej, wstawia ją od razu.",
       "askStudents": "Po czym wiesz, że zmiana dotyczy jednej sekcji?",
-      "expectedAnswers": "Granice w ¶ i podgląd stron po obu stronach tabeli.",
-      "commonMistakes": "Zaznaczenie całego dokumentu, brak granicy za tabelą.",
-      "optionalExtension": "Dla chętnych: wyjaśnij sąsiadowi lub nauczycielowi przyczynę jednego błędu i pokaż bezpieczną korektę na kopii pliku.",
+      "expectedAnswers": "Widać podział sekcji przed tabelą i pod nią, a w podglądzie wydruku tylko ta jedna strona jest pozioma.",
+      "commonMistakes": "Uczeń zaznacza sześć porad i wstawia podział. Word zastępuje wtedy zaznaczony tekst. Pomaga Ctrl+Z.",
+      "optionalExtension": "Ustaw linię między kolumnami: Układ → Kolumny → Więcej kolumn → Linia pomiędzy.",
       "skipIfShortOnTime": false
     },
     {
       "id": "challenge",
       "label": "Wyzwanie",
-      "title": "Wyzwanie — niezależny nagłówek",
+      "title": "Daj harmonogramowi własny nagłówek",
       "duration": 9,
-      "intro": "Teraz samodzielnie: sekcja harmonogramu ma mieć nagłówek „PLAN WYDARZENIA”, pozostałe „PORADNIK ORGANIZATORA”.",
+      "intro": "Nad harmonogramem ma być napis „PLAN WYDARZENIA”, a nad wszystkimi pozostałymi stronami „PORADNIK ORGANIZATORA”.",
+      "reading": {"title": "Nowa sekcja kopiuje nagłówek poprzedniej", "paragraphs": ["Po wstawieniu podziału sekcji nagłówki są połączone. Każda sekcja pokazuje to samo, co sekcja przed nią. Zmiana w jednej przechodzi więc na następne.", "Za to połączenie odpowiada przycisk „Połącz z poprzednim” na karcie Nagłówek i stopka. Wyłącza się go w tej sekcji, która ma przestać kopiować. Nagłówek i stopka mają osobne połączenia."]},
       "activities": [
         {
           "type": "wordSteps",
           "id": "w31-header",
-          "title": "Rozłącz tylko to, co zmieniasz",
+          "title": "Praca w Wordzie — nagłówki sekcji",
           "steps": [
             {
-              "title": "Nagłówek ogólny",
-              "instruction": "Kliknij dwukrotnie górny margines pierwszej sekcji i wpisz PORADNIK ORGANIZATORA. Przejdź do nagłówka sekcji harmonogramu.",
-              "check": "Widzisz etykietę sekcji w obszarze nagłówka.",
-              "help": "Karta Nagłówek i stopka pojawia się podczas edycji nagłówka."
+              "title": "Wspólny nagłówek",
+              "instruction": "Kliknij dwa razy górny margines pierwszej strony i wpisz „PORADNIK ORGANIZATORA”. Przewiń dokument i sprawdź nagłówki na dalszych stronach.",
+              "check": "Ten sam napis jest na każdej stronie, a przy nagłówku widać numer sekcji, np. „Nagłówek -Sekcja 2-”.",
+              "help": "Karta Nagłówek i stopka pojawia się na górze okna dopiero po kliknięciu dwa razy w margines."
             },
             {
-              "title": "Zabezpiecz sekcję następną",
-              "instruction": "Najpierw w nagłówku sekcji bezpośrednio ZA harmonogramem wyłącz Połącz z poprzednim. Potem w nagłówku harmonogramu również wyłącz Połącz z poprzednim i wpisz PLAN WYDARZENIA. Zamknij edycję nagłówka.",
-              "check": "Zmiana nagłówka harmonogramu nie zmieniła nagłówka przed nim ani za nim.",
-              "help": "Gdy zmiana dotknęła kolejnych stron, cofnij tekst, rozłącz nagłówek następnej sekcji i powtórz. Nie wyłączaj stopki, jeśli numeracja ma być wspólna."
+              "title": "Rozłącz i wpisz nowy nagłówek",
+              "instruction": "Kliknij w nagłówek na stronie z poradami (sekcja 3) i na karcie Nagłówek i stopka wyłącz „Połącz z poprzednim”. Potem kliknij w nagłówek nad harmonogramem (sekcja 2), też wyłącz „Połącz z poprzednim” i zmień tekst na „PLAN WYDARZENIA”. Kliknij Zamknij nagłówek i stopkę.",
+              "check": "Nad harmonogramem jest „PLAN WYDARZENIA”. Przed nim i za nim nadal „PORADNIK ORGANIZATORA”.",
+              "help": "Nowy napis pojawił się też na innych stronach? Naciśnij Ctrl+Z. Sprawdź, czy przycisk „Połącz z poprzednim” nie jest podświetlony ani w sekcji 2, ani w sekcji 3."
             },
             {
-              "title": "Dowód jakości",
-              "instruction": "W Plik → Drukuj przejrzyj wszystkie strony. Zapisz Ctrl+S. Sam wskaż dwie granice sekcji i wyjaśnij, dlaczego wybrano taki typ podziału.",
-              "check": "Masz zapisany plik i potrafisz uzasadnić jego strukturę.",
-              "help": "Pusta strona? Włącz ¶ i sprawdź zbędny podział strony obok podziału sekcji. Nie kasuj w ciemno granic sekcji."
+              "title": "Obejrzyj wszystkie strony",
+              "instruction": "Zapisz plik (Ctrl+S). Otwórz Plik → Drukuj i obejrzyj wszystkie strony, ale nie drukuj.",
+              "check": "Pozioma jest tylko strona z tabelą, tylko ona ma nagłówek „PLAN WYDARZENIA” i nie ma pustych stron.",
+              "help": "Jest pusta strona? Włącz ¶ i poszukaj zbędnego napisu „Podział strony” albo drugiego podziału sekcji w tym samym miejscu. Usuń tylko ten nadmiarowy."
             }
           ]
         },
         {
           "type": "choice",
           "id": "w31-q2",
-          "question": "Dwie kolumny mają objąć tylko dwa akapity na tej samej stronie. Wybierasz…",
+          "question": "W gazetce jest krótki wywiad. Ma mieć trzy kolumny, a tekst nad nim i pod nim na tej samej stronie jedną. Jakie podziały sekcji wstawisz?",
           "options": [
-            "Podziały sekcji ciągłe przed i za nimi",
-            "Dwa podziały strony",
-            "Dwie serie spacji"
+            "Ciągły przed wywiadem i Ciągły po nim",
+            "Następna strona przed wywiadem i po nim",
+            "Tylko jeden Ciągły, przed wywiadem"
           ],
           "correct": [
             0
           ],
-          "explanation": "Ciągłe granice pozwalają wydzielić fragment o innej liczbie kolumn bez wymuszania nowej strony.",
-          "hint": "Potrzebujesz nowego układu, ale nie nowej strony."
+          "explanation": "Podział „Ciągły” nie zaczyna nowej strony. Potrzebne są dwa, bo bez drugiego trzy kolumny objęłyby cały tekst do końca dokumentu.",
+          "hint": "Sprawdź dwie rzeczy: czy wywiad ma przejść na nową kartkę i gdzie trzy kolumny mają się skończyć."
         },
         {
           "type": "choice",
           "id": "w31-q3",
-          "question": "Po zmianie nagłówka środkowej sekcji zmienił się też nagłówek kolejnej. Co sprawdzasz?",
+          "question": "Dokument ma sekcje 1, 2 i 3. W nagłówku sekcji 2 wpisujesz nowy tekst i pojawia się on także w sekcji 3. Gdzie trzeba wyłączyć „Połącz z poprzednim”?",
           "options": [
-            "Wielkość czcionki",
-            "Połącz z poprzednim w nagłówku kolejnej sekcji",
-            "Wyłącznie numerację stron"
+            "W sekcji 2, bo tam zmieniasz tekst",
+            "W sekcji 3, bo kopiuje sekcję 2",
+            "W sekcji 1, bo od niej się zaczyna"
           ],
           "correct": [
             1
           ],
-          "explanation": "Kolejna sekcja mogła nadal dziedziczyć nagłówek. Połączenia dotyczą nagłówków i stopek osobno.",
-          "hint": "Sprawdź zależność następnej sekcji od poprzedniej."
+          "explanation": "Sekcja 3 pokazuje to, co sekcja przed nią. Dopiero gdy ją rozłączysz, zachowa własny nagłówek. Wyłączenie w sekcji 2 chroni tylko sekcję 1.",
+          "hint": "Nazwa przycisku mówi o poprzedniej sekcji. Zastanów się, dla której sekcji poprzednią jest sekcja 2."
         }
       ],
       "grouping": "solo",
-      "teacherNotes": "To próba samodzielna. Nie oceniaj szybkości; sprawdź, czy uczeń rozumie kierunek dziedziczenia nagłówka.",
+      "teacherNotes": "Uczniowie pracują sami według instrukcji. Jeśli komuś nowy nagłówek pojawia się wszędzie, zapytaj, która sekcja kopiuje i od której.",
       "askStudents": "Dlaczego rozłączamy także nagłówek za harmonogramem?",
-      "expectedAnswers": "Aby następna sekcja nie dziedziczyła nowego nagłówka harmonogramu.",
-      "commonMistakes": "Rozłączenie tylko zmienianej sekcji i pominięcie sekcji za nią.",
-      "optionalExtension": "Dla chętnych: wyjaśnij sąsiadowi lub nauczycielowi przyczynę jednego błędu i pokaż bezpieczną korektę na kopii pliku.",
+      "expectedAnswers": "Bo inaczej skopiuje „PLAN WYDARZENIA” z sekcji przed sobą.",
+      "commonMistakes": "Uczeń rozłącza tylko sekcję harmonogramu, więc porady też dostają nagłówek „PLAN WYDARZENIA”.",
+      "optionalExtension": "Dodaj numer strony w stopce i sprawdź, czy numeracja biegnie dalej przez wszystkie sekcje.",
       "skipIfShortOnTime": false
     },
     {
       "id": "check",
       "label": "Ocena",
-      "title": "Ocena — pokaż dowód",
+      "title": "Wgraj plik i oceń układ",
       "duration": 6,
-      "intro": "Rubryka dotyczy rzeczywistego pliku. Zaznaczenia są samooceną; nauczyciel sprawdza DOCX. Quiz nie ocenia poprawności dokumentu.",
+      "intro": "Zapisz plik (Ctrl+S) i wgraj go poniżej. Jeśli któryś punkt nie wyjdzie, popraw plik według wskazówki, zapisz go i wgraj jeszcze raz. Na koniec pokaż plik nauczycielowi.",
       "activities": [
         {type:'docxCheck',id:'w31-docx',title:'Sprawdź swój plik',filename:'31-sekcje.docx',expect:['Plan szkolnego wydarzenia'],points:8,checks:[{id:'sections',label:'Dokument podzielony na sekcje (co najmniej 4)',points:1,kind:'sections',min:4},{id:'landscape',label:'Harmonogram w osobnej sekcji poziomej, reszta pionowo',points:3,kind:'landscapeSection',name:'harmonogram (tabela)',contains:'Godzina',only:true},{id:'columns',label:'Porady w dwóch kolumnach, granice Ciągłe',points:2,kind:'columnsSection',name:'porady dla organizatorów',contains:'Cel wydarzenia. Turniej',cols:2,outside:['Porady dla organizatorów','Od tego nagłówka','Zamknięcie dokumentu'],continuous:true},{id:'headers',label:'„PLAN WYDARZENIA” tylko w sekcji harmonogramu',points:2,kind:'sectionHeaders',name:'harmonogram',contains:'Godzina',text:'PLAN WYDARZENIA',othersText:'PORADNIK ORGANIZATORA'}]},
         {
@@ -256,12 +258,12 @@ const referencedLesson = {
             {
               "label": "Granice i orientacja",
               "points": 4,
-              "description": "0: brak działającego podziału. 1: jest podział sekcji, ale tabela nadal pionowo. 2: tabela poziomo, ale zmienia się też inna część albo brakuje jednej granicy. 3: orientacja wszystkich części poprawna, ale uczeń nie wskazuje obu granic. 4: tabela w wydzielonej sekcji poziomej, sąsiednie części pionowe, obie granice wskazane."
+              "description": "0: brak działającego podziału. 1: jest podział sekcji, ale tabela nadal pionowo. 2: tabela poziomo, ale zmienia się też inna część albo brakuje jednej granicy. 3: pozioma jest tylko tabela, ale nie umiesz pokazać obu granic. 4: pozioma jest tylko tabela i pokazujesz granicę przed nią i za nią."
             },
             {
               "label": "Kolumny",
               "points": 2,
-              "description": "0: brak kolumn lub spacje. 1: dwie kolumny obejmują za dużo tekstu. 2: sześć akapitów porad w dwóch kolumnach, reszta w jednej, widoczne granice ciągłe."
+              "description": "0: brak kolumn. 1: dwie kolumny obejmują za dużo tekstu. 2: w dwóch kolumnach jest tylko sześć porad, a wokół nich są dwa podziały „Ciągły”."
             },
             {
               "label": "Nagłówki",
@@ -269,19 +271,19 @@ const referencedLesson = {
               "description": "0: nagłówki jednakowe lub brak. 1: właściwy nagłówek planu, ale błędny w jednej sąsiedniej sekcji. 2: PLAN WYDARZENIA tylko w sekcji planu, PORADNIK ORGANIZATORA przed nią i za nią."
             },
             {
-              "label": "Kontrola i uzasadnienie",
+              "label": "Zapis i wyjaśnienie",
               "points": 2,
-              "description": "0: brak zapisanego pliku lub uzasadnienia. 1: poprawny zapis albo wyjaśnienie wyboru. 2: zapisany DOCX, sprawdzony podgląd i trafne ustne uzasadnienie strony, sekcji i kolumn."
+              "description": "0: plik nie jest zapisany. 1: plik jest zapisany i obejrzany w podglądzie wydruku. 2: umiesz też powiedzieć, dlaczego przy tabeli jest „Następna strona”, a przy poradach „Ciągły”."
             }
           ]
         },
         {
           "type": "text",
           "id": "w31-exit",
-          "question": "Bilet wyjścia: jaka była jedna usterka, jak ją rozpoznałeś i co zmienisz następnym razem w kolejności pracy?",
-          "placeholder": "Wpisz konkretny przykład ze swojego dokumentu…",
+          "question": "Co dziś nie wyszło od razu w Twoim pliku? Napisz, po czym było to widać i co pomogło.",
+          "placeholder": "Nie wyszło… Było to widać po… Pomogło…",
           "minLength": 12,
-          "explanation": "Przykład: całość była pozioma; brakowało granicy za tabelą. Najpierw utworzę obie granice, potem zmienię orientację. To refleksja, nie automatyczna ocena."
+          "explanation": "Dobra odpowiedź podaje objaw, przyczynę i poprawkę, np. „porady też były poziome, bo brakowało granicy pod tabelą, więc ją dodałem”."
         },
         {
           "type": "resultCard",
@@ -303,22 +305,22 @@ const referencedLesson = {
             {
               "min": 0.6,
               "name": "Rozumiem narzędzia",
-              "text": "Pokaż w Wordzie dowód spełnienia kryteriów."
+              "text": "Pokaż nauczycielowi granice sekcji w swoim pliku."
             },
             {
               "min": 1,
-              "name": "Decyzje z uzasadnieniem",
-              "text": "Wynik dotyczy quizu. Dokument ocenia nauczyciel osobno."
+              "name": "Układ pod kontrolą",
+              "text": "Wszystko zgadza się w pliku i w pytaniach."
             }
           ]
         }
       ],
       "grouping": "solo",
-      "teacherNotes": "Zbierz pliki ustalonym kanałem i jedną trudność od każdego. Przy powtarzającym się błędzie zaplanuj 3-minutową powtórkę.",
+      "teacherNotes": "Obejrzyj pliki i ostatnie odpowiedzi. Jeśli kilka osób pisze o tym samym błędzie, zacznij od niego następną lekcję.",
       "askStudents": "Czy podział strony wystarczy do nowej orientacji?",
       "expectedAnswers": "Nie — trzeba wydzielić sekcję.",
-      "commonMistakes": "Samoocena utożsamiana z potwierdzeniem poprawności pliku.",
-      "optionalExtension": "Dla chętnych: wyjaśnij sąsiadowi lub nauczycielowi przyczynę jednego błędu i pokaż bezpieczną korektę na kopii pliku.",
+      "commonMistakes": "Uczeń ma dwie kolumny zrobione z zaznaczenia i nie wie, że Word sam dodał przy nich podziały „Ciągły”.",
+      "optionalExtension": "Zamień drugi podział „Ciągły” na „Następna strona” na kopii pliku i opisz różnicę.",
       "skipIfShortOnTime": false
     }
   ],
@@ -332,6 +334,6 @@ const referencedLesson = {
     "preparation": "Pobierz starter 31 i otwórz go w Wordzie. Włącz ¶. Na kopii przygotuj przykład tabeli, która wymaga poziomej strony. Sprawdź działanie Układ → Znaki podziału (lub Podziały). Nie wymagaj takiej samej liczby stron na różnych komputerach.",
     "summary": "Dowód: DOCX z wyodrębnioną sekcją poziomą, dwoma kolumnami ograniczonymi podziałami ciągłymi i niezależnym nagłówkiem. 10 pkt praktycznych według rubryki, quiz osobno. Po lekcji sprawdź ilu uczniów samodzielnie wskazuje obie granice sekcji; jeśli mniej niż 3/4, wróć do modelu na początku kolejnych zajęć."
   },
-  "exitTicket": "Potrafisz wybrać granicę do celu: nowa strona, inny układ lub kolumny. Oddaj 31-sekcje.docx i pokaż nauczycielowi dowód spełnienia kryteriów."
+  "exitTicket": "Potrafisz wybrać granicę do celu: nowa strona, inny układ lub kolumny. Pokaż nauczycielowi plik 31-sekcje.docx."
 };
 export default normalizeLessonReferences(referencedLesson);

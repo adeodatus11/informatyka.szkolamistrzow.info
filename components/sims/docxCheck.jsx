@@ -155,7 +155,7 @@ export default function DocxCheck({data,value,onChange}){
    res.model.media={};// bajty obrazów nie są dalej potrzebne
    setCheck({...res,fileName:file.name});
    const bad=res.results.filter(r=>!r.ok).length;
-   setStatus({kind:'ok',text:`Sprawdzono plik ${file.name}: ${fmt(res.score)}/${max} pkt. ${bad?`Do poprawy: ${bad}. Popraw w Wordzie, zapisz (Ctrl+S) i wgraj plik ponownie.`:'Wszystko zaliczone!'}`});
+   setStatus({kind:'ok',text:`Sprawdzono plik ${file.name}: ${fmt(res.score)}/${max} pkt. ${bad?`Do poprawy: ${bad}. Popraw w Wordzie, zapisz (Ctrl+S) i wgraj plik ponownie.`:'Wszystko zaliczone.'}`});
    onChange(resultValue(data,res,file.name,new Date(),v));
   }catch(e){
    setStatus({kind:'error',text:e?.code?e.message:'Nie udało się odczytać pliku. Zapisz go w Wordzie jako .docx i spróbuj ponownie.'});
@@ -184,7 +184,7 @@ export default function DocxCheck({data,value,onChange}){
     <p className="dxc-drop-text">Przeciągnij tu swój plik{data.filename?<> <b>{data.filename}</b></>:' .docx'} albo</p>
     <input id={inputId} className="dxc-input" type="file" accept={ACCEPT} onChange={e=>{const f=e.target.files?.[0];e.target.value='';handle(f);}}/>
     <label htmlFor={inputId} className="btn dxc-pick"><Icon name="search" size={18}/>{results?'Wgraj poprawiony plik':'Wybierz plik DOCX'}</label>
-    <p className="dxc-drop-note">Najpierw zapisz dokument w Wordzie (Ctrl+S). Możesz wgrywać plik wiele razy — liczy się ostatnie sprawdzenie, bez kary za poprawki.</p>
+    <p className="dxc-drop-note">Najpierw zapisz dokument w Wordzie (Ctrl+S). Możesz wgrywać plik wiele razy. Liczy się ostatnie sprawdzenie, a za poprawki nie tracisz punktów.</p>
    </div>
    <div role="status" aria-live="polite" className={`dxc-status is-${status.kind}`}>{status.text&&<>{status.kind==='error'&&<Icon name="warning" size={18}/>}<span>{status.text}</span></>}</div>
    {check?.warning&&<p className="dxc-warning"><Icon name="warning" size={18}/><span>{check.warning}</span></p>}
@@ -196,7 +196,7 @@ export default function DocxCheck({data,value,onChange}){
    {live&&<div className="dxc-viewer">
     <Outline model={check.model} jump={jump}/>
     <div className="dxc-preview-wrap">
-     <p className="dxc-legend">Podgląd uproszczony — pokazuje strukturę, nie dokładny wygląd stron. Po lewej stronie akapitu: nazwa stylu (Normalny nie jest podpisany).</p>
+     <p className="dxc-legend">Podgląd jest uproszczony: pokazuje budowę dokumentu, a nie dokładny wygląd stron. Przy akapicie widać nazwę stylu. Styl Normalny nie ma podpisu.</p>
      <div className="dxc-preview" role="region" aria-label="Podgląd dokumentu" tabIndex={0}><Preview model={check.model} urls={urls} hl={hl} pid={pid}/></div>
     </div>
    </div>}

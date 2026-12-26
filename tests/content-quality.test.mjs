@@ -6,7 +6,7 @@ import {hintProblems,lessonProblems,loadLessons,sharedParagraphs} from '../scrip
 import {GENERIC_HINT} from '../content/schema.js';
 
 // Lekcje, które czekają na przegląd. Lista ma się tylko skracać: nowej lekcji nie dopisujemy, poprawiamy ją.
-const PENDING=new Set('05 10 11 12 16 17 18 19 20 21 23 24 25 26 27 28 29 30 31 32 33 45 46 47 48 49 51 52 75 76 89'.split(' '));
+const PENDING=new Set('05 10 11 12 16 17 18 19 20 21 23 24 25 26 27 45 46 47 48 49 51 52 89'.split(' '));
 const lessons=await loadLessons();
 for(const l of lessons)test(`Lekcja ${l.id}: podpowiedzi, odpowiedzi i język`,{todo:PENDING.has(l.id)&&'czeka na przegląd'},()=>assert.deepEqual(lessonProblems(l).map(p=>`[${p.kind}] ${p.where}: ${p.detail}`),[]));
 test('Wyjaśnienia nie są szablonem powtarzanym w wielu lekcjach',()=>assert.deepEqual(sharedParagraphs(lessons.filter(l=>!PENDING.has(l.id))).map(x=>`${[...x.ids].join(', ')}: ${x.text}`),[]));

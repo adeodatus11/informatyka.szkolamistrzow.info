@@ -156,7 +156,7 @@ export const KINDS = {
    const ok = !out.length;
    return {ok, detail: ok ? `${label}: ${list(ps.map(p => p.text.trim()).slice(0, 8))}${ps.length > 8 ? '…' : ''}.` : out.join(' '), targets: ok ? ps.map(p => p.id) : targets};
   },
-  hint: c => `Kliknij w akapit (bez zaznaczania całej strony) → Narzędzia główne → Style → ${styleLabel(c.style)}. Sprawdź w Widok → Okienko nawigacji.`,
+  hint: c => `Kliknij w akapit (bez zaznaczania całej strony) → Narzędzia główne → Style → ${styleLabel(c.style)}. ${styleLabel(c.style)==='Tytuł'?'W galerii stylów nazwa „Tytuł” będzie wtedy w ramce.':'Potem włącz Widok → Okienko nawigacji i sprawdź, czy tytuł jest na liście.'}`,
  },
  // {style, size?:pkt, color?:'dark'|'RRGGBB', bold?:bool} — właściwość definicji stylu (z dziedziczeniem) i brak ręcznych nadpisań w akapitach tego stylu
  styleProp: {
@@ -198,7 +198,7 @@ export const KINDS = {
    const inBody = bodyParas(m).find(p => has(p.text, c.text) && !p.level && p.styleKey !== 'title');
    return {ok: false, detail: `Brak napisu ${q(c.text)} — ${bad.join('; ')}.${inBody ? ' Taki tekst jest w treści dokumentu, a ma być w obszarze nagłówka strony.' : ''}`, targets: inBody ? [inBody.id, 'header'] : ['header']};
   },
-  hint: c => `Wstawianie → Nagłówek → Pusty, wpisz „${c.text}” i kliknij Zamknij nagłówek i stopkę. Gdy brakuje go na 1. stronie, wyłącz „Inna pierwsza strona”.`,
+  hint: c => `Wstawianie → Nagłówek → Pusty, wpisz „${c.text}” i kliknij Zamknij nagłówek i stopkę. Gdy brakuje go na 1. stronie, kliknij go dwukrotnie i na karcie Nagłówek i stopka odznacz „Inne na pierwszej stronie”.`,
  },
  // {text?} — pole PAGE w stopce każdej strony (+ opcjonalny tekst); wykrywa ręcznie wpisane cyfry
  footerPage: {
@@ -221,7 +221,7 @@ export const KINDS = {
    if (inBody) extra += ' Pole numeru wstawiono w treść dokumentu zamiast do stopki.';
    return {ok: false, detail: cap1(bad.join('; ')) + '.' + extra, targets: ['footer']};
   },
-  hint: c => `Kliknij dwukrotnie dół strony${c.text ? `, wpisz „${c.text}”` : ''} → Wstawianie → Numer strony → Bieżące położenie → Zwykły numer. Nie wpisuj cyfry z klawiatury.`,
+  hint: c => `Kliknij dwukrotnie dół strony${c.text ? ` i wpisz „${c.text}”` : ''}. Wybierz Wstawianie → Numer strony → Bieżące położenie → Zwykły numer. Nie wpisuj cyfry z klawiatury.`,
  },
  // {levels?:[1,2]} — automatyczny spis treści (pole TOC bez \c) z wpisami; levels: poziomy, które spis musi obejmować
  toc: {
@@ -241,7 +241,7 @@ export const KINDS = {
    const ok = !notes.length;
    return {ok, detail: ok ? `Automatyczny spis treści: ${plural(toc.entries.length, 'wpis', 'wpisy', 'wpisów')}${toc.field.sw.h ? ', z hiperłączami (Ctrl+klik)' : ''}.` : notes.join(' '), targets: [...toc.paraIds]};
   },
-  hint: () => 'Ustaw kursor w pustym akapicie, w którym ma być spis → Odwołania → Spis treści → Spis automatyczny. Nie przepisuj tytułów ręcznie.',
+  hint: () => 'Ustaw kursor w pustym akapicie, w którym ma być spis → Odwołania → Spis treści → jeden z automatycznych spisów na górze listy. Nie przepisuj tytułów ręcznie.',
  },
  // {} — aktualność spisu: wpisy w wyniku pola TOC = bieżące nagłówki (tekst, poziom, kolejność). Numerów stron nie da się sprawdzić bez składu stron.
  tocCurrent: {
@@ -263,7 +263,7 @@ export const KINDS = {
    return {ok, detail: ok ? `Spis zgadza się z ${plural(want.length, 'nagłówkiem', 'nagłówkami', 'nagłówkami')} w treści.` : describeDiff(d, 'spisie'),
     targets: ok ? [] : [...d.stale.map(x => x.paraId), ...d.missing.map(x => x.id)]};
   },
-  hint: () => 'Kliknij spis prawym przyciskiem → Aktualizuj pole → Aktualizuj cały spis → OK. Nie poprawiaj wpisów ręcznie w spisie — zmieniaj tytuł w treści. Potem Ctrl+S.',
+  hint: () => 'Kliknij spis prawym przyciskiem → Aktualizuj pole → Aktualizuj cały spis → OK. Tytuł zmieniaj w treści dokumentu, a nie w spisie. Potem Ctrl+S.',
  },
  // {seq:'Ilustracja', min, position?:'above'|'below', texts?:[…]} — podpisy z polem SEQ danej etykiety, z opisem, przy obiekcie
  captions: {
@@ -290,7 +290,7 @@ export const KINDS = {
    const ok = !errs.length;
    return {ok, detail: ok ? `Podpisy: ${list(caps.map(x => x.para.text.trim()))}.` : errs.join(' '), targets: ok ? caps.map(x => x.para.id) : [...new Set([...noDesc, ...wrongPos].map(x => x.para.id).concat(typed.map(p => p.id)))]};
   },
-  hint: c => `Kliknij ${c.seq === 'Tabela' ? 'tabelę' : 'obiekt'} → Odwołania → Wstaw podpis → Etykieta: ${c.seq} (brak? Nowa etykieta) → Położenie: ${c.position === 'above' ? 'powyżej' : 'poniżej'} zaznaczonego elementu. Dopisz krótki opis po numerze.`,
+  hint: c => `Kliknij ${{Tabela: 'tabelę', Ilustracja: 'obraz', Wykres: 'wykres'}[c.seq] || 'obiekt'} → Odwołania → Wstaw podpis → Etykieta: ${c.seq} (brak jej na liście? Nowa etykieta) → Położenie: ${c.position === 'above' ? 'powyżej' : 'poniżej'} zaznaczonego elementu. Dopisz krótki opis po numerze.`,
  },
  // {seq:'Ilustracja', min?} — spis ilustracji: pole TOC \c "etykieta" z wpisami zgodnymi z bieżącymi podpisami (aktualność opisów)
  figureList: {
@@ -307,7 +307,7 @@ export const KINDS = {
    return {ok, detail: ok ? `Spis ${q(c.seq)}: ${plural(t.entries.length, 'wpis', 'wpisy', 'wpisów')}, zgodny z podpisami.` : (describeDiff(d, `spisie ${q(c.seq)}`) || `Za mało wpisów w spisie: ${t.entries.length} z ${c.min}.`),
     targets: ok ? [] : [...d.stale.map(x => x.paraId), ...d.missing.map(x => x.id)]};
   },
-  hint: c => `Kursor w pustym akapicie → Odwołania → Wstaw spis ilustracji → Etykieta podpisu: ${c.seq} → OK. Po zmianie opisu: prawy przycisk na spisie → Aktualizuj pole → Aktualizuj cały spis.`,
+  hint: c => `Ustaw kursor w pustym akapicie pod tytułem spisu → Odwołania → Wstaw spis ilustracji → Etykieta podpisu: ${c.seq} → OK. Po zmianie opisu: prawy przycisk na spisie → Aktualizuj pole → Aktualizuj cały spis.`,
  },
  // {min, text?} — odsyłacze (pola REF) do istniejących zakładek, bez komunikatu błędu
  ref: {
@@ -331,7 +331,7 @@ export const KINDS = {
    const desc = m.sections.map((s, i) => `${i + 1}: ${s.landscape ? 'pozioma' : 'pionowa'}${s.cols > 1 ? `, ${s.cols} kolumny` : ''}`).join('; ');
    return {ok, detail: `${plural(n, 'sekcja', 'sekcje', 'sekcji')} (${desc}).${!ok && n < (c.min ?? 2) ? ' Podział strony (Ctrl+Enter) nie tworzy nowej sekcji.' : ''}`, targets: ['sections']};
   },
-  hint: () => 'Układ → Znaki podziału → Podziały sekcji → Następna strona (nowa orientacja) albo Ciągły (kolumny na tej samej stronie). Włącz ¶, aby widzieć granice.',
+  hint: () => 'Układ → Znaki podziału → Podziały sekcji → Następna strona (nowa orientacja) albo Ciągły (kolumny na tej samej stronie). Włącz ¶ na karcie Narzędzia główne, a zobaczysz linie podziałów.',
  },
  // {contains, only?:true} — sekcja zawierająca tekst jest pozioma; only: pozostałe są pionowe
  landscapeSection: {
@@ -346,7 +346,7 @@ export const KINDS = {
    const ok = !errs.length;
    return {ok, detail: ok ? `${cap1(name)}: sekcja ${i + 1}, pozioma; pozostałe sekcje pionowe.` : errs.join(' '), targets: ['section-' + i]};
   },
-  hint: () => 'Wstaw podziały sekcji Następna strona przed fragmentem i za nim. Kliknij w środek fragmentu → Układ → Orientacja → Pozioma (Ustawienia strony: Zastosuj do „Ta sekcja”).',
+  hint: () => 'Wstaw podziały sekcji Następna strona przed fragmentem i za nim. Kliknij w środek fragmentu → Układ → Orientacja → Pozioma. Obróci się tylko sekcja, w której jest kursor.',
  },
  // {contains, cols:2, outside?:[teksty w 1 kolumnie], continuous?:true} — wybrany fragment w kolumnach, granice Ciągłe
  columnsSection: {
@@ -383,7 +383,7 @@ export const KINDS = {
    const ok = !errs.length;
    return {ok, detail: ok ? `${q(c.text)} tylko w sekcji ${i + 1}; w pozostałych ${q(c.othersText)}.` : cap1(errs.join('; ')) + '.', targets: ['header']};
   },
-  hint: c => `Najpierw w nagłówku sekcji ZA fragmentem wyłącz Połącz z poprzednim. Potem w nagłówku tej sekcji też wyłącz Połącz z poprzednim i wpisz „${c.text}”.`,
+  hint: c => `Kliknij dwukrotnie nagłówek sekcji ZA tym fragmentem i na karcie Nagłówek i stopka wyłącz Połącz z poprzednim. Potem zrób to samo w nagłówku samego fragmentu i dopiero wtedy wpisz „${c.text}”.`,
  },
  // {min, anchor?} — komentarze z treścią; anchor: przynajmniej jeden zaczepiony przy danym tekście
  comments: {
@@ -395,7 +395,7 @@ export const KINDS = {
    const ok = !errs.length;
    return {ok, detail: ok ? `${plural(valid.length, 'komentarz', 'komentarze', 'komentarzy')}${c.anchor ? `, w tym przy ${q(show(c.anchor))}` : ''}.` : errs.join(' '), targets: ['comments']};
   },
-  hint: c => `Zaznacz fragment${c.anchor ? ` „${show(c.anchor)}”` : ''} → Recenzja → Nowy komentarz → wpisz uwagę (kliknij Opublikuj/Wyślij, jeśli jest). Zapisz plik.`,
+  hint: c => `Zaznacz fragment${c.anchor ? ` „${show(c.anchor)}”` : ''} → Recenzja → Nowy komentarz → wpisz uwagę i zatwierdź ją strzałką lub Ctrl+Enter. Zapisz plik.`,
  },
  // {min} — liczba zmian śledzonych (wstawienia, usunięcia, przeniesienia, zmiany formatu)
  trackedChanges: {
@@ -428,7 +428,11 @@ export const KINDS = {
    const ok = !errs.length;
    return {ok, detail: ok ? `Śledzone poprawki: ${list(good)}.` : errs.join('; ') + '.', targets: ['revisions']};
   },
-  hint: () => 'Włącz Recenzja → Śledź zmiany. Zaznacz błędny fragment i wpisz poprawny — Word pokaże usunięcie (przekreślenie) i wstawienie (podkreślenie).',
+  hint: c => {
+   const del = (c.edits || [c]).find(e => e.before && !e.after);
+   return del ? `Sprawdź, czy przycisk Recenzja → Śledź zmiany jest podświetlony. Zaznacz „${show(del.before)}” i naciśnij Delete. Zdanie zostanie na stronie jako przekreślone.`
+    : 'Sprawdź, czy przycisk Recenzja → Śledź zmiany jest podświetlony. Zaznacz błędny fragment i wpisz poprawny. Stary tekst będzie przekreślony, a nowy podkreślony.';
+  },
  },
  // {} — kopia publikacyjna: brak komentarzy i nierozstrzygniętych zmian (także w nagłówkach i stopkach)
  cleanCopy: {
@@ -439,7 +443,7 @@ export const KINDS = {
    return {ok, detail: ok ? 'Brak komentarzy i zmian śledzonych — plik nadaje się do publikacji.' : `Zostały: ${plural(cm.length, 'komentarz', 'komentarze', 'komentarzy')}, ${plural(r.length, 'zmiana śledzona', 'zmiany śledzone', 'zmian śledzonych')}${samples.length ? ` (np. ${samples.join(', ')})` : ''}.${m.trackRevisions ? ' Śledzenie zmian jest nadal włączone.' : ''}`,
     targets: ['revisions', 'comments']};
   },
-  hint: () => 'W kopii publikacyjnej: Recenzja → Następna → Akceptuj/Odrzuć każdą zmianę; Recenzja → Usuń → Usuń wszystkie komentarze w dokumencie; wyłącz Śledź zmiany; ustaw Wszystkie adiustacje i sprawdź. Ctrl+S.',
+  hint: () => 'Na karcie Recenzja kliknij każdą zmianę i wybierz Zaakceptuj albo Odrzuć. Strzałka przy Usuń → Usuń wszystkie komentarze w dokumencie. Wyłącz Śledź zmiany. Ustaw widok Cała adiustacja i sprawdź, czy nic nie zostało. Ctrl+S.',
  },
  // {} — brak ręcznie wpisanych numerów stron (w nagłówkach, stopkach i w treści)
  noManualPageNumbers: {
@@ -478,7 +482,7 @@ export const KINDS = {
     if ((bold || big) && next && !next.inTable) fake.push(p);
    });
    const ok = !fake.length;
-   return {ok, detail: ok ? 'Tytuły rozdziałów mają style nagłówków, nie ręczne pogrubienie.' : `Wyglądają na tytuły, ale mają styl ${fake[0].styleName}${fake.length > 1 ? ' i in.' : ''}: ${list(fake.map(p => p.text.trim()))}. Nie trafią do nawigacji ani spisu treści.`, targets: fake.map(p => p.id)};
+   return {ok, detail: ok ? 'Tytuły rozdziałów mają style nagłówków, nie ręczne pogrubienie.' : `Wyglądają na tytuły, ale nie mają stylu nagłówka: ${list(fake.map(p => p.text.trim()))}. Nie trafią do nawigacji ani spisu treści.`, targets: fake.map(p => p.id)};
   },
   hint: () => 'Kliknij w taki tytuł → Narzędzia główne → Style → Nagłówek 1 (rozdział) lub Nagłówek 2 (podrozdział). Ręczne pogrubienie usuniesz Ctrl+Spacja.',
  },
@@ -495,7 +499,7 @@ export const KINDS = {
    const ids = ok ? [] : bodyParas(m).filter(p => extra.some(x => has(p.text, x))).map(p => p.id);
    return {ok, detail: ok ? 'Tekst zgodny z ustaleniami.' : errs.join(' '), targets: ids};
   },
-  hint: () => 'Porównaj tekst z danymi w dokumencie i popraw różnice.',
+  hint: () => 'Porównaj nazwy i liczby w tekście z danymi w dokumencie i popraw te, które się różnią.',
  },
  // {text, style} — akapit zawierający tekst ma dany styl
  paragraphStyle: {
