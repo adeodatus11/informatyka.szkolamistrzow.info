@@ -29,7 +29,7 @@ function Minute({value={},onChange}){
     {idx===minuteStats.length-1&&guess!==undefined&&!res.done&&<button className="btn secondary" onClick={()=>setIdx(minuteStats.findIndex(s=>guesses[s.id]===undefined))}>Wróć do pominiętej</button>}
    </div>
   </div>
-  {res.done&&<div className="io-final" role="status"><Icon name="globe" size={28}/><div><strong>Wynik: {fmt(res.score)}/5.</strong> <span>W minutę powstaje więcej treści, niż obejrzysz przez całe życie. Twój feed to kropla w tym oceanie — a kroplę wybiera za Ciebie algorytm.</span></div></div>}
+  {res.done&&<div className="io-final" role="status"><Icon name="globe" size={28}/><div><strong>Wynik: {fmt(res.score)}/5.</strong> <span>Czytając jeden e-mail na sekundę, bez przerw i snu, te z jednej minuty czytasz około 8 lat. Twój feed to kropla w tym oceanie, a wybiera ją algorytm.</span></div></div>}
  </div>;
 }
 

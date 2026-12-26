@@ -17,20 +17,20 @@ function Energy({v,save}){
  function checkQ(){if(q.solved)return;const attempts=(q.attempts||0)+1;const r=checkRouterCost(q.input,attempts);save({...v,routerQ:{...q,attempts,solved:r.ok,solvedAt:r.ok?attempts:undefined,msg:{ok:r.ok,text:r.message}}});}
  const pct=Math.min(100,Math.round(100*p.savings/TARGET_SAVINGS));
  return <div className="sh-panel">
-  <p className="sh-assume"><Icon name="energy" size={20}/><span><b>Założenie:</b> 1 kWh = {fmt(PRICE,2)} zł (taryfa G11 z dystrybucją, 2026 r.). <b>Wzór:</b> W × h × 365 / 1000 = kWh na rok; kWh × {fmt(PRICE,2)} zł = koszt.</span></p>
+  <p className="sh-assume"><Icon name="energy" size={20}/><span><b>Założenie:</b> 1 kWh = {fmt(PRICE,2)} zł (w przybliżeniu, taryfa G11 z dystrybucją, 2026 r.). <b>Wzór:</b> W × h × 365 / 1000 = kWh na rok; kWh × {fmt(PRICE,2)} zł = koszt.</span></p>
   <div className="sh-kpis" aria-live="polite">
    <div><small>Przed</small><b>{fmt(p.zlBefore)} zł/rok</b><span>{fmt(p.kwhBefore)} kWh</span></div>
    <div><small>Po zmianach</small><b>{fmt(p.zlAfter)} zł/rok</b><span>{fmt(p.kwhAfter)} kWh</span></div>
-   <div className={p.savings>=TARGET_SAVINGS?'is-good':''}><small>Oszczędność (cel {TARGET_SAVINGS} zł)</small><b>−{fmt(p.savings)} zł/rok</b><span>koszt wdrożenia {fmt(p.cost)} zł · zwrot {payText(p)}</span></div>
+   <div className={p.savings>=TARGET_SAVINGS?'is-good':''}><small>Oszczędność (cel {TARGET_SAVINGS} zł)</small><b>{p.savings>0?'−':''}{fmt(p.savings)} zł/rok</b><span>koszt wdrożenia {fmt(p.cost)} zł · zwrot {payText(p)}</span></div>
   </div>
   <div className="sh-meter" role="img" aria-label={`Cel oszczędności osiągnięty w ${pct}%`}><span style={{width:`${pct}%`}}/></div>
   <p className="small muted">{p.savings>=TARGET_SAVINGS?'Cel osiągnięty. Sprawdź jeszcze, czy koszt wdrożenia zwraca się w rozsądnym czasie (do 12 miesięcy).':`Brakuje ${fmt(TARGET_SAVINGS-p.savings)} zł do celu.`}</p>
   <h4>Urządzenia Nowaków (wybrane)</h4>
-  <ul className="sh-devices">{devices.map(d=>{const a=after[d.id];const b=deviceKwh(d),k=deviceKwh(a);const changed=Math.abs(b-k)>0.001;return <li key={d.id} className={changed?'is-changed':''}>
+  <ul className="sh-devices">{devices.map(d=>{const a=after[d.id];const b=deviceKwh(d),k=deviceKwh(a);const changed=Math.abs(b-k)>0.001;const hidden=d.id==='router'&&!q.solved;return <li key={d.id} className={changed?'is-changed':''}>
    <Icon name={d.icon} size={22}/><div className="sh-dev-main"><b>{a.name}</b>{d.note&&<small className="sh-note">{d.note}</small>}<small className="sh-formula">{formula(a)}</small></div>
-   <div className="sh-dev-num">{changed&&<s aria-label={`przed: ${fmt(zl(b))} zł`}>{fmt(zl(b))} zł</s>}<b>{fmt(zl(k))} zł</b><small>{fmt(k,0,1)} kWh</small></div></li>;})}</ul>
+   <div className="sh-dev-num">{hidden?<><b>? zł</b><small>policz niżej</small></>:<>{changed&&<s aria-label={`przed: ${fmt(zl(b))} zł`}>{fmt(zl(b))} zł</s>}<b>{fmt(zl(k))} zł</b><small>{fmt(k,0,1)} kWh</small></>}</div></li>;})}</ul>
   <fieldset className="sh-measures"><legend>Co zmieniacie? (efekt zobaczysz w podsumowaniu)</legend>{measures.map(m=><label key={m.id} className={chosen.includes(m.id)?'is-on':''}><input type="checkbox" checked={chosen.includes(m.id)} onChange={()=>toggle(m.id)}/><span>{m.name}<small>Koszt: {m.cost?`${fmt(m.cost)} zł`:'0 zł'}{m.warn&&<> · <b>Uwaga:</b> {m.warn}</>}</small></span></label>)}</fieldset>
-  <section className="sh-q"><h4>Policz sam: ile rocznie kosztuje praca routera ({routerQuestion.w} W, {routerQuestion.h} h na dobę, przed zmianami)?</h4>
+  <section className="sh-q"><h4>Policz: ile rocznie kosztuje praca routera ({routerQuestion.w} W, {routerQuestion.h} h na dobę, przed zmianami)?</h4>
    {!q.solved&&<div className="sh-row"><label className="sh-field"><span>Koszt w zł/rok</span><input inputMode="decimal" autoComplete="off" value={q.input||''} onChange={e=>save({...v,routerQ:{...q,input:e.target.value}})} onKeyDown={e=>{if(e.key==='Enter')checkQ();}}/></label><button type="button" className="btn" onClick={checkQ}>Sprawdź</button></div>}
    <Msg m={q.msg}/></section>
  </div>;
@@ -42,7 +42,7 @@ function Security({v,save}){
  function check(){const a=securityAudit(sel);save({...v,secCheck:{pct:a.pct,traps:a.traps,attempts:((c?.attempts)||0)+1,sel}});}
  const per=audit?Object.fromEntries(audit.perDevice.map(x=>[x.id,x])):{};
  return <div className="sh-panel">
-  <details className="sh-fact"><summary><Icon name="warning" size={20}/>Dlaczego to ważne? (Mirai i nowe prawo UE)</summary><p>W 2016 r. botnet <b>Mirai</b> przejął ponad 600 tys. kamer, rejestratorów i routerów. Nie łamał niczego wyrafinowanego — próbował ok. 60 fabrycznych par login/hasło, np. admin/admin. Przejętymi urządzeniami zablokował potem duże serwisy internetowe.</p><p>Od 1 sierpnia 2025 r. urządzenia radiowe sprzedawane w UE muszą spełniać wymagania cyberbezpieczeństwa dyrektywy RED (m.in. koniec z domyślnymi hasłami bez wymuszenia zmiany). Od 2027 r. dochodzi akt o cyberodporności (Cyber Resilience Act). Ale sprzęt kupiony wcześniej — jak u Nowaków — musisz zabezpieczyć sam.</p></details>
+  <details className="sh-fact"><summary><Icon name="warning" size={20}/>Dlaczego to ważne? (Mirai i nowe prawo UE)</summary><p>W 2016 r. botnet <b>Mirai</b> przejął ponad 600 tys. kamer, rejestratorów i routerów. Nie łamał żadnych zabezpieczeń. Próbował po kolei ok. 60 fabrycznych loginów i haseł, np. admin/admin. Przejętymi urządzeniami zablokował potem duże serwisy internetowe.</p><p>Od 1 sierpnia 2025 r. urządzenia radiowe sprzedawane w UE muszą spełniać wymagania cyberbezpieczeństwa dyrektywy RED (m.in. koniec z domyślnymi hasłami bez wymuszenia zmiany). Od 2027 r. dochodzi akt o cyberodporności (Cyber Resilience Act). Sprzęt kupiony wcześniej, taki jak u Nowaków, trzeba zabezpieczyć samodzielnie.</p></details>
   <p className="small muted">{c&&JSON.stringify(c.sel)!==JSON.stringify(sel)?<b>Zmieniono zaznaczenia od ostatniego sprawdzenia. </b>:null}Dla każdego urządzenia zaznacz poprawki, które usuwają wypisane problemy. Uwaga na pułapki. Wynik zobaczysz po sprawdzeniu audytu.</p>
   <div className="sh-iot">{iotDevices.map(d=>{const chosen=sel[d.id]||[];const r=per[d.id];return <fieldset key={d.id} className={`sh-iot-card ${show&&r?(r.ok?'is-ok':'is-bad'):''}`}>
    <legend><Icon name={d.icon} size={20}/>{d.name}</legend>
@@ -51,7 +51,7 @@ function Security({v,save}){
    {show&&r&&<p className={`sh-verdict ${r.ok?'is-ok':'is-bad'}`}>{r.ok?'✓ Zabezpieczone.':<>{r.missing.length>0&&<span>Brakuje {r.missing.length} {r.missing.length===1?'poprawki':'poprawek'}: {r.missing.map(m=>m.hint).join(' ')}</span>}{r.traps.map(t=><span key={t}> Pułapka! {traps[t]}</span>)}</>}</p>}
   </fieldset>;})}</div>
   <button type="button" className="btn" onClick={check}>Sprawdź audyt <Icon name="shield" size={18}/></button>
-  {c&&<div className={`sh-msg ${c.pct>=70&&!c.traps?'is-ok':'is-retry'}`} role="status"><Icon name="shield" size={20}/><div><b>Bezpieczeństwo domu: {c.pct}%</b>{c.traps?` · pułapki: ${c.traps} (−20 pkt proc. każda)`:''}. {c.pct>=100&&!c.traps?'Wzorowo — boty odbiją się od tego domu.':'Popraw zaznaczone urządzenia i sprawdź ponownie (za poprawkę maks. 3/4 pkt).'}</div></div>}
+  {c&&<div className={`sh-msg ${c.pct>=70&&!c.traps?'is-ok':'is-retry'}`} role="status"><Icon name="shield" size={20}/><div><b>Bezpieczeństwo domu: {c.pct}%</b>{c.traps?` · pułapki: ${c.traps} (−20 pkt proc. każda)`:''}. {c.pct>=100&&!c.traps?'Wzorowo! Boty odbiją się od tego domu.':'Przeczytaj uwagi przy urządzeniach, popraw zaznaczenia i sprawdź jeszcze raz (po poprawce najwyżej 3 z 4 pkt).'}</div></div>}
  </div>;
 }
 
@@ -84,7 +84,7 @@ function Plan({v,save,r}){
    <h5>Zmiany w energii</h5>{(v.measures||[]).length?<ul>{measures.filter(m=>(v.measures||[]).includes(m.id)).map(m=><li key={m.id}>{m.name}</li>)}</ul>:<p className="small muted">Brak — zakładka Energia.</p>}
    <h5>Automatyzacje ({good.length} {rulesWord(good.length)})</h5>{good.length?<ul>{good.map(x=><li key={ruleText(x)}>{ruleText(x)}</li>)}</ul>:<p className="small muted">Brak — zakładka Automatyzacje.</p>}
   </article>
-  <label className="sh-field sh-note-field"><span>Najważniejsza decyzja w planie i dlaczego (1–2 zdania)</span><textarea rows={3} maxLength={400} value={v.planNote||''} onChange={e=>save({...v,planNote:e.target.value})} placeholder="Np. Listwa na RTV, bo dekoder w czuwaniu zjadał prawie 200 zł rocznie."/></label>
+  <label className="sh-field sh-note-field"><span>Najważniejsza decyzja w planie i dlaczego (1–2 zdania)</span><textarea rows={3} maxLength={400} value={v.planNote||''} onChange={e=>save({...v,planNote:e.target.value})} placeholder="Zaczynamy od…, bo…"/></label>
   <ul className="sh-goals" aria-label="Kryteria sukcesu">{crit.map(([ok,t])=><li key={t} className={ok?'is-ok':''}><Icon name={ok?'check':'circle'} size={18}/>{t}<span className="sr-only">{ok?' — spełnione':' — jeszcze nie'}</span></li>)}</ul>
   {r.done&&<p className="sh-final" role="status"><Icon name="trophy" size={22}/>Plan gotowy — sprawdźcie go według kryteriów. Wynik: {pts(r.score)}/12 pkt.</p>}
  </div>;

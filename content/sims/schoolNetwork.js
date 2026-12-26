@@ -64,31 +64,36 @@ export const incidents = [
     correct: ['labpc', 'board'],
     why: 'Przełącznik pracowni zasila siecią tylko pracownię: 16 komputerów i monitor interaktywny. Reszta szkoły nie zauważy awarii.'},
   {id: 'core', broken: 'core', title: 'Padł przełącznik główny',
-    ask: 'Tym razem odwrotnie: kliknij te urządzenia i usługi, które DZIAŁAJĄ DALEJ bez przeszkód.',
+    ask: 'Tym razem odwrotnie: kliknij urządzenie i usługę, które działają DOKŁADNIE TAK SAMO jak przed awarią.',
     invert: true,
+    // Stoją nad zepsutym elementem i są sprawne, więc ich zaznaczenie nie jest błędem.
+    neutral: ['ose', 'router'],
+    lookFor: 'poszukaj tego, co nie stoi w szkolnej sieci: jedno urządzenie i jedna usługa',
     correct: ['cloud', 'printer3d'],
-    why: 'Przełącznik główny łączy całą szkołę, więc prawie wszystko traci sieć. Działa drukarka 3D (nie jest w sieci) i e-dziennik w chmurze (np. z telefonu przez LTE).'},
+    why: 'Przełącznik główny łączy całą szkołę, więc prawie wszystko traci sieć. Działa drukarka 3D (nie jest w sieci) i e-dziennik w chmurze (np. z telefonu przez LTE). Router i łącze OSE też są sprawne, ale szkoła nie ma przez co z nich skorzystać.'},
   {id: 'router', broken: 'router', title: 'Padł router — szkoła bez internetu',
     ask: 'Nauczyciel drukuje test z komputera w pracowni na drukarce w pokoju nauczycielskim. Kliknij elementy, przez które przejdzie wydruk (poza samym komputerem).',
     correct: ['labsw', 'core', 'printer'],
-    why: 'Droga: komputer → przełącznik pracowni → przełącznik główny → drukarka. Router nie leży na tej drodze, więc wydruk przejdzie mimo braku internetu. E-dziennik i strony WWW — już nie.'},
+    lookFor: 'prześledź drogę wydruku od komputera w pracowni do drukarki, element po elemencie',
+    why: 'Droga: komputer → przełącznik pracowni → przełącznik główny → drukarka. Router nie leży na tej drodze, więc wydruk przejdzie mimo braku internetu. Stron internetowych w tym czasie nie otworzysz.'},
 ];
 
 /** Sprawdza zaznaczenie w incydencie. Zwraca brakujące i nadmiarowe elementy z wyjaśnieniem. */
 export function checkIncident(incident, selected = []) {
   const sel = new Set(selected), want = new Set(incident.correct);
   const missing = incident.correct.filter(x => !sel.has(x));
-  const extra = [...sel].filter(x => !want.has(x));
+  const extra = [...sel].filter(x => !want.has(x) && !incident.neutral?.includes(x));
   const ok = missing.length === 0 && extra.length === 0;
   const name = id => netNodes[id]?.name || id;
   const notes = [];
   for (const x of extra) {
-    if (x === incident.broken) notes.push(`${name(x)} to element, który się zepsuł — nie zaznaczaj go`);
+    if (x === incident.broken) notes.push(`${name(x)} to element, który się zepsuł, więc go nie zaznaczaj`);
+    else if (incident.id === 'router' && x === 'labpc') notes.push(`${name(x)} to początek drogi, zaznacz tylko to, co jest dalej`);
     else if (incident.invert) notes.push(`${name(x)} traci sieć, bo prowadzi do niej droga przez ${name(incident.broken)}`);
     else if (incident.id === 'router') notes.push(`${name(x)} nie leży na drodze komputer → drukarka`);
     else notes.push(`${name(x)} ma połączenie inną drogą`);
   }
-  if (missing.length) notes.push(`brakuje ${missing.length} ${missing.length === 1 ? 'elementu' : 'elementów'} — prześledź linie od zepsutego elementu w dół mapy`);
+  if (missing.length) notes.push(`brakuje ${missing.length} ${missing.length === 1 ? 'elementu' : 'elementów'}, ${incident.lookFor || 'prześledź linie od zepsutego elementu w dół mapy'}`);
   return {ok, missing, extra, message: ok ? `Dobrze! ${incident.why}` : `Jeszcze nie: ${notes.join('; ')}.`};
 }
 export const incidentPoints = attempt => (attempt <= 1 ? 1 : 0.5);
