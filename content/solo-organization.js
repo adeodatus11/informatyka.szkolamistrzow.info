@@ -51,9 +51,9 @@ export function organizeSolo(original){
   for(const a of stage('helpdesk').activities)if(a.type==='helpdesk')a.soloOnly=true;
  }
  if(['16','51'].includes(id)){
-  l.format.name='Szyfruj i rozwiązuj — samodzielne laboratorium';l.format.student='Poznasz dwa szyfry, utworzysz własny szyfrogram i samodzielnie rozwiążesz przygotowaną zagadkę. Potem sprawdzisz analizę częstości.';
+  l.format.name='Szyfruj i rozwiązuj — samodzielne laboratorium';l.format.student='Poznasz dwa szyfry i zaszyfrujesz własną wiadomość. Potem odczytasz cudzą, nie znając klucza. Na końcu złamiesz szyfr z dowolnie pomieszanymi literami: policzysz, które pojawiają się najczęściej.';
   l.format.teacher='Pokaż przesunięcie na tarczy i odwracalność podstawienia. Każdy wykonuje zadania, tworzy własny szyfrogram i rozwiązuje niezależną zagadkę z nieznanym kluczem. Czas jest informacją pomocniczą. Na końcu omów ograniczenia szyfru podstawieniowego.';
-  setStage('duel',{title:'Twój szyfrogram i niezależna zagadka',intro:'Najpierw przygotuj własną wiadomość w zakładce Szyfrant. Potem przejdź do Zagadki i złam gotowy szyfrogram bez znajomości klucza.',teacherNotes:'Każdy wykonuje obie części u siebie. Do zagadki nie przenosi własnej wiadomości: rozwiązuje przygotowany przypadek z nieznanym kluczem. Po błędzie poprawia rozwiązanie samodzielnie.',commonMistakes:'Literówka w odczytanej wiadomości uniemożliwia zatwierdzenie. Porównaj długość i kolejne słowa z wynikiem dobranego klucza.'});
+  setStage('duel',{title:'Zaszyfruj swoje, odczytaj cudze',intro:'W zakładce „Twój szyfrogram” zaszyfruj własną wiadomość. Potem w zakładce „Samodzielna zagadka” odczytaj gotowy szyfrogram, nie znając klucza.',teacherNotes:'Każdy wykonuje obie części u siebie. Do zagadki nie przenosi własnej wiadomości: rozwiązuje przygotowany przypadek z nieznanym kluczem. Po błędzie poprawia rozwiązanie samodzielnie.',commonMistakes:'Literówka w odczytanej wiadomości uniemożliwia zatwierdzenie. Porównaj długość i kolejne słowa z wynikiem dobranego klucza.'});
   for(const a of stage('duel').activities)if(a.type==='cipherLab')a.soloOnly=true;
  }
  if(['17','52'].includes(id)){

@@ -44,7 +44,7 @@ const lessonForSolo = {
  },
  sections:[
   {id:'start',label:'Start',title:'Od kartki do programu',grouping:'class',
-   intro:'Na poprzedniej lekcji szyfrowałeś ręcznie. Dziś napiszesz program, który zaszyfruje całą wiadomość w 0,001 s — i złamie szyfr Cezara, sprawdzając wszystkie 26 kluczy. Najpierw dwa pytania z poprzedniej lekcji, bez notatek.',
+   intro:'Na poprzedniej lekcji szyfrowałeś ręcznie. Dziś napiszesz program, który zaszyfruje całą wiadomość w 0,001 s — i złamie szyfr Cezara, sprawdzając wszystkie klucze. Najpierw dwa pytania z poprzedniej lekcji, bez notatek.',
    ...note(4,'Hak: zapytaj, ile trwało ręczne szyfrowanie jednego zdania (zwykle 2–3 minuty). Zapowiedz, że komputer zrobi to w tysięcznej części sekundy, a potem złamie szyfr bez klucza. Dwa pytania powtórkowe bez notatek (retrieval practice) — omów tylko błędne odpowiedzi. Na koniec: wszyscy przechodzą do etapu 2, żeby Python zaczął się ładować.','Ile kluczy musi sprawdzić ktoś, kto chce złamać szyfr Cezara, nie znając klucza?','Najwyżej 25 (26, licząc klucz 0, który nic nie zmienia). To tak mało, że komputer sprawdzi wszystkie w ułamku sekundy.','Uczniowie mylą kierunek: przy odszyfrowaniu też przesuwają litery do przodu. Przypomnij: deszyfrowanie to przesunięcie o klucz w przeciwną stronę.','Zapytaj, gdzie spotykają szyfrowanie (WhatsApp, bankowość, Wi-Fi WPA2/WPA3) i czy jest tam szyfr Cezara. Nie — tam działają nowoczesne szyfry, np. AES, z co najmniej 2¹²⁸ kluczami.'),
    activities:[
     choice('cp-r1','Szyfr Cezara z kluczem 3. Jak zaszyfrujesz słowo KOT?',['NRW','LPU','HLQ','KOT3'],[0],'K → N, O → R, T → W: każda litera przesuwa się o 3 miejsca do przodu w alfabecie.','Wypisz kawałek alfabetu i od każdej litery odlicz 3 w prawo.'),
@@ -53,8 +53,8 @@ const lessonForSolo = {
   {id:'first',label:'Pierwszy program',title:'Pierwszy program w 3 minuty',grouping:'solo',
    intro:'Przewidź, co wypisze program, i sprawdź to jednym kliknięciem. Potem dopisz pętlę. Błędów się nie bój — Python pokaże po polsku, co poprawić.',
    reading:{title:'Jak czytać ten kod?',paragraphs:[
-    'print(…) wypisuje na ekran to, co jest w nawiasie. Tekst (napis) piszemy w cudzysłowie: "OLA". Zmienna to podpisane pudełko na wartość: imie = "OLA" wkłada napis OLA do pudełka o nazwie imie.',
-    'Pętla for litera in imie: powtarza wcięte linie pod nią dla każdej litery po kolei: O, potem L, potem A. Wcięcie (4 spacje, klawisz Tab) mówi Pythonowi, które linie należą do pętli. Dwukropek na końcu linii z for jest obowiązkowy.'
+    'print(…) wypisuje na ekran to, co jest w nawiasie. Tekst (napis) piszemy w cudzysłowie: "OLA". Zmienna to podpisane pudełko na wartość: miasto = "RYGA" wkłada napis RYGA do pudełka o nazwie miasto. Po przecinku dopiszesz drugą rzecz, a Python doda spację: print("Jadę do:", miasto) wypisze Jadę do: RYGA.',
+    'Pętla for znak in miasto: powtarza wcięte linie pod nią dla każdej litery po kolei: R, potem Y, G i A. Wcięcie (4 spacje, klawisz Tab) mówi Pythonowi, które linie należą do pętli. Dwukropek na końcu linii z for jest obowiązkowy.'
    ],example:{question:'Co wypisze: for znak in "HEJ": print(znak)?',answer:'Trzy linie: H, E i J — print wykonuje się raz dla każdej litery.'}},
    ...note(6,'Pokaż na projektorze, gdzie jest przycisk „Uruchom i porównaj”, i poproś, żeby każdy najpierw wpisał przewidywanie — bez uruchamiania. Po minucie zapytaj, kto miał „Cześć, OLA” w jednej linii. Potem zadanie z pętlą: pierwszy działający program. Chodź po sali i sprawdzaj dwukropek i wcięcie — to 90% błędów na starcie.','Dlaczego „Koniec” wypisało się tylko raz, a litery trzy razy?','Bo print("Koniec") nie ma wcięcia — nie należy do pętli, wykonuje się raz, po niej. Wcięte print(litera) wykonuje się dla każdej litery.','Brak dwukropka po for, brak wcięcia pod for, wpisanie print(slowo) zamiast print(litera) (cały napis 5 razy).','Dla szybkich: zmień program tak, żeby każda litera była wypisana dwa razy obok siebie (print(litera * 2)).'),
    activities:[
@@ -68,15 +68,15 @@ const lessonForSolo = {
      solution:'slowo = "SZYFR"\nfor litera in slowo:\n    print(litera)\n',
      tests:[{output:'S\nZ\nY\nF\nR',label:'Wypisuje S, Z, Y, F, R — każdą literę w osobnej linii'}],
      sourceChecks:[{pattern:'\\bfor\\b',label:'Kod używa pętli for',hint:'Użyj pętli for zamiast pięciu osobnych print.'}],
-     hints:['Zacznij linię od `for litera in slowo:` — z dwukropkiem na końcu.','Pod spodem, z wcięciem (Tab), napisz `print(litera)`.'],
+     hints:['Użyj takiej pętli jak w poprzednim programie. Tam szła po zmiennej `imie`, a tu ma iść po zmiennej `slowo`.','Pierwsza linia: `for litera in slowo:` (z dwukropkiem). Pod spodem, z wcięciem (Tab), wypisz zmienną `litera`.'],
      successText:'Twój pierwszy program działa. Tak zaczynał każdy programista.'}
    ]},
   {id:'example',label:'Przykład',title:'Jak komputer przesuwa literę? ord, chr i % 26',grouping:'class',
    intro:'Komputer nie zna liter — zna liczby. Prześledź przykład rozwiązany krok po kroku: jak H zmienia się w K, a Z w C. Klikaj „Krok dalej” i obserwuj zmienne. Potem odpowiedz na 3 pytania.',
    reading:{title:'Litery to liczby',paragraphs:[
-    'ord("A") zwraca numer znaku w tabeli Unicode: 65. Litery A–Z mają kolejne numery od 65 do 90. Po odjęciu ord("A") dostajesz pozycję litery w alfabecie: A = 0, B = 1, …, Z = 25. Funkcja chr() działa odwrotnie: chr(75) to "K".',
-    'Działanie % (reszta z dzielenia) zawija alfabet jak tarcza zegara: (25 + 3) % 26 = 2, więc po Z wracamy na początek i wychodzi C. Godziny liczysz tak samo: 22:00 + 5 godzin = 3:00, bo (22 + 5) % 24 = 3.'
-   ],example:{question:'Przykład rozwiązany: zaszyfruj Y kluczem 3.',answer:'ord("Y") − ord("A") = 89 − 65 = 24. (24 + 3) % 26 = 27 % 26 = 1. chr(1 + 65) = chr(66) = "B". Wynik: Y → B.'}},
+    'ord("A") zwraca numer znaku w tabeli Unicode: 65. Litery A–Z mają kolejne numery od 65 do 90. Po odjęciu ord("A") dostajesz pozycję litery w alfabecie: A = 0, B = 1, …, Z = 25. Funkcja chr() działa odwrotnie: chr(70) to "F".',
+    'Znak % to reszta z dzielenia: 17 % 5 = 2, bo w 17 mieszczą się trzy piątki i zostaje 2. Tak liczysz godziny: 22:00 + 5 godzin = 3:00, bo 27 % 24 = 3. Alfabet zawija się tak samo, tylko co 26. X (pozycja 23) z kluczem 4 to 27 % 26 = 1, czyli B.'
+   ],example:{question:'Przykład rozwiązany: zaszyfruj Y kluczem 5.',answer:'Pozycja Y: ord("Y") − ord("A") = 89 − 65 = 24. Przesunięcie: (24 + 5) % 26 = 29 % 26 = 3. Litera: chr(3 + 65) = chr(68) = "D". Wynik: Y → D.'}},
    ...note(7,'Nauczanie jawne na projektorze: klikaj „Krok dalej” i mów na głos, co robi komputer („teraz liczy pozycję H: 72 minus 65 to 7”). Przy literze Z zatrzymaj się i zapytaj klasę, ile wyjdzie bez % 26. Potem uczniowie sami przechodzą kroki u siebie i odpowiadają na 3 pytania. Zwróć uwagę na kolumnę „zmiana” w tabeli zmiennych.','Co by się stało, gdyby w programie nie było % 26 i zaszyfrowalibyśmy Z?','Wyszłoby 28, a chr(28 + 65) = chr(93) to znak „]”, nie litera. % 26 zawija wynik z powrotem do zakresu 0–25.','Uczniowie myślą, że ord("H") to 8 (bo H to 8. litera). Numer Unicode to 72, a pozycja od zera to 7.','Zmień kod (przycisk pod programem), np. klucz = 13 albo napis "XYZ", i sprawdź, co się stanie.'),
    activities:[
     {type:'pythonLab',id:'cp-trace',mode:'trace',points:0,file:'jedna_litera.py',title:'Przykład rozwiązany: H → K i Z → C',
@@ -94,7 +94,7 @@ const lessonForSolo = {
     'def szyfruj_litere(litera, klucz): tworzy funkcję z dwoma parametrami. Wcięte linie pod def to jej treść. return oddaje wynik i kończy funkcję — jak kalkulator, który po „=” pokazuje wynik.',
     'Warunek if "A" <= litera <= "Z": sprawdza, czy znak jest wielką literą. Spacja, cyfra czy „!” nie spełniają warunku i wracają bez zmian — dlatego zaszyfrowana wiadomość zachowuje odstępy.'
    ]},
-   ...note(8,'Przykład z wygaszaniem: kod jest już napisany, uczniowie tylko go układają. Uczniowie pracują samodzielnie; zamiast podpowiadać kod, każ przeczytać na głos test z ✗ („test zawijanie po Z nie przechodzi — sprawdź % 26”). Po zaliczeniu zapytaj losową osobę, co robi każda linia. Kto chce, może porównać ułożenie z sąsiadem. Linia-pułapka to nowy = kod + klucz (bez % 26).','Która linia jest pułapką i który test ją wykrywa?','nowy = kod + klucz — bez % 26. Wykrywa ją test z literą Z (zawijanie), bo zamiast C wychodzi znak „]”.','Złe wcięcie ostatniego return litera (2 poziomy zamiast 1) — wtedy funkcja dla spacji zwraca None. Druga pułapka: kolejność kod → nowy → return.','Zapytaj: po co osobny return litera na końcu? (Dla znaków, które nie są literami — spacje i cyfry mają zostać bez zmian.)'),
+   ...note(8,'Przykład z wygaszaniem: kod jest już napisany, uczniowie tylko go układają. Uczniowie pracują samodzielnie; zamiast podpowiadać kod, każ przeczytać na głos test z ✗ („test zawijanie po Z nie przechodzi — sprawdź % 26”). Po zaliczeniu zapytaj losową osobę, co robi każda linia. Linia-pułapka to nowy = kod + klucz (bez % 26).','Która linia jest pułapką i który test ją wykrywa?','nowy = kod + klucz — bez % 26. Wykrywa ją test z literą Z (zawijanie), bo zamiast C wychodzi znak „]”.','Złe wcięcie ostatniego return litera (2 poziomy zamiast 1) — wtedy funkcja dla spacji zwraca None. Druga pułapka: kolejność kod → nowy → return.','Zapytaj: po co osobny return litera na końcu? (Dla znaków, które nie są literami — spacje i cyfry mają zostać bez zmian.)'),
    activities:[
     {type:'pythonLab',id:'cp-parsons',mode:'parsons',points:4,file:'szyfr.py',title:'Układanka: funkcja szyfruj_litere(litera, klucz)',
      prompt:'Ułóż funkcję, która szyfruje jedną literę. Klikaj linie, żeby dodać je do programu, strzałkami ↑ ↓ zmieniaj kolejność, a ← → wcięcie. Testy sprawdzą m.in. literę Z i spację.',
@@ -113,7 +113,7 @@ const lessonForSolo = {
    intro:'Funkcja szyfruj_litere jest gotowa. Teraz napisz szyfruj(tekst, klucz), która zaszyfruje całą wiadomość, i deszyfruj(tekst, klucz). Sześć testów sprawdzi, czy działa.',
    reading:{title:'Budujemy napis litera po literze',paragraphs:[
     'Nowy napis tworzy się, doklejając kolejne kawałki: najpierw wynik = "" (pusty napis), a potem w pętli wynik = wynik + nowa_litera. Po pętli return wynik oddaje gotowy szyfrogram.',
-    'Deszyfrowanie nie wymaga nowego algorytmu: przesunięcie o −3 cofa przesunięcie o 3, a dzięki % 26 działa to także dla A: (0 − 3) % 26 = 23, czyli X. Programiści mówią: nie powtarzaj kodu — użyj tego, który już działa.'
+    'Deszyfrowanie nie wymaga nowego algorytmu: przesunięcie o −3 cofa przesunięcie o 3, a dzięki % 26 działa to także dla A: (0 − 3) % 26 = 23, czyli X (cofasz się po kolei: Z, Y, X). Programiści mówią: nie powtarzaj kodu — użyj tego, który już działa.'
    ],example:{question:'Jak zaszyfruje się „AB C” kluczem 1?',answer:'Pętla bierze po kolei A, B, spację i C: wynik = "" → "B" → "BC" → "BC " → "BC D". Spacja przechodzi bez zmian.'}},
    ...note(10,'Praca samodzielna. Nie podawaj kodu — odsyłaj do testów: „który test nie przechodzi? co było oczekiwane, a co dostałeś?”. Gdy ktoś utknie na deszyfruj, zapytaj: „jak cofnąć przesunięcie o 3?”. Pokaż klasie rozwiązanie ucznia, który napisał deszyfruj jedną linią (return szyfruj(tekst, -klucz)).','Dlaczego deszyfruj może po prostu wywołać szyfruj z kluczem -klucz?','Bo przesunięcie o −k cofa przesunięcie o k, a % 26 poprawnie zawija liczby ujemne (np. A z kluczem −3 daje X).','Return w środku pętli (funkcja kończy się po pierwszej literze), brak wynik = "" przed pętlą, wynik = szyfruj_litere(…) zamiast wynik = wynik + … (zostaje tylko ostatnia litera).','Bonus: niech szyfruj działa też dla małych liter — najprostsza wersja: for litera in tekst.upper():.'),
    activities:[
@@ -129,14 +129,15 @@ const lessonForSolo = {
       {call:'deszyfruj("DOD", 3)',expected:"'ALA'"},
       {call:'deszyfruj(szyfruj("TAJNE HASLO", 7), 7)',expected:"'TAJNE HASLO'",label:'deszyfruj cofa szyfruj'}
      ],
-     hints:['W miejscu komentarza w funkcji szyfruj napisz pętlę: `for litera in tekst:`','W pętli (wcięcie 8 spacji): `wynik = wynik + szyfruj_litere(litera, klucz)`. Uważaj: `return wynik` ma zostać poza pętlą (4 spacje).','W deszyfruj zamień `return tekst` na `return szyfruj(tekst, -klucz)` — minus odwraca kierunek przesunięcia.'],
+     hints:['Funkcja szyfruj ma przejść po każdej literze zmiennej `tekst`. Taką pętlę masz już w programie z etapu 2.','W pętli (wcięcie 8 spacji) doklej do `wynik` to, co zwraca `szyfruj_litere` dla tej litery. `return wynik` zostaje poza pętlą (4 spacje).','Linia w pętli: `wynik = wynik + szyfruj_litere(litera, klucz)`. W deszyfruj wywołaj szyfruj, ale z kluczem ze znakiem minus: `return szyfruj(tekst, …)`.'],
      summary:'Szyfrownik działa: {passed}/{total} testów'}
    ]},
   {id:'crack',label:'Złam szyfr',title:'Złam szyfr: 26 kluczy w pół sekundy',grouping:'solo',
-   intro:'Przechwyciłeś wiadomość, ale nie znasz klucza. Komputer może po prostu sprawdzić wszystkie. Dopisz pętlę, uruchom program i znajdź jedyną linię, która ma sens. Bonus dla szybkich (GA-DE-RY-PO-LU-KI) nie wlicza się do oceny.',
+   intro:'To przechwycona wiadomość bez klucza. Komputer może po prostu sprawdzić wszystkie klucze. Dopisz pętlę, uruchom program i znajdź jedyną linię, która ma sens. Bonus dla szybkich (GA-DE-RY-PO-LU-KI) nie wlicza się do oceny.',
    reading:{title:'Atak siłowy (brute force)',paragraphs:[
-    'Szyfr Cezara ma tylko 26 kluczy (w tym klucz 0, który nic nie zmienia). Program sprawdza je wszystkie w ułamku sekundy — człowiekowi zajęłoby to kwadrans. Sprawdzanie wszystkich możliwości po kolei to atak siłowy (ang. brute force).',
-    'Dlatego hasło do konta musi być długie: każdy dodatkowy znak mnoży liczbę możliwości. Nowoczesne szyfry (np. AES, używany w komunikatorach i bankowości) mają co najmniej 2¹²⁸ kluczy — sprawdzenie wszystkich trwałoby dłużej, niż istnieje Wszechświat.'
+    'Szyfr Cezara ma tylko 26 kluczy (w tym klucz 0, który nic nie zmienia). Człowiek sprawdzi je w kilka minut, program w ułamku sekundy. Takie sprawdzanie wszystkich możliwości po kolei to atak siłowy (ang. brute force).',
+    'Dlatego hasło do konta musi być długie: każdy dodatkowy znak mnoży liczbę możliwości. Nowoczesne szyfry (np. AES, używany w komunikatorach i bankowości) mają co najmniej 2¹²⁸ kluczy — sprawdzenie wszystkich trwałoby dłużej, niż istnieje Wszechświat.',
+    'Pętla for umie też liczyć. Funkcja range(4) daje po kolei 0, 1, 2 i 3: cztery liczby, licząc od zera. Ostatnia jest zawsze o 1 mniejsza niż liczba w nawiasie. Linia for i in range(4): powtórzy więc coś 4 razy, a zmienna i pokaże numer powtórki.'
    ]},
    ...note(6,'Pierwsza osoba, która poda hasło, może wypisać je na tablicy (bez podpowiadania innym przez głos). Zwróć uwagę, że program nie „wie”, który tekst jest sensowny — to człowiek czyta 26 linii. Szybsi uczniowie robią bonus GA-DE-RY-PO-LU-KI ze słownikiem.','Jak program mógłby sam rozpoznać właściwy klucz, bez czytania przez człowieka?','Np. sprawdzać, czy w tekście są częste polskie słowa (TO, DO, NIE, JEST) albo czy częstość liter pasuje do języka polskiego — tak działa analiza częstości.','Wypisywanie tylko tekstu bez klucza (trudno potem podać klucz) albo range(25) zamiast range(26) — brakuje ostatniego klucza.','Bonus GA-DE-RY-PO-LU-KI: słownik pary i metoda get. Zapytaj, dlaczego tu szyfrowanie i deszyfrowanie to ta sama funkcja.'),
    activities:[
@@ -145,14 +146,14 @@ const lessonForSolo = {
      starter:DESZYFRUJ+`\n\ntajna = "${TAJNA}"\n# Sprawdź wszystkie klucze od 0 do 25.\n# Wypisz w każdej linii: klucz i odszyfrowany tekst.\n\n`,
      solution:DESZYFRUJ+`\n\ntajna = "${TAJNA}"\nfor klucz in range(26):\n    print(klucz, deszyfruj(tajna, klucz))\n`,
      tests:[{contains:['HASLO DO SZAFKI W PRACOWNI TO PINGWIN','TMEXA PA ELMRWU I BDMOAIZU FA BUZSIUZ',TAJNA],label:'Program wypisuje odszyfrowane wersje dla kluczy od 0 do 25'}],
-     hints:['Pętla po wszystkich kluczach: `for klucz in range(26):` — range(26) daje liczby 0, 1, …, 25.','W pętli (z wcięciem): `print(klucz, deszyfruj(tajna, klucz))`'],
+     hints:['Potrzebujesz pętli po liczbach od 0 do 25. Ile to liczb? Tyle wpisz w `range(…)`.','W pętli wypisz dwie rzeczy po przecinku: numer klucza i wynik funkcji deszyfruj dla tego klucza.','Pierwsza linia: `for klucz in range(…):`. Pod spodem, z wcięciem: `print(klucz, deszyfruj(tajna, klucz))`.'],
      questions:[
       {q:'Jakim kluczem zaszyfrowano wiadomość?',answer:'11',inputLabel:'Klucz',explain:'Tylko klucz 11 daje polskie zdanie. Pozostałe 25 linii to bełkot — tak rozpoznajesz właściwy klucz.',hint:'Uruchom program i czytaj linie od góry. Liczba na początku sensownej linii to klucz.'},
       {q:'Jakie hasło do szafki kryje wiadomość?',answer:'PINGWIN',accept:['pingwin'],inputLabel:'Hasło',explain:'„HASLO DO SZAFKI W PRACOWNI TO PINGWIN”. Szyfr złamany bez znajomości klucza — w ułamku sekundy.',hint:'Ostatnie słowo sensownej linii.'}
      ],
      summary:'Złamany szyfr: hasło PINGWIN'},
     {type:'pythonLab',id:'cp-bonus',mode:'code',points:3,file:'gaderypoluki.py',title:'Bonus: GA-DE-RY-PO-LU-KI ze słownikiem',
-     prompt:'Słownik `pary` mówi, na co zamienić literę (G↔A, D↔E, R↔Y, P↔O, L↔U, K↔I). Uzupełnij funkcję: jeśli litera jest w słowniku, dopisz jej parę, a jeśli nie — dopisz ją bez zmian. Zadanie dla chętnych, nie wlicza się do oceny.',
+     prompt:'Słownik w Pythonie przechowuje pary: po lewej to, czego szukasz, po prawej odpowiedź. Dlatego `pary["G"]` daje "A". Uzupełnij funkcję: jeśli litera jest w słowniku, dopisz jej parę. Jeśli jej tam nie ma, dopisz ją bez zmian. Zadanie dla chętnych, nie wlicza się do oceny.',
      starter:'pary = {"G": "A", "A": "G", "D": "E", "E": "D", "R": "Y", "Y": "R",\n        "P": "O", "O": "P", "L": "U", "U": "L", "K": "I", "I": "K"}\n\n\ndef gaderypoluki(tekst):\n    wynik = ""\n    for litera in tekst:\n        # Jeśli litera jest w słowniku pary, dopisz jej parę; jeśli nie — dopisz ją bez zmian.\n        wynik = wynik + litera\n    return wynik\n\n\nprint(gaderypoluki("KOT I PIES"))\n',
      solution:'pary = {"G": "A", "A": "G", "D": "E", "E": "D", "R": "Y", "Y": "R",\n        "P": "O", "O": "P", "L": "U", "U": "L", "K": "I", "I": "K"}\n\n\ndef gaderypoluki(tekst):\n    wynik = ""\n    for litera in tekst:\n        if litera in pary:\n            wynik = wynik + pary[litera]\n        else:\n            wynik = wynik + litera\n    return wynik\n\n\nprint(gaderypoluki("KOT I PIES"))\n',
      tests:[
@@ -161,7 +162,7 @@ const lessonForSolo = {
       {call:'gaderypoluki("ZZZ")',expected:"'ZZZ'",label:'Litery spoza par bez zmian'},
       {call:'gaderypoluki(gaderypoluki("TAJNE HASLO"))',expected:"'TAJNE HASLO'",label:'Dwa razy = tekst jawny'}
      ],
-     hints:['Sprawdź, czy litera jest w słowniku: `if litera in pary:`','Parę odczytasz tak: `pary[litera]`. W części else dopisz literę bez zmian.']}
+     hints:['Sprawdź, czy litera jest w słowniku: `if litera in pary:`','Parę odczytasz tak: `pary[litera]`. Pod spodem dodaj `else:`, czyli „w przeciwnym razie”, i tam dopisz literę bez zmian.']}
    ]},
   {id:'result',label:'Wynik',title:'Twój wynik',grouping:'class',
    intro:'Punkty z pytań, programów, układanki i złamanego szyfru. Zaznacz samoocenę i pokaż kartę nauczycielowi.',

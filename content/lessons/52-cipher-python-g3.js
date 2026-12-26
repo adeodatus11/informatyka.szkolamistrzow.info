@@ -6,7 +6,6 @@
 import base from './17-cipher-python.js';
 
 const REPLACE = [
- [' W parze: kierowca klika, nawigator czyta testy i pilnuje wcięć.', ' Klasa uczyła się już napisów w Pythonie — dziś to samo w służbie szyfru.'],
  ['Pilnuj ról w parach: kierowca klika, nawigator czyta na głos wynik testów („test zawijanie po Z nie przechodzi — sprawdź % 26”). Po zaliczeniu nawigator układa funkcję u siebie i tłumaczy każdą linię, kierowca sprawdza.', 'Uczniowie pracują samodzielnie; zamiast podpowiadać kod, każ przeczytać na głos test z ✗ („test zawijanie po Z nie przechodzi — sprawdź % 26”). Po zaliczeniu zapytaj losową osobę, co robi każda linia.'],
  ['Zamiana ról w parze. Funkcja szyfruj_litere', 'Funkcja szyfruj_litere'],
  ['Praca samodzielna w parach z zamienionymi rolami.', 'Praca samodzielna.'],
@@ -21,11 +20,21 @@ const REPLACE = [
 ];
 const fix = s => typeof s === 'string' ? REPLACE.reduce((t, [a, b]) => t.split(a).join(b), s) : s;
 
+// Klasa 3 pisała już programy (wyszukiwanie wzorca), więc drugi etap to rozgrzewka, a nie pierwszy program.
+const G3 = {
+ first:{label:'Rozgrzewka',title:'Rozgrzewka: pętla po literach',intro:'Przewidź, co wypisze program, i sprawdź to jednym kliknięciem. Potem dopisz pętlę. Bez niej szyfrownik zaszyfruje tylko jedną literę.'},
+ parsons:{intro:'Te same kroki, ale zamknięte w funkcji: kawałku kodu z nazwą, którego użyjesz wiele razy. Funkcje znasz z wyszukiwania wzorca. Ułóż linie we właściwej kolejności i z dobrymi wcięciami. Jedna linia to pułapka.'}
+};
+const g3Activity = a => a.id === 'cp-loop' ? {...a, successText:'Pętla działa. Tak samo program przejdzie po literach całej wiadomości.'}
+ : a.type === 'resultCard' ? {...a, badges:a.badges.map(b => b.min ? b : {...b, name:'Rozgrzewka zaliczona', text:'Pętla po literach działa. Wróć do układanki, a szyfrownik ruszy z miejsca.'})} : a;
+
 const sections = base.sections.map(s => ({
  ...s,
  grouping: s.grouping === 'pair' ? 'solo' : s.grouping,
- intro: fix(s.intro) + (s.id === 'parsons' && !fix(s.intro).includes('napisów w Pythonie') ? ' Klasa uczyła się już napisów w Pythonie — dziś to samo w służbie szyfru.' : ''),
+ intro: fix(s.intro),
  teacherNotes: fix(s.teacherNotes),
+ ...G3[s.id],
+ activities: s.activities.map(g3Activity),
 }));
 
 import {organizeSolo} from '../solo-organization.js';

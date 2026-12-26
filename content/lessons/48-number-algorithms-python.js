@@ -60,16 +60,16 @@ const referencedLesson = {
  },
  sections:[
   {id:'start',label:'Start',title:'Python ma math.gcd. Po co pisać własne?',grouping:'class',
-   intro:'Bo dopiero gdy sam napiszesz algorytm, wiesz, kiedy się myli — i umiesz to sprawdzić. Dziś „pokonasz bibliotekę”: Twoje funkcje mają dać ten sam wynik co math.gcd dla setek par liczb. Najpierw dwa pytania z lekcji o algorytmach na liczbach.',
-   reading:{title:'Test porównawczy',paragraphs:['Programiści często sprawdzają nowy kod, porównując go z wersją, której ufają: dla wielu danych wynik musi być identyczny. Tak samo zrobisz Ty — test policzy NWD dla 900 par liczb Twoją funkcją i funkcją math.gcd.','Najwięcej błędów kryje się w przypadkach brzegowych: 0, 1, 2, liczby równe, bardzo duże. Dlatego testy zawsze je sprawdzają, nawet jeśli „normalne” liczby działają.']},
-   ...note(4,'Hak: pokaż na projektorze w pythonLab print(math.gcd(240, 180)) — wynik 60 od razu. Zapytaj: „skąd wiemy, że biblioteka liczy dobrze?” i „co, jeśli piszesz w języku bez takiej funkcji?”. Dwa pytania powtórkowe z poprzedniej lekcji — samodzielnie.','Jakie liczby sprawdziłbyś najpierw, testując czy_pierwsza?','0, 1 (nie są pierwsze), 2 (jedyna parzysta pierwsza), mały kwadrat (4, 9, 25) i dużą liczbę pierwszą.','Testowanie tylko „ładnych” przykładów (7, 13) — błąd z 0, 1 albo kwadratami się nie ujawni.','Zapytaj, jakie dane brzegowe mają aplikacje, z których korzystają (pusty koszyk, 0 zł, data 29 lutego).'),
+   intro:'Gdy napiszesz algorytm samodzielnie, wiesz, kiedy się myli, i umiesz to sprawdzić. Dziś „pokonasz bibliotekę”: Twoje funkcje mają dać ten sam wynik co math.gcd dla setek par liczb. Najpierw dwa pytania z lekcji o algorytmach na liczbach.',
+   reading:{title:'Test porównawczy',paragraphs:['Programiści często sprawdzają nowy kod, porównując go z wersją, której ufają: dla wielu danych wynik musi być identyczny. Tak samo zrobisz Ty. Test policzy NWD dla 900 par liczb Twoją funkcją i funkcją math.gcd.','Najwięcej błędów kryje się w przypadkach brzegowych: 0, 1, 2, liczby równe, bardzo duże. Dlatego testy zawsze je sprawdzają, nawet jeśli „normalne” liczby działają.']},
+   ...note(4,'Hak: na projektorze wpisz w edytorze (etap 4) dwie linie: import math oraz print(math.gcd(240, 180)). Wynik 60 pojawia się od razu. Zapytaj: „skąd wiemy, że biblioteka liczy dobrze?” i „co, jeśli piszesz w języku bez takiej funkcji?”. Dwa pytania powtórkowe z poprzedniej lekcji — samodzielnie.','Jakie liczby sprawdziłbyś najpierw, testując czy_pierwsza?','0, 1 (nie są pierwsze), 2 (jedyna parzysta pierwsza), mały kwadrat (4, 9, 25) i dużą liczbę pierwszą.','Testowanie tylko „ładnych” przykładów (7, 13) — błąd z 0, 1 albo kwadratami się nie ujawni.','Zapytaj, jakie dane brzegowe mają aplikacje, z których korzystają (pusty koszyk, 0 zł, data 29 lutego).'),
    activities:[
-    choice('ln-r1','Powtórka: NWD(48, 18) z resztą. 48 : 18 = 2 reszta 12. Jaka para jest następna?',['(18, 12)','(30, 18)','(48, 12)','(2, 12)'],[0],'Parę (a, b) zamieniamy na (b, reszta z a : b) — (18, 12). Potem (12, 6), potem (6, 0) → NWD = 6.','Druga liczba przechodzi na pierwsze miejsce, a na drugie wchodzi reszta.'),
-    choice('ln-r2','Powtórka: do jakiej liczby wystarczy sprawdzać dzielniki, żeby zbadać, czy 101 jest pierwsza?',['Do 10, bo 11 · 11 = 121 > 101','Do 50, czyli do połowy','Do 100','Tylko 2, 3 i 5'],[0],'Sprawdzamy d, dopóki d · d ≤ n. 10 · 10 = 100 ≤ 101, 11 · 11 = 121 > 101. Żaden z 2…10 nie dzieli 101, więc jest pierwsza.','Pary dzielników: mniejsza liczba z pary nie przekracza pierwiastka.')
+    choice('ln-r1','Powtórka: liczysz NWD(30, 12) z resztą. 30 : 12 = 2 reszta 6. Jaka para jest następna?',['(12, 6)','(18, 12)','(30, 6)','(2, 6)'],[0],'Parę (a, b) zamieniasz na (b, reszta z a : b), czyli na (12, 6). Potem 12 : 6 daje resztę 0, więc NWD = 6.','Druga liczba przechodzi na pierwsze miejsce, a na drugie wchodzi reszta.'),
+    choice('ln-r2','Powtórka: do jakiej liczby wystarczy sprawdzać dzielniki, żeby zbadać, czy 101 jest pierwsza?',['Do 10, bo 11 · 11 = 121 > 101','Do 50, czyli do połowy','Do 100','Tylko 2, 3 i 5'],[0],'Sprawdzamy d, dopóki d · d ≤ n. 10 · 10 = 100 ≤ 101, 11 · 11 = 121 > 101. Żaden z 2…10 nie dzieli 101, więc jest pierwsza.','Sprawdzasz dzielnik d, dopóki d · d nie przekracza badanej liczby. Policz kwadraty: 9 · 9, 10 · 10, 11 · 11.')
    ]},
   {id:'worked',label:'Przykład',title:'Przykład rozwiązany: Euklides w Pythonie',grouping:'solo',
-   intro:'Najpierw prześledzisz gotową wersję z resztą — krok po kroku. Potem przewidzisz, co wypisze wersja z odejmowaniem dla tych samych liczb.',
-   reading:{title:'a, b = b, a % b',paragraphs:['Wersja z resztą to trzy linie: while b != 0: — dopóki druga liczba nie jest zerem; a, b = b, a % b — zamień parę; po pętli NWD jest w a. Tak samo jak na płytkach: (48, 18) → (18, 12) → (12, 6) → (6, 0).','Wersja z odejmowaniem: while a != b: — od większej odejmij mniejszą. Daje ten sam wynik, ale potrzebuje więcej obrotów pętli. Licznik krok pokaże, ile dokładnie.']},
+   intro:'Najpierw prześledzisz krok po kroku gotową wersję z resztą. Potem przewidzisz, co wypisze wersja z odejmowaniem dla tych samych liczb.',
+   reading:{title:'a, b = b, a % b',paragraphs:['Zapis a % b daje resztę z dzielenia, np. 20 % 12 = 8. Linia a, b = b, a % b zmienia obie zmienne naraz: para (20, 12) staje się parą (12, 8). Znak != znaczy „różne od”, więc while b != 0 powtarza to, dopóki b nie jest zerem.','Dla 20 i 12 wychodzi (12, 8), potem (8, 4), potem (4, 0). NWD zostaje w a, czyli 4. Wersja z odejmowaniem od większej liczby odejmuje mniejszą, aż obie będą równe: (8, 12), (8, 4), (4, 4).']},
    ...note(7,'Pokaż na projektorze pierwszy obrót śledzenia i mów na głos: „b nie jest zerem, więc a dostaje 18, b dostaje 48 % 18 = 12”. Potem uczniowie przechodzą sami i odpowiadają. Przewidywanie wersji z odejmowaniem robią bez uruchamiania — na kartce można rozpisać pary.','Dlaczego w a, b = b, a % b obie zmienne zmieniają się naraz?','Bo Python najpierw liczy prawą stronę ze starych wartości (18 i 12), a potem wpisuje obie. Osobno a = b; b = a % b dałoby złą resztę.','Przewidywanie „6 3” dla wersji z odejmowaniem (pomylenie z liczbą kroków wersji z resztą).','Zmień w śledzeniu liczby na 1071 i 462 — ile kroków?'),
    activities:[
     {type:'pythonLab',id:'ln-trace',mode:'trace',points:0,file:'euklides.py',title:'NWD(48, 18) z resztą — krok po kroku',
@@ -85,8 +85,8 @@ const referencedLesson = {
      explain:'(48, 18) → (30, 18) → (12, 18) → (12, 6) → (6, 6). NWD = 6 po 4 odejmowaniach — o jeden krok więcej niż wersja z resztą. Przy liczbach bardzo różnej wielkości różnica rośnie lawinowo.'}
    ]},
   {id:'prime',label:'Poziom 1',title:'Poziom 1: czy_pierwsza(n)',grouping:'solo',
-   intro:'Ułóż funkcję z rozsypanych linii (dwie to pułapki), a potem napraw cudzą wersję, która „za szybko” ogłasza wynik. Na końcu policzysz, ile jest liczb pierwszych mniejszych od 1000.',
-   reading:{title:'return kończy funkcję od razu',paragraphs:['Gdy znajdziesz dzielnik, wiesz już, że liczba nie jest pierwsza — return False kończy funkcję. Ale „nie dzieli przez 2” nie znaczy jeszcze „pierwsza”: return True może stać dopiero po pętli, gdy sprawdzisz wszystkich kandydatów.','Na początku osobny warunek: liczby mniejsze od 2 (0, 1, ujemne) nie są pierwsze. Bez niego funkcja uznałaby 0 i 1 za pierwsze, bo pętla nie wykona się ani razu.']},
+   intro:'Ułóż z rozsypanych linii funkcję, która zwraca True (prawda) albo False (fałsz). Potem napraw cudzą wersję, która za szybko ogłasza wynik. Na końcu policzysz, ile jest liczb pierwszych mniejszych od 1000.',
+   reading:{title:'return kończy funkcję od razu',paragraphs:['Warunek n % d == 0 znaczy „d dzieli n bez reszty”, np. 15 % 3 == 0. Gdy znajdziesz taki dzielnik, liczba na pewno nie jest pierwsza i return False kończy funkcję. Wynik True możesz zwrócić dopiero, gdy sprawdzisz wszystkich kandydatów.','Na początku osobny warunek: liczby mniejsze od 2 (0, 1, ujemne) nie są pierwsze. Bez niego funkcja uznałaby 0 i 1 za pierwsze, bo pętla nie wykona się ani razu.']},
    ...note(9,'Układanka: pułapki to while d <= n (sprawdza także samo n, więc każda liczba wychodzi złożona) oraz d = 1 (każda liczba dzieli się przez 1). Naprawa błędu: else: return True w środku pętli — test z 15 i 9 to pokaże. Po naprawie uczniowie odczytują 168.','Dlaczego return True nie może stać w else wewnątrz pętli?','Bo wtedy funkcja kończy się po sprawdzeniu tylko 2: każda liczba nieparzysta wyszłaby pierwsza (15, 9, 21).','Wcięcie return True na poziomie if (w pętli) albo brak warunku n < 2.','Policz, ile liczb pierwszych jest mniejszych od 10 000 (1229) — zmień 1000 w programie.'),
    activities:[
     {type:'pythonLab',id:'ln-prime',mode:'parsons',points:4,file:'pierwsza.py',title:'Układanka: czy_pierwsza(n)',
@@ -103,7 +103,7 @@ const referencedLesson = {
      ],
      hints:['Kolejność: def → warunek n < 2 → d = 2 → pętla while → po pętli return True.','W pętli: `if n % d == 0:` z `return False` pod spodem, a potem `d = d + 1` (to samo wcięcie co if).','Pętla sprawdza kandydatów, dopóki `d * d <= n`.']},
     {type:'pythonLab',id:'ln-prime-bug',mode:'code',points:3,file:'pierwsze_1000.py',title:'Znajdź błąd: każda nieparzysta jest „pierwsza”',requires:'ln-prime',requiresTitle:'Układanka: czy_pierwsza',
-     prompt:'Ta wersja myli się dla 9, 15, 21… Uruchom, porównaj liczbę liczb pierwszych z testami i usuń błąd (wystarczy skasować dwie linie).',
+     prompt:'Ta wersja myli się dla 9, 15, 21… Uruchom ją, zobacz, które testy są czerwone, i usuń błąd. Wystarczy skasować dwie linie.',
      starter:CZY_PIERWSZA.replace('            return False\n        d = d + 1','            return False\n        else:\n            return True\n        d = d + 1')+LICZ,
      solution:CZY_PIERWSZA+LICZ,
      tests:[
@@ -114,14 +114,14 @@ const referencedLesson = {
       {call:'czy_pierwsza(2)',expected:'True'},
       {contains:['Liczb pierwszych mniejszych od 1000: 168'],label:'Program liczy 168 liczb pierwszych'}
      ],
-     hints:['Dla 15: d = 2, 15 % 2 nie jest 0… i co robi teraz funkcja?','`else: return True` kończy funkcję po pierwszym kandydacie. Usuń `else:` i `return True` z pętli — `return True` po pętli już jest.'],
+     hints:['Prześledź n = 15. Na początku d = 2, a 15 % 2 nie jest zerem. Którą linię wykona teraz funkcja i czy zdąży sprawdzić d = 3?','`else: return True` kończy funkcję po pierwszym kandydacie. Usuń `else:` i `return True` z pętli — `return True` po pętli już jest.'],
      questions:[
       {q:'Ile jest liczb pierwszych mniejszych od 1000?',answer:'168',inputLabel:'Liczba',explain:'168. Program sprawdził 1000 liczb w ułamku sekundy — dzięki warunkowi d · d <= n.',hint:'Odczytaj ostatnią linię wydruku po naprawie.'}
      ]}
    ]},
   {id:'gcd',label:'Poziom 2',title:'Poziom 2: nwd(a, b) kontra math.gcd',grouping:'solo',
-   intro:'Wersję z odejmowaniem dostajesz gotową (przykład). Twoja kolej: wersja z resztą. Testy sprawdzą przypadki brzegowe (0) i porównają Twoją funkcję z math.gcd dla 900 par liczb. Potem wyścig kroków.',
-   reading:{title:'Zero to też liczba',paragraphs:['NWD(5, 0) = 5, bo 0 dzieli się przez każdą liczbę. NWD(0, 0) umownie = 0 (tak liczy math.gcd). Wersja z resztą obsługuje to sama: gdy b = 0, pętla się nie wykona i funkcja zwróci a.','Wersja z odejmowaniem dla (5, 0) zawiesiłaby się: 5 − 0 = 5 w nieskończoność. To kolejny powód, żeby wybrać resztę z dzielenia.']},
+   intro:'Wersję z odejmowaniem dostajesz gotową jako przykład. Twoja kolej: wersja z resztą. Testy sprawdzą przypadki brzegowe (0) i porównają Twoją funkcję z math.gcd dla 900 par liczb. Potem wyścig kroków.',
+   reading:{title:'Zero to też liczba',paragraphs:['NWD(5, 0) = 5, bo 0 dzieli się przez 5 bez reszty. NWD(0, 0) umownie = 0 (tak liczy math.gcd). Wersja z resztą obsługuje to sama: gdy b = 0, pętla się nie wykona i funkcja zwróci a. Python ma też funkcję abs, która usuwa minus: abs(-6) = 6.','Wersja z odejmowaniem dla (5, 0) zawiesiłaby się: 5 − 0 = 5 w nieskończoność. To kolejny powód, żeby wybrać resztę z dzielenia.']},
    ...note(10,'Samodzielnie. Najczęstsze problemy: return w pętli, osobne a = b; b = a % b (zła reszta) i brak testu z zerem. Test „900 par” jest „bossem” — jeśli przechodzą pojedyncze, a ten nie, pytaj o 0. Wyścig kroków odblokowuje się po nwd. Zatrzymaj klasę przy liczbie 333 335.','Co zwraca Twoja nwd dla (0, 0) i dlaczego to dobrze?','0 — tak samo jak math.gcd. Pętla się nie wykona, a = 0.','Zamiana a, b = a % b, b (odwrócona kolejność) — pętla może się nie kończyć.','Sprawdź math.gcd(12, -18) i swoją nwd(12, -18). Dlaczego różnią się znakiem? Jak to naprawić (abs)?'),
    activities:[
     {type:'pythonLab',id:'ln-gcd',mode:'code',points:4,file:'nwd.py',title:'nwd(a, b) — wersja z resztą',
@@ -139,9 +139,9 @@ const referencedLesson = {
       {call:GCD_ALL,expected:'True',label:'Boss: 900 par liczb zgodnych z math.gcd'}
      ],
      sourceChecks:[{pattern:'def nwd\\(a, b\\):[\\s\\S]*%',label:'nwd używa reszty z dzielenia (%)',hint:'W nwd użyj `a % b`, nie odejmowania.'}],
-     hints:['Pętla: `while b != 0:`','W pętli jedna linia: `a, b = b, a % b`. `return a` zostaje po pętli.'],
+     hints:['Potrzebujesz pętli `while`. Ma działać, dopóki jedna ze zmiennych jest różna od zera. Która? Zajrzyj do przykładu ze śledzenia.','W pętli jest jedna linia, która zmienia obie zmienne naraz: `a, b = …, …`. Nowe `a` to stare `b`, a nowe `b` to reszta.','Początek: `while b != 0:`, a pod nim z wcięciem `a, b = b, …`. W miejsce kropek wpisz resztę z dzielenia `a` przez `b`. `return a` zostaje po pętli.'],
      questions:[
-      {q:'math.gcd(12, -18) daje 6, a Twoja nwd(12, -18) daje -6. Jak najprościej to naprawić?',options:['Zwrócić abs(a) zamiast a','Dodać 12 do wyniku','Zamienić % na //','Nie da się'],correct:[0],explain:'NWD jest zawsze nieujemny. abs(a) usuwa minus, a dla liczb dodatnich niczego nie zmienia.',hint:'Która funkcja Pythona usuwa minus?'}
+      {q:'math.gcd(12, -18) daje 6, a Twoja nwd(12, -18) daje -6. Jak najprościej to naprawić?',options:['Zwrócić abs(a) zamiast a','Dodać 12 do wyniku','Zamienić znak % na //','Nie da się tego naprawić'],correct:[0],explain:'NWD nigdy nie jest ujemny. Funkcja abs usuwa minus, np. abs(-6) = 6, a liczb dodatnich nie zmienia.',hint:'Potrzebujesz czegoś, co z -6 zrobi 6, a z 6 zostawi 6. Sprawdź tak każdą odpowiedź.'}
      ],
      summary:'nwd zgodna z math.gcd: {passed}/{total} testów'},
     {type:'pythonLab',id:'ln-race',mode:'code',points:1,file:'wyscig.py',title:'Wyścig: odejmowania kontra dzielenia',requires:'ln-gcd',requiresTitle:'nwd(a, b)',timeoutMs:8000,
@@ -153,7 +153,7 @@ const referencedLesson = {
    ]},
   {id:'factor',label:'Poziom 3',title:'Poziom 3: rozklad(n) i nww(a, b)',grouping:'solo',
    intro:'Ostatni poziom: rozkład na czynniki (słupek z poprzedniej lekcji jako pętla) i NWW ze wzoru. Test sprawdzi, czy iloczyn Twoich czynników daje z powrotem liczbę, a nww porówna z math.lcm.',
-   reading:{title:'Słupek jako pętla',paragraphs:['Zaczynasz od d = 2. Dopóki n > 1: jeśli d dzieli n — dopisz d do listy i podziel n przez d (n = n // d), d zostaje (może podzielić jeszcze raz). Jeśli nie dzieli — weź następnego kandydata (d = d + 1).','NWW(a, b) = a · b // NWD(a, b). Używasz // (dzielenie bez reszty), żeby wynik był liczbą całkowitą. Gdy któraś liczba to 0, NWW = 0 — tak liczy math.lcm.']},
+   reading:{title:'Słupek jako pętla',paragraphs:['Czynniki zbierasz na liście, czyli w zmiennej na wiele wartości. czynniki = [] tworzy pustą listę, a czynniki.append(5) dopisuje na jej końcu 5. Gdy d dzieli n, dopisujesz d i dzielisz n. Gdy nie dzieli, bierzesz następne d.','Znak // to dzielenie bez reszty, więc wynik jest liczbą całkowitą, np. 48 // 2 = 24. Tak liczysz NWW: dla 6 i 8 NWD = 2, więc 6 * 8 // 2 = 24. Gdy któraś liczba to 0, math.lcm zwraca 0.'],example:{question:'Przykład rozwiązany: rozkład liczby 12.',answer:'d = 2 dzieli 12: lista [2], zostaje 6. d = 2 dzieli 6: lista [2, 2], zostaje 3. d = 2 nie dzieli 3, więc d = 3. d = 3 dzieli 3: lista [2, 2, 3], zostaje 1. Koniec.'}},
    ...note(10,'Samodzielnie, w swoim tempie. rozklad wymaga napisania całej pętli według komentarzy — kto utknie, niech otworzy podpowiedzi. nww jest krótkie, ale ma przypadek brzegowy (0) — bez if dzielenie przez nwd(0, 0) = 0 da błąd ZeroDivisionError. Szybsi: sprawdzają w nww autobusy (12, 18).','Dlaczego w rozkładzie po znalezieniu dzielnika NIE zwiększamy d?','Bo ten sam czynnik może wystąpić kilka razy: 360 dzieli się przez 2 trzy razy.','n / d zamiast n // d (liczby zmiennoprzecinkowe, lista [2, 2, 2.0…]); d = d + 1 w obu gałęziach (gubi powtórzone czynniki).','Napisz kalkulator kafelkarza: dla ściany a × b wypisz bok płytki (nwd) i liczbę płytek.'),
    activities:[
     {type:'pythonLab',id:'ln-factor',mode:'code',points:4,file:'rozklad.py',title:'rozklad(n)',requires:'ln-gcd',requiresTitle:'nwd(a, b)',
@@ -168,11 +168,11 @@ const referencedLesson = {
       {call:'rozklad(1024)',expected:'[2, 2, 2, 2, 2, 2, 2, 2, 2, 2]',label:'2¹⁰'},
       {call:'all(__import__("math").prod(rozklad(k)) == k for k in range(2, 500))',expected:'True',label:'Iloczyn czynników = liczba (2…499)'}
      ],
-     hints:['Pętla: `while n > 1:` (wcięcie 4), w niej `if n % d == 0:` (wcięcie 8).','Pod if: `czynniki.append(d)` i `n = n // d` (wcięcie 12). Potem `else:` (8) i `d = d + 1` (12).'],
+     hints:['Zacznij od `while` z warunkiem „n większe od 1”. W pętli sprawdź przez `if`, czy reszta z dzielenia `n` przez `d` to 0.','Pod `if` są dwie linie: dopisanie `d` do listy i podzielenie `n` przez `d`. Pod `else:` jest jedna: następny kandydat.','Początek: `while n > 1:` (wcięcie 4), w niej `if n % d == 0:` (8), a pod nim `czynniki.append(d)` i `n = n // d` (12). Zostaje `else:` i linia, która zwiększa `d` o 1.'],
      questions:[]},
     {type:'pythonLab',id:'ln-lcm',mode:'code',points:3,file:'nww.py',title:'nww(a, b) kontra math.lcm',requires:'ln-factor',requiresTitle:'rozklad(n)',
-     prompt:'Popraw `nww`: dla zera zwróć 0, w pozostałych przypadkach `a * b // nwd(a, b)`. `nwd` masz z poziomu 2.',
-     starter:NWD+'\n\ndef nww(a, b):\n    # Jeśli a == 0 albo b == 0: zwróć 0\n    # W przeciwnym razie: a * b // nwd(a, b)\n    return 0\n\n\nprint("Autobusy co 12 i 18 minut spotkają się po", nww(12, 18), "minutach")\n',
+     prompt:'Popraw `nww`: gdy `a` albo `b` to zero, zwróć 0. W pozostałych przypadkach użyj wzoru z wyjaśnienia. Funkcję `nwd` masz z poziomu 2.',
+     starter:NWD+'\n\ndef nww(a, b):\n    # Jeśli a == 0 albo b == 0: zwróć 0\n    # W przeciwnym razie: iloczyn a i b podziel przez ich NWD\n    return 0\n\n\nprint("Autobusy co 12 i 18 minut spotkają się po", nww(12, 18), "minutach")\n',
      solution:NWD+'\n\ndef nww(a, b):\n    if a == 0 or b == 0:\n        return 0\n    return a * b // nwd(a, b)\n\n\nprint("Autobusy co 12 i 18 minut spotkają się po", nww(12, 18), "minutach")\n',
      tests:[
       {call:'nww(12, 18)',expected:'36',label:'Autobusy 12 i 18 min'},
@@ -183,9 +183,9 @@ const referencedLesson = {
       {call:'nww(0, 5)',expected:'0',label:'Zero'},
       {call:LCM_ALL,expected:'True',label:'Boss: 900 par zgodnych z math.lcm'}
      ],
-     hints:['Najpierw `if a == 0 or b == 0:` i pod nim `return 0`.','Na końcu `return a * b // nwd(a, b)`.'],
+     hints:['Najpierw osobny przypadek: gdy `a` albo `b` to 0, zwróć 0. „Albo” to w Pythonie `or`.','Ostatnią linię `return 0` zamień na wzór z komentarza. Pomnóż `a` przez `b` i podziel `//` przez wynik funkcji `nwd`.','Warunek: `if a == 0 or b == 0:`, a pod nim `return 0`. Ostatnia linia zaczyna się od `return a * b // …`. W miejsce kropek wywołaj `nwd`.'],
      questions:[
-      {q:'Na praktykach masz zmianę co 4 dni, kumpel co 6. Po ilu dniach znowu razem? (użyj nww)',answer:'12',inputLabel:'Dni',explain:'nww(4, 6) = 4 · 6 // 2 = 12.',hint:'Zmień ostatnią linię albo odczytaj test nww(4, 6).'}
+      {q:'Na praktykach masz zmianę co 4 dni, a kolega z klasy co 6 dni. Dziś pracujecie razem. Za ile dni znowu? (użyj nww)',answer:'12',inputLabel:'Dni',explain:'nww(4, 6) = 4 · 6 // 2 = 12.',hint:'Zmień ostatnią linię albo odczytaj test nww(4, 6).'}
      ],
      summary:'Mini-biblioteka liczb zgodna z math: {passed}/{total} testów nww'}
    ]},
@@ -193,11 +193,11 @@ const referencedLesson = {
    intro:'Odpowiedz na pytanie końcowe, zaznacz samoocenę i pokaż kartę nauczycielowi. Funkcje nwd i nww wrócą na lekcji o ułamkach.',
    ...note(5,'Pytanie końcowe o sens testów porównawczych. Zapowiedz: za dwie lekcje użyjecie nwd i nww do kalkulatora ułamków.','Po co pisać własne nwd, skoro jest math.gcd?','Żeby rozumieć, co liczy, umieć sprawdzić wynik, napisać go w innym języku i znaleźć błąd. Testy porównawcze to codzienność programisty.','„Skoro testy przechodzą dla 3 przykładów, to działa” — dlatego dopisaliśmy 0, 1 i 900 par.','Napisz funkcję czy_wzglednie_pierwsze(a, b) w jednej linii (nwd(a, b) == 1).'),
    activities:[
-    choice('ln-exit','Twoja nwd przechodzi testy dla 48 i 18, 17 i 5, 240 i 180. Co jeszcze warto przetestować przed oddaniem?',['Przypadki brzegowe: 0, liczby równe, kolejność argumentów, bardzo duże liczby — i porównanie z math.gcd','Nic — trzy testy wystarczą','Tylko jeszcze jedną parę „zwykłych” liczb','Tylko czy kod ładnie wygląda'],[0],'Błędy kryją się na brzegach: nwd(5, 0), nwd(0, 0), nwd(7, 7). Porównanie z biblioteką dla setek par wyłapie resztę.','Przypomnij sobie testy z zerem.'),
+    choice('ln-exit','Twoja nwd przechodzi testy dla 48 i 18, 17 i 5, 240 i 180. Co jeszcze warto przetestować przed oddaniem?',['Zera, liczby równe i bardzo duże','Nic, trzy testy w zupełności wystarczą','Jeszcze jedną parę zwykłych liczb','Tylko to, czy kod ładnie wygląda'],[0],'Błędy kryją się na brzegach: nwd(5, 0), nwd(0, 0), nwd(7, 7). Porównanie z biblioteką dla setek par wyłapie resztę.','Przypomnij sobie listę testów z poziomu 2. Dla jakich liczb najłatwiej było o błąd?'),
     {type:'resultCard',id:'result',title:'Algorytmy na liczbach w Pythonie — wynik',sources:['ln-r1','ln-r2','ln-trace','ln-predict','ln-prime','ln-prime-bug','ln-gcd','ln-race','ln-factor','ln-lcm','ln-exit'],badges:[
-     {min:0,name:'Biblioteka wygrywa',text:'Na razie math.gcd prowadzi. Wróć do przykładu rozwiązanego — trzy linie i jesteś w grze.'},
-     {min:0.5,name:'Tester z ambicjami',text:'Twoje funkcje przechodzą większość testów. Jeszcze zera i duże liczby — i remis z biblioteką.'},
-     {min:0.85,name:'Pogromca biblioteki',text:'900 par zgodnych z math.gcd. Euklides i Python w jednej drużynie — Twojej.'}
+     {min:0,name:'Biblioteka wygrywa',text:'Na razie math.gcd prowadzi. Wróć do przykładu z etapu 2, tam widać każdy krok.'},
+     {min:0.5,name:'Tester z ambicjami',text:'Twoje funkcje przechodzą większość testów. Jeszcze zera i duże liczby, i będzie remis z biblioteką.'},
+     {min:0.85,name:'Pogromca biblioteki',text:'900 par zgodnych z math.gcd. Euklides i Python grają w Twojej drużynie.'}
     ]}
    ]}
  ],

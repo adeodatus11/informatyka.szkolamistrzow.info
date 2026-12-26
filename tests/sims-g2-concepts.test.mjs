@@ -148,8 +148,8 @@ test('Wstawianie: porównania i przesunięcia, najlepszy przypadek n−1', () =>
 test('Pytania przewidujące mają klucze zgodne z algorytmami', () => {
   const [p1, c1, call] = S.bubbleQuestions;
   assert.equal(p1.options[p1.correct], '25, 40, 10, 35, 60');
-  assert.equal(Number(c1.options[c1.correct]), 5);
-  assert.equal(Number(call.options[call.correct]), S.bubbleComparisons(6));
+  assert.equal(Number(c1.options[c1.correct]), 4);
+  assert.equal(Number(call.options[call.correct]), S.bubbleComparisons(5));
   const [hand, step2, sorted] = S.insertionQuestions;
   assert.equal(Number(hand.options[hand.correct]), 3);
   assert.equal(step2.options[step2.correct], '20, 40, 50, 10, 30');

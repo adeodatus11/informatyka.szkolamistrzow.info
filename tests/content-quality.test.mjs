@@ -5,11 +5,9 @@ import assert from 'node:assert/strict';
 import {hintProblems,lessonProblems,loadLessons,sharedParagraphs} from '../scripts/content-quality.mjs';
 import {GENERIC_HINT} from '../content/schema.js';
 
-// Lekcje, które czekają na przegląd. Lista ma się tylko skracać: nowej lekcji nie dopisujemy, poprawiamy ją.
-const PENDING=new Set('16 17 18 19 20 21 46 47 48 49 51 52 89'.split(' '));
 const lessons=await loadLessons();
-for(const l of lessons)test(`Lekcja ${l.id}: podpowiedzi, odpowiedzi i język`,{todo:PENDING.has(l.id)&&'czeka na przegląd'},()=>assert.deepEqual(lessonProblems(l).map(p=>`[${p.kind}] ${p.where}: ${p.detail}`),[]));
-test('Wyjaśnienia nie są szablonem powtarzanym w wielu lekcjach',()=>assert.deepEqual(sharedParagraphs(lessons.filter(l=>!PENDING.has(l.id))).map(x=>`${[...x.ids].join(', ')}: ${x.text}`),[]));
+for(const l of lessons)test(`Lekcja ${l.id}: podpowiedzi, odpowiedzi i język`,()=>assert.deepEqual(lessonProblems(l).map(p=>`[${p.kind}] ${p.where}: ${p.detail}`),[]));
+test('Wyjaśnienia nie są szablonem powtarzanym w wielu lekcjach',()=>assert.deepEqual(sharedParagraphs(lessons).map(x=>`${[...x.ids].join(', ')}: ${x.text}`),[]));
 test('Skaner rozpoznaje słabe podpowiedzi',()=>{
  const a={type:'choice',options:['Pętla for','Instrukcja warunkowa if'],correct:[1],explanation:'Warunek wybiera jedną z dwóch dróg programu.'};
  assert.deepEqual(hintProblems('Program ma wybrać jedną z dwóch dróg. Która konstrukcja to potrafi?',a),[]);

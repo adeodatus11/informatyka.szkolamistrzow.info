@@ -4,7 +4,7 @@ import './cipherLab.css';
 import {orderOptions,optionKey} from './optionOrder.js';
 import {ALPHABET,PL_PAIRS,normalize,lettersOnly,letterCount,mod26,caesar,caesarTable,gaderypoluki,GADERY_PAIRS,attempt,taskPoints,
  caesarTasks,caesarTaskCipher,checkCaesarTask,caesarResult,gaderyTasks,checkGaderyTask,gaderyResult,
- encryptWith,validateMessage,matchCipher,allShifts,soloPuzzles,formatTime,duelResult,MIN_LETTERS,
+ encryptWith,validateMessage,matchCipher,allShifts,soloPuzzles,puzzleHint,formatTime,duelResult,MIN_LETTERS,
  crackCipher,crackFreq,PL_FREQ,applyGuess,duplicates,crackProgress,hintLetter,FREE_TIPS,checkPassword,crackResult,CRACK_KEY} from '../../content/sims/cipherLab.js';
 
 const pts=n=>String(n).replace('.',',');
@@ -35,7 +35,7 @@ function useTasks(value,onChange,tasks,check,result){
  const state=value?.tasks||{};
  function save(next){onChange({...next,...result(next)});}
  const setInput=(id,input)=>save({...value,tasks:{...state,[id]:{...state[id],input}}});
- function run(task,input){const prev=state[task.id]||{};if(prev.solved)return;const r=check(task,input);const st={...attempt(prev,r.ok),input:task.kind==='choice'?prev.input:input,pick:task.kind==='choice'?input:prev.pick,msg:{ok:r.ok,text:r.ok?`${(prev.tries||0)===0?'Za pierwszym razem: +2 pkt.':'Poprawione: +1 pkt.'} ${r.message}`:r.message}};save({...value,tasks:{...state,[task.id]:st}});}
+ function run(task,input){const prev=state[task.id]||{};if(prev.solved)return;const r=check(task,input);const empty=task.kind!=='choice'&&!lettersOnly(input);const st=empty?{...prev,input,msg:{ok:false,text:r.message}}:{...attempt(prev,r.ok),input:task.kind==='choice'?prev.input:input,pick:task.kind==='choice'?input:prev.pick,msg:{ok:r.ok,text:r.ok?`${(prev.tries||0)===0?'Za pierwszym razem: +2 pkt.':'Poprawione: +1 pkt.'} ${r.message}`:r.message}};save({...value,tasks:{...state,[task.id]:st}});}
  return {state,setInput,run,save};
 }
 
@@ -107,7 +107,7 @@ function Gadery({value,onChange}){
    {!unlocked&&<p className="cl-lockmsg"><Icon name="lock" size={20}/>Maszyna odblokuje się po zadaniu 1 — najpierw ręcznie, jak na biwaku bez telefonu.</p>}
    <label className="cl-field"><span>Wpisz tekst</span><textarea className="cl-textarea" rows={2} maxLength={120} disabled={!unlocked} value={text} spellCheck={false} onChange={e=>save({...value,machine:e.target.value})}/></label>
    <div className="cl-output" aria-live="polite"><span>Po zamianie par</span><b>{unlocked&&text?gaderypoluki(text):'—'}</b></div>
-   <p className="cl-machine-note small muted">Jest tylko jeden przycisk-mechanizm: zamiana par. Nie ma osobnego „deszyfruj”.</p>
+   <p className="cl-machine-note small muted">Maszyna robi tylko jedno: zamienia litery w parach. Nie ma osobnego przycisku „Deszyfruj”.</p>
   </div>
   <h4 className="cl-h">Zadania</h4>
   <ol className="cl-tasks">{gaderyTasks.map((t,i)=><Task key={t.id} n={i+1} task={t} st={state[t.id]} cipher={t.cipher} disabled={i>0&&!unlocked} onInput={v=>setInput(t.id,v)} onCheck={v=>run(t,v)}/>)}</ol>
@@ -145,16 +145,16 @@ function Duel({data={},value={},onChange}){
  function checkB(){const m=matchCipher(bCipher,b.answer||'');const now=Date.now();
   if(m.ok)setB({match:m,checked:true,msg:{ok:true,text:`Twój tekst pasuje do szyfrogramu (${m.method==='gadery'?'GA-DE-RY-PO-LU-KI':`Cezar, klucz ${m.key}`}). Teraz partner potwierdza, czy to jego wiadomość.`},ms:b.ms||(b.startedAt?now-b.startedAt:0)});
   else setB({fails:(b.fails||0)+1,match:null,checked:true,msg:{ok:false,text:'Ten tekst nie pasuje do szyfrogramu przy żadnym kluczu. Sprawdź literówki albo szukaj dalej strzałkami. Liczba liter musi się zgadzać.'}});}
- function checkS(){const ok=lettersOnly(s.answer)===lettersOnly(puzzle.plain);const st={...s,...attempt(s,ok)};
+ function checkS(){if(!lettersOnly(s.answer)){setS({msg:{ok:false,text:puzzleHint(puzzle,'')}});return;}const ok=lettersOnly(s.answer)===lettersOnly(puzzle.plain);const st={...s,...attempt(s,ok)};
   if(ok){st.done=true;st.ms=s.startedAt?Date.now()-s.startedAt:0;if(s.recTries==null){st.recTries=s.keyTries||0;st.recMs=st.ms;}st.msg={ok:true,text:`Złamane w ${s.keyTries||0} próbach (${formatTime(st.ms)})! Klucz to ${puzzle.key}. ${s.recTries!=null?'Zagadka bonusowa — bez punktów, tylko rekord.':st.solvedAt===1?'+4 pkt.':'+3 pkt.'} Komputer zrobiłby to w ułamek sekundy — 25 kluczy to nic.`};}
-  else st.msg={ok:false,text:'To nie ta wiadomość. Szukaj klucza, przy którym wszystkie słowa mają sens, i przepisz tekst dokładnie.'};
+  else st.msg={ok:false,text:puzzleHint(puzzle,s.answer)};
   save({...value,solo:st});}
  return <Window title={data.soloOnly?'Twój szyfrogram i niezależna zagadka':'Pojedynek: szyfrant i łamacz'} score={res.score} max={res.max}>
   <div className="cl-roles" role="tablist" aria-label="Wybierz rolę">
    {(data.soloOnly?[['A','Twój szyfrogram',`${res.aPts}/2`],['solo','Samodzielna zagadka',`${res.bPts}/4`]]:[['A','Szyfrant (osoba A)',`${res.aPts}/2`],['B','Łamacz (osoba B)',`${res.bPts}/4`],['solo','Gram sam: zagadka',`${res.bPts}/4`]]).map(([id,l,p])=><button type="button" role="tab" key={id} aria-selected={role===id} className={role===id?'is-on':''} onClick={()=>save({...value,role:id})}><b>{l}</b><small>{p} pkt</small></button>)}
   </div>
   {role==='A'&&<div className="cl-panel" role="tabpanel" aria-label="Szyfrant">
-   <p><b>Twoje zadanie:</b> {data.soloOnly?`zaszyfruj własną wiadomość (min. ${MIN_LETTERS} liter), a potem przejdź do niezależnej zagadki.`:`zaszyfruj krótką wiadomość dla partnera (min. ${MIN_LETTERS} liter). Nie zdradzaj klucza! Potem zamieńcie się rolami.`}</p>
+   <p><b>Twoje zadanie:</b> {data.soloOnly?`zaszyfruj własną wiadomość (co najmniej ${MIN_LETTERS} liter). Potem otwórz zakładkę „Samodzielna zagadka”.`:`zaszyfruj krótką wiadomość dla partnera (min. ${MIN_LETTERS} liter). Nie zdradzaj klucza! Potem zamieńcie się rolami.`}</p>
    <div className="cl-seg" role="group" aria-label="Metoda">
     <button type="button" aria-pressed={a.method==='caesar'} disabled={a.locked} onClick={()=>setA({method:'caesar'})}>Cezar</button>
     <button type="button" aria-pressed={a.method==='gadery'} disabled={a.locked} onClick={()=>setA({method:'gadery'})}>GA-DE-RY-PO-LU-KI</button>
@@ -165,7 +165,7 @@ function Duel({data={},value={},onChange}){
    <div className="cl-output cl-output-big"><span>{data.soloOnly?'Twój szyfrogram':'Szyfrogram do podyktowania'}</span><b>{a.text?aCipher:'—'}</b></div>
    <PlNote text={a.text}/>
    {!a.locked?<button type="button" className="btn" disabled={!vm.ok} onClick={()=>setA({locked:true})}>{data.soloOnly?'Zatwierdź własny szyfrogram (+2 pkt)':'Gotowe — przekazuję szyfrogram partnerowi (+2 pkt)'}</button>
-   :<div className="cl-msg is-ok" role="status"><Icon name="check" size={20}/><span>{data.soloOnly?'Szyfrogram gotowy (+2 pkt). Teraz otwórz zakładkę Samodzielna zagadka i rozwiąż inny przypadek z nieznanym kluczem.':'Szyfrogram gotowy (+2 pkt). Przekaż go partnerowi w roli Łamacz.'} <button type="button" className="cl-link" onClick={()=>setA({locked:false})}>Zmień wiadomość</button></span></div>}
+   :<div className="cl-msg is-ok" role="status"><Icon name="check" size={20}/><span>{data.soloOnly?'Szyfrogram gotowy (+2 pkt). Teraz otwórz zakładkę „Samodzielna zagadka” i odczytaj gotowy szyfrogram, nie znając klucza.':'Szyfrogram gotowy (+2 pkt). Przekaż go partnerowi w roli Łamacz.'} <button type="button" className="cl-link" onClick={()=>setA({locked:false})}>Zmień wiadomość</button></span></div>}
   </div>}
   {role==='B'&&<div className="cl-panel" role="tabpanel" aria-label="Łamacz">
    <p><b>Twoje zadanie:</b> przepisz szyfrogram od partnera i złam go bez klucza. Klikaj strzałki — każda to kolejny klucz. Stoper rusza przy pierwszej próbie.</p>
@@ -180,14 +180,14 @@ function Duel({data={},value={},onChange}){
    </>}
   </div>}
   {role==='solo'&&<div className="cl-panel" role="tabpanel" aria-label="Zagadka">
-   <p>Przechwyciłeś szyfrogram zapisany szyfrem Cezara. Klucza nie znasz. Złam go i wpisz treść.</p>
+   <p>To przechwycony szyfrogram. Wiesz tylko, że użyto szyfru Cezara. Klikaj strzałki, aż pojawi się zdanie po polsku, i przepisz je w pole.</p>
    <p className="cl-cipher-line">{puzzle.cipher}</p>
    <Breaker cipher={puzzle.cipher} st={s} set={setS} solvedLabel={`klucz ${puzzle.key}`}/>
    {!s.done?<div className="cl-row"><label className="cl-field cl-grow"><span>Odczytana wiadomość</span><input className="cl-input cl-input-wide" value={s.answer||''} autoComplete="off" spellCheck={false} maxLength={100} onChange={e=>setS({answer:e.target.value})} onKeyDown={e=>{if(e.key==='Enter')checkS();}}/></label><button type="button" className="btn" onClick={checkS}>Sprawdź</button></div>
    :<button type="button" className="btn secondary cl-small" onClick={()=>setS({puzzle:(s.puzzle||0)+1,key:0,mode:'caesar',keyTries:0,startedAt:null,done:false,answer:'',msg:null,all:false})}>Następna zagadka (na rekord czasu, bez punktów)</button>}
    <Msg m={s.msg}/>
   </div>}
-  <p className="small muted">Punkty: własny szyfrogram 2 pkt + rozwiązanie zagadki 4 pkt (3 pkt po pomyłce). Obie części wykonujesz samodzielnie.</p>
+  <p className="small muted">Punkty: własny szyfrogram 2 pkt + rozwiązanie zagadki 4 pkt (3 pkt po pomyłce).</p>
  </Window>;
 }
 
@@ -203,7 +203,7 @@ function Crack({value={},onChange}){
  const cells=applyGuess(crackCipher,guess);const words=[];let cur=[];cells.forEach((c,i)=>{if(c.ch===' '){words.push(cur);cur=[];}else cur.push({...c,i});});words.push(cur);
  const maxPct=Math.max(crackFreq[0].pct,PL_FREQ[0][1]);
  return <Window title="Łamacz szyfrów · analiza częstości" score={res.score} max={res.max} sub={<span className="cl-sub">przypisane litery: {prog.assigned}/{prog.total}</span>}>
-  <p>Przechwycona wiadomość. Każda litera zastąpiona <b>zawsze tą samą</b> inną literą — ale nie przesunięciem, tylko dowolnie. 25 kluczy już nie wystarczy: możliwych kluczy jest 26! ≈ 4 · 10²⁶, więcej niż ziaren piasku na Ziemi. Pomoże statystyka.</p>
+  <p>Przechwycona wiadomość. Każda litera zastąpiona <b>zawsze tą samą</b> inną literą — ale nie przesunięciem, tylko dowolnie. Sprawdzenie 25 kluczy nic nie da. Możliwych kluczy jest ok. 4 · 10²⁶ (czwórka i 26 zer), więcej niż ziaren piasku na Ziemi. Pomoże liczenie liter.</p>
   <div className="cl-crypto" aria-label="Szyfrogram z Twoimi przypisaniami">
    {words.map((w,wi)=><span className="cl-word" key={wi}>{w.map(c=>c.letter?<span key={c.i} className={`cl-cell ${c.plain?'is-set':''} ${focus===c.ch?'is-focus':''} ${dupSet.has(c.ch)?'is-dup':''}`} onClick={()=>{setFocus(c.ch);document.getElementById(`cl-sel-${c.ch}`)?.focus();}}><small>{c.ch}</small><b>{c.plain||'_'}</b></span>:<span key={c.i} className="cl-cell cl-punct"><small>&nbsp;</small><b>{c.ch}</b></span>)}</span>)}
   </div>
@@ -225,7 +225,7 @@ function Crack({value={},onChange}){
     <p className="small muted">Zestawienia z korpusów tekstów; ą liczone jako a, ę jako e, ż i ź jako z itd. W krótkim tekście kolejność może się trochę różnić.</p>
    </aside>
   </div>
-  {Object.keys(dup).length>0&&<div className="cl-msg is-retry" role="status"><Icon name="warning" size={20}/><span>Konflikt: {Object.entries(dup).map(([p,cs])=>`${p} przypisane do ${cs.join(' i ')}`).join('; ')}. W szyfrze podstawieniowym każda litera ma jeden zamiennik — jedno z przypisań jest błędne.</span></div>}
+  {Object.keys(dup).length>0&&<div className="cl-msg is-retry" role="status"><Icon name="warning" size={20}/><span>Konflikt: {Object.entries(dup).map(([p,cs])=>`${p} przypisane do ${cs.join(' i ')}`).join('; ')}. W szyfrze podstawieniowym każda litera ma jeden zamiennik — jedno z przypisań jest błędne. Zostaw to, które tworzy w tekście prawdziwe słowa.</span></div>}
   <div className="cl-tips">
    <h4 className="cl-h">Podpowiedzi</h4>
    <ol>{FREE_TIPS.slice(0,tips).map(t=><li key={t}>{t}</li>)}</ol>

@@ -4,7 +4,7 @@ import './sortLab.css';
 import {shuffled} from '../../content/shuffle.js';
 import {orderOptions,optionKey} from './optionOrder.js';
 import {isSorted,bubbleTrace,insertionTrace,WORKED,attempt,taskPoints,bubbleQuestions,insertionQuestions,raceQuestions,bubbleResult,insertionResult,raceResult,
- RACE_SIZES,RACE_KINDS,raceRun,fmtNum,humanTime,MANUAL_ROUNDS,CARD_IDS,orderValues,startOrder,roundBench,swapAdjacent,compareCards,CHECK_COST,roundScore,manualResult,
+ RACE_SIZES,RACE_KINDS,raceRun,fmtNum,humanTime,MANUAL_ROUNDS,CARD_IDS,orderValues,startOrder,roundBench,swapAdjacent,compareCards,CHECK_COST,checkHint,roundScore,manualResult,
  PSEUDO_STEPS,PSEUDO_SHUFFLED,checkPseudo,pseudoResult} from '../../content/sims/sortLab.js';
 
 const pts=n=>String(n).replace('.',',');
@@ -100,8 +100,8 @@ function Manual({value={},onChange}){
  function toggle(id){if(st.sorted)return;setFlash(null);setSel(s=>s.includes(id)?s.filter(x=>x!==id):[...s.slice(-1),id]);}
  const pos=sel.map(id=>order.indexOf(id)).sort((a,b)=>a-b);const adjacent=sel.length===2&&pos[1]-pos[0]===1;
  function doSwap(){if(!adjacent)return;const o=swapAdjacent(order,pos[0],pos[1]);const sorted=!round.hidden&&isSorted(orderValues(round,o));save({order:o,swaps:(st.swaps||0)+1,sorted,log:st.log});setFlash({type:'swap',text:`Zamiana ${order[pos[0]]} ↔ ${order[pos[1]]}.`});if(sorted)setSel([]);}
- function doCompare(){if(sel.length!==2)return;const [a,b]=[order[pos[0]],order[pos[1]]];const r=compareCards(round,a,b);const entry=`${a} ${r} ${b}`;save({comparisons:(st.comparisons||0)+1,log:[entry,...(st.log||[])].slice(0,12)});setFlash({type:'cmp',text:`Waga mówi: ${a} ${r==='<'?'jest lżejsza niż':'jest cięższa niż'} ${b}  (${entry}).`});}
- function doCheck(){const ok=isSorted(vals);if(ok){save({sorted:true});setSel([]);setFlash(null);}else{save({comparisons:(st.comparisons||0)+CHECK_COST,checks:(st.checks||0)+1});setFlash({type:'bad',text:`Jeszcze nie posortowane. Sprawdzenie całej listy kosztowało ${CHECK_COST} porównań (tyle jest par sąsiadów).`});}}
+ function doCompare(){if(sel.length!==2)return;const [a,b]=[order[pos[0]],order[pos[1]]];const r=compareCards(round,a,b);const entry=`${a} ${r} ${b}`;save({comparisons:(st.comparisons||0)+1,log:[entry,...(st.log||[])].slice(0,28)});setFlash({type:'cmp',text:`Waga mówi: ${a} ${r==='<'?'jest lżejsza niż':'jest cięższa niż'} ${b}  (${entry}).`});}
+ function doCheck(){const ok=isSorted(vals);if(ok){save({sorted:true});setSel([]);setFlash(null);}else{save({comparisons:(st.comparisons||0)+CHECK_COST,checks:(st.checks||0)+1});setFlash({type:'bad',text:`Karty nie są jeszcze ułożone rosnąco. ${checkHint(order,st.log)} To sprawdzenie kosztowało ${CHECK_COST} porównań, bo tyle jest par sąsiadów.`});}}
  function reset(){save({order:startOrder(round),swaps:0,comparisons:0,log:[],checks:0,sorted:false});setSel([]);setFlash(null);}
  const r1done=!!rounds.open?.sorted;
  return <Window title="Pokonaj algorytm · 8 kart" score={res.score} max={res.max}>
@@ -109,7 +109,7 @@ function Manual({value={},onChange}){
    {MANUAL_ROUNDS.map((r,i)=>{const s=rounds[r.id]||{};const locked=i===1&&!r1done;return <button type="button" role="tab" key={r.id} aria-selected={cur===r.id} disabled={locked} className={cur===r.id?'is-on':''} onClick={()=>{setSel([]);setFlash(null);onChange({...value,round:r.id,...manualResult(value)});}}>
     <b>{locked&&<Icon name="lock" size={15}/>}{r.title}</b><small>{s.sorted?`✓ ${roundScore(r,s)}/3 pkt`:locked?'odblokujesz po rundzie 1':'0/3 pkt'}</small></button>;})}
   </div>
-  <p className="sl-goal">{round.hidden?<><b>Cel:</b> posortuj rosnąco karty, których <b>nie widzisz</b> — jak komputer. „Porównaj” działa jak waga: pokazuje, która z dwóch kart jest większa. Bąbelkowe potrzebuje tu <b>{bench.bubble.comparisons}</b> porównań. Zrób mniej, a pokonasz algorytm (+1 pkt).</>:<><b>Cel:</b> ułóż karty rosnąco (od najmniejszej). Zaznacz dwie <b>sąsiednie</b> karty i kliknij „Zamień”. Za ułożenie 2 pkt, za najmniejszą możliwą liczbę zamian +1 pkt.</>}</p>
+  <p className="sl-goal">{round.hidden?<><b>Cel:</b> posortuj rosnąco karty, których <b>nie widzisz</b> — jak komputer. „Porównaj” działa jak waga: cięższa karta ma większą liczbę. Bąbelkowe potrzebuje tu <b>{bench.bubble.comparisons}</b> porównań. Zrób mniej, a pokonasz algorytm (+1 pkt).</>:<><b>Cel:</b> ułóż karty rosnąco (od najmniejszej). Zaznacz dwie <b>sąsiednie</b> karty i kliknij „Zamień sąsiednie”. Za ułożenie 2 pkt, za najmniejszą możliwą liczbę zamian +1 pkt.</>}</p>
   <div className="sl-hud"><span>Zamiany: <b>{st.swaps||0}</b></span>{round.hidden&&<span>Porównania: <b>{st.comparisons||0}</b> <small className="muted">(bąbelkowe: {bench.bubble.comparisons})</small></span>}{!round.hidden&&<span className="muted small">porównujesz wzrokiem — nie liczymy</span>}</div>
   <div className="sl-cards" role="group" aria-label="Karty — wybierz dwie">
    {order.map((id,i)=>{const v=round.values[CARD_IDS.indexOf(id)];const show=!round.hidden||st.sorted;const on=sel.includes(id);
@@ -123,7 +123,7 @@ function Manual({value={},onChange}){
    {round.hidden&&<button type="button" className="btn secondary" onClick={doCheck}><Icon name="check" size={18}/>Gotowe — sprawdź</button>}
    <button type="button" className="btn secondary sl-small" onClick={reset}><Icon name="reset" size={18}/>Od nowa</button>
   </div>}
-  {!st.sorted&&<p className="small muted" aria-live="polite">{sel.length===0?'Wybierz dwie karty.':sel.length===1?`Wybrana karta ${sel[0]}. Wybierz drugą.`:adjacent?`Wybrane: ${sel.join(' i ')} — sąsiednie.`:`Wybrane: ${sel.join(' i ')} — nie są sąsiednie, więc możesz je tylko porównać.`}</p>}
+  {!st.sorted&&<p className="small muted" aria-live="polite">{sel.length===0?'Wybierz dwie karty.':sel.length===1?`Wybrana karta ${sel[0]}. Wybierz drugą.`:adjacent?`Wybrane: ${sel.join(' i ')} — sąsiednie.`:`Wybrane: ${sel.join(' i ')} — nie stoją obok siebie. ${round.hidden?'Możesz je tylko porównać.':'Zamienić da się tylko sąsiadów: odznacz jedną i wybierz kartę obok drugiej.'}`}</p>}
   {flash&&<div className={`sl-flash is-${flash.type}`} role="status">{flash.text}</div>}
   {round.hidden&&!st.sorted&&(st.log||[]).length>0&&<div className="sl-log"><b>Twoje notatki z wagi:</b> {(st.log||[]).map((l,i)=><code key={i}>{l}</code>)}</div>}
   {st.sorted&&<Verdict round={round} st={st} bench={bench}/>}
