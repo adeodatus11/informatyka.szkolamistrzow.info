@@ -27,8 +27,8 @@ function Divisors({v, shown, done}) {
       {next && <li className="is-now"><b>{next.d}</b><span>?</span></li>}
     </ol>
     {next ? <p className="nl-note">Kandydat {next.d}: {next.d} · {next.d} = {next.d * next.d} ≤ {n}, więc sprawdzamy.</p>
-      : <p className="nl-note">{steps.at(-1)?.divides ? `Znaleziony dzielnik: ${steps.at(-1).d}.` : `Następny kandydat ${steps.at(-1).d + 1}: ${steps.at(-1).d + 1} · ${steps.at(-1).d + 1} = ${(steps.at(-1).d + 1) ** 2} > ${n} — koniec sprawdzania.`}</p>}
-    <p className="nl-counter">Sprawdzone dzielniki: <b>{shown}</b>{done && <> · zamiast <b>{n - 2}</b> „na piechotę”</>}</p>
+      : <p className="nl-note">{steps.at(-1)?.divides ? `Znaleziony dzielnik: ${steps.at(-1).d}.` : `Następny kandydat ${steps.at(-1).d + 1}: ${steps.at(-1).d + 1} · ${steps.at(-1).d + 1} = ${(steps.at(-1).d + 1) ** 2} > ${n}, więc koniec sprawdzania.`}</p>}
+    <p className="nl-counter">Sprawdzone dzielniki: <b>{shown}</b>{done && <> · zamiast <b>{n - 2}</b></>}</p>
   </div>;
 }
 function Pairs({v}) {
@@ -95,7 +95,7 @@ function Timeline({v, shown, done}) {
   return <div className="nl-vis">
     <p className="nl-note small">Wielokrotności ({unit}), od 0:</p>
     {row(a, `co ${a}`)}{row(b, `co ${b}`)}
-    {reveal && <p className="nl-counter">Wspólne: <b>{l}</b>, {2 * l <= limit ? <b>{2 * l}</b> : null}{2 * l <= limit ? '… ' : ''}— co NWW = {l} {unit}</p>}
+    {reveal && <p className="nl-counter">Wspólne: <b>{l}</b>, {2 * l <= limit ? <b>{2 * l}</b> : null}{2 * l <= limit ? '… ' : ''}(co {l} {unit})</p>}
   </div>;
 }
 function Race({v}) {
@@ -129,7 +129,7 @@ function Race({v}) {
       <tbody>{rows.slice(1).map(r => <tr key={`${r.a}-${r.b}`}><td>{fmt(r.a)}, {fmt(r.b)}</td><td>{fmt(r.sub)}</td><td>{fmt(r.mod)}</td></tr>)}</tbody></table>}
   </div>;
 }
-function Bar({f, label, tone = 'a', sub}) {
+function Bar({f, label, tone = 'a', sub, hide}) {
   const [l, m] = f;
   const wholes = Math.max(1, Math.ceil(Math.abs(l) / m));
   const k = sub && sub % m === 0 ? sub / m : 1;
@@ -140,39 +140,41 @@ function Bar({f, label, tone = 'a', sub}) {
         {Array.from({length: m * k}, (_, i) => <i key={i} className={`${w * m * k + i < l * k ? `is-on t-${tone}` : ''} ${(i + 1) % k === 0 ? 'is-major' : ''}`}/>)}
       </span>)}
     </span>
-    <Frac f={k > 1 ? [l * k, m * k] : f} className="nl-bar-frac"/>
+    {hide ? <b className="nl-bar-frac">?</b> : <Frac f={k > 1 ? [l * k, m * k] : f} className="nl-bar-frac"/>}
   </div>;
 }
-function Bars({v, shown, done, wrong}) {
+function Bars({v, shown, done, wrong, step}) {
   const common = shown > 0 && v.common ? v.common : null;
   return <div className="nl-vis nl-bars">
     {v.items.map((f, i) => <React.Fragment key={i}>
       {i > 0 && v.op && <p className="nl-op" aria-hidden="true">{v.op}</p>}
-      <Bar f={f} label={v.labels?.[i] || (i === 0 ? 'pierwszy' : 'drugi')} tone={i ? 'b' : 'a'} sub={common}/>
+      <Bar f={f} label={v.labels?.[i] || (i === 0 ? 'pierwszy' : 'drugi')} tone={i ? 'b' : 'a'} sub={common} hide={step < (v.hideUntil?.[i] || 0)}/>
     </React.Fragment>)}
     {wrong && v.op === '+' && <><p className="nl-op" aria-hidden="true">≠</p><Bar f={wrong} label="Twoja odpowiedź" tone="bad"/></>}
     {done && <><p className="nl-op" aria-hidden="true">=</p><Bar f={v.result} label="wynik" tone="ok"/></>}
   </div>;
 }
-function Ratio({v, shown}) {
+/** hideUntil: do tego kroku liczby części są zasłonięte, bo uczeń dopiero ma je policzyć. */
+function Ratio({v, shown, step}) {
   const total = v.parts.reduce((s, p) => s + p.n, 0);
+  const hide = step < (v.hideUntil || 0);
   return <div className="nl-vis">
-    <div className="nl-ratio" role="img" aria-label={v.parts.map(p => `${p.label}: ${p.n} ${p.n === 1 ? 'część' : 'części'}`).join(', ')}>
-      {v.parts.map((p, i) => <span key={i} style={{flexGrow: p.n}} className={`t-${i ? 'b' : 'a'}`}><b>{p.n}</b> {p.label}</span>)}
+    <div className="nl-ratio" role="img" aria-label={v.parts.map(p => hide ? `${p.label}: ? części` : `${p.label}: ${p.n} ${p.n === 1 ? 'część' : 'części'}`).join(', ')}>
+      {v.parts.map((p, i) => <span key={i} style={{flexGrow: p.n}} className={`t-${i ? 'b' : 'a'}`}><b>{hide ? '?' : p.n}</b> {p.label}</span>)}
     </div>
     <p className="nl-counter">Wszystkich części: {shown > 0 ? <b>{total}</b> : <b>?</b>}{shown > 0 && <> · {v.parts[0].label} to <Frac f={[v.parts[0].n, total]}/> całości</>}</p>
   </div>;
 }
 function Visual({task, st}) {
-  const v = task.visual, shown = shownAlgo(task, st), done = !!st?.done;
+  const v = task.visual, shown = shownAlgo(task, st), done = !!st?.done, step = st?.step || 0;
   if (v.kind === 'divisors') return <Divisors v={v} shown={shown} done={done}/>;
   if (v.kind === 'pairs') return <Pairs v={v}/>;
   if (v.kind === 'factor') return <Factor v={v} shown={shown}/>;
   if (v.kind === 'rect') return <Rect v={v} shown={shown} done={done}/>;
   if (v.kind === 'timeline') return <Timeline v={v} shown={shown} done={done}/>;
   if (v.kind === 'race') return <Race v={v}/>;
-  if (v.kind === 'bars') return <Bars v={v} shown={shown} done={done} wrong={st?.wrongFrac}/>;
-  if (v.kind === 'ratio') return <Ratio v={v} shown={shown}/>;
+  if (v.kind === 'bars') return <Bars v={v} shown={shown} done={done} wrong={st?.wrongFrac} step={step}/>;
+  if (v.kind === 'ratio') return <Ratio v={v} shown={shown} step={step}/>;
   return null;
 }
 
@@ -236,7 +238,7 @@ function Task({task, st, onAnswer, onNext, hasNext}) {
         </ol>}
         {step && <StepInput key={`${task.id}-${i}`} task={task} step={step} idx={i} focusRef={focusRef} onAnswer={x => { wantFocus.current = true; onAnswer(x); }}/>}
         {fb && <div className={`nl-fb ${fb.ok ? 'is-ok' : 'is-retry'}`} role="status"><Icon name={fb.ok ? 'check' : 'warning'} size={18}/><span>{fb.ok ? '' : fb.invalid || fb.near ? '' : 'Jeszcze nie. '}{fb.text}</span></div>}
-        {st?.done && <div className="nl-done" role="status"><Icon name="trophy" size={20}/><span>Zadanie zrobione: {pts(taskScore(task, st))}/{task.points} pkt{st.errors ? ` (pomyłki: ${st.errors})` : ' — bez pomyłki!'}</span>
+        {st?.done && <div className="nl-done" role="status"><Icon name="trophy" size={20}/><span>Zadanie zrobione: {pts(taskScore(task, st))}/{task.points} pkt{st.errors ? ` (pomyłki: ${st.errors})` : ', bez pomyłki!'}</span>
           {hasNext && <button type="button" className="btn nl-small" onClick={onNext}>Następne zadanie<Icon name="right" size={16}/></button>}</div>}
       </div>
     </div>

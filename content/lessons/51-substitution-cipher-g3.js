@@ -5,7 +5,7 @@
 import base from './16-substitution-cipher.js';
 import {choice} from '../schema.js';
 
-const recall = choice('l51-r1','Powtórka z wyszukiwania wzorca: ile wystąpień „aa” w tekście „aaaa” znajdzie Twoja funkcja znajdz_wszystkie (metoda naiwna)?',['3 — na pozycjach 0, 1 i 2','2 — tyle, ile podaje "aaaa".count("aa")','1','4'],[0],'Algorytm naiwny sprawdza każde okno i po trafieniu przesuwa wzorzec o 1, więc znajduje też wystąpienia nakładające się. count liczy tylko rozłączne (2). Dziś też będziemy szukać wzorców — w szyfrogramach.','Ile okien ma tekst 4-znakowy dla wzorca 2-znakowego i w których pasuje „aa”?');
+const recall = choice('l51-r1','Powtórka z wyszukiwania wzorca: ile wystąpień „aa” w tekście „aaaa” znajdzie Twoja funkcja znajdz_wszystkie (metoda naiwna)?',['3 — na pozycjach 0, 1 i 2','2 — tyle, ile podaje "aaaa".count("aa")','1','4'],[0],'Algorytm naiwny sprawdza każde okno i po trafieniu przesuwa wzorzec o 1, więc znajduje też wystąpienia nakładające się. count liczy tylko rozłączne (2). Dziś też będziemy szukać wzorców — w szyfrogramach.','Przesuwaj „aa” po tekście „aaaa” o jedną literę. Za każdym razem sprawdź, czy pasuje, i policz trafienia.');
 
 const fixNotes = s => typeof s === 'string' ? s
  .replace('Ustal pary i role.', 'Domyślnie każdy gra sam (zakładki „Szyfrant” i „Gram sam: zagadka” dają komplet punktów). Kto chce, może zagrać w parze z sąsiadem — bez przydzielania ról na siłę.')
@@ -35,7 +35,6 @@ const lessonForSolo = {
   methods:base.format.methods.filter(m=>!/kooperacyjne/.test(m.url)).concat([{name:'Feedback prowadzący do poprawy',url:'https://metodyka.covepolska.pl/metoda-feedback-poprawa.html'}]),
   grouping:'Domyślnie samodzielnie, każdy na swoim komputerze. Pojedynek szyfrant–łamacz w parze to opcja (kto chce, gra z sąsiadem); tryb „Gram sam” daje te same punkty. Bez przydzielania ról na siłę.'
  },
- exitTicket:base.exitTicket.replace('Na lekcji 17 napiszesz szyfrator Cezara w Pythonie.', 'Na następnej lekcji napiszesz szyfrator Cezara w Pythonie.'),
  sections
 };
 import {normalizeLessonReferences} from '../lesson-references.js';

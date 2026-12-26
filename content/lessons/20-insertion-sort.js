@@ -87,9 +87,10 @@ const referencedLesson = {
   {id:'cards',label:'Karty',title:'Wstawianie krok po kroku',grouping:'class',
    intro:'Prześledź sortowanie listy [7, 3, 5, 1]. Zmienna karta to karta wzięta do ręki, i wskazuje jej pozycję, a j cofa się w lewo, przesuwając większe karty. Przejdź kroki i odpowiedz na pytania.',
    reading:{title:'Jak działa wstawianie?',paragraphs:[
-    'Lewa część listy jest zawsze posortowana (na początku to tylko pierwsza karta). W każdym obrocie pętli for bierzemy kolejną kartę: karta = lista[i]. Pętla while przesuwa w prawo wszystkie większe karty z lewej części, a potem wkładamy kartę w powstałą lukę: lista[j + 1] = karta.',
-    'Pętla while ma dwa warunki połączone słowem and: j >= 0 (nie wychodzimy przed początek listy) i lista[j] > karta (karta po lewej jest większa). Gdy którykolwiek przestaje być prawdziwy, pętla się kończy. Ważne: w środku j -= 1, inaczej pętla nigdy by się nie skończyła.'
-   ],example:{question:'Przykład rozwiązany: wstaw 2 do posortowanej części [1, 4, 6].',answer:'Porównaj 2 z 6 — większe, przesuń. Z 4 — większe, przesuń. Z 1 — mniejsze, stop. Wstaw 2 za 1: [1, 2, 4, 6]. Dwa przesunięcia.'}},
+    'Lewa część listy to karty w ręce, zawsze posortowane. Na początku jest tam tylko pierwsza karta. Dlatego pętla for zaczyna od drugiej: range(1, 4) daje 1, 2 i 3. W każdym obrocie bierzesz kolejną kartę: karta = lista[i].',
+    'Pętla while powtarza wcięte linie, dopóki warunek jest prawdziwy. Tu warunek ma dwie części połączone słowem and, więc obie muszą być prawdziwe: j >= 0 oraz lista[j] > karta. Każdy obrót przesuwa większą kartę o jedno miejsce w prawo.',
+    'Zapis j -= 1 zmniejsza j o 1: gdy j = 2, po tej linii j = 1. Następny obrót sprawdza więc kartę bardziej w lewo. Po pętli wkładasz kartę w lukę: lista[j + 1] = karta.'
+   ],example:{question:'Przykład rozwiązany: wstaw 2 do posortowanej części [1, 4, 6].',answer:'6 jest większe od 2, więc przesuń. 4 też jest większe, przesuń. 1 jest mniejsze, więc stop. Wstaw 2 za 1: [1, 2, 4, 6]. Dwa przesunięcia.'}},
    ...note(8,'Na projektorze przejdź pierwszy obrót (wstawienie 3) i mów na głos: „biorę 3 do ręki, 7 jest większe, przesuwam je w prawo, j = −1, koniec, wkładam 3 na początek”. Pokaż na liście niebieskie pola i oraz j. Potem uczniowie przechodzą sami i odpowiadają na pytania. Wróć do analogii z kartami, gdy ktoś się zgubi.','Dlaczego przez chwilę lista wygląda jak [7, 7, 5, 1] — czy karta 3 zniknęła?','Nie — 3 jest zapamiętana w zmiennej karta („w ręce”). 7 zostało skopiowane w prawo, a luka zostanie wypełniona trójką.','Uczniowie myślą, że wstawianie zamienia sąsiadów jak bąbelkowe. Tu karty są przesuwane (kopiowane w prawo), a wstawiona karta trafia na miejsce jeden raz.','Zmień listę na [1, 2, 3, 4] i policz, ile razy wykona się przesunięcie (0 — lista już posortowana).'),
    activities:[
     {type:'pythonLab',id:'ci-trace',mode:'trace',points:0,file:'karty.py',title:'Wstawianie kart [7, 3, 5, 1]',
@@ -99,7 +100,7 @@ const referencedLesson = {
      questions:[
       {q:'Jak wygląda lista po wstawieniu karty 3 (koniec obrotu dla i = 1)?',options:['`[3, 7, 5, 1]`','`[7, 3, 5, 1]`','`[3, 5, 7, 1]`','`[1, 3, 5, 7]`'],correct:[0],explain:'3 jest mniejsze od 7, więc 7 przesuwa się w prawo, a 3 trafia na początek: [3, 7, 5, 1]. Reszta listy jeszcze czeka.',hint:'Idź krokami, aż i zmieni się na 2 — wtedy spójrz na listę.'},
       {q:'Ile razy wykona się przesunięcie karty[j + 1] = karty[j] przy wstawianiu ostatniej karty (1)?',answer:'3',inputLabel:'Liczba przesunięć',explain:'1 jest mniejsze od 7, 5 i 3 — wszystkie trzy przesuwają się w prawo, a 1 trafia na początek.',hint:'Najmniejsza karta musi przejść na sam początek. Ile kart stoi przed nią?'},
-      {q:'Po co w warunku while jest j >= 0?',options:['Żeby nie wyjść przed początek listy, gdy wstawiana karta jest najmniejsza','Żeby program działał szybciej','Żeby sortować malejąco','Nie jest potrzebny — bez niego działa tak samo'],correct:[0],explain:'Gdy wstawiamy najmniejszą kartę, j schodzi do −1. W Pythonie karty[-1] to ostatni element listy — bez tego warunku program porównywałby kartę z końcem listy i psuł wynik.',hint:'Jaką wartość ma j po przesunięciu wszystkich kart przy wstawianiu 1?'}
+      {q:'Po co w warunku while jest j >= 0?',options:['Żeby pętla stanęła, gdy po lewej nie ma już kart','Żeby program ominął część kart i działał szybciej','Żeby karty ułożyły się od największej do najmniejszej','Do niczego, bez niego wynik byłby taki sam'],correct:[0],explain:'Gdy wstawiamy najmniejszą kartę, j schodzi do −1. W Pythonie karty[-1] to ostatni element listy — bez tego warunku program porównywałby kartę z końcem listy i psuł wynik.',hint:'Jaką wartość ma j po przesunięciu wszystkich kart przy wstawianiu 1?'}
      ]}
    ]},
   {id:'parsons',label:'Układanka',title:'Ułóż sortowanie przez wstawianie',grouping:'solo',
@@ -123,12 +124,12 @@ const referencedLesson = {
    intro:'Trzy wersje programu, każda z jednym błędem, jaki robi prawie każdy programista. Uruchom, przeczytaj testy i komunikaty, znajdź błąd i popraw jedną linię. Kolejny poziom odblokuje się po naprawieniu poprzedniego.',
    reading:{title:'Jak szukać błędu?',paragraphs:[
     'Najpierw uruchom i porównaj wynik z oczekiwanym. Test mówi, dla jakich danych program się myli — wybierz najkrótszy nieudany test i policz go w pamięci (albo na kartce), linia po linii.',
-    'Pętla nieskończona to program, który nigdy się nie kończy — najczęściej w while zmienna z warunku się nie zmienia. Tu środowisko zatrzyma program po 3 sekundach. W prawdziwej aplikacji taki błąd zawiesza program albo „zjada” baterię telefonu.'
+    'Pętla nieskończona to pętla, której warunek jest ciągle prawdziwy, więc nigdy się nie kończy. Tu środowisko zatrzyma program po 3 sekundach. W prawdziwej aplikacji taki błąd zawiesza program albo „zjada” baterię telefonu.'
    ]},
-   ...note(12,'Mastery learning z feedbackiem: uczniowie pracują w swoim tempie, poziomy odblokowują się po kolei. Po ok. 5 minutach zatrzymaj klasę przy błędzie 2 (pętla nieskończona): „co się stało, gdy kliknęliście Uruchom?” — zbierz wniosek, że while bez zmiany j się nie kończy. Szybsi uczniowie pomagają innym tylko pytaniami („jaką wartość ma j w tej chwili?”).','Który z trzech błędów był najtrudniejszy do znalezienia i jak go znalazłeś?','Zwykle błąd 1 (j > 0) — program działa prawie dobrze, psuje się tylko wtedy, gdy karta ma trafić na sam początek listy. Pomaga test z liczbą, która musi przejść na początek.','Poprawianie kilku linii naraz „na chybił trafił”, zamiast jednej. Dopisanie j -= 1 poza pętlą while (nadal pętla nieskończona).','Poproś szybkich uczniów, żeby zasiali w kodzie własny błąd i dali go sąsiadowi do znalezienia.'),
+   ...note(12,'Mastery learning z feedbackiem: uczniowie pracują w swoim tempie, poziomy odblokowują się po kolei. Po ok. 5 minutach zatrzymaj klasę przy błędzie 2 (pętla nieskończona): „co się stało, gdy kliknęliście Uruchom?” — zbierz wniosek, że while bez zmiany j się nie kończy. Szybsi uczniowie pomagają innym tylko pytaniami („jaką wartość ma j w tej chwili?”).','Który z trzech błędów był najtrudniejszy do znalezienia i jak go znalazłeś?','Zwykle błąd 1 (j > 0) — program działa prawie dobrze, psuje się tylko wtedy, gdy karta ma trafić na sam początek listy. Pomaga test z liczbą, która musi przejść na początek.','Poprawianie kilku linii naraz „na chybił trafił”, zamiast jednej. Dopisanie j -= 1 poza pętlą while (nadal pętla nieskończona).','Poproś szybkich uczniów, żeby wprowadzili do działającego kodu własny błąd i sprawdzili, który test go wykryje.'),
    activities:[
     {type:'pythonLab',id:'ci-bug1',mode:'code',points:3,file:'bug1.py',title:'Błąd 1: najmniejsza liczba nie chce na początek',
-     prompt:'Program sortuje prawie dobrze, ale nie zawsze. Uruchom go i porównaj wynik z komentarzem. Który warunek blokuje przesunięcie na sam początek listy?',
+     prompt:'Program sortuje prawie dobrze, ale nie zawsze. Uruchom go i porównaj wynik z komentarzem. Który warunek blokuje przesunięcie na sam początek listy? Popraw jedną linię.',
      starter:bug('while j >= 0','while j > 0')+'\n\nprint(wstawianie([3, 1, 2]))    # powinno być [1, 2, 3]\n',
      solution:WSTAWIANIE+'\n\nprint(wstawianie([3, 1, 2]))    # powinno być [1, 2, 3]\n',
      tests:[
@@ -139,7 +140,7 @@ const referencedLesson = {
      ],
      hints:['Najprostszy nieudany test: [2, 1]. Dla i = 1 zmienna j = 0. Czy warunek while jest wtedy spełniony?','Pierwszy element listy ma indeks 0. Warunek musi dopuszczać j równe 0.','Popraw `while j > 0` na `while j >= 0`.']},
     {type:'pythonLab',id:'ci-bug2',mode:'code',points:3,file:'bug2.py',title:'Błąd 2: program się zawiesza',loops:true,requires:'ci-bug1',requiresTitle:'Błąd 1',
-     prompt:'Uruchom program. Nie działa w nieskończoność tylko dlatego, że środowisko zatrzyma go po 3 sekundach. Dlaczego pętla while nigdy się nie kończy?',
+     prompt:'Uruchom program. Środowisko zatrzyma go po 3 sekundach, bo pętla while nigdy się nie kończy. Brakuje w niej jednej linii. Dopisz ją.',
      starter:bug('            j -= 1\n','')+'\n\nprint(wstawianie([4, 2, 3]))    # powinno być [2, 3, 4]\n',
      solution:WSTAWIANIE+'\n\nprint(wstawianie([4, 2, 3]))    # powinno być [2, 3, 4]\n',
      tests:[
@@ -149,10 +150,10 @@ const referencedLesson = {
      ],
      hints:['W warunku while są j i lista[j]. Czy któraś z tych rzeczy zmienia się w środku pętli?','Po przesunięciu karty trzeba cofnąć się o jedno miejsce w lewo.','Pod linią `lista[j + 1] = lista[j]`, z tym samym wcięciem, dopisz `j -= 1`.'],
      questions:[
-      {q:'Dlaczego program się zawiesił?',options:['Zmienna j się nie zmieniała, więc warunek while był zawsze prawdziwy','Lista była za długa dla Pythona','Komputer był za wolny','Zabrakło return na końcu funkcji'],correct:[0],explain:'Warunek while sprawdza j i lista[j]. Skoro j stało w miejscu, a lista[j] zostawało większe od karty, pętla kręciła się bez końca.',hint:'Co musi się zmieniać, żeby warunek pętli kiedyś stał się fałszywy?'}
+      {q:'Dlaczego program się zawiesił?',options:['Zmienna j stała w miejscu, więc warunek był wciąż prawdziwy','Lista była za długa i Python nie zdążył jej posortować','Komputer był za wolny na pętlę w środku drugiej pętli','Zabrakło return na końcu funkcji, więc nie było wyniku'],correct:[0],explain:'Warunek while sprawdza j i lista[j]. Skoro j stało w miejscu, a lista[j] zostawało większe od karty, pętla kręciła się bez końca.',hint:'Co musi się zmieniać, żeby warunek pętli kiedyś stał się fałszywy?'}
      ]},
     {type:'pythonLab',id:'ci-bug3',mode:'code',points:3,file:'bug3.py',title:'Błąd 3: karta ląduje w złym miejscu',requires:'ci-bug2',requiresTitle:'Błąd 2',
-     prompt:'Tym razem program kończy się szybko, ale wynik jest dziwny — niektóre liczby się powtarzają, a inne znikają. Prześledź na kartce najkrótszy nieudany test.',
+     prompt:'Tym razem program kończy się szybko, ale wynik jest dziwny: niektóre liczby się powtarzają, a inne znikają. Prześledź na kartce najkrótszy nieudany test i popraw jedną linię.',
      starter:bug('        lista[j + 1] = karta','        lista[j] = karta')+'\n\nprint(wstawianie([7, 3, 5, 1]))    # powinno być [1, 3, 5, 7]\n',
      solution:WSTAWIANIE+'\n\nprint(wstawianie([7, 3, 5, 1]))    # powinno być [1, 3, 5, 7]\n',
      tests:[
@@ -165,10 +166,10 @@ const referencedLesson = {
      summary:'Naprawione: wszystkie 3 błędy'}
    ]},
   {id:'compare',label:'Porównanie',title:'Wyścig: wstawianie kontra bąbelkowe',grouping:'solo',
-   intro:'Który algorytm jest szybszy? Program liczy porównania obu algorytmów na 100 liczbach: losowych i prawie posortowanych. Uruchom go, przepisz wyniki do tabelki i wyciągnij wniosek.',
+   intro:'Który algorytm jest szybszy? Program liczy porównania obu algorytmów na 100 liczbach: losowych i prawie posortowanych. Uruchom go, odczytaj wyniki i wyciągnij wniosek.',
    reading:{title:'Mierzymy, zamiast zgadywać',paragraphs:[
-    'Czas działania zależy od komputera, dlatego informatycy liczą operacje — tu porównania dwóch liczb. Dla 100 liczb sortowanie bąbelkowe zawsze robi 99 + 98 + … + 1 = 4950 porównań.',
-    'Wstawianie przesuwa kartę tylko tak daleko, jak trzeba. Gdy lista jest prawie posortowana, prawie każda karta od razu zostaje na miejscu. Tak jest np. w rankingu, do którego dochodzi jeden nowy wynik — dlatego wstawianie jest częścią algorytmu Timsort, którego używa sorted() w Pythonie.'
+    'Czas działania zależy od komputera, dlatego informatycy liczą operacje. Tu są to porównania dwóch liczb. Dla 5 liczb sortowanie bąbelkowe zawsze robi 4 + 3 + 2 + 1 = 10 porównań, nawet gdy lista jest już ułożona. Wstawianie przesuwa kartę tylko tak daleko, jak trzeba.',
+    'Program poniżej jest gotowy i nie musisz rozumieć każdej linii. Najważniejsze są liczniki: porownania += 1. Oba algorytmy dostają te same dwie listy, a na dole pojawia się tabelka z wynikami.'
    ]},
    ...note(9,'Uczniowie uruchamiają gotowy program (nie muszą go rozumieć w całości — wskaż tylko liczniki porownania += 1) i wpisują wyniki. Na koniec zbierz wniosek na forum. Dane są „losowe”, ale z ustalonym ziarnem (seed), więc każdy ma te same liczby — łatwo sprawdzić odpowiedzi.','Dlaczego sortowanie bąbelkowe zrobiło tyle samo porównań na obu listach?','Bo zawsze porównuje wszystkie pary: 99 + 98 + … + 1 = 4950 — niezależnie od danych (wersja bez flagi).','Uczniowie wpisują liczby z niewłaściwej kolumny. Poproś, żeby czytali nagłówek tabeli.','Zmień 100 na 1000 w kodzie (range(1000)) i porównaj: bąbelkowe rośnie ok. 100 razy (n²), wstawianie na prawie posortowanej — ok. 10 razy.',true),
    activities:[
@@ -178,7 +179,7 @@ const referencedLesson = {
      questions:[
       {q:'Ile porównań wykonało sortowanie przez wstawianie na liście prawie posortowanej?',answer:'103',inputLabel:'Porównania',explain:'Tylko 103 — prawie każda karta od razu zostaje na miejscu (jedno porównanie), a kilka przesuwa się o jedno pole.',hint:'Wiersz „prawie posortowana”, kolumna „wstawianie”.'},
       {q:'Ile porównań wykonało sortowanie bąbelkowe na liście prawie posortowanej?',answer:'4950',inputLabel:'Porównania',explain:'4950 = 99 + 98 + … + 1 — bąbelkowe bez flagi zawsze porównuje wszystkie pary.',hint:'Wiersz „prawie posortowana”, kolumna „bąbelkowe”.'},
-      {q:'Wniosek: kiedy sortowanie przez wstawianie wygrywa najbardziej?',options:['Gdy dane są prawie posortowane, np. do rankingu dochodzi jeden nowy wynik','Gdy dane są zupełnie losowe','Nigdy — oba algorytmy zawsze robią tyle samo','Tylko dla list krótszych niż 5 liczb'],correct:[0],explain:'Na prawie posortowanych danych wstawianie zrobiło ok. 48 razy mniej porównań (103 zamiast 4950). Na losowych też wygrało (2612), ale już nie tak wyraźnie.',hint:'Porównaj oba wiersze tabeli.'}
+      {q:'Wniosek: kiedy sortowanie przez wstawianie wygrywa najbardziej?',options:['Gdy dane są już prawie posortowane','Gdy dane są zupełnie losowe','Nigdy, oba algorytmy robią tyle samo porównań','Tylko dla list krótszych niż 5 liczb'],correct:[0],explain:'Na prawie posortowanych danych wstawianie zrobiło ok. 48 razy mniej porównań (103 zamiast 4950). Na losowych też wygrało (2612), ale już nie tak wyraźnie. Dlatego wstawianie jest częścią algorytmu Timsort, którego używa sorted() w Pythonie.',hint:'Porównaj oba wiersze tabeli.'}
      ],
      summary:'Wyścig: wstawianie 103, bąbelkowe 4950 porównań'}
    ]},

@@ -62,16 +62,16 @@ export const WORKED=[34,12,51,8,27,19];
 const Q5=[40,25,60,10,35];
 export const bubbleQuestions=[
  {id:'pass1',prompt:`Lista: ${L(Q5)}. Jak wygląda po 1. przejściu sortowania bąbelkowego?`,options:[L([10,25,35,40,60]),L(bubbleAfterPass(Q5,1)),L([25,40,60,10,35])],correct:1,
-  explain:'Po 1. przejściu największa liczba (60) „wypływa” na koniec, ale reszta nie musi być jeszcze ułożona: 25, 40, 10, 35, 60.',tip:'Idź parami od lewej: 40 i 25 — zamiana; 40 i 60 — bez zmian; 60 i 10 — zamiana; 60 i 35 — zamiana. Całość po jednym przejściu rzadko jest gotowa.'},
- {id:'cmp1',prompt:'Ile porównań wykona sortowanie bąbelkowe w 1. przejściu dla 6 liczb?',options:['5','6','15','36'],correct:0,
-  explain:'6 liczb to 5 par sąsiadów: (1,2), (2,3), (3,4), (4,5), (5,6). Każda para = 1 porównanie.',tip:'Policz pary sąsiadów, a nie liczby. Między 6 kartami jest 5 „szczelin”.'},
- {id:'cmpAll',prompt:'A ile porównań łącznie wykona wersja podstawowa dla 6 liczb (5 przejść, każde o jedną parę krótsze)?',options:['5','15','21','36'],correct:1,
-  explain:'5 + 4 + 3 + 2 + 1 = 15. Ogólnie: n(n − 1)/2. Dla 6 liczb 15, dla 100 liczb już 4950.',tip:'W 1. przejściu 5 porównań, w 2. — 4 (ostatnia liczba już jest na miejscu), potem 3, 2, 1. Dodaj.'}
+  explain:'Po 1. przejściu największa liczba (60) „wypływa” na koniec, ale reszta nie musi być jeszcze ułożona: 25, 40, 10, 35, 60.',tip:'Zacznij od pary 40 i 25: lewa jest większa, więc zamieniasz je miejscami. Potem porównaj drugą liczbę z trzecią, trzecią z czwartą i tak do końca. Tylko jeden raz.'},
+ {id:'cmp1',prompt:'Ta lista ma 5 liczb. Ile porównań wykona sortowanie bąbelkowe w 1. przejściu?',options:['4','5','10','25'],correct:0,
+  explain:'5 liczb to 4 pary sąsiadów: pierwsza z drugą, druga z trzecią, trzecia z czwartą, czwarta z piątą. Każda para to jedno porównanie.',tip:'Policz pary sąsiadów, a nie liczby. Przy 3 liczbach są dwie pary: pierwsza z drugą i druga z trzecią.'},
+ {id:'cmpAll',prompt:'A ile porównań wykona razem we wszystkich przejściach? Każde następne przejście jest o jedną parę krótsze.',options:['4','10','16','25'],correct:1,
+  explain:'4 + 3 + 2 + 1 = 10. Skrót: 5 · 4 : 2 = 10. Dla 100 liczb byłoby to już 4950 porównań.',tip:'Zacznij od wyniku z pytania 2. Każde następne przejście ma o jedno porównanie mniej, aż zostanie jedno. Dodaj wszystkie.'}
 ];
 const HAND=[12,34,51],Q5b=[50,20,40,10,30];
 export const insertionQuestions=[
  {id:'hand',prompt:`W ręce masz posortowane karty ${L(HAND)}. Bierzesz kartę 27 i porównujesz ją od prawej. Ile porównań wykonasz, zanim ją wstawisz?`,options:['1','2','3','4'],correct:2,
-  explain:'27 < 51 → przesuń, 27 < 34 → przesuń, 27 > 12 → stop, wstaw za 12. Razem 3 porównania i 2 przesunięcia: 12, 27, 34, 51.',tip:'Porównuj po kolei z 51, potem z 34, potem z 12. Zatrzymujesz się, gdy trafisz na mniejszą.'},
+  explain:'27 < 51 → przesuń, 27 < 34 → przesuń, 27 > 12 → stop, wstaw za 12. Razem 3 porównania i 2 przesunięcia: 12, 27, 34, 51.',tip:'Zacznij od prawej, czyli od 51. Zatrzymujesz się na pierwszej karcie mniejszej od 27. Policz też to ostatnie porównanie.'},
  {id:'step2',prompt:`Lista: ${L(Q5b)}. Jak wygląda po wstawieniu drugiej i trzeciej karty (pierwsze trzy karty są już w ręce)?`,options:[L([10,20,30,40,50]),L([20,50,40,10,30]),L(insertionAfter(Q5b,2))],correct:2,
   explain:'Najpierw 20 przed 50: 20, 50. Potem 40 między nimi: 20, 40, 50. Reszta (10, 30) jeszcze leży na stole: 20, 40, 50, 10, 30.',tip:'Wstawianie porządkuje tylko karty w ręce. Karty 10 i 30 jeszcze nie były ruszane.'},
  {id:'sorted',prompt:'Lista jest już posortowana: 1, 2, 3, 4, 5, 6. Ile porównań wykona sortowanie przez wstawianie?',options:['0','5','15','36'],correct:1,
@@ -82,8 +82,8 @@ export const raceQuestions=[
   explain:`Dokładnie ${fmtNum(bubbleComparisons(1000))}. Liczba porównań rośnie jak n²: 10 razy więcej danych ≈ 100 razy więcej pracy.`,tip:'Wzór to n(n − 1)/2. Podstaw n = 1000 albo uruchom wyścig dla 1000 liczb i odczytaj licznik.'},
  {id:'nearly',prompt:'Ranking w grze jest prawie posortowany — dopisano kilka nowych wyników. Która metoda wygra?',options:['Bąbelkowe','Przez wstawianie','Remis — obie wykonają tyle samo porównań'],correct:1,
   explain:'Wstawianie: prawie każda karta od razu „pasuje”, więc wystarczy ok. 1 porównanie na element. Bąbelkowe w wersji podstawowej zawsze robi n(n − 1)/2 porównań.',tip:'Uruchom wyścig z danymi „Prawie posortowane” i porównaj liczniki.'},
- {id:'shop',prompt:'Sklep internetowy sortuje 1 000 000 produktów po cenie. Dlaczego nie używa sortowania bąbelkowego?',options:['Bo bąbelkowe nie działa dla cen z groszami','Bo to ok. 500 miliardów porównań — sklepy używają szybszych metod (np. sortowanie przez scalanie, quicksort, wbudowane sort()), którym wystarczy ok. 20 milionów','Bo komputer i tak sortuje każdą listę natychmiast — metoda nie ma znaczenia'],correct:1,
-  explain:'1 000 000 · 999 999 / 2 ≈ 500 mld porównań. Szybkie metody potrzebują ok. n · log₂ n ≈ 20 mln — 25 000 razy mniej. Dlatego programiści korzystają z gotowego sort() w swoim języku.',tip:'Policz n(n − 1)/2 dla miliona. Metoda ma znaczenie, gdy danych jest dużo.'}
+ {id:'shop',prompt:'Sklep internetowy sortuje 1 000 000 produktów po cenie. Dlaczego nie używa sortowania bąbelkowego?',options:['Bo sortowanie bąbelkowe nie umie porównywać cen z groszami','Bo to ok. 500 miliardów porównań, a szybszym metodom wystarczy ok. 20 milionów','Bo każda metoda sortuje milion liczb natychmiast, więc wybór nie ma znaczenia'],correct:1,
+  explain:'1 000 000 · 999 999 / 2 ≈ 500 mld porównań. Szybkie metody (np. sortowanie przez scalanie) potrzebują ok. 20 mln, czyli 25 000 razy mniej. Mają je w sobie gotowe funkcje sort(), dlatego programiści z nich korzystają.',tip:'Wróć do pytania 1: ile porównań wyszło już dla 1000 liczb? Pomyśl, co się stanie przy milionie.'}
 ];
 export function questionsResult(qs,state={},label){
  const solved=qs.filter(q=>state[q.id]?.solved);const score=solved.reduce((s,q)=>s+taskPoints(state[q.id].solvedAt),0);
@@ -108,6 +108,15 @@ export function swapAdjacent(order,i,j){const [x,y]=[Math.min(i,j),Math.max(i,j)
 export function compareCards(round,a,b){const va=round.values[CARD_IDS.indexOf(a)],vb=round.values[CARD_IDS.indexOf(b)];return va<vb?'<':va>vb?'>':'=';}
 /** Sprawdzenie całej listy kosztuje n − 1 porównań (tyle par sąsiadów trzeba obejrzeć). */
 export const CHECK_COST=7;
+/** Od czego zacząć po nieudanym sprawdzeniu: para odwrócona według notatek z wagi albo para jeszcze nieporównana. */
+export function checkHint(order,log=[]){
+ const known={};for(const e of [...log].reverse()){const [a,r,b]=e.split(' ');known[a+b]=r;known[b+a]=r==='<'?'>':'<';}
+ const pairs=order.slice(1).map((b,i)=>[order[i],b]);
+ const bad=pairs.find(([a,b])=>known[a+b]==='>');
+ if(bad)return `Z Twoich notatek wynika, że ${bad[0]} jest większa niż ${bad[1]}, a stoi przed nią. Zamień te karty.`;
+ const open=pairs.find(([a,b])=>!known[a+b]);
+ return open?`Karty ${open[0]} i ${open[1]} stoją obok siebie, a nie masz ich porównania w notatkach. Zacznij od nich.`:'Porównaj jeszcze raz pary sąsiadów od lewej.';
+}
 export function roundScore(round,st={}){
  if(!st.sorted)return 0;const b=roundBench(round);
  if(!round.hidden)return 2+(st.swaps===b.minSwaps?1:0);
